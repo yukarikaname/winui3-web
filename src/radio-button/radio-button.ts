@@ -1,0 +1,171 @@
+import { css, html } from "lit";
+import { customElement, property } from "lit/decorators.js";
+import { resetStyles } from "../internal/base.js";
+import { WinUIFormElement } from "../internal/form.js";
+import { generatedStyles } from "./radio-button.generated.js";
+
+/**
+ * `winui-radio-button`: the WinUI 3 radio button.
+ *
+ * The template stacks four 20px elements: OuterEllipse (the off ring), CheckOuterEllipse (the
+ * accent ring, opacity 0 until checked), PressedCheckGlyph (the pressed dot) and CheckGlyph
+ * (the accent dot). Each one is a named template part, so the generated styles paint them and
+ * this file only owns the opacity changes and the layout.
+ */
+@customElement("winui-radio-button")
+export class WinUIRadioButton extends WinUIFormElement {
+  static override styles = [
+    resetStyles,
+    css`
+      :host {
+        display: inline-flex;
+      }
+      button {
+        display: grid;
+        grid-template-columns: 20px auto;
+        align-items: start;
+        min-width: 120px;
+        min-height: 32px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--winui-text-primary);
+        font: inherit;
+        text-align: start;
+        cursor: default;
+      }
+      .box {
+        position: relative;
+        width: 20px;
+        height: 20px;
+        margin-top: 6px;
+        flex: none;
+      }
+      .ring,
+      .ring-checked,
+      .glyph,
+      .pressed-glyph {
+        position: absolute;
+        border: 1px solid transparent;
+        border-radius: 50%;
+      }
+      .ring,
+      .ring-checked {
+        inset: 0;
+      }
+      .ring-checked,
+      .glyph,
+      .pressed-glyph {
+        opacity: 0;
+      }
+      .glyph {
+        top: 5px;
+        left: 5px;
+        width: 10px;
+        height: 10px;
+        border: 0;
+      }
+      .pressed-glyph {
+        top: 8px;
+        left: 8px;
+        width: 4px;
+        height: 4px;
+        border: 0;
+      }
+      :host([checked]) .ring {
+        opacity: 0;
+      }
+      :host([checked]) .ring-checked,
+      :host([checked]) .glyph {
+        opacity: 1;
+      }
+      :host([checked]:active) .glyph {
+        opacity: 0;
+      }
+      :host([checked]:active) .pressed-glyph {
+        opacity: 1;
+      }
+      .glyph::after,
+      .pressed-glyph::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        pointer-events: none;
+        -webkit-mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+      }
+      .label {
+        padding: 6px 0 0 8px;
+      }
+      :host([disabled]) button {
+        pointer-events: none;
+      }
+    `,
+    generatedStyles,
+    css`
+      @media (forced-colors: active) {
+        .ring,
+        .ring-checked {
+          border-color: ButtonText !important;
+        }
+        :host([checked]) .ring-checked {
+          forced-color-adjust: none;
+          background: Highlight !important;
+          border-color: Highlight !important;
+        }
+        :host([checked]) .glyph {
+          forced-color-adjust: none;
+          background: HighlightText !important;
+        }
+      }
+    `,
+  ];
+
+  @property({ type: Boolean, reflect: true }) checked = false;
+  @property({ type: Boolean, reflect: true }) disabled = false;
+  @property() group = "";
+
+  protected override render() {
+    return html`
+      <button
+        type="button"
+        role="radio"
+        aria-checked=${this.checked}
+        ?disabled=${this.disabled}
+        @click=${this.select}
+      >
+        <span class="box">
+          <span class="ring"></span>
+          <span class="ring-checked"></span>
+          <span class="pressed-glyph"></span>
+          <span class="glyph"></span>
+        </span>
+        <span class="label"><slot></slot></span>
+      </button>
+    `;
+  }
+
+  /** Radio buttons in the same group clear each other, as the control does. */
+  private select() {
+    const scope = this.parentElement ?? document;
+    const group = this.group;
+    for (const other of scope.querySelectorAll("winui-radio-button")) {
+      if (other !== this && (group === "" || (other as WinUIRadioButton).group === group)) {
+        (other as WinUIRadioButton).checked = false;
+      }
+    }
+    this.checked = true;
+    this.dispatchEvent(new CustomEvent("checked", { bubbles: true, composed: true }));
+  }
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "winui-radio-button": WinUIRadioButton;
+  }
+}

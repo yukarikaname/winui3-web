@@ -1,0 +1,383 @@
+// Demo wiring: the Gallery's catalogue drives the pages, and the motion is the motion the app
+// itself declares -- content enters from 24px below over 400ms while it fades in over 200ms
+// (HomePage.xaml's ShowTransitions), and a page change uses the same entrance as a navigation
+// transition.
+import { animate, entrance } from "../src/motion/motion.js";
+import { iconMarkup } from "../src/internal/icons.js";
+import { assetUrl } from "./base.js";
+import { enableWindowResize } from "./window-resize.js";
+import {
+  card,
+  favourites,
+  itemPage,
+  listPage,
+  searchPage,
+  settingsPage,
+  wire,
+  type CatalogueGroup,
+  type CatalogueItem,
+} from "./pages.js";
+
+const RECENT_TITLES = ["Button", "CheckBox", "ComboBox", "NavigationView", "Slider", "TeachingTip"];
+
+const root = document.documentElement;
+const params = new URLSearchParams(location.search);
+
+// ?w= / ?h= pin the window so a screenshot can be compared against the app at the same size.
+const width = params.get("w");
+const height = params.get("h");
+if (width) root.style.setProperty("--demo-window-width", width + "px");
+if (height) root.style.setProperty("--demo-window-height", height + "px");
+
+const main = document.querySelector("main.page") as HTMLElement;
+const nav = document.querySelector("winui-navigation-view")!;
+const home = document.getElementById("page-home") as HTMLElement;
+const recentSection = document.getElementById("recent") as HTMLElement;
+const favoritesSection = document.getElementById("favorites") as HTMLElement;
+
+let catalogue: CatalogueGroup[] = [];
+let current: HTMLElement = home;
+
+function themeValue(): string {
+  const chosen = root.dataset.theme;
+  return chosen === "dark" ? "Dark" : chosen === "light" ? "Light" : "Default";
+}
+
+function setTheme(value: string) {
+  if (value === "Default") delete root.dataset.theme;
+  else root.dataset.theme = value.toLowerCase();
+}
+
+/* PaneDisplayMode: Left keeps the 48px rail, Top turns it into a 48px strip above the page. */
+const PANE_KEY = "winui-gallery:pane";
+
+function paneValue(): string {
+  return localStorage.getItem(PANE_KEY) === "Top" ? "Top" : "Left";
+}
+
+function setPane(value: string) {
+  localStorage.setItem(PANE_KEY, value);
+  const shell = document.querySelector(".shell") as HTMLElement;
+  if (value === "Top") {
+    nav.setAttribute("pane-display-mode", "top");
+    shell.dataset.pane = "top";
+  } else {
+    nav.removeAttribute("pane-display-mode");
+    delete shell.dataset.pane;
+  }
+}
+
+function openItem(item: CatalogueItem) {
+  navigate("item:" + item.id, () => itemPage(item));
+}
+
+function build(value: string): HTMLElement | null {
+  if (value === "settings") return settingsPage(themeValue, setTheme, paneValue, setPane);
+  if (value.startsWith("search:")) return searchPage(value.slice("search:".length), catalogue);
+  if (value === "all")
+    return listPage(
+      "all",
+      "All",
+      catalogue.flatMap((group) => group.items),
+    );
+  const item = catalogue.flatMap((group) => group.items).find((entry) => entry.id === value);
+  if (item) return itemPage(item);
+  const group = catalogue.find((entry) => entry.id === value);
+  return group ? listPage(group.id, group.title, group.items) : null;
+}
+
+/* The glyphs MainWindow.xaml names: Symbol Home, E8F1, EB3C, E776, E8A9 and Setting. */
+/* The names MainWindow.xaml's glyphs carry in the generated Segoe manifest. */
+const NAV_ICONS: Record<string, string> = {
+  home: "Home",
+  FundamentalsItem: "Library",
+  DesignItem: "Design",
+  AccessibilityItem: "EaseOfAccess",
+  all: "ViewAll",
+  settings: "Settings",
+};
+
+/**
+ * The pane is data-driven, as MainWindow.xaml.cs builds it: Home, the three special groups
+ * (Fundamentals, Design, Accessibility) with their pages as children, a "Controls" header, All,
+ * and Settings pinned to the footer.
+ *
+ * MainWindow.xaml.cs also defines AddNavigationMenuItems(), which would add the fifteen data
+ * groups, but never calls it -- so the running gallery shows these six entries, and so does this.
+ */
+function navigationItem(
+  parent: Element,
+  value: string,
+  label: string,
+  icon = "",
+  children: CatalogueItem[] = [],
+) {
+  const item = document.createElement("winui-navigation-item");
+  item.setAttribute("value", value);
+  if (icon) {
+    item.setAttribute("icon", icon);
+    item.setAttribute("icon-set", assetUrl("iconset"));
+  }
+  if (children.length) item.setAttribute("expandable", "");
+  if (value === "settings") item.setAttribute("footer", "");
+  item.textContent = label;
+  for (const child of children) {
+    const node = document.createElement("winui-navigation-item");
+    node.setAttribute("value", child.id);
+    node.setAttribute("slot", "children");
+    node.textContent = child.title;
+    item.append(node);
+  }
+  parent.append(item);
+}
+
+function buildNavigation() {
+  navigationItem(nav, "home", "Home", NAV_ICONS.home);
+  for (const group of catalogue) {
+    if (!group.section) continue;
+    navigationItem(nav, group.id, group.title, NAV_ICONS[group.id] ?? "", group.items);
+  }
+  const header = document.createElement("winui-navigation-header");
+  header.textContent = "Controls";
+  nav.append(header);
+  navigationItem(nav, "all", "All", NAV_ICONS.all);
+  navigationItem(nav, "settings", "Settings", NAV_ICONS.settings);
+}
+
+/* TitleBar.BackRequested: the frame keeps a back stack, so the button appears while it can. */
+const history: string[] = [];
+let currentValue = "home";
+
+function syncBack() {
+  const titleBar = document.querySelector("winui-title-bar");
+  titleBar?.toggleAttribute("has-back", history.length > 0);
+}
+
+function goBack() {
+  const previous = history.pop();
+  if (previous) navigate(previous, undefined, true);
+  syncBack();
+}
+
+function navigate(value: string, make?: () => HTMLElement, back = false) {
+  let target = main.querySelector<HTMLElement>('[data-page="' + value + '"]');
+  if (!target) {
+    target = make ? make() : build(value);
+    if (target) main.append(target);
+  }
+  if (!target || target === current) return;
+  if (!back && currentValue !== value) history.push(currentValue);
+  currentValue = value;
+  syncBack();
+
+  const leaving = animate(current, [{ opacity: 1 }, { opacity: 0 }], {
+    duration: 100,
+    easing: "accelerate",
+  });
+  const swap = () => {
+    current.hidden = true;
+    target.hidden = false;
+    current = target;
+    main.scrollTop = 0;
+    // The page may carry the fade-out of an earlier visit, which holds opacity at 0.
+    for (const animation of target.getAnimations()) animation.cancel();
+    entrance(target, { distance: 24, duration: 400, fade: 200 });
+  };
+  if (leaving) leaving.finished.then(swap, swap);
+  else swap();
+}
+
+wire(navigate, openItem);
+
+document.querySelector("main.page")?.addEventListener("pointerdown", () => {
+  if (nav.open && navMode !== "expanded") closePane();
+});
+
+nav.addEventListener("selection-change", (event) =>
+  navigate((event as CustomEvent<string>).detail),
+);
+
+// SplitView changes the pane width; the grid column follows, so the content moves with the
+// layout instead of a second transform animation. Compact is CompactOverlay: opening overlays.
+const COMPACT_PANE = 48;
+const MINIMAL_THRESHOLD = 641; // NavigationView CompactModeThresholdWidth
+const EXPANDED_THRESHOLD = 1008; // NavigationView ExpandedModeThresholdWidth
+type NavMode = "minimal" | "compact" | "expanded";
+let navMode: NavMode | null = null;
+
+function syncColumn() {
+  const shell = document.querySelector(".shell") as HTMLElement;
+  // Expanded keeps the pane in flow, so the grid's auto column follows the pane's own width
+  // transition; the overlay modes reserve their fixed strip instead.
+  const column =
+    navMode === "expanded"
+      ? nav.open
+        ? "320px"
+        : COMPACT_PANE + "px"
+      : navMode === "compact"
+        ? COMPACT_PANE + "px"
+        : "0px";
+  shell.style.setProperty("--nav-column", column);
+}
+
+function syncNavMode() {
+  const window_ = document.querySelector(".window") as HTMLElement;
+  const width = window_.clientWidth;
+  const mode: NavMode =
+    width < MINIMAL_THRESHOLD ? "minimal" : width < EXPANDED_THRESHOLD ? "compact" : "expanded";
+  if (mode !== navMode) {
+    navMode = mode;
+    window_.dataset.navMode = mode;
+    nav.toggleAttribute("minimal", mode === "minimal");
+    nav.toggleAttribute("overlay", mode !== "expanded");
+    nav.open = mode === "expanded";
+  }
+  syncColumn();
+}
+
+function openPane() {
+  nav.open = true;
+  syncColumn();
+}
+
+function closePane() {
+  nav.open = false;
+  syncColumn();
+}
+
+document.querySelector("winui-title-bar")?.addEventListener("back", goBack);
+
+document.querySelector("winui-title-bar")?.addEventListener("pane-toggle", () => {
+  if (nav.open) closePane();
+  else openPane();
+});
+
+// A group asked for the pane: open it, then expand the group.
+
+// AutoSuggestBox: Enter searches the catalogue, which is what the Gallery does with its box.
+document.querySelector("winui-text-box")?.addEventListener("keydown", (event) => {
+  const keyboard = event as KeyboardEvent;
+  if (keyboard.key !== "Enter") return;
+  const box = event.currentTarget as HTMLElement & { value: string };
+  const query = box.value.trim();
+  if (!query) return;
+  navigate("search:" + query, () => searchPage(query, catalogue));
+});
+
+/** The Favorites switch lists what PageHeader's star has stored; empty shows the panel. */
+function renderFavourites() {
+  const every = catalogue.flatMap((group) => group.items);
+  const saved = favourites()
+    .map((id) => every.find((item) => item.id === id))
+    .filter(Boolean) as CatalogueItem[];
+  const list = favoritesSection.querySelector(".grid") as HTMLElement;
+  const empty = favoritesSection.querySelector(".empty") as HTMLElement;
+  list.replaceChildren(...saved.map(card));
+  list.hidden = saved.length === 0;
+  empty.hidden = saved.length > 0;
+}
+
+document.addEventListener("favorites-change", renderFavourites);
+
+// MainWindow.xaml binds Ctrl+F to the search box.
+document.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "f") {
+    event.preventDefault();
+    const box = document.querySelector("winui-text-box") as
+      (HTMLElement & { shadowRoot: ShadowRoot }) | null;
+    (box?.shadowRoot.querySelector("input") as HTMLInputElement | null)?.focus();
+  }
+});
+
+document.querySelector("winui-selector-bar")?.addEventListener("selection-change", (event) => {
+  const favorites = (event as CustomEvent<string>).detail === "Favorites";
+  const show = favorites ? favoritesSection : recentSection;
+  const hide = favorites ? recentSection : favoritesSection;
+  const leaving = animate(hide, [{ opacity: 1 }, { opacity: 0 }], {
+    duration: 100,
+    easing: "accelerate",
+  });
+  const swap = () => {
+    hide.hidden = true;
+    show.hidden = false;
+    entrance(show, { distance: 8, duration: 300, fade: 200 });
+  };
+  if (leaving) leaving.finished.then(swap, swap);
+  else swap();
+});
+
+/**
+ * HorizontalScrollContainer.xaml puts two 16x38 buttons over its scroller and shows each one
+ * only while there is something to scroll to. The FlipViewNextPreviousButton background it uses
+ * is an alias the flattened palette does not carry, so the buttons take the subtle fill and say
+ * so here.
+ */
+function wireScroller(row: HTMLElement) {
+  const wrap = document.createElement("div");
+  wrap.className = "recent-scroller";
+  row.replaceWith(wrap);
+  wrap.append(row);
+
+  const button = (side: string, icon: string) => {
+    const element = document.createElement("button");
+    element.className = "scroll-button " + side;
+    element.setAttribute("aria-label", side === "back" ? "Scroll left" : "Scroll right");
+    element.innerHTML = iconMarkup(icon);
+    return element;
+  };
+  const back = button("back", "chevron-left");
+  const forward = button("forward", "chevron-right");
+  wrap.append(back, forward);
+
+  const sync = () => {
+    back.hidden = row.scrollLeft <= 1;
+    forward.hidden = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+  };
+  back.addEventListener("click", () =>
+    row.scrollBy({ left: -row.clientWidth * 0.8, behavior: "smooth" }),
+  );
+  forward.addEventListener("click", () =>
+    row.scrollBy({ left: row.clientWidth * 0.8, behavior: "smooth" }),
+  );
+  row.addEventListener("scroll", sync);
+  new ResizeObserver(sync).observe(row);
+  sync();
+}
+
+async function start() {
+  // The title bar's icon is a custom attribute, which the HTML build cannot rebase.
+  const titleBar = document.querySelector("winui-title-bar");
+  titleBar?.setAttribute("app-icon", assetUrl("assets/GalleryIcon.ico"));
+  titleBar?.setAttribute("icon-set", assetUrl("iconset"));
+
+  const response = await fetch(assetUrl("controls.json"));
+  catalogue = (await response.json()).groups;
+  setPane(paneValue());
+  buildNavigation();
+  nav.selected = "home";
+  enableWindowResize();
+  syncNavMode();
+  window.addEventListener("resize", syncNavMode);
+  new ResizeObserver(syncNavMode).observe(document.querySelector(".window") as Element);
+
+  const every = catalogue.flatMap((group) => group.items);
+  const recent = RECENT_TITLES.map((title) => every.find((item) => item.title === title)).filter(
+    Boolean,
+  ) as CatalogueItem[];
+  // HomePage.xaml puts the visited samples in a single horizontally scrolling row and lists
+  // the recently added or updated ones in a wrapped grid under it.
+  const row = document.getElementById("recent-row") as HTMLElement;
+  row.replaceChildren(...recent.map(card));
+  wireScroller(row);
+  const fresh = every.filter((item) => item.isNew);
+  const added = document.getElementById("recent-new") as HTMLElement;
+  added.replaceChildren(...fresh.map(card));
+  renderFavourites();
+
+  // The home page is a page arrival: one entrance for the content, as NavigationThemeTransition
+  // does. The tiles and cards do not animate separately -- HomePageHeader declares no implicit
+  // animation and the GridView's own EntranceThemeTransition only runs for items added later.
+  entrance(home, { distance: 24, duration: 400, fade: 200 });
+}
+
+start();

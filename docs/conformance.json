@@ -1,0 +1,238 @@
+{
+ "AppBarButton": {
+  "coverage": 40,
+  "total": 5
+ },
+ "AppBarSeparator": {
+  "coverage": null,
+  "total": 0
+ },
+ "AppBarToggleButton": {
+  "coverage": 67,
+  "total": 3
+ },
+ "AutoSuggestBox": {
+  "coverage": 50,
+  "total": 2
+ },
+ "BreadcrumbBar": {
+  "coverage": 0,
+  "total": 1
+ },
+ "Button": {
+  "coverage": 17,
+  "total": 6
+ },
+ "CalendarDatePicker": {
+  "coverage": 0,
+  "total": 1
+ },
+ "CalendarView": {
+  "coverage": 0,
+  "total": 1
+ },
+ "CheckBox": {
+  "coverage": 100,
+  "total": 3
+ },
+ "ColorPicker": {
+  "coverage": null,
+  "total": 0
+ },
+ "ComboBox": {
+  "coverage": 33,
+  "total": 6
+ },
+ "CommandBar": {
+  "coverage": 0,
+  "total": 4
+ },
+ "CommandBarFlyout": {
+  "coverage": 0,
+  "total": 4
+ },
+ "ContentDialog": {
+  "coverage": null,
+  "total": 0
+ },
+ "DatePicker": {
+  "coverage": 0,
+  "total": 2
+ },
+ "DropDownButton": {
+  "coverage": 0,
+  "total": 1
+ },
+ "Expander": {
+  "coverage": 0,
+  "total": 3
+ },
+ "FlipView": {
+  "coverage": 0,
+  "total": 4
+ },
+ "Flyout": {
+  "coverage": 0,
+  "total": 2
+ },
+ "GridView": {
+  "coverage": 100,
+  "total": 8
+ },
+ "HyperlinkButton": {
+  "coverage": 100,
+  "total": 1
+ },
+ "InfoBadge": {
+  "coverage": 50,
+  "total": 2
+ },
+ "InfoBar": {
+  "coverage": 33,
+  "total": 6
+ },
+ "ItemsRepeater": {
+  "coverage": 25,
+  "total": 4
+ },
+ "ItemsView": {
+  "coverage": 20,
+  "total": 5
+ },
+ "ListView": {
+  "coverage": 15,
+  "total": 13
+ },
+ "MenuBar": {
+  "coverage": null,
+  "total": 0
+ },
+ "MenuFlyout": {
+  "coverage": 0,
+  "total": 2
+ },
+ "NavigationView": {
+  "coverage": 0,
+  "total": 11
+ },
+ "NumberBox": {
+  "coverage": 33,
+  "total": 9
+ },
+ "PagerControl": {
+  "coverage": 0,
+  "total": 9
+ },
+ "PasswordBox": {
+  "coverage": 33,
+  "total": 3
+ },
+ "PersonPicture": {
+  "coverage": 100,
+  "total": 1
+ },
+ "PipsPager": {
+  "coverage": 0,
+  "total": 1
+ },
+ "Pivot": {
+  "coverage": null,
+  "total": 0
+ },
+ "Popup": {
+  "coverage": 0,
+  "total": 1
+ },
+ "ProgressBar": {
+  "coverage": 100,
+  "total": 1
+ },
+ "PullToRefresh": {
+  "coverage": null,
+  "total": 0
+ },
+ "RadioButton": {
+  "coverage": 33,
+  "total": 3
+ },
+ "RatingControl": {
+  "coverage": 0,
+  "total": 1
+ },
+ "RepeatButton": {
+  "coverage": null,
+  "total": 0
+ },
+ "RichEditBox": {
+  "coverage": 14,
+  "total": 7
+ },
+ "RichTextBlock": {
+  "coverage": 100,
+  "total": 5
+ },
+ "SelectorBar": {
+  "coverage": null,
+  "total": 0
+ },
+ "Slider": {
+  "coverage": 36,
+  "total": 11
+ },
+ "SplitButton": {
+  "coverage": 0,
+  "total": 1
+ },
+ "SwipeControl": {
+  "coverage": 0,
+  "total": 2
+ },
+ "TabView": {
+  "coverage": 14,
+  "total": 7
+ },
+ "TableView": {
+  "coverage": 9,
+  "total": 11
+ },
+ "TeachingTip": {
+  "coverage": 12,
+  "total": 8
+ },
+ "TextBlock": {
+  "coverage": 100,
+  "total": 11
+ },
+ "TextBox": {
+  "coverage": 9,
+  "total": 11
+ },
+ "TimePicker": {
+  "coverage": 0,
+  "total": 2
+ },
+ "TitleBar": {
+  "coverage": 0,
+  "total": 2
+ },
+ "ToggleButton": {
+  "coverage": 100,
+  "total": 2
+ },
+ "ToggleSplitButton": {
+  "coverage": 0,
+  "total": 1
+ },
+ "ToggleSwitch": {
+  "coverage": 33,
+  "total": 3
+ },
+ "ToolTip": {
+  "coverage": 0,
+  "total": 4
+ },
+ "TreeView": {
+  "coverage": 0,
+  "total": 5
+ }
+}

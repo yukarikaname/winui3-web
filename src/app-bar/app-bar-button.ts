@@ -1,0 +1,91 @@
+import { css, html } from "lit";
+import { unsafeSVG } from "lit/directives/unsafe-svg.js";
+import { customElement, property } from "lit/decorators.js";
+import { WinUIElement, resetStyles } from "../internal/base.js";
+import { iconMarkup } from "../internal/icons.js";
+
+/**
+ * `winui-app-bar-button`: an icon with a label underneath, as a CommandBar lays it out.
+ *
+ * AppBarButton_themeresources.xaml: the content root is `AppBarThemeMinHeight` (56) tall, the
+ * icon is 16px (`ContentViewbox.Height`), and the label is `AppBarButtonLabelFontSize` 12. The
+ * horizontal inset follows the overflow label's 12px margin; a bar sizes the width.
+ */
+@customElement("winui-app-bar-button")
+export class WinUIAppBarButton extends WinUIElement {
+  static override styles = [
+    resetStyles,
+    css`
+      :host {
+        display: inline-flex;
+      }
+      :host([compact]) button {
+        flex-direction: row;
+        gap: 0;
+        min-height: 40px;
+        padding: 4px 8px;
+      }
+      :host([compact]) .label {
+        display: none;
+      }
+      button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-height: 56px;
+        padding: 4px 12px;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--winui-text-primary);
+        font: inherit;
+        cursor: default;
+        /* AppBarButton_themeresources.xaml: BrushTransition 83ms on the button border. */
+        transition: background var(--winui-duration-faster) var(--winui-ease-standard);
+      }
+      button:hover {
+        background: var(--winui-subtle-fill-secondary);
+      }
+      button:active {
+        background: var(--winui-subtle-fill-tertiary);
+      }
+      .icon {
+        font-size: 16px;
+      }
+      .label {
+        font-size: 12px;
+        line-height: 16px;
+        white-space: nowrap;
+      }
+      :host([disabled]) button {
+        color: var(--winui-text-disabled);
+        pointer-events: none;
+      }
+    `,
+  ];
+
+  @property() icon = "";
+  @property() label = "";
+  @property({ type: Boolean, reflect: true }) disabled = false;
+
+  protected override render() {
+    return html`
+      <button type="button" part="button" ?disabled=${this.disabled} @click=${this.invoke}>
+        <span class="icon" aria-hidden="true">${unsafeSVG(iconMarkup(this.icon))}</span>
+        <span class="label">${this.label}</span>
+      </button>
+    `;
+  }
+
+  private invoke() {
+    this.dispatchEvent(new CustomEvent("invoke", { bubbles: true, composed: true }));
+  }
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "winui-app-bar-button": WinUIAppBarButton;
+  }
+}

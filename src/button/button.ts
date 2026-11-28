@@ -1,0 +1,144 @@
+import { css, html } from "lit";
+import { customElement, property } from "lit/decorators.js";
+import { WinUIElement, resetStyles } from "../internal/base.js";
+import { generatedStyles } from "./button.generated.js";
+
+export type ButtonAppearance = "standard" | "accent" | "subtle";
+
+/**
+ * `winui-button`: the WinUI 3 button.
+ *
+ * Metrics are the framework's: `ButtonPadding` 11,5,11,6, `ControlCornerRadius` 4, a 32px
+ * minimum height, and the three fills come from the palette (`ControlFillColorDefault`,
+ * `…Secondary`, `…Tertiary`). Transitions use the framework's 167ms and its standard curve.
+ */
+@customElement("winui-button")
+export class WinUIButton extends WinUIElement {
+  static override styles = [
+    resetStyles,
+    css`
+      :host {
+        position: relative;
+        justify-content: center;
+        min-height: 32px;
+        min-width: 40px;
+        padding: 5px 11px 6px;
+        border: 1px solid var(--winui-control-stroke-default);
+        border-bottom-color: var(--winui-control-stroke-secondary);
+        border-radius: 4px;
+        background: var(--winui-button-background);
+        color: var(--winui-button-foreground);
+        cursor: default;
+        user-select: none;
+        /* Button_themeresources.xaml: BrushTransition Duration="0:0:0.083" on the presenter. */
+        transition:
+          background var(--winui-duration-faster) var(--winui-ease-standard),
+          border-color var(--winui-duration-faster) var(--winui-ease-standard),
+          color var(--winui-duration-faster) var(--winui-ease-standard);
+      }
+      :host(:hover) {
+        background: var(--winui-button-background-hover);
+        color: var(--winui-button-foreground-hover);
+      }
+      :host(:active) {
+        background: var(--winui-button-background-pressed);
+        color: var(--winui-button-foreground-pressed);
+      }
+      :host([disabled]) {
+        background: var(--winui-button-background-disabled);
+        color: var(--winui-button-foreground-disabled);
+        border-color: var(--winui-control-stroke-default);
+        pointer-events: none;
+      }
+      /*
+       * AccentFillColorDefault and its Secondary/Tertiary states are produced by the system from
+       * the user's accent, so generic.xaml does not publish them. The fill is the measured
+       * accent; the two states are that accent mixed with the on-accent colour, which is the
+       * direction the system takes it.
+       */
+      :host([appearance="accent"]) {
+        background: var(--winui-accent);
+        border-color: var(--winui-control-stroke-default);
+        border-bottom-color: var(--winui-control-stroke-secondary);
+        color: var(--winui-accent-button-foreground);
+      }
+      :host([appearance="accent"]:hover) {
+        background: color-mix(
+          in srgb,
+          var(--winui-accent) 90%,
+          var(--winui-accent-button-foreground) 10%
+        );
+        color: var(--winui-accent-button-foreground-hover);
+      }
+      :host([appearance="accent"]:active) {
+        background: color-mix(
+          in srgb,
+          var(--winui-accent) 80%,
+          var(--winui-accent-button-foreground) 20%
+        );
+        color: var(--winui-accent-button-foreground-pressed);
+      }
+      :host([appearance="subtle"]) {
+        background: transparent;
+        border-color: transparent;
+      }
+      :host([appearance="subtle"]:hover) {
+        background: var(--winui-control-fill-secondary);
+      }
+      :host([appearance="subtle"]:active) {
+        background: var(--winui-control-fill-tertiary);
+      }
+      :host(:focus-visible) {
+        outline: 2px solid var(--winui-text-primary);
+        outline-offset: 1px;
+      }
+      ::slotted(.icon) {
+        margin-inline-end: 8px;
+      }
+      /* HighContrast keeps the accent visible through Highlight, as WinUI's theme
+         dictionaries do, instead of letting the platform flatten it to ButtonFace. */
+      @media (forced-colors: active) {
+        :host {
+          border-color: ButtonText;
+        }
+        :host([appearance="accent"]) {
+          forced-color-adjust: none;
+          background: Highlight;
+          border-color: Highlight;
+          color: HighlightText;
+        }
+        :host([disabled]) {
+          border-color: GrayText;
+          color: GrayText;
+        }
+      }
+      :host::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        pointer-events: none;
+        -webkit-mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+      }
+    `,
+    generatedStyles,
+  ];
+
+  @property({ reflect: true }) appearance: ButtonAppearance = "standard";
+  @property({ type: Boolean, reflect: true }) disabled = false;
+
+  protected override render() {
+    return html`<slot></slot>`;
+  }
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "winui-button": WinUIButton;
+  }
+}

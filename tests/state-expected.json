@@ -1,0 +1,2887 @@
+{
+  "controls": {
+    "Button": {
+      "control": "Button",
+      "states": [
+        {
+          "name": "Normal",
+          "selector": ":host",
+          "activate": {},
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.702)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.059)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "PointerOver",
+          "selector": ":host(:hover:not([disabled]))",
+          "activate": {
+            "hover": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(249, 249, 249, 0.502)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
+                "color": "rgba(0, 0, 0, 0.894)",
+                "--winui-icon-state": "PointerOver"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.082)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
+                "color": "rgba(255, 255, 255, 1.000)",
+                "--winui-icon-state": "PointerOver"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "linear-gradient(0deg, rgba(0, 0, 0, 0.161) 33%, rgba(0, 0, 0, 0.059) 100%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.094) 33%, rgba(255, 255, 255, 0.071) 100%)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "Pressed",
+          "selector": ":host(:hover:active:not([disabled]))",
+          "activate": {
+            "hover": true,
+            "active": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(249, 249, 249, 0.302)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
+                "color": "rgba(0, 0, 0, 0.620)",
+                "--winui-icon-state": "Pressed"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.031)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
+                "color": "rgba(255, 255, 255, 0.773)",
+                "--winui-icon-state": "Pressed"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "Disabled",
+          "selector": ":host([disabled])",
+          "activate": {
+            "disabled": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(249, 249, 249, 0.302)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
+                "color": "rgba(0, 0, 0, 0.361)",
+                "--winui-icon-state": "Normal"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.043)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
+                "color": "rgba(255, 255, 255, 0.365)",
+                "--winui-icon-state": "Normal"
+              }
+            }
+          },
+          "unresolved": []
+        }
+      ],
+      "target": ""
+    },
+    "RepeatButton": {
+      "control": "RepeatButton",
+      "states": [
+        {
+          "name": "Normal",
+          "selector": ":host",
+          "activate": {},
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.702)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.059)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "PointerOver",
+          "selector": ":host(:hover:not([disabled]))",
+          "activate": {
+            "hover": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(249, 249, 249, 0.502)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.082)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "linear-gradient(0deg, rgba(0, 0, 0, 0.161) 33%, rgba(0, 0, 0, 0.059) 100%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.094) 33%, rgba(255, 255, 255, 0.071) 100%)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "Pressed",
+          "selector": ":host(:hover:active:not([disabled]))",
+          "activate": {
+            "hover": true,
+            "active": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(249, 249, 249, 0.302)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
+                "color": "rgba(0, 0, 0, 0.620)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.031)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
+                "color": "rgba(255, 255, 255, 0.773)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "Disabled",
+          "selector": ":host([disabled])",
+          "activate": {
+            "disabled": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(249, 249, 249, 0.302)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
+                "color": "rgba(0, 0, 0, 0.361)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.043)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
+                "color": "rgba(255, 255, 255, 0.365)"
+              }
+            }
+          },
+          "unresolved": []
+        }
+      ],
+      "target": "button"
+    },
+    "ToggleButton": {
+      "control": "ToggleButton",
+      "states": [
+        {
+          "name": "Normal",
+          "selector": ":host",
+          "activate": {},
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.702)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.059)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "PointerOver",
+          "selector": ":host(:hover:not([disabled]))",
+          "activate": {
+            "hover": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(249, 249, 249, 0.502)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.082)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "linear-gradient(0deg, rgba(0, 0, 0, 0.161) 33%, rgba(0, 0, 0, 0.059) 100%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.094) 33%, rgba(255, 255, 255, 0.071) 100%)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "Pressed",
+          "selector": ":host(:hover:active:not([disabled]))",
+          "activate": {
+            "hover": true,
+            "active": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(249, 249, 249, 0.302)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
+                "color": "rgba(0, 0, 0, 0.620)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.031)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
+                "color": "rgba(255, 255, 255, 0.773)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "Disabled",
+          "selector": ":host([disabled])",
+          "activate": {
+            "disabled": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(249, 249, 249, 0.302)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
+                "color": "rgba(0, 0, 0, 0.361)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.043)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
+                "color": "rgba(255, 255, 255, 0.365)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "Checked",
+          "selector": ":host([checked])",
+          "activate": {
+            "checked": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 1.000)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
+                "color": "rgba(255, 255, 255, 1.000)",
+                "background-origin": "border-box"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 1.000)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
+                "color": "rgba(0, 0, 0, 1.000)",
+                "background-origin": "border-box"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "linear-gradient(0deg, rgba(0, 0, 0, 0.400) 33%, rgba(255, 255, 255, 0.078) 100%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(0deg, rgba(0, 0, 0, 0.137) 33%, rgba(255, 255, 255, 0.078) 100%)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "CheckedPointerOver",
+          "selector": ":host([checked]:not([disabled]):hover)",
+          "activate": {
+            "checked": true,
+            "hover": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 0.900)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
+                "color": "rgba(255, 255, 255, 1.000)",
+                "background-origin": "border-box"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 0.900)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
+                "color": "rgba(0, 0, 0, 1.000)",
+                "background-origin": "border-box"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "linear-gradient(0deg, rgba(0, 0, 0, 0.400) 33%, rgba(255, 255, 255, 0.078) 100%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(0deg, rgba(0, 0, 0, 0.137) 33%, rgba(255, 255, 255, 0.078) 100%)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "CheckedPressed",
+          "selector": ":host([checked]:not([disabled]):active)",
+          "activate": {
+            "checked": true,
+            "hover": true,
+            "active": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 0.800)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 0.702)",
+                "background-origin": "border-box"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 0.800)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.502)",
+                "background-origin": "border-box"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "CheckedDisabled",
+          "selector": ":host([checked][disabled])",
+          "activate": {
+            "checked": true,
+            "disabled": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.216)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.157)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 0.529)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "Indeterminate",
+          "selector": ":host([indeterminate])",
+          "activate": {
+            "indeterminate": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.702)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.059)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "linear-gradient(0deg, rgba(0, 0, 0, 0.161) 33%, rgba(0, 0, 0, 0.059) 100%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.094) 33%, rgba(255, 255, 255, 0.071) 100%)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "IndeterminatePointerOver",
+          "selector": ":host([indeterminate]:not([disabled]):hover)",
+          "activate": {
+            "indeterminate": true,
+            "hover": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(249, 249, 249, 0.502)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.082)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "linear-gradient(0deg, rgba(0, 0, 0, 0.161) 33%, rgba(0, 0, 0, 0.059) 100%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.094) 33%, rgba(255, 255, 255, 0.071) 100%)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "IndeterminatePressed",
+          "selector": ":host([indeterminate]:not([disabled]):active)",
+          "activate": {
+            "indeterminate": true,
+            "hover": true,
+            "active": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(249, 249, 249, 0.302)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
+                "color": "rgba(0, 0, 0, 0.620)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.031)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
+                "color": "rgba(255, 255, 255, 0.773)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "IndeterminateDisabled",
+          "selector": ":host([indeterminate][disabled])",
+          "activate": {
+            "indeterminate": true,
+            "disabled": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(249, 249, 249, 0.302)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
+                "color": "rgba(0, 0, 0, 0.361)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.043)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
+                "color": "rgba(255, 255, 255, 0.365)"
+              }
+            }
+          },
+          "unresolved": []
+        }
+      ],
+      "target": "button"
+    },
+    "CheckBox": {
+      "control": "CheckBox",
+      "states": [
+        {
+          "name": "UncheckedNormal",
+          "selector": ":host(:not([checked]):not([indeterminate]):not([disabled]))",
+          "activate": {},
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.000)",
+                "border-color": "rgba(0, 0, 0, 0.000)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.000)",
+                "border-color": "rgba(0, 0, 0, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".box": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.024)",
+                "border-color": "rgba(0, 0, 0, 0.447)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.098)",
+                "border-color": "rgba(255, 255, 255, 0.545)",
+                "color": "rgba(0, 0, 0, 1.000)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "UncheckedPointerOver",
+          "selector": ":host(:not([checked]):not([indeterminate]):not([disabled]):hover)",
+          "activate": {
+            "hover": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".box": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.059)",
+                "border-color": "rgba(0, 0, 0, 0.447)",
+                "color": "rgba(255, 255, 255, 1.000)",
+                "--winui-icon-state": "PointerOverOff"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.043)",
+                "border-color": "rgba(255, 255, 255, 0.545)",
+                "color": "rgba(0, 0, 0, 1.000)",
+                "--winui-icon-state": "PointerOverOff"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "UncheckedPressed",
+          "selector": ":host(:not([checked]):not([indeterminate]):not([disabled]):active)",
+          "activate": {
+            "hover": true,
+            "active": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".box": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.094)",
+                "border-color": "rgba(0, 0, 0, 0.216)",
+                "color": "rgba(255, 255, 255, 1.000)",
+                "--winui-icon-state": "PressedOff"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.071)",
+                "border-color": "rgba(255, 255, 255, 0.157)",
+                "color": "rgba(0, 0, 0, 1.000)",
+                "--winui-icon-state": "PressedOff"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "UncheckedDisabled",
+          "selector": ":host(:not([checked]):not([indeterminate])[disabled])",
+          "activate": {
+            "disabled": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.361)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 0.365)"
+              }
+            },
+            ".box": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(0, 0, 0, 0.216)",
+                "color": "rgba(255, 255, 255, 1.000)",
+                "--winui-icon-state": "NormalOff"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.157)",
+                "color": "rgba(255, 255, 255, 0.529)",
+                "--winui-icon-state": "NormalOff"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "CheckedNormal",
+          "selector": ":host([checked]:not([disabled]))",
+          "activate": {
+            "checked": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".box": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 1.000)",
+                "border-color": "rgba(0, 103, 192, 1.000)",
+                "color": "rgba(255, 255, 255, 1.000)",
+                "--winui-icon-state": "NormalOn"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 1.000)",
+                "border-color": "rgba(76, 194, 255, 1.000)",
+                "color": "rgba(0, 0, 0, 1.000)",
+                "--winui-icon-state": "NormalOn"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "CheckedPointerOver",
+          "selector": ":host([checked]:not([disabled]):hover)",
+          "activate": {
+            "checked": true,
+            "hover": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".box": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 0.900)",
+                "border-color": "rgba(0, 103, 192, 0.900)",
+                "color": "rgba(255, 255, 255, 1.000)",
+                "--winui-icon-state": "PointerOverOn"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 0.900)",
+                "border-color": "rgba(76, 194, 255, 0.900)",
+                "color": "rgba(0, 0, 0, 1.000)",
+                "--winui-icon-state": "PointerOverOn"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "CheckedPressed",
+          "selector": ":host([checked]:not([disabled]):active)",
+          "activate": {
+            "checked": true,
+            "hover": true,
+            "active": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".box": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 0.800)",
+                "border-color": "rgba(0, 103, 192, 0.800)",
+                "color": "rgba(255, 255, 255, 0.702)",
+                "--winui-icon-state": "PressedOn"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 0.800)",
+                "border-color": "rgba(76, 194, 255, 0.800)",
+                "color": "rgba(0, 0, 0, 0.502)",
+                "--winui-icon-state": "PressedOn"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "CheckedDisabled",
+          "selector": ":host([checked][disabled])",
+          "activate": {
+            "checked": true,
+            "disabled": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.361)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 0.365)"
+              }
+            },
+            ".box": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.216)",
+                "border-color": "rgba(0, 0, 0, 0.216)",
+                "color": "rgba(255, 255, 255, 1.000)",
+                "--winui-icon-state": "NormalOn"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.157)",
+                "border-color": "rgba(255, 255, 255, 0.157)",
+                "color": "rgba(255, 255, 255, 0.529)",
+                "--winui-icon-state": "NormalOn"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "IndeterminateNormal",
+          "selector": ":host([indeterminate]:not([disabled]))",
+          "activate": {
+            "indeterminate": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".box": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 1.000)",
+                "border-color": "rgba(0, 103, 192, 1.000)",
+                "color": "rgba(255, 255, 255, 1.000)",
+                "--winui-icon-state": "NormalIndeterminate",
+                "margin": "0px"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 1.000)",
+                "border-color": "rgba(76, 194, 255, 1.000)",
+                "color": "rgba(0, 0, 0, 1.000)",
+                "--winui-icon-state": "NormalIndeterminate",
+                "margin": "0px"
+              }
+            },
+            ".dash": {
+              "light": {
+                "--winui-glyph": "e9ae"
+              },
+              "dark": {
+                "--winui-glyph": "e9ae"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "IndeterminatePointerOver",
+          "selector": ":host([indeterminate]:not([disabled]):hover)",
+          "activate": {
+            "indeterminate": true,
+            "hover": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".box": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 0.900)",
+                "border-color": "rgba(0, 103, 192, 0.900)",
+                "color": "rgba(255, 255, 255, 1.000)",
+                "--winui-icon-state": "PointerOverIndeterminate",
+                "margin": "0px"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 0.900)",
+                "border-color": "rgba(76, 194, 255, 0.900)",
+                "color": "rgba(0, 0, 0, 1.000)",
+                "--winui-icon-state": "PointerOverIndeterminate",
+                "margin": "0px"
+              }
+            },
+            ".dash": {
+              "light": {
+                "--winui-glyph": "e9ae"
+              },
+              "dark": {
+                "--winui-glyph": "e9ae"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "IndeterminatePressed",
+          "selector": ":host([indeterminate]:not([disabled]):active)",
+          "activate": {
+            "indeterminate": true,
+            "hover": true,
+            "active": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".box": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 0.800)",
+                "border-color": "rgba(0, 103, 192, 0.800)",
+                "color": "rgba(255, 255, 255, 0.702)",
+                "--winui-icon-state": "PressedIndeterminate",
+                "margin": "0px"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 0.800)",
+                "border-color": "rgba(76, 194, 255, 0.800)",
+                "color": "rgba(0, 0, 0, 0.502)",
+                "--winui-icon-state": "PressedIndeterminate",
+                "margin": "0px"
+              }
+            },
+            ".dash": {
+              "light": {
+                "--winui-glyph": "e9ae"
+              },
+              "dark": {
+                "--winui-glyph": "e9ae"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "IndeterminateDisabled",
+          "selector": ":host([indeterminate][disabled])",
+          "activate": {
+            "indeterminate": true,
+            "disabled": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.361)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 0.365)"
+              }
+            },
+            ".box": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.216)",
+                "border-color": "rgba(0, 0, 0, 0.216)",
+                "color": "rgba(255, 255, 255, 1.000)",
+                "--winui-icon-state": "NormalIndeterminate",
+                "margin": "0px"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.157)",
+                "border-color": "rgba(255, 255, 255, 0.157)",
+                "color": "rgba(255, 255, 255, 0.529)",
+                "--winui-icon-state": "NormalIndeterminate",
+                "margin": "0px"
+              }
+            },
+            ".dash": {
+              "light": {
+                "--winui-glyph": "e9ae"
+              },
+              "dark": {
+                "--winui-glyph": "e9ae"
+              }
+            }
+          },
+          "unresolved": []
+        }
+      ],
+      "target": ""
+    },
+    "RadioButton": {
+      "control": "RadioButton",
+      "states": [
+        {
+          "name": "Checked",
+          "selector": ":host([checked])",
+          "activate": {
+            "checked": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.000)",
+                "border-color": "rgba(0, 0, 0, 0.000)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.000)",
+                "border-color": "rgba(0, 0, 0, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".pressed-glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".pressed-glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".ring": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.024)",
+                "border-color": "rgba(0, 0, 0, 0.447)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.098)",
+                "border-color": "rgba(255, 255, 255, 0.545)"
+              }
+            },
+            ".ring-checked": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 1.000)",
+                "border-color": "rgba(0, 103, 192, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 1.000)",
+                "border-color": "rgba(76, 194, 255, 1.000)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "Normal",
+          "selector": ":host",
+          "activate": {},
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.000)",
+                "border-color": "rgba(0, 0, 0, 0.000)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.000)",
+                "border-color": "rgba(0, 0, 0, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".pressed-glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".pressed-glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".ring": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.024)",
+                "border-color": "rgba(0, 0, 0, 0.447)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.098)",
+                "border-color": "rgba(255, 255, 255, 0.545)"
+              }
+            },
+            ".ring-checked": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 1.000)",
+                "border-color": "rgba(0, 103, 192, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 1.000)",
+                "border-color": "rgba(76, 194, 255, 1.000)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "Indeterminate",
+          "selector": ":host([indeterminate])",
+          "activate": {
+            "indeterminate": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.000)",
+                "border-color": "rgba(0, 0, 0, 0.000)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.000)",
+                "border-color": "rgba(0, 0, 0, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".pressed-glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".pressed-glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".ring": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.024)",
+                "border-color": "rgba(0, 0, 0, 0.447)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.098)",
+                "border-color": "rgba(255, 255, 255, 0.545)"
+              }
+            },
+            ".ring-checked": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 1.000)",
+                "border-color": "rgba(0, 103, 192, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 1.000)",
+                "border-color": "rgba(76, 194, 255, 1.000)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "CheckedPointerOver",
+          "selector": ":host([checked]:hover:not([disabled]))",
+          "activate": {
+            "checked": true,
+            "hover": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".pressed-glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".pressed-glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".ring": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.059)",
+                "border-color": "rgba(0, 0, 0, 0.447)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.043)",
+                "border-color": "rgba(255, 255, 255, 0.545)"
+              }
+            },
+            ".ring-checked": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 0.900)",
+                "border-color": "rgba(0, 103, 192, 0.900)"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 0.900)",
+                "border-color": "rgba(76, 194, 255, 0.900)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "PointerOver",
+          "selector": ":host(:hover:not([disabled]))",
+          "activate": {
+            "hover": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".pressed-glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".pressed-glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".ring": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.059)",
+                "border-color": "rgba(0, 0, 0, 0.447)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.043)",
+                "border-color": "rgba(255, 255, 255, 0.545)"
+              }
+            },
+            ".ring-checked": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 0.900)",
+                "border-color": "rgba(0, 103, 192, 0.900)"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 0.900)",
+                "border-color": "rgba(76, 194, 255, 0.900)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "IndeterminatePointerOver",
+          "selector": ":host([indeterminate]:hover:not([disabled]))",
+          "activate": {
+            "indeterminate": true,
+            "hover": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".pressed-glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".pressed-glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".ring": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.059)",
+                "border-color": "rgba(0, 0, 0, 0.447)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.043)",
+                "border-color": "rgba(255, 255, 255, 0.545)"
+              }
+            },
+            ".ring-checked": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 0.900)",
+                "border-color": "rgba(0, 103, 192, 0.900)"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 0.900)",
+                "border-color": "rgba(76, 194, 255, 0.900)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "CheckedPressed",
+          "selector": ":host([checked]:hover:active:not([disabled]))",
+          "activate": {
+            "checked": true,
+            "hover": true,
+            "active": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".pressed-glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".pressed-glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".ring": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.094)",
+                "border-color": "rgba(0, 0, 0, 0.216)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.071)",
+                "border-color": "rgba(255, 255, 255, 0.157)"
+              }
+            },
+            ".ring-checked": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 0.800)",
+                "border-color": "rgba(0, 103, 192, 0.800)"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 0.800)",
+                "border-color": "rgba(76, 194, 255, 0.800)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "Pressed",
+          "selector": ":host(:hover:active:not([disabled]))",
+          "activate": {
+            "hover": true,
+            "active": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".pressed-glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".pressed-glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".ring": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.094)",
+                "border-color": "rgba(0, 0, 0, 0.216)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.071)",
+                "border-color": "rgba(255, 255, 255, 0.157)"
+              }
+            },
+            ".ring-checked": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 0.800)",
+                "border-color": "rgba(0, 103, 192, 0.800)"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 0.800)",
+                "border-color": "rgba(76, 194, 255, 0.800)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "IndeterminatePressed",
+          "selector": ":host([indeterminate]:hover:active:not([disabled]))",
+          "activate": {
+            "indeterminate": true,
+            "hover": true,
+            "active": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".pressed-glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".pressed-glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".ring": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.094)",
+                "border-color": "rgba(0, 0, 0, 0.216)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.071)",
+                "border-color": "rgba(255, 255, 255, 0.157)"
+              }
+            },
+            ".ring-checked": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 0.800)",
+                "border-color": "rgba(0, 103, 192, 0.800)"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 0.800)",
+                "border-color": "rgba(76, 194, 255, 0.800)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "CheckedDisabled",
+          "selector": ":host([checked][disabled])",
+          "activate": {
+            "checked": true,
+            "disabled": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.361)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 0.365)"
+              }
+            },
+            ".glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".pressed-glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".pressed-glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".ring": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(0, 0, 0, 0.216)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.157)"
+              }
+            },
+            ".ring-checked": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.216)",
+                "border-color": "rgba(0, 0, 0, 0.216)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.157)",
+                "border-color": "rgba(255, 255, 255, 0.157)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "Disabled",
+          "selector": ":host([disabled])",
+          "activate": {
+            "disabled": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.361)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 0.365)"
+              }
+            },
+            ".glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".pressed-glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".pressed-glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".ring": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(0, 0, 0, 0.216)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.157)"
+              }
+            },
+            ".ring-checked": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.216)",
+                "border-color": "rgba(0, 0, 0, 0.216)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.157)",
+                "border-color": "rgba(255, 255, 255, 0.157)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "IndeterminateDisabled",
+          "selector": ":host([indeterminate][disabled])",
+          "activate": {
+            "indeterminate": true,
+            "disabled": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.361)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 0.365)"
+              }
+            },
+            ".glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".pressed-glyph": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".pressed-glyph::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".ring": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(0, 0, 0, 0.216)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.157)"
+              }
+            },
+            ".ring-checked": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.216)",
+                "border-color": "rgba(0, 0, 0, 0.216)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.157)",
+                "border-color": "rgba(255, 255, 255, 0.157)"
+              }
+            }
+          },
+          "unresolved": []
+        }
+      ],
+      "target": "button"
+    },
+    "ToggleSwitch": {
+      "control": "ToggleSwitch",
+      "states": [
+        {
+          "name": "Dragging",
+          "selector": ":host([dragging])",
+          "activate": {
+            "dragging": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".area": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              }
+            },
+            ".knob-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.620)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.773)"
+              }
+            },
+            ".knob-on": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".knob-on::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".track-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.024)",
+                "border-color": "rgba(0, 0, 0, 0.447)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.098)",
+                "border-color": "rgba(255, 255, 255, 0.545)"
+              }
+            },
+            ".track-on": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 1.000)",
+                "border-color": "rgba(0, 103, 192, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 1.000)",
+                "border-color": "rgba(76, 194, 255, 1.000)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "Normal",
+          "selector": ":host",
+          "activate": {},
+          "parts": {
+            "": {
+              "light": {
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".area": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              }
+            },
+            ".knob-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.620)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.773)"
+              }
+            },
+            ".knob-on": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".knob-on::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".track-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.024)",
+                "border-color": "rgba(0, 0, 0, 0.447)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.098)",
+                "border-color": "rgba(255, 255, 255, 0.545)"
+              }
+            },
+            ".track-on": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 1.000)",
+                "border-color": "rgba(0, 103, 192, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 1.000)",
+                "border-color": "rgba(76, 194, 255, 1.000)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "On",
+          "selector": ":host([checked])",
+          "activate": {
+            "checked": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".area": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              }
+            },
+            ".knob-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.620)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.773)"
+              }
+            },
+            ".knob-on": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".knob-on::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".track-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.024)",
+                "border-color": "rgba(0, 0, 0, 0.447)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.098)",
+                "border-color": "rgba(255, 255, 255, 0.545)"
+              }
+            },
+            ".track-on": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 1.000)",
+                "border-color": "rgba(0, 103, 192, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 1.000)",
+                "border-color": "rgba(76, 194, 255, 1.000)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "DraggingPointerOver",
+          "selector": ":host([dragging]:hover:not([disabled]))",
+          "activate": {
+            "dragging": true,
+            "hover": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".area": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              }
+            },
+            ".knob-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.620)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.773)"
+              }
+            },
+            ".knob-on": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".knob-on::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".track-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.024)",
+                "border-color": "rgba(0, 0, 0, 0.447)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.098)",
+                "border-color": "rgba(255, 255, 255, 0.545)"
+              }
+            },
+            ".track-on": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 0.900)",
+                "border-color": "rgba(0, 103, 192, 0.900)"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 0.900)",
+                "border-color": "rgba(76, 194, 255, 0.900)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "PointerOver",
+          "selector": ":host(:hover:not([disabled]))",
+          "activate": {
+            "hover": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".area": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              }
+            },
+            ".knob-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.620)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.773)"
+              }
+            },
+            ".knob-on": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".knob-on::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".track-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.024)",
+                "border-color": "rgba(0, 0, 0, 0.447)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.098)",
+                "border-color": "rgba(255, 255, 255, 0.545)"
+              }
+            },
+            ".track-on": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 0.900)",
+                "border-color": "rgba(0, 103, 192, 0.900)"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 0.900)",
+                "border-color": "rgba(76, 194, 255, 0.900)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "OnPointerOver",
+          "selector": ":host([checked]:hover:not([disabled]))",
+          "activate": {
+            "checked": true,
+            "hover": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".area": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              }
+            },
+            ".knob-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.620)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.773)"
+              }
+            },
+            ".knob-on": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)"
+              }
+            },
+            ".knob-on::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".track-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.024)",
+                "border-color": "rgba(0, 0, 0, 0.447)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.098)",
+                "border-color": "rgba(255, 255, 255, 0.545)"
+              }
+            },
+            ".track-on": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 0.900)",
+                "border-color": "rgba(0, 103, 192, 0.900)"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 0.900)",
+                "border-color": "rgba(76, 194, 255, 0.900)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "DraggingPressed",
+          "selector": ":host([dragging]:hover:active:not([disabled]))",
+          "activate": {
+            "dragging": true,
+            "hover": true,
+            "active": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".area": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              }
+            },
+            ".knob-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.620)",
+                "justify-self": "start",
+                "margin": "0px 0px 0px 3px"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.773)",
+                "justify-self": "start",
+                "margin": "0px 0px 0px 3px"
+              }
+            },
+            ".knob-on": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)",
+                "justify-self": "end",
+                "margin": "0px 3px 0px 0px"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)",
+                "justify-self": "end",
+                "margin": "0px 3px 0px 0px"
+              }
+            },
+            ".knob-on::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".track-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.024)",
+                "border-color": "rgba(0, 0, 0, 0.447)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.098)",
+                "border-color": "rgba(255, 255, 255, 0.545)"
+              }
+            },
+            ".track-on": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 0.800)",
+                "border-color": "rgba(0, 103, 192, 0.800)"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 0.800)",
+                "border-color": "rgba(76, 194, 255, 0.800)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "Pressed",
+          "selector": ":host(:hover:active:not([disabled]))",
+          "activate": {
+            "hover": true,
+            "active": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".area": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              }
+            },
+            ".knob-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.620)",
+                "justify-self": "start",
+                "margin": "0px 0px 0px 3px"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.773)",
+                "justify-self": "start",
+                "margin": "0px 0px 0px 3px"
+              }
+            },
+            ".knob-on": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)",
+                "justify-self": "end",
+                "margin": "0px 3px 0px 0px"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)",
+                "justify-self": "end",
+                "margin": "0px 3px 0px 0px"
+              }
+            },
+            ".knob-on::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".track-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.024)",
+                "border-color": "rgba(0, 0, 0, 0.447)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.098)",
+                "border-color": "rgba(255, 255, 255, 0.545)"
+              }
+            },
+            ".track-on": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 0.800)",
+                "border-color": "rgba(0, 103, 192, 0.800)"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 0.800)",
+                "border-color": "rgba(76, 194, 255, 0.800)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "OnPressed",
+          "selector": ":host([checked]:hover:active:not([disabled]))",
+          "activate": {
+            "checked": true,
+            "hover": true,
+            "active": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "color": "rgba(0, 0, 0, 0.894)"
+              },
+              "dark": {
+                "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            ".area": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              }
+            },
+            ".knob-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.620)",
+                "justify-self": "start",
+                "margin": "0px 0px 0px 3px"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.773)",
+                "justify-self": "start",
+                "margin": "0px 0px 0px 3px"
+              }
+            },
+            ".knob-on": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)",
+                "justify-self": "end",
+                "margin": "0px 3px 0px 0px"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 1.000)",
+                "justify-self": "end",
+                "margin": "0px 3px 0px 0px"
+              }
+            },
+            ".knob-on::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".track-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.024)",
+                "border-color": "rgba(0, 0, 0, 0.447)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.098)",
+                "border-color": "rgba(255, 255, 255, 0.545)"
+              }
+            },
+            ".track-on": {
+              "light": {
+                "background-color": "rgba(0, 103, 192, 0.800)",
+                "border-color": "rgba(0, 103, 192, 0.800)"
+              },
+              "dark": {
+                "background-color": "rgba(76, 194, 255, 0.800)",
+                "border-color": "rgba(76, 194, 255, 0.800)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "DraggingDisabled",
+          "selector": ":host([disabled][dragging])",
+          "activate": {
+            "dragging": true,
+            "disabled": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "color": "rgba(0, 0, 0, 0.361)"
+              },
+              "dark": {
+                "color": "rgba(255, 255, 255, 0.365)"
+              }
+            },
+            ".area": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              }
+            },
+            ".knob-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.361)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.365)"
+              }
+            },
+            ".knob-on": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.529)"
+              }
+            },
+            ".knob-on::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".track-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.024)",
+                "border-color": "rgba(0, 0, 0, 0.447)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.098)",
+                "border-color": "rgba(255, 255, 255, 0.545)"
+              }
+            },
+            ".track-on": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.216)",
+                "border-color": "rgba(0, 0, 0, 0.216)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.157)",
+                "border-color": "rgba(255, 255, 255, 0.157)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "Disabled",
+          "selector": ":host([disabled])",
+          "activate": {
+            "disabled": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "color": "rgba(0, 0, 0, 0.361)"
+              },
+              "dark": {
+                "color": "rgba(255, 255, 255, 0.365)"
+              }
+            },
+            ".area": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              }
+            },
+            ".knob-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.361)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.365)"
+              }
+            },
+            ".knob-on": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.529)"
+              }
+            },
+            ".knob-on::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".track-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.024)",
+                "border-color": "rgba(0, 0, 0, 0.447)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.098)",
+                "border-color": "rgba(255, 255, 255, 0.545)"
+              }
+            },
+            ".track-on": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.216)",
+                "border-color": "rgba(0, 0, 0, 0.216)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.157)",
+                "border-color": "rgba(255, 255, 255, 0.157)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "OnDisabled",
+          "selector": ":host([checked][disabled])",
+          "activate": {
+            "checked": true,
+            "disabled": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "color": "rgba(0, 0, 0, 0.361)"
+              },
+              "dark": {
+                "color": "rgba(255, 255, 255, 0.365)"
+              }
+            },
+            ".area": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)"
+              }
+            },
+            ".knob-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.361)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.365)"
+              }
+            },
+            ".knob-on": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.529)"
+              }
+            },
+            ".knob-on::after": {
+              "light": {
+                "background-image": "linear-gradient(180deg, rgba(0, 0, 0, 0.059) 50%, rgba(0, 0, 0, 0.161) 70%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%)"
+              }
+            },
+            ".track-off": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.024)",
+                "border-color": "rgba(0, 0, 0, 0.447)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.098)",
+                "border-color": "rgba(255, 255, 255, 0.545)"
+              }
+            },
+            ".track-on": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.216)",
+                "border-color": "rgba(0, 0, 0, 0.216)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.157)",
+                "border-color": "rgba(255, 255, 255, 0.157)"
+              }
+            }
+          },
+          "unresolved": []
+        }
+      ],
+      "target": "button"
+    },
+    "HyperlinkButton": {
+      "control": "HyperlinkButton",
+      "states": [
+        {
+          "name": "Normal",
+          "selector": ":host",
+          "activate": {},
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.000)",
+                "border-color": "rgba(0, 0, 0, 0.000)"
+              },
+              "dark": {
+                "background-color": "rgba(0, 0, 0, 0.000)",
+                "border-color": "rgba(0, 0, 0, 0.000)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "PointerOver",
+          "selector": ":host(:hover:not([disabled]))",
+          "activate": {
+            "hover": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.035)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 103, 192, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.059)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(76, 194, 255, 1.000)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "Pressed",
+          "selector": ":host(:hover:active:not([disabled]))",
+          "activate": {
+            "hover": true,
+            "active": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(0, 0, 0, 0.024)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 103, 192, 1.000)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.039)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(76, 194, 255, 1.000)"
+              }
+            }
+          },
+          "unresolved": []
+        },
+        {
+          "name": "Disabled",
+          "selector": ":host([disabled])",
+          "activate": {
+            "disabled": true
+          },
+          "parts": {
+            "": {
+              "light": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(0, 0, 0, 0.361)"
+              },
+              "dark": {
+                "background-color": "rgba(255, 255, 255, 0.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
+                "color": "rgba(255, 255, 255, 0.365)"
+              }
+            }
+          },
+          "unresolved": []
+        }
+      ],
+      "target": "a"
+    }
+  }
+}

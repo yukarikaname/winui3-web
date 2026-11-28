@@ -1,0 +1,276 @@
+import { css, html } from "lit";
+import { unsafeSVG } from "lit/directives/unsafe-svg.js";
+import { customElement, property, state } from "lit/decorators.js";
+import { WinUIElement, resetStyles } from "../internal/base.js";
+import { WinUIFormElement } from "../internal/form.js";
+import { onChildrenChange } from "../internal/children.js";
+import { popupEnter } from "../motion/motion.js";
+import { iconMarkup } from "../internal/icons.js";
+
+interface Option {
+  value: string;
+  label: string;
+  disabled: boolean;
+}
+
+/**
+ * `winui-combo-box`: a WinUI 3 drop-down.
+ *
+ * The metrics are the control's: `ComboBoxMinHeight` 32, `ComboBoxPadding` 12,5,0,7, a 12px
+ * chevron held 14px from the right, and a flyout that repeats the pill of the closed state.
+ * Options are light-DOM `winui-combo-box-item` elements so the text stays selectable by the
+ * page and the control only reads their values.
+ */
+@customElement("winui-combo-box")
+export class WinUIComboBox extends WinUIFormElement {
+  static override styles = [
+    resetStyles,
+    css`
+      :host {
+        position: relative;
+        display: inline-flex;
+        min-width: 64px;
+      }
+      .root {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        min-height: 32px;
+        padding: 5px 0 7px 12px;
+        border: 1px solid var(--winui-control-stroke-default);
+        border-bottom-color: var(--winui-control-strong-stroke-default);
+        border-radius: 4px;
+        background: var(--winui-control-fill-default);
+        color: var(--winui-text-primary);
+        font: inherit;
+        text-align: start;
+        cursor: default;
+      }
+      .root:hover {
+        background: var(--winui-control-fill-secondary);
+      }
+      .root:focus-visible {
+        outline: 2px solid var(--winui-text-primary);
+        outline-offset: 1px;
+      }
+      /*
+       * DropDownGlyph is an AnimatedIcon whose visual flips when the list opens; that timing
+       * lives in the Lottie, so the flip uses the framework's fast control duration.
+       */
+      .chevron {
+        width: 12px;
+        height: 12px;
+        margin-inline-end: 14px;
+        flex: none;
+        transition: transform var(--winui-duration-fast) var(--winui-ease-standard);
+      }
+      .chevron.open {
+        transform: rotate(180deg);
+      }
+      .placeholder {
+        color: var(--winui-text-secondary);
+      }
+      .value {
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: clip;
+      }
+      .list {
+        position: absolute;
+        top: calc(100% + 4px);
+        inset-inline-start: 0;
+        z-index: 20;
+        min-width: 100%;
+        padding: 4px;
+        border: 1px solid var(--winui-surface-stroke-flyout);
+        border-radius: 8px;
+        background: var(--winui-card-fill);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
+      }
+      /*
+       * A ComboBoxItem is a 5,2 margin around 11,5,11,7 of padding (ComboBoxItemThemePadding),
+       * and its text does not wrap: TextBlock's default TextWrapping is NoWrap, so a long label is
+       * clipped rather than grown into a second line.
+       */
+      .option {
+        display: flex;
+        align-items: center;
+        width: calc(100% - 10px);
+        margin: 2px 5px;
+        min-height: 32px;
+        padding: 5px 11px 7px;
+        white-space: nowrap;
+        overflow: hidden;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: start;
+        cursor: default;
+      }
+      .option:hover {
+        background: var(--winui-subtle-fill-secondary);
+      }
+      .option[aria-selected="true"],
+      .option.highlight {
+        background: var(--winui-subtle-fill-secondary);
+      }
+      .option:disabled {
+        color: var(--winui-text-disabled);
+      }
+    `,
+  ];
+
+  @property() placeholder = "";
+  @property({ reflect: true }) selected = "";
+  @state() private open = false;
+  @state() private options: Option[] = [];
+  @state() private highlight = -1;
+
+  protected override render() {
+    const current = this.options.find((option) => option.value === this.selected);
+    return html`
+      <button
+        class="root"
+        part="button"
+        role="combobox"
+        aria-haspopup="listbox"
+        aria-expanded=${this.open}
+        @click=${() => (this.open = !this.open)}
+        @keydown=${this.onKeyDown}
+      >
+        <span class="value ${current ? "" : "placeholder"}">
+          ${current ? current.label : this.placeholder}
+        </span>
+        <span class="chevron icon ${this.open ? "open" : ""}" aria-hidden="true"
+          >${unsafeSVG(iconMarkup("chevron-down"))}</span
+        >
+      </button>
+      ${this.open ? this.renderList() : null}
+    `;
+  }
+
+  private renderList() {
+    return html`
+      <div class="list" part="list" role="listbox">
+        ${this.options.map(
+          (option, index) => html`
+            <button
+              class="option ${index === this.highlight ? "highlight" : ""}"
+              role="option"
+              aria-selected=${option.value === this.selected}
+              ?disabled=${option.disabled}
+              @click=${() => this.choose(option)}
+            >
+              ${option.label}
+            </button>
+          `,
+        )}
+      </div>
+    `;
+  }
+
+  protected override formValue() {
+    return this.selected || null;
+  }
+
+  protected override updated(changed: Map<string, unknown>) {
+    super.updated(changed);
+    if (changed.has("open") && this.open) {
+      if (this.highlight < 0) {
+        this.highlight = this.options.findIndex((option) => option.value === this.selected);
+      }
+      const list = this.renderRoot.querySelector(".list");
+      if (list) popupEnter(list, "popup");
+    }
+  }
+
+  private onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (!this.open) {
+        this.open = true;
+        this.highlight = this.options.findIndex((option) => option.value === this.selected);
+        if (this.highlight < 0) this.highlight = 0;
+        return;
+      }
+      const delta = event.key === "ArrowDown" ? 1 : -1;
+      this.moveHighlight(delta);
+    } else if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      if (this.open && this.highlight >= 0) this.choose(this.options[this.highlight]);
+      else this.open = !this.open;
+    } else if (event.key === "Escape") {
+      this.open = false;
+    } else if (this.open && (event.key === "Home" || event.key === "End")) {
+      event.preventDefault();
+      this.highlight = event.key === "Home" ? 0 : this.options.length - 1;
+    }
+  };
+
+  private moveHighlight(delta: number) {
+    if (!this.options.length) return;
+    let next = this.highlight;
+    for (let count = 0; count < this.options.length; count += 1) {
+      next = (next + delta + this.options.length) % this.options.length;
+      if (!this.options[next].disabled) break;
+    }
+    this.highlight = next;
+  }
+
+  protected override firstUpdated() {
+    this.readOptions();
+    onChildrenChange(this, () => this.readOptions());
+    document.addEventListener("pointerdown", this.onPointerDown);
+  }
+
+  override disconnectedCallback() {
+    document.removeEventListener("pointerdown", this.onPointerDown);
+    super.disconnectedCallback();
+  }
+
+  private onPointerDown = (event: PointerEvent) => {
+    if (this.open && !event.composedPath().includes(this)) this.open = false;
+  };
+
+  private readOptions() {
+    this.options = [...this.querySelectorAll("winui-combo-box-item")].map((item) => ({
+      value: item.getAttribute("value") ?? (item.textContent ?? "").trim(),
+      label: (item.textContent ?? "").trim(),
+      disabled: item.hasAttribute("disabled"),
+    }));
+  }
+
+  private choose(option: Option) {
+    if (option.disabled) return;
+    this.selected = option.value;
+    this.open = false;
+    this.dispatchEvent(
+      new CustomEvent("selection-change", { detail: option.value, bubbles: true, composed: true }),
+    );
+  }
+}
+
+/** A single option. It only carries text and a value; the combo box renders it. */
+@customElement("winui-combo-box-item")
+export class WinUIComboBoxItem extends WinUIElement {
+  static override styles = [
+    resetStyles,
+    css`
+      :host {
+        display: none;
+      }
+    `,
+  ];
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "winui-combo-box": WinUIComboBox;
+    "winui-combo-box-item": WinUIComboBoxItem;
+  }
+}

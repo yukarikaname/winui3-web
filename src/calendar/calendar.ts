@@ -1,0 +1,310 @@
+import { css, html } from "lit";
+import { customElement, property, state } from "lit/decorators.js";
+import { WinUIElement, resetStyles } from "../internal/base.js";
+import { iconMarkup } from "../internal/icons.js";
+import { animate, popupEnter } from "../motion/motion.js";
+import { unsafeSVG } from "lit/directives/unsafe-svg.js";
+
+const grid = css`
+  :host {
+    display: inline-block;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .title {
+    flex: 1;
+    font-weight: 600;
+  }
+  .nav {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--winui-text-primary);
+    font-size: 12px;
+    cursor: default;
+  }
+  .nav:hover {
+    background: var(--winui-subtle-fill-secondary);
+  }
+  .weekdays,
+  .days {
+    display: grid;
+    grid-template-columns: repeat(7, 40px);
+    gap: 2px;
+  }
+  .weekdays span {
+    display: grid;
+    place-items: center;
+    height: 32px;
+    font-size: 12px;
+    color: var(--winui-text-secondary);
+  }
+  /* CalendarViewDayItem: MinWidth and MinHeight 40 with a 1px margin. */
+  .day {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: 1px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    background: transparent;
+    color: var(--winui-text-primary);
+    font: inherit;
+    cursor: default;
+  }
+  .day:hover {
+    background: var(--winui-subtle-fill-secondary);
+  }
+  .day[data-outside="true"] {
+    color: var(--winui-text-secondary);
+  }
+  .day[data-today="true"] {
+    border-color: var(--winui-accent);
+  }
+  .day[data-selected="true"] {
+    background: var(--winui-accent);
+    border-color: var(--winui-accent);
+    color: var(--winui-accent-button-foreground);
+  }
+`;
+
+interface DayCell {
+  iso: string;
+  label: number;
+  outside: boolean;
+  today: boolean;
+  selected: boolean;
+}
+
+function iso(date: Date): string {
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0"),
+  ].join("-");
+}
+
+/**
+ * `winui-calendar-view`: the month grid.
+ *
+ * generic.xaml's CalendarViewDayItem is at least 40x40 with a 1px margin; the selected day takes
+ * the accent, today keeps a 1px accent outline and days outside the month use the secondary
+ * text colour. The week starts on the locale's first day when the platform reports one.
+ */
+@customElement("winui-calendar-view")
+export class WinUICalendarView extends WinUIElement {
+  static override styles = [resetStyles, grid];
+
+  /** ISO date of the selected day. */
+  @property() value = iso(new Date());
+  /** ISO month to show, e.g. 2026-11. Defaults to the value's month. */
+  @property() month = "";
+  @state() private offset = 0;
+
+  private firstDayOfWeek(): number {
+    const locale = new Intl.Locale(navigator.language) as Intl.Locale & {
+      weekInfo?: { firstDay: number };
+    };
+    // Intl's firstDay is 1 for Monday .. 7 for Sunday; the grid is Sunday-first.
+    return locale.weekInfo ? locale.weekInfo.firstDay % 7 : 0;
+  }
+
+  private shown(): { year: number; month: number } {
+    const base = this.month || this.value.slice(0, 7);
+    const [year, month] = base.split("-").map((part) => Number.parseInt(part, 10));
+    const date = new Date(year, month - 1 + this.offset, 1);
+    return { year: date.getFullYear(), month: date.getMonth() };
+  }
+
+  private cells(): DayCell[] {
+    const { year, month } = this.shown();
+    const first = new Date(year, month, 1);
+    const start = (first.getDay() - this.firstDayOfWeek() + 7) % 7;
+    const today = iso(new Date());
+    return Array.from({ length: 42 }, (_, index) => {
+      const date = new Date(year, month, index - start + 1);
+      return {
+        iso: iso(date),
+        label: date.getDate(),
+        outside: date.getMonth() !== month,
+        today: iso(date) === today,
+        selected: iso(date) === this.value,
+      };
+    });
+  }
+
+  protected override render() {
+    const { year, month } = this.shown();
+    const title = new Intl.DateTimeFormat(undefined, { month: "long", year: "numeric" }).format(
+      new Date(year, month, 1),
+    );
+    const weekdays = Array.from({ length: 7 }, (_, index) => {
+      const day = (this.firstDayOfWeek() + index) % 7;
+      return new Intl.DateTimeFormat(undefined, { weekday: "short" }).format(
+        new Date(2024, 0, 7 + day),
+      );
+    });
+    return html`
+      <div class="head">
+        <button
+          class="nav flip"
+          part="previous"
+          aria-label="Previous month"
+          @click=${() => (this.offset -= 1)}
+        >
+          ${unsafeSVG(iconMarkup("chevron-left"))}
+        </button>
+        <span class="title">${title}</span>
+        <button class="nav flip" part="next" aria-label="Next month" @click=${() => this.step(1)}>
+          ${unsafeSVG(iconMarkup("chevron-right"))}
+        </button>
+      </div>
+      <div class="weekdays">${weekdays.map((name) => html`<span>${name}</span>`)}</div>
+      <div class="days">
+        ${this.cells().map(
+          (cell) => html`
+            <button
+              class="day"
+              data-outside=${String(cell.outside)}
+              data-today=${String(cell.today)}
+              data-selected=${String(cell.selected)}
+              @click=${() => this.pick(cell.iso)}
+            >
+              ${cell.label}
+            </button>
+          `,
+        )}
+      </div>
+    `;
+  }
+
+  /** ViewChanging fades the header in over 167ms while the month changes. */
+  private step(direction: number) {
+    this.offset += direction;
+    const title = this.renderRoot.querySelector(".title");
+    if (title) {
+      animate(
+        title,
+        [{ opacity: "0" }, { opacity: "1" }],
+        { duration: 167, easing: "standard" },
+        "header",
+      );
+    }
+  }
+
+  private pick(day: string) {
+    this.value = day;
+    this.dispatchEvent(new CustomEvent("change", { detail: day, bubbles: true, composed: true }));
+  }
+}
+
+/**
+ * `winui-calendar-date-picker`: the calendar field, between 296 and 456 wide like the date picker,
+ * that opens the month grid instead of the three columns.
+ */
+@customElement("winui-calendar-date-picker")
+export class WinUICalendarDatePicker extends WinUIElement {
+  static override styles = [
+    resetStyles,
+    grid,
+    css`
+      :host {
+        position: relative;
+        min-width: 296px;
+        max-width: 456px;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        min-height: 32px;
+        padding: 5px 0 7px 12px;
+        border: 1px solid var(--winui-control-stroke-default);
+        border-bottom-color: var(--winui-control-strong-stroke-default);
+        border-radius: 4px;
+        background: var(--winui-control-fill-default);
+        color: var(--winui-text-primary);
+        font: inherit;
+        text-align: start;
+        cursor: default;
+      }
+      .field:hover {
+        background: var(--winui-control-fill-secondary);
+      }
+      .flyout {
+        position: absolute;
+        top: calc(100% + 4px);
+        inset-inline-start: 0;
+        z-index: 30;
+        padding: 12px;
+        border: 1px solid var(--winui-surface-stroke-flyout);
+        border-radius: 8px;
+        background: var(--winui-card-fill);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
+      }
+      .flyout[hidden] {
+        display: none;
+      }
+    `,
+  ];
+
+  @property() value = iso(new Date());
+  @state() private open = false;
+
+  /** The calendar hangs in a flyout, so it opens with PopupThemeTransition. */
+  protected override updated(changed: Map<string, unknown>) {
+    if (!changed.has("open") || !this.open) return;
+    const flyout = this.renderRoot.querySelector(".flyout");
+    if (flyout) popupEnter(flyout);
+  }
+
+  protected override render() {
+    const label = new Intl.DateTimeFormat(undefined, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    }).format(new Date(this.value));
+    return html`
+      <button
+        class="field"
+        part="field"
+        aria-haspopup="dialog"
+        aria-expanded=${this.open}
+        @click=${() => (this.open = !this.open)}
+      >
+        <span>${label}</span>
+        <span class="nav icon" aria-hidden="true">${unsafeSVG(iconMarkup("calendar"))}</span>
+      </button>
+      <div class="flyout" role="dialog" ?hidden=${!this.open}>
+        <winui-calendar-view
+          .value=${this.value}
+          @change=${(event: CustomEvent<string>) => {
+            this.value = event.detail;
+            this.open = false;
+            this.dispatchEvent(
+              new CustomEvent("change", { detail: this.value, bubbles: true, composed: true }),
+            );
+          }}
+        ></winui-calendar-view>
+      </div>
+    `;
+  }
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "winui-calendar-view": WinUICalendarView;
+    "winui-calendar-date-picker": WinUICalendarDatePicker;
+  }
+}

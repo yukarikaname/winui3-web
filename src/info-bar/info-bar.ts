@@ -1,0 +1,132 @@
+import { css, html } from "lit";
+import { unsafeSVG } from "lit/directives/unsafe-svg.js";
+import { customElement, property } from "lit/decorators.js";
+import { WinUIElement, resetStyles } from "../internal/base.js";
+import { iconMarkup } from "../internal/icons.js";
+
+export type InfoBarSeverity = "informational" | "success" | "warning" | "error";
+
+const GLYPHS: Record<InfoBarSeverity, string> = {
+  informational: "info",
+  success: "checkmark-circle",
+  warning: "warning",
+  error: "error-circle",
+};
+
+/**
+ * `winui-info-bar`: the inline message WinUI shows above a page's content.
+ *
+ * Metrics from InfoBar_themeresources.xaml: `InfoBarMinHeight` 48, `ControlCornerRadius`,
+ * `CardStrokeColorDefaultBrush` as the 1px edge, `InfoBarContentRootPadding` 16,0,0,0, an icon
+ * at 16px with `InfoBarIconMargin` 0,16,14,16, both texts at 14px, and a 38x38 close button
+ * holding a 16px glyph. Each severity takes its own `SystemFillColor*Background`.
+ */
+@customElement("winui-info-bar")
+export class WinUIInfoBar extends WinUIElement {
+  static override styles = [
+    resetStyles,
+    css`
+      :host {
+        display: block;
+      }
+      .root {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: start;
+        min-height: 48px;
+        padding: 0 0 0 16px;
+        border: 1px solid var(--winui-card-stroke);
+        border-radius: 4px;
+        background: var(--info-background, var(--winui-attention-background));
+        color: var(--winui-text-primary);
+      }
+      .icon {
+        margin: 16px 14px 16px 0;
+        font-size: 16px;
+        color: var(--info-foreground, var(--winui-text-primary));
+      }
+      .text {
+        margin: 16px 16px 16px 0;
+        min-width: 0;
+      }
+      .title {
+        font-weight: 600;
+      }
+      .message {
+        margin: 4px 0 0;
+      }
+      .close {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: inherit;
+        font-size: 16px;
+        cursor: default;
+      }
+      .close:hover {
+        background: var(--winui-subtle-fill-secondary);
+      }
+      :host([severity="success"]) .root {
+        --info-background: var(--winui-success-background);
+        --info-foreground: var(--winui-success);
+      }
+      :host([severity="warning"]) .root {
+        --info-background: var(--winui-caution-background);
+        --info-foreground: var(--winui-caution);
+      }
+      :host([severity="error"]) .root {
+        --info-background: var(--winui-critical-background);
+        --info-foreground: var(--winui-critical);
+      }
+      :host([closed]) {
+        display: none;
+      }
+    `,
+  ];
+
+  @property({ reflect: true }) severity: InfoBarSeverity = "informational";
+  @property() heading = "";
+  @property() message = "";
+  @property({ type: Boolean, attribute: "is-closable" }) isClosable = true;
+  @property({ type: Boolean, reflect: true }) closed = false;
+
+  protected override render() {
+    return html`
+      <div class="root" part="root" role="status">
+        <span class="icon" aria-hidden="true">${unsafeSVG(iconMarkup(GLYPHS[this.severity]))}</span>
+        <div class="text">
+          ${this.heading ? html`<div class="title">${this.heading}</div>` : null}
+          ${this.message ? html`<p class="message">${this.message}</p>` : null}
+          <slot></slot>
+        </div>
+        ${
+          this.isClosable
+            ? html`<button
+                class="close icon"
+                part="close"
+                aria-label="Close"
+                @click=${this.dismiss}
+              >
+                ${unsafeSVG(iconMarkup("close"))}
+              </button>`
+            : null
+        }
+      </div>
+    `;
+  }
+
+  private dismiss() {
+    this.closed = true;
+    this.dispatchEvent(new CustomEvent("closed", { bubbles: true, composed: true }));
+  }
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "winui-info-bar": WinUIInfoBar;
+  }
+}

@@ -1,0 +1,831 @@
+/* The Gallery's home page, rebuilt from its own XAML with the components in src/.
+   Structure follows HomePage.xaml and HomePageHeader.xaml: a 48px title bar, a 48px compact
+   navigation pane, a 400px header with the hero image behind the title and the tile row, then
+   the centred selector bar and the sample grid. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 18% 12%, #7ac7ff 0, transparent 42%),
+    radial-gradient(circle at 84% 16%, #b39dff 0, transparent 38%),
+    linear-gradient(160deg, #10233f, #1b3a63 55%, #0d1b2e);
+  font-family: var(
+    --winui-font-family,
+    "Segoe UI Variable Text",
+    "Segoe UI",
+    system-ui,
+    sans-serif
+  );
+  color: var(--winui-text-primary);
+}
+
+/* --window chrome ---------------------------------------------------------- */
+
+.window {
+  display: grid;
+  grid-template-rows: 48px 1fr;
+  /* ?w= / ?h= size the window to match a screenshot; the defaults are the demo's own. */
+  width: min(var(--demo-window-width, 1080px), 94vw);
+  height: min(var(--demo-window-height, 720px), 90vh);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 32px 64px rgba(0, 0, 0, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.shell {
+  /* The pane anchors to the shell, not the window, so an overlay pane starts below the title
+     bar instead of covering it. */
+  position: relative;
+  display: grid;
+  /* The pane's layout column: 48px in compact, 320px when expanded and open, 0 in minimal. */
+  grid-template-columns: var(--nav-column, auto) 1fr;
+  overflow: hidden;
+}
+
+/* PaneDisplayMode="Top": the navigation becomes the first row. */
+.shell[data-pane="top"] {
+  grid-template-columns: 1fr;
+  grid-template-rows: 48px 1fr;
+}
+
+.page {
+  /* The pane is absolutely positioned in compact/minimal mode, so the page is placed in the
+     content column explicitly instead of relying on auto-placement. */
+  grid-column: 2;
+  /* NavigationViewContentBackground is LayerFillColorDefaultBrush: the content sits on a
+     translucent layer above the window's Mica, not directly on it. */
+  background: var(--winui-layer-fill);
+  overflow: hidden auto;
+  scrollbar-width: thin;
+}
+
+.shell[data-pane="top"] .page {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* --header ----------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  height: 400px;
+  padding: 48px 36px 0;
+  --hero-wash: linear-gradient(#ced8e4, #d5dbe3);
+  --hero-opacity: 0.9;
+  --hero-mask: linear-gradient(to bottom, #000 0%, #000 75%, transparent 85%, transparent 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero {
+    --hero-wash: #020b20;
+    --hero-opacity: 0.8;
+  }
+}
+
+:root[data-theme="dark"] .hero {
+  --hero-wash: #020b20;
+  --hero-opacity: 0.8;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: var(--hero-mask);
+  mask-image: var(--hero-mask);
+}
+
+.hero-media .wash {
+  position: absolute;
+  inset: -100px 0 0;
+  height: 500px;
+  background: var(--hero-wash);
+}
+
+.hero-media img {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  /*
+   * Measured against the running app: the hero is 1920x1280 scaled to cover a 500px band, so the
+   * rendered image is wider than the page and 47px of it fall outside on one side. The app keeps
+   * the image's left edge at the page's left edge rather than centring the overflow, which shifts
+   * everything in the hero by 47px; object-position says the same thing here.
+   */
+  object-position: left center;
+  opacity: var(--hero-opacity);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.badge {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--winui-control-alt-fill-quarternary);
+  color: var(--winui-text-secondary);
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: var(--winui-text-title-large);
+  line-height: var(--winui-leading-title-large);
+  font-weight: 600;
+}
+
+.tiles {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 12px;
+  /* HomePageHeader.xaml asks for 56 above the row; the app puts it lower because the GridView is
+     arranged inside the horizontal scroll container. The exact value is calibrated against the
+     running app's screenshot: 80px lands the cards and everything below them where the app has
+     them. */
+  margin: 80px -36px 0;
+  /* GridView Padding="0,0,0,10". */
+  padding: 0 36px 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tiles::-webkit-scrollbar {
+  display: none;
+}
+
+.tile-media {
+  display: flex;
+  align-items: center;
+  height: 36px;
+}
+.tile-media svg {
+  fill: currentColor;
+}
+
+/* --filters ---------------------------------------------------------------- */
+
+.filters {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin: 24px 0 16px;
+}
+
+/* --samples ---------------------------------------------------------------- */
+
+.samples {
+  padding: 0 36px 36px;
+}
+
+.samples h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.sample {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  width: 300px;
+  height: 96px;
+  /* IndentedGridViewItemStyle: margin 12,0,0,12. */
+  margin: 0 12px 12px 0;
+  padding: 8px;
+  border: 1px solid var(--winui-card-stroke);
+  border-radius: 8px;
+  background: var(--winui-control-fill-default);
+}
+
+.sample img {
+  width: 32px;
+  height: 32px;
+  margin: 12px 16px 0 8px;
+  object-fit: contain;
+}
+
+.sample .text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 0 0;
+}
+
+.sample strong {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sample span {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--winui-text-secondary);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* The empty Favorites state the page shows when nothing is starred. */
+.favorite-button {
+  margin-left: auto;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 24px 36px;
+  text-align: center;
+}
+
+.empty img {
+  height: 36px;
+}
+.empty strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.empty span {
+  max-width: 320px;
+  font-size: 14px;
+  color: var(--winui-text-secondary);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* --navigation pages ------------------------------------------------------- */
+
+.page-view {
+  display: block;
+}
+
+.page-header {
+  margin: 24px 36px 0;
+}
+
+/* TitleTextBlockStyle: 28px, SemiBold. */
+.page-header h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+}
+
+.page-subtitle {
+  margin: 4px 0 0;
+  max-width: 1064px;
+  color: var(--winui-text-secondary);
+}
+
+/* GridView Padding="24,16,24,36"; the item's own 12px left margin lands the first card at 36. */
+.list {
+  padding: 16px 24px 36px;
+}
+
+.sample {
+  cursor: default;
+  transition: background var(--winui-duration-fast) var(--winui-ease-standard);
+}
+.sample:hover {
+  background: var(--winui-control-fill-secondary);
+}
+
+.sample-blank {
+  width: 32px;
+  height: 32px;
+  margin: 12px 16px 0 8px;
+}
+
+/* ItemPage: contentRoot Padding="36,0,36,36", description Margin="0,4,24,0". */
+.item-page {
+  padding: 4px 36px 36px;
+}
+
+.item-description {
+  margin: 0;
+  max-width: 1064px;
+  color: var(--winui-text-secondary);
+}
+
+/* SettingsPage.xaml: ScrollView Padding="36,0,36,0", StackPanel MaxWidth 1064, card spacing 4,
+   section header BodyStrong with Margin="1,30,0,6". */
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 1064px;
+  padding: 0 36px 36px;
+}
+
+.settings .section {
+  margin: 30px 0 6px 1px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.settings-row {
+  display: flex;
+  gap: 8px;
+}
+.settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.settings a {
+  color: var(--winui-accent);
+}
+.settings code {
+  font-family: Consolas, ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+  color: var(--winui-text-secondary);
+}
+winui-button.wide {
+  min-width: 120px;
+}
+
+/* SearchResultsPage.xaml: a top navigation bar of filters, the results GridView padded
+   36,24,36,36, and the informational panel shown when nothing matches. */
+.search-filters {
+  display: flex;
+  gap: 4px;
+  padding: 8px 36px 0;
+  border-bottom: 1px solid var(--winui-card-stroke);
+}
+
+.search-filter {
+  padding: 0 12px;
+  min-height: 40px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--winui-text-primary);
+  font: inherit;
+  cursor: default;
+}
+
+.search-filter[aria-selected="true"] {
+  border-bottom-color: var(--winui-accent);
+  color: var(--winui-accent);
+}
+
+.search-results {
+  padding: 24px 36px 36px;
+}
+
+.no-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 36px;
+  text-align: center;
+}
+
+.no-results-image {
+  height: 160px;
+}
+.no-results h2 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 36px;
+}
+.no-results p {
+  margin: 0;
+  max-width: 500px;
+}
+
+.search-tips {
+  box-sizing: border-box;
+  max-width: 500px;
+  padding: 12px 16px;
+  border: 1px solid var(--winui-card-stroke);
+  border-radius: 4px;
+  text-align: left;
+  background: var(--winui-caution-background);
+  color: var(--winui-text-primary);
+}
+
+.search-tips ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+.search-tips li {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+winui-button.pill {
+  border-radius: 20px;
+  padding: 9px 15px 10px;
+}
+
+/* --PageHeader (ItemPage) -------------------------------------------------- */
+
+.item-title-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.item-title-row h1 {
+  margin: 0;
+}
+
+winui-button.compact {
+  padding: 4px;
+  min-width: 0;
+  margin-bottom: 3px;
+}
+
+.item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.item-actions-left,
+.item-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.item-actions winui-button {
+  height: 32px;
+}
+
+/* The copy-link TeachingTip hangs under its button. */
+.tip-popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+}
+
+.tip-popup:not([is-open]) {
+  display: none;
+}
+
+.icon svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  display: block;
+}
+winui-button .icon {
+  margin-right: 8px;
+  display: inline-flex;
+}
+
+/* FlyoutPresenter: min width 420 for the docs flyout, the API flyout is content sized. */
+.flyout-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.flyout {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 280px;
+  max-width: 800px;
+  padding: 12px;
+  border: 1px solid var(--winui-surface-stroke-flyout);
+  border-radius: 8px;
+  background: var(--winui-card-fill);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
+}
+
+/* Positioning only: the surface belongs to the component inside. */
+.popup-position {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 30;
+}
+
+.popup-position[hidden] {
+  display: none;
+}
+
+.flyout[hidden] {
+  display: none;
+}
+
+.flyout .caption {
+  font-size: var(--winui-text-caption, 12px);
+  line-height: var(--winui-leading-caption, 16px);
+  color: var(--winui-text-secondary);
+}
+
+.flyout code {
+  font-family: Consolas, ui-monospace, monospace;
+  font-size: 12px;
+}
+.flyout hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--winui-card-stroke);
+  margin: 4px 0;
+}
+.flyout a {
+  color: var(--winui-accent);
+}
+
+/* --home sections ---------------------------------------------------------- */
+
+/* HomePage.xaml stacks the two sections with a 12px gap (StackPanel Spacing) and the second
+   title adds its own 12px on top (TextBlock Margin="0,12,0,0"). */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section + .section {
+  margin-top: 12px;
+}
+
+.samples h2 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+/* HorizontalScrollContainer: a horizontal scroller whose content keeps the 36px page inset. */
+.recent-row {
+  display: flex;
+  gap: 12px;
+  margin: 0 -36px;
+  padding: 0 36px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.recent-row::-webkit-scrollbar {
+  display: none;
+}
+
+.recent-row .sample {
+  flex: none;
+  margin: 0;
+}
+
+/* HorizontalScrollContainer's scroll buttons: 16x38, centred on the row, 8px from the edge. */
+.recent-scroller {
+  position: relative;
+  margin: 0 -36px;
+}
+
+.recent-scroller .recent-row {
+  margin: 0;
+}
+
+.scroll-button {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--winui-control-stroke-default);
+  border-radius: 4px;
+  background: var(--winui-subtle-fill-secondary);
+  color: var(--winui-text-primary);
+  font-size: 8px;
+  margin-top: -19px;
+  cursor: default;
+}
+
+.scroll-button:hover {
+  background: var(--winui-subtle-fill-tertiary);
+}
+
+.scroll-button.back {
+  left: 8px;
+}
+
+.scroll-button.forward {
+  right: 8px;
+}
+
+/* --sample content (ItemPage's contentFrame) ------------------------------- */
+
+/* ItemPage.xaml puts the sample in a Frame under the header, with a 12px top margin. */
+.sample-frame {
+  margin-top: 12px;
+}
+
+.x-sample,
+.x-page,
+.x-unknown {
+  display: block;
+}
+
+/* StackPanel: the default orientation is vertical; samples set Spacing themselves. */
+.x-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.x-grid {
+  display: grid;
+}
+
+.x-canvas {
+  position: relative;
+}
+
+.x-canvas > * {
+  position: absolute;
+}
+
+.x-border {
+  box-sizing: border-box;
+}
+
+.x-scroll {
+  overflow: auto;
+  max-height: 100%;
+}
+
+/* SymbolIcon and FontIcon paint a Segoe Fluent Icons glyph, as the framework does. */
+.x-glyph {
+  display: inline-block;
+  font-family: "Segoe Fluent Icons", "Segoe MDL2 Assets";
+  line-height: 1;
+}
+
+.x-shape {
+  display: block;
+}
+
+.x-sample img {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* ControlExample.xaml: header on top (Margin 0,12 on the stack), then the display grid
+   whose example carries 12px padding and an 8px top corner radius. */
+.x-example {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.x-example-header {
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.x-example-display {
+  display: flex;
+  align-items: stretch;
+}
+
+.x-example-card {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 8px 8px 0 0;
+  background: var(--winui-solid-base);
+}
+
+.x-example-output {
+  flex: 0 0 auto;
+  margin: 12px 12px 12px 0;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--winui-solid-base);
+}
+
+.x-example-options {
+  flex: 0 1 auto;
+  max-width: 320px;
+  padding: 16px;
+  border-radius: 0 8px 0 0;
+  border-left: 1px solid var(--winui-divider);
+  background: var(--winui-card-fill);
+}
+
+/* The source-code expander sits under the display and shares its bottom corners. */
+.x-example winui-expander {
+  border-radius: 0 0 8px 8px;
+}
+
+.x-code {
+  display: flex;
+  flex-direction: column;
+}
+
+.x-code-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.x-code-tab {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+
+.x-code-tab[aria-selected="true"] {
+  background: var(--winui-subtle-fill-secondary);
+}
+
+.x-code-body {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  font-family: Consolas, ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: pre;
+}
+
+/* WinUI Gallery's adaptive item layout: under Breakpoint640Plus (641) the pages switch to
+   GridViewItemStyleSmall and ControlItemTemplate's NarrowLayout, where a card is auto wide,
+   120 tall and one per row. The breakpoint is the demo window's width, not the viewport. */
+.window[data-nav-mode="minimal"] .list {
+  padding: 16px 16px 36px;
+}
+.window[data-nav-mode="minimal"] .samples {
+  padding: 0 16px 16px;
+}
+.window[data-nav-mode="minimal"] .page-header {
+  margin: 16px 16px 0;
+}
+.window[data-nav-mode="minimal"] .item-page {
+  padding: 12px 16px 16px;
+}
+.window[data-nav-mode="minimal"] .list .sample,
+.window[data-nav-mode="minimal"] .samples .sample {
+  flex: 1 0 100%;
+  width: auto;
+  height: 120px;
+  margin: 0 0 12px;
+}

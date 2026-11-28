@@ -1,0 +1,9532 @@
+[
+ {
+  "code": "E001",
+  "name": "uE001",
+  "file": "svg/uE001.svg"
+ },
+ {
+  "code": "E002",
+  "name": "uE002",
+  "file": "svg/uE002.svg"
+ },
+ {
+  "code": "E003",
+  "name": "uE003",
+  "file": "svg/uE003.svg"
+ },
+ {
+  "code": "E004",
+  "name": "uE004",
+  "file": "svg/uE004.svg"
+ },
+ {
+  "code": "E005",
+  "name": "uE005",
+  "file": "svg/uE005.svg"
+ },
+ {
+  "code": "E006",
+  "name": "uE006",
+  "file": "svg/uE006.svg"
+ },
+ {
+  "code": "E007",
+  "name": "uE007",
+  "file": "svg/uE007.svg"
+ },
+ {
+  "code": "E008",
+  "name": "uE008",
+  "file": "svg/uE008.svg"
+ },
+ {
+  "code": "E009",
+  "name": "uE009",
+  "file": "svg/uE009.svg"
+ },
+ {
+  "code": "E00A",
+  "name": "uE00A",
+  "file": "svg/uE00A.svg"
+ },
+ {
+  "code": "E00B",
+  "name": "uE00B",
+  "file": "svg/uE00B.svg"
+ },
+ {
+  "code": "E00C",
+  "name": "uE00C",
+  "file": "svg/uE00C.svg"
+ },
+ {
+  "code": "E00E",
+  "name": "uE00E",
+  "file": "svg/uE00E.svg"
+ },
+ {
+  "code": "E00F",
+  "name": "uE00F",
+  "file": "svg/uE00F.svg"
+ },
+ {
+  "code": "E010",
+  "name": "uE010",
+  "file": "svg/uE010.svg"
+ },
+ {
+  "code": "E011",
+  "name": "uE011",
+  "file": "svg/uE011.svg"
+ },
+ {
+  "code": "E012",
+  "name": "uE012",
+  "file": "svg/uE012.svg"
+ },
+ {
+  "code": "E013",
+  "name": "uE013",
+  "file": "svg/uE013.svg"
+ },
+ {
+  "code": "E014",
+  "name": "uE014",
+  "file": "svg/uE014.svg"
+ },
+ {
+  "code": "E015",
+  "name": "uE015",
+  "file": "svg/uE015.svg"
+ },
+ {
+  "code": "E016",
+  "name": "uE016",
+  "file": "svg/uE016.svg"
+ },
+ {
+  "code": "E017",
+  "name": "uE017",
+  "file": "svg/uE017.svg"
+ },
+ {
+  "code": "E018",
+  "name": "uE018",
+  "file": "svg/uE018.svg"
+ },
+ {
+  "code": "E019",
+  "name": "uE019",
+  "file": "svg/uE019.svg"
+ },
+ {
+  "code": "E052",
+  "name": "uE052",
+  "file": "svg/uE052.svg"
+ },
+ {
+  "code": "E07F",
+  "name": "uE07F",
+  "file": "svg/uE07F.svg"
+ },
+ {
+  "code": "E081",
+  "name": "uE081",
+  "file": "svg/uE081.svg"
+ },
+ {
+  "code": "E082",
+  "name": "uE082",
+  "file": "svg/uE082.svg"
+ },
+ {
+  "code": "E087",
+  "name": "uE087",
+  "file": "svg/uE087.svg"
+ },
+ {
+  "code": "E08F",
+  "name": "uE08F",
+  "file": "svg/uE08F.svg"
+ },
+ {
+  "code": "E094",
+  "name": "uE094",
+  "file": "svg/uE094.svg"
+ },
+ {
+  "code": "E096",
+  "name": "uE096",
+  "file": "svg/uE096.svg"
+ },
+ {
+  "code": "E097",
+  "name": "uE097",
+  "file": "svg/uE097.svg"
+ },
+ {
+  "code": "E098",
+  "name": "uE098",
+  "file": "svg/uE098.svg"
+ },
+ {
+  "code": "E099",
+  "name": "uE099",
+  "file": "svg/uE099.svg"
+ },
+ {
+  "code": "E09A",
+  "name": "uE09A",
+  "file": "svg/uE09A.svg"
+ },
+ {
+  "code": "E09B",
+  "name": "uE09B",
+  "file": "svg/uE09B.svg"
+ },
+ {
+  "code": "E09C",
+  "name": "uE09C",
+  "file": "svg/uE09C.svg"
+ },
+ {
+  "code": "E09D",
+  "name": "uE09D",
+  "file": "svg/uE09D.svg"
+ },
+ {
+  "code": "E09E",
+  "name": "uE09E",
+  "file": "svg/uE09E.svg"
+ },
+ {
+  "code": "E09F",
+  "name": "uE09F",
+  "file": "svg/uE09F.svg"
+ },
+ {
+  "code": "E0A0",
+  "name": "uE0A0",
+  "file": "svg/uE0A0.svg"
+ },
+ {
+  "code": "E0A1",
+  "name": "uE0A1",
+  "file": "svg/uE0A1.svg"
+ },
+ {
+  "code": "E0A2",
+  "name": "uE0A2",
+  "file": "svg/uE0A2.svg"
+ },
+ {
+  "code": "E0A5",
+  "name": "uE0A5",
+  "file": "svg/uE0A5.svg"
+ },
+ {
+  "code": "E0A6",
+  "name": "uE0A6",
+  "file": "svg/uE0A6.svg"
+ },
+ {
+  "code": "E0AB",
+  "name": "uE0AB",
+  "file": "svg/uE0AB.svg"
+ },
+ {
+  "code": "E0AD",
+  "name": "uE0AD",
+  "file": "svg/uE0AD.svg"
+ },
+ {
+  "code": "E0AE",
+  "name": "uE0AE",
+  "file": "svg/uE0AE.svg"
+ },
+ {
+  "code": "E0B4",
+  "name": "uE0B4",
+  "file": "svg/uE0B4.svg"
+ },
+ {
+  "code": "E0B5",
+  "name": "uE0B5",
+  "file": "svg/uE0B5.svg"
+ },
+ {
+  "code": "E0B8",
+  "name": "uE0B8",
+  "file": "svg/uE0B8.svg"
+ },
+ {
+  "code": "E0C4",
+  "name": "uE0C4",
+  "file": "svg/uE0C4.svg"
+ },
+ {
+  "code": "E0D5",
+  "name": "uE0D5",
+  "file": "svg/uE0D5.svg"
+ },
+ {
+  "code": "E0E2",
+  "name": "uE0E2",
+  "file": "svg/uE0E2.svg"
+ },
+ {
+  "code": "E0E3",
+  "name": "uE0E3",
+  "file": "svg/uE0E3.svg"
+ },
+ {
+  "code": "E0E4",
+  "name": "uE0E4",
+  "file": "svg/uE0E4.svg"
+ },
+ {
+  "code": "E0E5",
+  "name": "uE0E5",
+  "file": "svg/uE0E5.svg"
+ },
+ {
+  "code": "E0E7",
+  "name": "uE0E7",
+  "file": "svg/uE0E7.svg"
+ },
+ {
+  "code": "E100",
+  "name": "uE100",
+  "file": "svg/uE100.svg"
+ },
+ {
+  "code": "E101",
+  "name": "uE101",
+  "file": "svg/uE101.svg"
+ },
+ {
+  "code": "E102",
+  "name": "uE102",
+  "file": "svg/uE102.svg"
+ },
+ {
+  "code": "E103",
+  "name": "uE103",
+  "file": "svg/uE103.svg"
+ },
+ {
+  "code": "E104",
+  "name": "uE104",
+  "file": "svg/uE104.svg"
+ },
+ {
+  "code": "E105",
+  "name": "uE105",
+  "file": "svg/uE105.svg"
+ },
+ {
+  "code": "E106",
+  "name": "uE106",
+  "file": "svg/uE106.svg"
+ },
+ {
+  "code": "E107",
+  "name": "uE107",
+  "file": "svg/uE107.svg"
+ },
+ {
+  "code": "E108",
+  "name": "uE108",
+  "file": "svg/uE108.svg"
+ },
+ {
+  "code": "E109",
+  "name": "uE109",
+  "file": "svg/uE109.svg"
+ },
+ {
+  "code": "E10A",
+  "name": "uE10A",
+  "file": "svg/uE10A.svg"
+ },
+ {
+  "code": "E10B",
+  "name": "uE10B",
+  "file": "svg/uE10B.svg"
+ },
+ {
+  "code": "E10C",
+  "name": "uE10C",
+  "file": "svg/uE10C.svg"
+ },
+ {
+  "code": "E10D",
+  "name": "uE10D",
+  "file": "svg/uE10D.svg"
+ },
+ {
+  "code": "E10E",
+  "name": "uE10E",
+  "file": "svg/uE10E.svg"
+ },
+ {
+  "code": "E10F",
+  "name": "uE10F",
+  "file": "svg/uE10F.svg"
+ },
+ {
+  "code": "E110",
+  "name": "uE110",
+  "file": "svg/uE110.svg"
+ },
+ {
+  "code": "E111",
+  "name": "uE111",
+  "file": "svg/uE111.svg"
+ },
+ {
+  "code": "E112",
+  "name": "uE112",
+  "file": "svg/uE112.svg"
+ },
+ {
+  "code": "E113",
+  "name": "uE113",
+  "file": "svg/uE113.svg"
+ },
+ {
+  "code": "E114",
+  "name": "uE114",
+  "file": "svg/uE114.svg"
+ },
+ {
+  "code": "E115",
+  "name": "uE115",
+  "file": "svg/uE115.svg"
+ },
+ {
+  "code": "E116",
+  "name": "uE116",
+  "file": "svg/uE116.svg"
+ },
+ {
+  "code": "E117",
+  "name": "uE117",
+  "file": "svg/uE117.svg"
+ },
+ {
+  "code": "E118",
+  "name": "uE118",
+  "file": "svg/uE118.svg"
+ },
+ {
+  "code": "E119",
+  "name": "uE119",
+  "file": "svg/uE119.svg"
+ },
+ {
+  "code": "E11A",
+  "name": "uE11A",
+  "file": "svg/uE11A.svg"
+ },
+ {
+  "code": "E11B",
+  "name": "uE11B",
+  "file": "svg/uE11B.svg"
+ },
+ {
+  "code": "E11C",
+  "name": "uE11C",
+  "file": "svg/uE11C.svg"
+ },
+ {
+  "code": "E11D",
+  "name": "uE11D",
+  "file": "svg/uE11D.svg"
+ },
+ {
+  "code": "E11E",
+  "name": "uE11E",
+  "file": "svg/uE11E.svg"
+ },
+ {
+  "code": "E11F",
+  "name": "uE11F",
+  "file": "svg/uE11F.svg"
+ },
+ {
+  "code": "E120",
+  "name": "uE120",
+  "file": "svg/uE120.svg"
+ },
+ {
+  "code": "E121",
+  "name": "uE121",
+  "file": "svg/uE121.svg"
+ },
+ {
+  "code": "E122",
+  "name": "uE122",
+  "file": "svg/uE122.svg"
+ },
+ {
+  "code": "E123",
+  "name": "uE123",
+  "file": "svg/uE123.svg"
+ },
+ {
+  "code": "E124",
+  "name": "uE124",
+  "file": "svg/uE124.svg"
+ },
+ {
+  "code": "E125",
+  "name": "uE125",
+  "file": "svg/uE125.svg"
+ },
+ {
+  "code": "E126",
+  "name": "uE126",
+  "file": "svg/uE126.svg"
+ },
+ {
+  "code": "E127",
+  "name": "uE127",
+  "file": "svg/uE127.svg"
+ },
+ {
+  "code": "E128",
+  "name": "uE128",
+  "file": "svg/uE128.svg"
+ },
+ {
+  "code": "E129",
+  "name": "uE129",
+  "file": "svg/uE129.svg"
+ },
+ {
+  "code": "E12A",
+  "name": "uE12A",
+  "file": "svg/uE12A.svg"
+ },
+ {
+  "code": "E12B",
+  "name": "uE12B",
+  "file": "svg/uE12B.svg"
+ },
+ {
+  "code": "E12C",
+  "name": "uE12C",
+  "file": "svg/uE12C.svg"
+ },
+ {
+  "code": "E12D",
+  "name": "uE12D",
+  "file": "svg/uE12D.svg"
+ },
+ {
+  "code": "E12E",
+  "name": "uE12E",
+  "file": "svg/uE12E.svg"
+ },
+ {
+  "code": "E12F",
+  "name": "uE12F",
+  "file": "svg/uE12F.svg"
+ },
+ {
+  "code": "E130",
+  "name": "uE130",
+  "file": "svg/uE130.svg"
+ },
+ {
+  "code": "E131",
+  "name": "uE131",
+  "file": "svg/uE131.svg"
+ },
+ {
+  "code": "E132",
+  "name": "uE132",
+  "file": "svg/uE132.svg"
+ },
+ {
+  "code": "E133",
+  "name": "uE133",
+  "file": "svg/uE133.svg"
+ },
+ {
+  "code": "E134",
+  "name": "uE134",
+  "file": "svg/uE134.svg"
+ },
+ {
+  "code": "E135",
+  "name": "uE135",
+  "file": "svg/uE135.svg"
+ },
+ {
+  "code": "E136",
+  "name": "uE136",
+  "file": "svg/uE136.svg"
+ },
+ {
+  "code": "E137",
+  "name": "uE137",
+  "file": "svg/uE137.svg"
+ },
+ {
+  "code": "E138",
+  "name": "uE138",
+  "file": "svg/uE138.svg"
+ },
+ {
+  "code": "E139",
+  "name": "uE139",
+  "file": "svg/uE139.svg"
+ },
+ {
+  "code": "E13A",
+  "name": "uE13A",
+  "file": "svg/uE13A.svg"
+ },
+ {
+  "code": "E13B",
+  "name": "uE13B",
+  "file": "svg/uE13B.svg"
+ },
+ {
+  "code": "E13C",
+  "name": "uE13C",
+  "file": "svg/uE13C.svg"
+ },
+ {
+  "code": "E13D",
+  "name": "uE13D",
+  "file": "svg/uE13D.svg"
+ },
+ {
+  "code": "E13E",
+  "name": "uE13E",
+  "file": "svg/uE13E.svg"
+ },
+ {
+  "code": "E13F",
+  "name": "uE13F",
+  "file": "svg/uE13F.svg"
+ },
+ {
+  "code": "E140",
+  "name": "uE140",
+  "file": "svg/uE140.svg"
+ },
+ {
+  "code": "E141",
+  "name": "uE141",
+  "file": "svg/uE141.svg"
+ },
+ {
+  "code": "E142",
+  "name": "uE142",
+  "file": "svg/uE142.svg"
+ },
+ {
+  "code": "E143",
+  "name": "uE143",
+  "file": "svg/uE143.svg"
+ },
+ {
+  "code": "E144",
+  "name": "uE144",
+  "file": "svg/uE144.svg"
+ },
+ {
+  "code": "E145",
+  "name": "uE145",
+  "file": "svg/uE145.svg"
+ },
+ {
+  "code": "E146",
+  "name": "uE146",
+  "file": "svg/uE146.svg"
+ },
+ {
+  "code": "E147",
+  "name": "uE147",
+  "file": "svg/uE147.svg"
+ },
+ {
+  "code": "E148",
+  "name": "uE148",
+  "file": "svg/uE148.svg"
+ },
+ {
+  "code": "E149",
+  "name": "uE149",
+  "file": "svg/uE149.svg"
+ },
+ {
+  "code": "E14A",
+  "name": "uE14A",
+  "file": "svg/uE14A.svg"
+ },
+ {
+  "code": "E14B",
+  "name": "uE14B",
+  "file": "svg/uE14B.svg"
+ },
+ {
+  "code": "E14C",
+  "name": "uE14C",
+  "file": "svg/uE14C.svg"
+ },
+ {
+  "code": "E14D",
+  "name": "uE14D",
+  "file": "svg/uE14D.svg"
+ },
+ {
+  "code": "E14E",
+  "name": "uE14E",
+  "file": "svg/uE14E.svg"
+ },
+ {
+  "code": "E14F",
+  "name": "uE14F",
+  "file": "svg/uE14F.svg"
+ },
+ {
+  "code": "E150",
+  "name": "uE150",
+  "file": "svg/uE150.svg"
+ },
+ {
+  "code": "E151",
+  "name": "uE151",
+  "file": "svg/uE151.svg"
+ },
+ {
+  "code": "E152",
+  "name": "uE152",
+  "file": "svg/uE152.svg"
+ },
+ {
+  "code": "E153",
+  "name": "uE153",
+  "file": "svg/uE153.svg"
+ },
+ {
+  "code": "E154",
+  "name": "uE154",
+  "file": "svg/uE154.svg"
+ },
+ {
+  "code": "E155",
+  "name": "uE155",
+  "file": "svg/uE155.svg"
+ },
+ {
+  "code": "E156",
+  "name": "uE156",
+  "file": "svg/uE156.svg"
+ },
+ {
+  "code": "E158",
+  "name": "uE158",
+  "file": "svg/uE158.svg"
+ },
+ {
+  "code": "E159",
+  "name": "uE159",
+  "file": "svg/uE159.svg"
+ },
+ {
+  "code": "E15A",
+  "name": "uE15A",
+  "file": "svg/uE15A.svg"
+ },
+ {
+  "code": "E15B",
+  "name": "uE15B",
+  "file": "svg/uE15B.svg"
+ },
+ {
+  "code": "E15C",
+  "name": "uE15C",
+  "file": "svg/uE15C.svg"
+ },
+ {
+  "code": "E15D",
+  "name": "uE15D",
+  "file": "svg/uE15D.svg"
+ },
+ {
+  "code": "E15E",
+  "name": "uE15E",
+  "file": "svg/uE15E.svg"
+ },
+ {
+  "code": "E15F",
+  "name": "uE15F",
+  "file": "svg/uE15F.svg"
+ },
+ {
+  "code": "E160",
+  "name": "uE160",
+  "file": "svg/uE160.svg"
+ },
+ {
+  "code": "E161",
+  "name": "uE161",
+  "file": "svg/uE161.svg"
+ },
+ {
+  "code": "E162",
+  "name": "uE162",
+  "file": "svg/uE162.svg"
+ },
+ {
+  "code": "E163",
+  "name": "uE163",
+  "file": "svg/uE163.svg"
+ },
+ {
+  "code": "E164",
+  "name": "uE164",
+  "file": "svg/uE164.svg"
+ },
+ {
+  "code": "E165",
+  "name": "uE165",
+  "file": "svg/uE165.svg"
+ },
+ {
+  "code": "E166",
+  "name": "uE166",
+  "file": "svg/uE166.svg"
+ },
+ {
+  "code": "E167",
+  "name": "uE167",
+  "file": "svg/uE167.svg"
+ },
+ {
+  "code": "E168",
+  "name": "uE168",
+  "file": "svg/uE168.svg"
+ },
+ {
+  "code": "E169",
+  "name": "uE169",
+  "file": "svg/uE169.svg"
+ },
+ {
+  "code": "E16A",
+  "name": "uE16A",
+  "file": "svg/uE16A.svg"
+ },
+ {
+  "code": "E16B",
+  "name": "uE16B",
+  "file": "svg/uE16B.svg"
+ },
+ {
+  "code": "E16C",
+  "name": "uE16C",
+  "file": "svg/uE16C.svg"
+ },
+ {
+  "code": "E16D",
+  "name": "uE16D",
+  "file": "svg/uE16D.svg"
+ },
+ {
+  "code": "E16E",
+  "name": "uE16E",
+  "file": "svg/uE16E.svg"
+ },
+ {
+  "code": "E16F",
+  "name": "uE16F",
+  "file": "svg/uE16F.svg"
+ },
+ {
+  "code": "E170",
+  "name": "uE170",
+  "file": "svg/uE170.svg"
+ },
+ {
+  "code": "E171",
+  "name": "uE171",
+  "file": "svg/uE171.svg"
+ },
+ {
+  "code": "E172",
+  "name": "uE172",
+  "file": "svg/uE172.svg"
+ },
+ {
+  "code": "E173",
+  "name": "uE173",
+  "file": "svg/uE173.svg"
+ },
+ {
+  "code": "E174",
+  "name": "uE174",
+  "file": "svg/uE174.svg"
+ },
+ {
+  "code": "E175",
+  "name": "uE175",
+  "file": "svg/uE175.svg"
+ },
+ {
+  "code": "E176",
+  "name": "uE176",
+  "file": "svg/uE176.svg"
+ },
+ {
+  "code": "E177",
+  "name": "uE177",
+  "file": "svg/uE177.svg"
+ },
+ {
+  "code": "E178",
+  "name": "uE178",
+  "file": "svg/uE178.svg"
+ },
+ {
+  "code": "E179",
+  "name": "uE179",
+  "file": "svg/uE179.svg"
+ },
+ {
+  "code": "E17A",
+  "name": "uE17A",
+  "file": "svg/uE17A.svg"
+ },
+ {
+  "code": "E17B",
+  "name": "uE17B",
+  "file": "svg/uE17B.svg"
+ },
+ {
+  "code": "E17C",
+  "name": "uE17C",
+  "file": "svg/uE17C.svg"
+ },
+ {
+  "code": "E17D",
+  "name": "uE17D",
+  "file": "svg/uE17D.svg"
+ },
+ {
+  "code": "E181",
+  "name": "uE181",
+  "file": "svg/uE181.svg"
+ },
+ {
+  "code": "E182",
+  "name": "uE182",
+  "file": "svg/uE182.svg"
+ },
+ {
+  "code": "E183",
+  "name": "uE183",
+  "file": "svg/uE183.svg"
+ },
+ {
+  "code": "E184",
+  "name": "uE184",
+  "file": "svg/uE184.svg"
+ },
+ {
+  "code": "E185",
+  "name": "uE185",
+  "file": "svg/uE185.svg"
+ },
+ {
+  "code": "E186",
+  "name": "uE186",
+  "file": "svg/uE186.svg"
+ },
+ {
+  "code": "E187",
+  "name": "uE187",
+  "file": "svg/uE187.svg"
+ },
+ {
+  "code": "E188",
+  "name": "uE188",
+  "file": "svg/uE188.svg"
+ },
+ {
+  "code": "E189",
+  "name": "uE189",
+  "file": "svg/uE189.svg"
+ },
+ {
+  "code": "E18A",
+  "name": "uE18A",
+  "file": "svg/uE18A.svg"
+ },
+ {
+  "code": "E18B",
+  "name": "uE18B",
+  "file": "svg/uE18B.svg"
+ },
+ {
+  "code": "E18C",
+  "name": "uE18C",
+  "file": "svg/uE18C.svg"
+ },
+ {
+  "code": "E18D",
+  "name": "uE18D",
+  "file": "svg/uE18D.svg"
+ },
+ {
+  "code": "E18E",
+  "name": "uE18E",
+  "file": "svg/uE18E.svg"
+ },
+ {
+  "code": "E18F",
+  "name": "uE18F",
+  "file": "svg/uE18F.svg"
+ },
+ {
+  "code": "E190",
+  "name": "uE190",
+  "file": "svg/uE190.svg"
+ },
+ {
+  "code": "E191",
+  "name": "uE191",
+  "file": "svg/uE191.svg"
+ },
+ {
+  "code": "E192",
+  "name": "uE192",
+  "file": "svg/uE192.svg"
+ },
+ {
+  "code": "E193",
+  "name": "uE193",
+  "file": "svg/uE193.svg"
+ },
+ {
+  "code": "E194",
+  "name": "uE194",
+  "file": "svg/uE194.svg"
+ },
+ {
+  "code": "E195",
+  "name": "uE195",
+  "file": "svg/uE195.svg"
+ },
+ {
+  "code": "E196",
+  "name": "uE196",
+  "file": "svg/uE196.svg"
+ },
+ {
+  "code": "E197",
+  "name": "uE197",
+  "file": "svg/uE197.svg"
+ },
+ {
+  "code": "E198",
+  "name": "uE198",
+  "file": "svg/uE198.svg"
+ },
+ {
+  "code": "E199",
+  "name": "uE199",
+  "file": "svg/uE199.svg"
+ },
+ {
+  "code": "E19A",
+  "name": "uE19A",
+  "file": "svg/uE19A.svg"
+ },
+ {
+  "code": "E19B",
+  "name": "uE19B",
+  "file": "svg/uE19B.svg"
+ },
+ {
+  "code": "E19C",
+  "name": "uE19C",
+  "file": "svg/uE19C.svg"
+ },
+ {
+  "code": "E19D",
+  "name": "uE19D",
+  "file": "svg/uE19D.svg"
+ },
+ {
+  "code": "E19E",
+  "name": "uE19E",
+  "file": "svg/uE19E.svg"
+ },
+ {
+  "code": "E19F",
+  "name": "uE19F",
+  "file": "svg/uE19F.svg"
+ },
+ {
+  "code": "E1A0",
+  "name": "uE1A0",
+  "file": "svg/uE1A0.svg"
+ },
+ {
+  "code": "E1A1",
+  "name": "uE1A1",
+  "file": "svg/uE1A1.svg"
+ },
+ {
+  "code": "E1A2",
+  "name": "uE1A2",
+  "file": "svg/uE1A2.svg"
+ },
+ {
+  "code": "E1A3",
+  "name": "uE1A3",
+  "file": "svg/uE1A3.svg"
+ },
+ {
+  "code": "E1A4",
+  "name": "uE1A4",
+  "file": "svg/uE1A4.svg"
+ },
+ {
+  "code": "E1A5",
+  "name": "uE1A5",
+  "file": "svg/uE1A5.svg"
+ },
+ {
+  "code": "E1A6",
+  "name": "uE1A6",
+  "file": "svg/uE1A6.svg"
+ },
+ {
+  "code": "E1A7",
+  "name": "uE1A7",
+  "file": "svg/uE1A7.svg"
+ },
+ {
+  "code": "E1A8",
+  "name": "uE1A8",
+  "file": "svg/uE1A8.svg"
+ },
+ {
+  "code": "E1AA",
+  "name": "uE1AA",
+  "file": "svg/uE1AA.svg"
+ },
+ {
+  "code": "E1AB",
+  "name": "uE1AB",
+  "file": "svg/uE1AB.svg"
+ },
+ {
+  "code": "E1AC",
+  "name": "uE1AC",
+  "file": "svg/uE1AC.svg"
+ },
+ {
+  "code": "E1AD",
+  "name": "uE1AD",
+  "file": "svg/uE1AD.svg"
+ },
+ {
+  "code": "E1AE",
+  "name": "uE1AE",
+  "file": "svg/uE1AE.svg"
+ },
+ {
+  "code": "E1AF",
+  "name": "uE1AF",
+  "file": "svg/uE1AF.svg"
+ },
+ {
+  "code": "E1B0",
+  "name": "uE1B0",
+  "file": "svg/uE1B0.svg"
+ },
+ {
+  "code": "E1B1",
+  "name": "uE1B1",
+  "file": "svg/uE1B1.svg"
+ },
+ {
+  "code": "E1B2",
+  "name": "uE1B2",
+  "file": "svg/uE1B2.svg"
+ },
+ {
+  "code": "E1B3",
+  "name": "uE1B3",
+  "file": "svg/uE1B3.svg"
+ },
+ {
+  "code": "E1B4",
+  "name": "uE1B4",
+  "file": "svg/uE1B4.svg"
+ },
+ {
+  "code": "E1B5",
+  "name": "uE1B5",
+  "file": "svg/uE1B5.svg"
+ },
+ {
+  "code": "E1B6",
+  "name": "uE1B6",
+  "file": "svg/uE1B6.svg"
+ },
+ {
+  "code": "E1B7",
+  "name": "uE1B7",
+  "file": "svg/uE1B7.svg"
+ },
+ {
+  "code": "E1B8",
+  "name": "uE1B8",
+  "file": "svg/uE1B8.svg"
+ },
+ {
+  "code": "E1B9",
+  "name": "uE1B9",
+  "file": "svg/uE1B9.svg"
+ },
+ {
+  "code": "E1BA",
+  "name": "uE1BA",
+  "file": "svg/uE1BA.svg"
+ },
+ {
+  "code": "E1BB",
+  "name": "uE1BB",
+  "file": "svg/uE1BB.svg"
+ },
+ {
+  "code": "E1BC",
+  "name": "uE1BC",
+  "file": "svg/uE1BC.svg"
+ },
+ {
+  "code": "E1BD",
+  "name": "uE1BD",
+  "file": "svg/uE1BD.svg"
+ },
+ {
+  "code": "E1BE",
+  "name": "uE1BE",
+  "file": "svg/uE1BE.svg"
+ },
+ {
+  "code": "E1BF",
+  "name": "uE1BF",
+  "file": "svg/uE1BF.svg"
+ },
+ {
+  "code": "E1C0",
+  "name": "uE1C0",
+  "file": "svg/uE1C0.svg"
+ },
+ {
+  "code": "E1C2",
+  "name": "uE1C2",
+  "file": "svg/uE1C2.svg"
+ },
+ {
+  "code": "E1C3",
+  "name": "uE1C3",
+  "file": "svg/uE1C3.svg"
+ },
+ {
+  "code": "E1C4",
+  "name": "uE1C4",
+  "file": "svg/uE1C4.svg"
+ },
+ {
+  "code": "E1C5",
+  "name": "uE1C5",
+  "file": "svg/uE1C5.svg"
+ },
+ {
+  "code": "E1C6",
+  "name": "uE1C6",
+  "file": "svg/uE1C6.svg"
+ },
+ {
+  "code": "E1C7",
+  "name": "uE1C7",
+  "file": "svg/uE1C7.svg"
+ },
+ {
+  "code": "E1C8",
+  "name": "uE1C8",
+  "file": "svg/uE1C8.svg"
+ },
+ {
+  "code": "E1C9",
+  "name": "uE1C9",
+  "file": "svg/uE1C9.svg"
+ },
+ {
+  "code": "E1CA",
+  "name": "uE1CA",
+  "file": "svg/uE1CA.svg"
+ },
+ {
+  "code": "E1CB",
+  "name": "uE1CB",
+  "file": "svg/uE1CB.svg"
+ },
+ {
+  "code": "E1CC",
+  "name": "uE1CC",
+  "file": "svg/uE1CC.svg"
+ },
+ {
+  "code": "E1CD",
+  "name": "uE1CD",
+  "file": "svg/uE1CD.svg"
+ },
+ {
+  "code": "E1CE",
+  "name": "uE1CE",
+  "file": "svg/uE1CE.svg"
+ },
+ {
+  "code": "E1CF",
+  "name": "uE1CF",
+  "file": "svg/uE1CF.svg"
+ },
+ {
+  "code": "E1D0",
+  "name": "uE1D0",
+  "file": "svg/uE1D0.svg"
+ },
+ {
+  "code": "E1D1",
+  "name": "uE1D1",
+  "file": "svg/uE1D1.svg"
+ },
+ {
+  "code": "E1D2",
+  "name": "uE1D2",
+  "file": "svg/uE1D2.svg"
+ },
+ {
+  "code": "E1D3",
+  "name": "uE1D3",
+  "file": "svg/uE1D3.svg"
+ },
+ {
+  "code": "E1D4",
+  "name": "uE1D4",
+  "file": "svg/uE1D4.svg"
+ },
+ {
+  "code": "E1D5",
+  "name": "uE1D5",
+  "file": "svg/uE1D5.svg"
+ },
+ {
+  "code": "E1D6",
+  "name": "uE1D6",
+  "file": "svg/uE1D6.svg"
+ },
+ {
+  "code": "E1D7",
+  "name": "uE1D7",
+  "file": "svg/uE1D7.svg"
+ },
+ {
+  "code": "E1D8",
+  "name": "uE1D8",
+  "file": "svg/uE1D8.svg"
+ },
+ {
+  "code": "E1D9",
+  "name": "uE1D9",
+  "file": "svg/uE1D9.svg"
+ },
+ {
+  "code": "E1DA",
+  "name": "uE1DA",
+  "file": "svg/uE1DA.svg"
+ },
+ {
+  "code": "E1DB",
+  "name": "uE1DB",
+  "file": "svg/uE1DB.svg"
+ },
+ {
+  "code": "E1DC",
+  "name": "uE1DC",
+  "file": "svg/uE1DC.svg"
+ },
+ {
+  "code": "E1DD",
+  "name": "uE1DD",
+  "file": "svg/uE1DD.svg"
+ },
+ {
+  "code": "E1DE",
+  "name": "uE1DE",
+  "file": "svg/uE1DE.svg"
+ },
+ {
+  "code": "E1DF",
+  "name": "uE1DF",
+  "file": "svg/uE1DF.svg"
+ },
+ {
+  "code": "E1E0",
+  "name": "uE1E0",
+  "file": "svg/uE1E0.svg"
+ },
+ {
+  "code": "E1E1",
+  "name": "uE1E1",
+  "file": "svg/uE1E1.svg"
+ },
+ {
+  "code": "E1E2",
+  "name": "uE1E2",
+  "file": "svg/uE1E2.svg"
+ },
+ {
+  "code": "E1E3",
+  "name": "uE1E3",
+  "file": "svg/uE1E3.svg"
+ },
+ {
+  "code": "E1E4",
+  "name": "uE1E4",
+  "file": "svg/uE1E4.svg"
+ },
+ {
+  "code": "E1E5",
+  "name": "uE1E5",
+  "file": "svg/uE1E5.svg"
+ },
+ {
+  "code": "E1E6",
+  "name": "uE1E6",
+  "file": "svg/uE1E6.svg"
+ },
+ {
+  "code": "E1E7",
+  "name": "uE1E7",
+  "file": "svg/uE1E7.svg"
+ },
+ {
+  "code": "E1E8",
+  "name": "uE1E8",
+  "file": "svg/uE1E8.svg"
+ },
+ {
+  "code": "E1E9",
+  "name": "uE1E9",
+  "file": "svg/uE1E9.svg"
+ },
+ {
+  "code": "E1EA",
+  "name": "uE1EA",
+  "file": "svg/uE1EA.svg"
+ },
+ {
+  "code": "E1EC",
+  "name": "uE1EC",
+  "file": "svg/uE1EC.svg"
+ },
+ {
+  "code": "E1ED",
+  "name": "uE1ED",
+  "file": "svg/uE1ED.svg"
+ },
+ {
+  "code": "E1EE",
+  "name": "uE1EE",
+  "file": "svg/uE1EE.svg"
+ },
+ {
+  "code": "E1EF",
+  "name": "uE1EF",
+  "file": "svg/uE1EF.svg"
+ },
+ {
+  "code": "E1F1",
+  "name": "uE1F1",
+  "file": "svg/uE1F1.svg"
+ },
+ {
+  "code": "E1F2",
+  "name": "uE1F2",
+  "file": "svg/uE1F2.svg"
+ },
+ {
+  "code": "E1F3",
+  "name": "uE1F3",
+  "file": "svg/uE1F3.svg"
+ },
+ {
+  "code": "E1F4",
+  "name": "uE1F4",
+  "file": "svg/uE1F4.svg"
+ },
+ {
+  "code": "E1F5",
+  "name": "uE1F5",
+  "file": "svg/uE1F5.svg"
+ },
+ {
+  "code": "E1F6",
+  "name": "uE1F6",
+  "file": "svg/uE1F6.svg"
+ },
+ {
+  "code": "E1F7",
+  "name": "uE1F7",
+  "file": "svg/uE1F7.svg"
+ },
+ {
+  "code": "E1FD",
+  "name": "uE1FD",
+  "file": "svg/uE1FD.svg"
+ },
+ {
+  "code": "E206",
+  "name": "uE206",
+  "file": "svg/uE206.svg"
+ },
+ {
+  "code": "E208",
+  "name": "uE208",
+  "file": "svg/uE208.svg"
+ },
+ {
+  "code": "E209",
+  "name": "uE209",
+  "file": "svg/uE209.svg"
+ },
+ {
+  "code": "E20A",
+  "name": "uE20A",
+  "file": "svg/uE20A.svg"
+ },
+ {
+  "code": "E20B",
+  "name": "uE20B",
+  "file": "svg/uE20B.svg"
+ },
+ {
+  "code": "E211",
+  "name": "uE211",
+  "file": "svg/uE211.svg"
+ },
+ {
+  "code": "E212",
+  "name": "uE212",
+  "file": "svg/uE212.svg"
+ },
+ {
+  "code": "E224",
+  "name": "uE224",
+  "file": "svg/uE224.svg"
+ },
+ {
+  "code": "E228",
+  "name": "uE228",
+  "file": "svg/uE228.svg"
+ },
+ {
+  "code": "E248",
+  "name": "uE248",
+  "file": "svg/uE248.svg"
+ },
+ {
+  "code": "E249",
+  "name": "uE249",
+  "file": "svg/uE249.svg"
+ },
+ {
+  "code": "E24A",
+  "name": "uE24A",
+  "file": "svg/uE24A.svg"
+ },
+ {
+  "code": "E25A",
+  "name": "uE25A",
+  "file": "svg/uE25A.svg"
+ },
+ {
+  "code": "E25B",
+  "name": "uE25B",
+  "file": "svg/uE25B.svg"
+ },
+ {
+  "code": "E25C",
+  "name": "uE25C",
+  "file": "svg/uE25C.svg"
+ },
+ {
+  "code": "E25D",
+  "name": "uE25D",
+  "file": "svg/uE25D.svg"
+ },
+ {
+  "code": "E25E",
+  "name": "uE25E",
+  "file": "svg/uE25E.svg"
+ },
+ {
+  "code": "E26B",
+  "name": "uE26B",
+  "file": "svg/uE26B.svg"
+ },
+ {
+  "code": "E26C",
+  "name": "uE26C",
+  "file": "svg/uE26C.svg"
+ },
+ {
+  "code": "E28F",
+  "name": "uE28F",
+  "file": "svg/uE28F.svg"
+ },
+ {
+  "code": "E290",
+  "name": "uE290",
+  "file": "svg/uE290.svg"
+ },
+ {
+  "code": "E291",
+  "name": "uE291",
+  "file": "svg/uE291.svg"
+ },
+ {
+  "code": "E292",
+  "name": "uE292",
+  "file": "svg/uE292.svg"
+ },
+ {
+  "code": "E294",
+  "name": "uE294",
+  "file": "svg/uE294.svg"
+ },
+ {
+  "code": "E295",
+  "name": "uE295",
+  "file": "svg/uE295.svg"
+ },
+ {
+  "code": "E297",
+  "name": "uE297",
+  "file": "svg/uE297.svg"
+ },
+ {
+  "code": "E298",
+  "name": "uE298",
+  "file": "svg/uE298.svg"
+ },
+ {
+  "code": "E299",
+  "name": "uE299",
+  "file": "svg/uE299.svg"
+ },
+ {
+  "code": "E29B",
+  "name": "uE29B",
+  "file": "svg/uE29B.svg"
+ },
+ {
+  "code": "E2AC",
+  "name": "uE2AC",
+  "file": "svg/uE2AC.svg"
+ },
+ {
+  "code": "E2AD",
+  "name": "uE2AD",
+  "file": "svg/uE2AD.svg"
+ },
+ {
+  "code": "E2AE",
+  "name": "uE2AE",
+  "file": "svg/uE2AE.svg"
+ },
+ {
+  "code": "E2AF",
+  "name": "uE2AF",
+  "file": "svg/uE2AF.svg"
+ },
+ {
+  "code": "E2B0",
+  "name": "uE2B0",
+  "file": "svg/uE2B0.svg"
+ },
+ {
+  "code": "E2B1",
+  "name": "uE2B1",
+  "file": "svg/uE2B1.svg"
+ },
+ {
+  "code": "E2B2",
+  "name": "uE2B2",
+  "file": "svg/uE2B2.svg"
+ },
+ {
+  "code": "E2B3",
+  "name": "uE2B3",
+  "file": "svg/uE2B3.svg"
+ },
+ {
+  "code": "E2B4",
+  "name": "uE2B4",
+  "file": "svg/uE2B4.svg"
+ },
+ {
+  "code": "E2F6",
+  "name": "uE2F6",
+  "file": "svg/uE2F6.svg"
+ },
+ {
+  "code": "E2F7",
+  "name": "uE2F7",
+  "file": "svg/uE2F7.svg"
+ },
+ {
+  "code": "E320",
+  "name": "uE320",
+  "file": "svg/uE320.svg"
+ },
+ {
+  "code": "E34D",
+  "name": "uE34D",
+  "file": "svg/uE34D.svg"
+ },
+ {
+  "code": "E361",
+  "name": "uE361",
+  "file": "svg/uE361.svg"
+ },
+ {
+  "code": "E363",
+  "name": "uE363",
+  "file": "svg/uE363.svg"
+ },
+ {
+  "code": "E37A",
+  "name": "uE37A",
+  "file": "svg/uE37A.svg"
+ },
+ {
+  "code": "E3B3",
+  "name": "uE3B3",
+  "file": "svg/uE3B3.svg"
+ },
+ {
+  "code": "E3BA",
+  "name": "uE3BA",
+  "file": "svg/uE3BA.svg"
+ },
+ {
+  "code": "E3BB",
+  "name": "uE3BB",
+  "file": "svg/uE3BB.svg"
+ },
+ {
+  "code": "E3BC",
+  "name": "uE3BC",
+  "file": "svg/uE3BC.svg"
+ },
+ {
+  "code": "E3C1",
+  "name": "uE3C1",
+  "file": "svg/uE3C1.svg"
+ },
+ {
+  "code": "E3C2",
+  "name": "uE3C2",
+  "file": "svg/uE3C2.svg"
+ },
+ {
+  "code": "E3C3",
+  "name": "uE3C3",
+  "file": "svg/uE3C3.svg"
+ },
+ {
+  "code": "E3C4",
+  "name": "uE3C4",
+  "file": "svg/uE3C4.svg"
+ },
+ {
+  "code": "E3C5",
+  "name": "uE3C5",
+  "file": "svg/uE3C5.svg"
+ },
+ {
+  "code": "E3C6",
+  "name": "uE3C6",
+  "file": "svg/uE3C6.svg"
+ },
+ {
+  "code": "E3C7",
+  "name": "uE3C7",
+  "file": "svg/uE3C7.svg"
+ },
+ {
+  "code": "E3C8",
+  "name": "uE3C8",
+  "file": "svg/uE3C8.svg"
+ },
+ {
+  "code": "E3C9",
+  "name": "uE3C9",
+  "file": "svg/uE3C9.svg"
+ },
+ {
+  "code": "E3CA",
+  "name": "uE3CA",
+  "file": "svg/uE3CA.svg"
+ },
+ {
+  "code": "E3CB",
+  "name": "uE3CB",
+  "file": "svg/uE3CB.svg"
+ },
+ {
+  "code": "E3D7",
+  "name": "uE3D7",
+  "file": "svg/uE3D7.svg"
+ },
+ {
+  "code": "E3D8",
+  "name": "uE3D8",
+  "file": "svg/uE3D8.svg"
+ },
+ {
+  "code": "E407",
+  "name": "uE407",
+  "file": "svg/uE407.svg"
+ },
+ {
+  "code": "E408",
+  "name": "uE408",
+  "file": "svg/uE408.svg"
+ },
+ {
+  "code": "E409",
+  "name": "uE409",
+  "file": "svg/uE409.svg"
+ },
+ {
+  "code": "E40A",
+  "name": "uE40A",
+  "file": "svg/uE40A.svg"
+ },
+ {
+  "code": "E40B",
+  "name": "uE40B",
+  "file": "svg/uE40B.svg"
+ },
+ {
+  "code": "E40C",
+  "name": "uE40C",
+  "file": "svg/uE40C.svg"
+ },
+ {
+  "code": "E40D",
+  "name": "uE40D",
+  "file": "svg/uE40D.svg"
+ },
+ {
+  "code": "E40E",
+  "name": "uE40E",
+  "file": "svg/uE40E.svg"
+ },
+ {
+  "code": "E40F",
+  "name": "uE40F",
+  "file": "svg/uE40F.svg"
+ },
+ {
+  "code": "E410",
+  "name": "uE410",
+  "file": "svg/uE410.svg"
+ },
+ {
+  "code": "E411",
+  "name": "uE411",
+  "file": "svg/uE411.svg"
+ },
+ {
+  "code": "E412",
+  "name": "uE412",
+  "file": "svg/uE412.svg"
+ },
+ {
+  "code": "E413",
+  "name": "uE413",
+  "file": "svg/uE413.svg"
+ },
+ {
+  "code": "E414",
+  "name": "uE414",
+  "file": "svg/uE414.svg"
+ },
+ {
+  "code": "E415",
+  "name": "uE415",
+  "file": "svg/uE415.svg"
+ },
+ {
+  "code": "E416",
+  "name": "uE416",
+  "file": "svg/uE416.svg"
+ },
+ {
+  "code": "E417",
+  "name": "uE417",
+  "file": "svg/uE417.svg"
+ },
+ {
+  "code": "E418",
+  "name": "uE418",
+  "file": "svg/uE418.svg"
+ },
+ {
+  "code": "E419",
+  "name": "uE419",
+  "file": "svg/uE419.svg"
+ },
+ {
+  "code": "E41A",
+  "name": "uE41A",
+  "file": "svg/uE41A.svg"
+ },
+ {
+  "code": "E41B",
+  "name": "uE41B",
+  "file": "svg/uE41B.svg"
+ },
+ {
+  "code": "E41C",
+  "name": "uE41C",
+  "file": "svg/uE41C.svg"
+ },
+ {
+  "code": "E41D",
+  "name": "uE41D",
+  "file": "svg/uE41D.svg"
+ },
+ {
+  "code": "E425",
+  "name": "uE425",
+  "file": "svg/uE425.svg"
+ },
+ {
+  "code": "E44A",
+  "name": "uE44A",
+  "file": "svg/uE44A.svg"
+ },
+ {
+  "code": "E44B",
+  "name": "uE44B",
+  "file": "svg/uE44B.svg"
+ },
+ {
+  "code": "E44C",
+  "name": "uE44C",
+  "file": "svg/uE44C.svg"
+ },
+ {
+  "code": "E44D",
+  "name": "uE44D",
+  "file": "svg/uE44D.svg"
+ },
+ {
+  "code": "E44E",
+  "name": "uE44E",
+  "file": "svg/uE44E.svg"
+ },
+ {
+  "code": "E44F",
+  "name": "uE44F",
+  "file": "svg/uE44F.svg"
+ },
+ {
+  "code": "E450",
+  "name": "uE450",
+  "file": "svg/uE450.svg"
+ },
+ {
+  "code": "E451",
+  "name": "uE451",
+  "file": "svg/uE451.svg"
+ },
+ {
+  "code": "E452",
+  "name": "uE452",
+  "file": "svg/uE452.svg"
+ },
+ {
+  "code": "E453",
+  "name": "uE453",
+  "file": "svg/uE453.svg"
+ },
+ {
+  "code": "E454",
+  "name": "uE454",
+  "file": "svg/uE454.svg"
+ },
+ {
+  "code": "E4E8",
+  "name": "uE4E8",
+  "file": "svg/uE4E8.svg"
+ },
+ {
+  "code": "E5B0",
+  "name": "uE5B0",
+  "file": "svg/uE5B0.svg"
+ },
+ {
+  "code": "E5B1",
+  "name": "uE5B1",
+  "file": "svg/uE5B1.svg"
+ },
+ {
+  "code": "E614",
+  "name": "uE614",
+  "file": "svg/uE614.svg"
+ },
+ {
+  "code": "E615",
+  "name": "uE615",
+  "file": "svg/uE615.svg"
+ },
+ {
+  "code": "E616",
+  "name": "uE616",
+  "file": "svg/uE616.svg"
+ },
+ {
+  "code": "E617",
+  "name": "uE617",
+  "file": "svg/uE617.svg"
+ },
+ {
+  "code": "E618",
+  "name": "uE618",
+  "file": "svg/uE618.svg"
+ },
+ {
+  "code": "E61F",
+  "name": "uE61F",
+  "file": "svg/uE61F.svg"
+ },
+ {
+  "code": "E620",
+  "name": "uE620",
+  "file": "svg/uE620.svg"
+ },
+ {
+  "code": "E621",
+  "name": "uE621",
+  "file": "svg/uE621.svg"
+ },
+ {
+  "code": "E622",
+  "name": "uE622",
+  "file": "svg/uE622.svg"
+ },
+ {
+  "code": "E623",
+  "name": "uE623",
+  "file": "svg/uE623.svg"
+ },
+ {
+  "code": "E624",
+  "name": "uE624",
+  "file": "svg/uE624.svg"
+ },
+ {
+  "code": "E625",
+  "name": "uE625",
+  "file": "svg/uE625.svg"
+ },
+ {
+  "code": "E626",
+  "name": "uE626",
+  "file": "svg/uE626.svg"
+ },
+ {
+  "code": "E627",
+  "name": "uE627",
+  "file": "svg/uE627.svg"
+ },
+ {
+  "code": "E628",
+  "name": "uE628",
+  "file": "svg/uE628.svg"
+ },
+ {
+  "code": "E629",
+  "name": "uE629",
+  "file": "svg/uE629.svg"
+ },
+ {
+  "code": "E62B",
+  "name": "uE62B",
+  "file": "svg/uE62B.svg"
+ },
+ {
+  "code": "E62E",
+  "name": "uE62E",
+  "file": "svg/uE62E.svg"
+ },
+ {
+  "code": "E62F",
+  "name": "uE62F",
+  "file": "svg/uE62F.svg"
+ },
+ {
+  "code": "E630",
+  "name": "uE630",
+  "file": "svg/uE630.svg"
+ },
+ {
+  "code": "E631",
+  "name": "uE631",
+  "file": "svg/uE631.svg"
+ },
+ {
+  "code": "E64B",
+  "name": "uE64B",
+  "file": "svg/uE64B.svg"
+ },
+ {
+  "code": "E64C",
+  "name": "uE64C",
+  "file": "svg/uE64C.svg"
+ },
+ {
+  "code": "E64D",
+  "name": "uE64D",
+  "file": "svg/uE64D.svg"
+ },
+ {
+  "code": "E64E",
+  "name": "uE64E",
+  "file": "svg/uE64E.svg"
+ },
+ {
+  "code": "E64F",
+  "name": "uE64F",
+  "file": "svg/uE64F.svg"
+ },
+ {
+  "code": "E650",
+  "name": "uE650",
+  "file": "svg/uE650.svg"
+ },
+ {
+  "code": "E651",
+  "name": "uE651",
+  "file": "svg/uE651.svg"
+ },
+ {
+  "code": "E652",
+  "name": "uE652",
+  "file": "svg/uE652.svg"
+ },
+ {
+  "code": "E653",
+  "name": "uE653",
+  "file": "svg/uE653.svg"
+ },
+ {
+  "code": "E654",
+  "name": "uE654",
+  "file": "svg/uE654.svg"
+ },
+ {
+  "code": "E655",
+  "name": "uE655",
+  "file": "svg/uE655.svg"
+ },
+ {
+  "code": "E656",
+  "name": "uE656",
+  "file": "svg/uE656.svg"
+ },
+ {
+  "code": "E65A",
+  "name": "uE65A",
+  "file": "svg/uE65A.svg"
+ },
+ {
+  "code": "E65B",
+  "name": "uE65B",
+  "file": "svg/uE65B.svg"
+ },
+ {
+  "code": "E65F",
+  "name": "uE65F",
+  "file": "svg/uE65F.svg"
+ },
+ {
+  "code": "E66A",
+  "name": "uE66A",
+  "file": "svg/uE66A.svg"
+ },
+ {
+  "code": "E66B",
+  "name": "uE66B",
+  "file": "svg/uE66B.svg"
+ },
+ {
+  "code": "E66C",
+  "name": "uE66C",
+  "file": "svg/uE66C.svg"
+ },
+ {
+  "code": "E66D",
+  "name": "uE66D",
+  "file": "svg/uE66D.svg"
+ },
+ {
+  "code": "E670",
+  "name": "uE670",
+  "file": "svg/uE670.svg"
+ },
+ {
+  "code": "E671",
+  "name": "uE671",
+  "file": "svg/uE671.svg"
+ },
+ {
+  "code": "E672",
+  "name": "uE672",
+  "file": "svg/uE672.svg"
+ },
+ {
+  "code": "E673",
+  "name": "uE673",
+  "file": "svg/uE673.svg"
+ },
+ {
+  "code": "E674",
+  "name": "uE674",
+  "file": "svg/uE674.svg"
+ },
+ {
+  "code": "E675",
+  "name": "uE675",
+  "file": "svg/uE675.svg"
+ },
+ {
+  "code": "E678",
+  "name": "uE678",
+  "file": "svg/uE678.svg"
+ },
+ {
+  "code": "E679",
+  "name": "uE679",
+  "file": "svg/uE679.svg"
+ },
+ {
+  "code": "E67A",
+  "name": "uE67A",
+  "file": "svg/uE67A.svg"
+ },
+ {
+  "code": "E700",
+  "name": "GlobalNavButton",
+  "file": "svg/uE700.svg"
+ },
+ {
+  "code": "E701",
+  "name": "Wifi",
+  "file": "svg/uE701.svg"
+ },
+ {
+  "code": "E702",
+  "name": "Bluetooth",
+  "file": "svg/uE702.svg"
+ },
+ {
+  "code": "E703",
+  "name": "Connect",
+  "file": "svg/uE703.svg"
+ },
+ {
+  "code": "E704",
+  "name": "InternetSharing",
+  "file": "svg/uE704.svg"
+ },
+ {
+  "code": "E705",
+  "name": "VPN",
+  "file": "svg/uE705.svg"
+ },
+ {
+  "code": "E706",
+  "name": "Brightness",
+  "file": "svg/uE706.svg"
+ },
+ {
+  "code": "E707",
+  "name": "MapPin",
+  "file": "svg/uE707.svg"
+ },
+ {
+  "code": "E708",
+  "name": "QuietHours",
+  "file": "svg/uE708.svg"
+ },
+ {
+  "code": "E709",
+  "name": "Airplane",
+  "file": "svg/uE709.svg"
+ },
+ {
+  "code": "E70A",
+  "name": "Tablet",
+  "file": "svg/uE70A.svg"
+ },
+ {
+  "code": "E70B",
+  "name": "QuickNote",
+  "file": "svg/uE70B.svg"
+ },
+ {
+  "code": "E70C",
+  "name": "RememberedDevice",
+  "file": "svg/uE70C.svg"
+ },
+ {
+  "code": "E70D",
+  "name": "ChevronDown",
+  "file": "svg/uE70D.svg"
+ },
+ {
+  "code": "E70E",
+  "name": "ChevronUp",
+  "file": "svg/uE70E.svg"
+ },
+ {
+  "code": "E70F",
+  "name": "Edit",
+  "file": "svg/uE70F.svg"
+ },
+ {
+  "code": "E710",
+  "name": "Add",
+  "file": "svg/uE710.svg"
+ },
+ {
+  "code": "E711",
+  "name": "Cancel",
+  "file": "svg/uE711.svg"
+ },
+ {
+  "code": "E712",
+  "name": "More",
+  "file": "svg/uE712.svg"
+ },
+ {
+  "code": "E713",
+  "name": "Settings",
+  "file": "svg/uE713.svg"
+ },
+ {
+  "code": "E714",
+  "name": "Video",
+  "file": "svg/uE714.svg"
+ },
+ {
+  "code": "E715",
+  "name": "Mail",
+  "file": "svg/uE715.svg"
+ },
+ {
+  "code": "E716",
+  "name": "People",
+  "file": "svg/uE716.svg"
+ },
+ {
+  "code": "E717",
+  "name": "Phone",
+  "file": "svg/uE717.svg"
+ },
+ {
+  "code": "E718",
+  "name": "Pin",
+  "file": "svg/uE718.svg"
+ },
+ {
+  "code": "E719",
+  "name": "Shop",
+  "file": "svg/uE719.svg"
+ },
+ {
+  "code": "E71A",
+  "name": "Stop",
+  "file": "svg/uE71A.svg"
+ },
+ {
+  "code": "E71B",
+  "name": "Link",
+  "file": "svg/uE71B.svg"
+ },
+ {
+  "code": "E71C",
+  "name": "Filter",
+  "file": "svg/uE71C.svg"
+ },
+ {
+  "code": "E71D",
+  "name": "AllApps",
+  "file": "svg/uE71D.svg"
+ },
+ {
+  "code": "E71E",
+  "name": "Zoom",
+  "file": "svg/uE71E.svg"
+ },
+ {
+  "code": "E71F",
+  "name": "ZoomOut",
+  "file": "svg/uE71F.svg"
+ },
+ {
+  "code": "E720",
+  "name": "Microphone",
+  "file": "svg/uE720.svg"
+ },
+ {
+  "code": "E721",
+  "name": "Search",
+  "file": "svg/uE721.svg"
+ },
+ {
+  "code": "E722",
+  "name": "Camera",
+  "file": "svg/uE722.svg"
+ },
+ {
+  "code": "E723",
+  "name": "Attach",
+  "file": "svg/uE723.svg"
+ },
+ {
+  "code": "E724",
+  "name": "Send",
+  "file": "svg/uE724.svg"
+ },
+ {
+  "code": "E725",
+  "name": "SendFill",
+  "file": "svg/uE725.svg"
+ },
+ {
+  "code": "E726",
+  "name": "WalkSolid",
+  "file": "svg/uE726.svg"
+ },
+ {
+  "code": "E727",
+  "name": "InPrivate",
+  "file": "svg/uE727.svg"
+ },
+ {
+  "code": "E728",
+  "name": "FavoriteList",
+  "file": "svg/uE728.svg"
+ },
+ {
+  "code": "E729",
+  "name": "PageSolid",
+  "file": "svg/uE729.svg"
+ },
+ {
+  "code": "E72A",
+  "name": "Forward",
+  "file": "svg/uE72A.svg"
+ },
+ {
+  "code": "E72B",
+  "name": "Back",
+  "file": "svg/uE72B.svg"
+ },
+ {
+  "code": "E72C",
+  "name": "Refresh",
+  "file": "svg/uE72C.svg"
+ },
+ {
+  "code": "E72D",
+  "name": "Share",
+  "file": "svg/uE72D.svg"
+ },
+ {
+  "code": "E72E",
+  "name": "Lock",
+  "file": "svg/uE72E.svg"
+ },
+ {
+  "code": "E730",
+  "name": "ReportHacked",
+  "file": "svg/uE730.svg"
+ },
+ {
+  "code": "E731",
+  "name": "EMI",
+  "file": "svg/uE731.svg"
+ },
+ {
+  "code": "E733",
+  "name": "Blocked",
+  "file": "svg/uE733.svg"
+ },
+ {
+  "code": "E734",
+  "name": "FavoriteStar",
+  "file": "svg/uE734.svg"
+ },
+ {
+  "code": "E735",
+  "name": "FavoriteStarFill",
+  "file": "svg/uE735.svg"
+ },
+ {
+  "code": "E736",
+  "name": "ReadingMode",
+  "file": "svg/uE736.svg"
+ },
+ {
+  "code": "E737",
+  "name": "Favicon",
+  "file": "svg/uE737.svg"
+ },
+ {
+  "code": "E738",
+  "name": "Remove",
+  "file": "svg/uE738.svg"
+ },
+ {
+  "code": "E739",
+  "name": "Checkbox",
+  "file": "svg/uE739.svg"
+ },
+ {
+  "code": "E73A",
+  "name": "CheckboxComposite",
+  "file": "svg/uE73A.svg"
+ },
+ {
+  "code": "E73B",
+  "name": "CheckboxFill",
+  "file": "svg/uE73B.svg"
+ },
+ {
+  "code": "E73C",
+  "name": "CheckboxIndeterminate",
+  "file": "svg/uE73C.svg"
+ },
+ {
+  "code": "E73D",
+  "name": "CheckboxCompositeReversed",
+  "file": "svg/uE73D.svg"
+ },
+ {
+  "code": "E73E",
+  "name": "CheckMark",
+  "file": "svg/uE73E.svg"
+ },
+ {
+  "code": "E73F",
+  "name": "BackToWindow",
+  "file": "svg/uE73F.svg"
+ },
+ {
+  "code": "E740",
+  "name": "FullScreen",
+  "file": "svg/uE740.svg"
+ },
+ {
+  "code": "E741",
+  "name": "ResizeTouchLarger",
+  "file": "svg/uE741.svg"
+ },
+ {
+  "code": "E742",
+  "name": "ResizeTouchSmaller",
+  "file": "svg/uE742.svg"
+ },
+ {
+  "code": "E743",
+  "name": "ResizeMouseSmall",
+  "file": "svg/uE743.svg"
+ },
+ {
+  "code": "E744",
+  "name": "ResizeMouseMedium",
+  "file": "svg/uE744.svg"
+ },
+ {
+  "code": "E745",
+  "name": "ResizeMouseWide",
+  "file": "svg/uE745.svg"
+ },
+ {
+  "code": "E746",
+  "name": "ResizeMouseTall",
+  "file": "svg/uE746.svg"
+ },
+ {
+  "code": "E747",
+  "name": "ResizeMouseLarge",
+  "file": "svg/uE747.svg"
+ },
+ {
+  "code": "E748",
+  "name": "SwitchUser",
+  "file": "svg/uE748.svg"
+ },
+ {
+  "code": "E749",
+  "name": "Print",
+  "file": "svg/uE749.svg"
+ },
+ {
+  "code": "E74A",
+  "name": "Up",
+  "file": "svg/uE74A.svg"
+ },
+ {
+  "code": "E74B",
+  "name": "Down",
+  "file": "svg/uE74B.svg"
+ },
+ {
+  "code": "E74C",
+  "name": "OEM",
+  "file": "svg/uE74C.svg"
+ },
+ {
+  "code": "E74D",
+  "name": "Delete",
+  "file": "svg/uE74D.svg"
+ },
+ {
+  "code": "E74E",
+  "name": "Save",
+  "file": "svg/uE74E.svg"
+ },
+ {
+  "code": "E74F",
+  "name": "Mute",
+  "file": "svg/uE74F.svg"
+ },
+ {
+  "code": "E750",
+  "name": "BackSpaceQWERTY",
+  "file": "svg/uE750.svg"
+ },
+ {
+  "code": "E751",
+  "name": "ReturnKey",
+  "file": "svg/uE751.svg"
+ },
+ {
+  "code": "E752",
+  "name": "UpArrowShiftKey",
+  "file": "svg/uE752.svg"
+ },
+ {
+  "code": "E753",
+  "name": "Cloud",
+  "file": "svg/uE753.svg"
+ },
+ {
+  "code": "E754",
+  "name": "Flashlight",
+  "file": "svg/uE754.svg"
+ },
+ {
+  "code": "E755",
+  "name": "RotationLock",
+  "file": "svg/uE755.svg"
+ },
+ {
+  "code": "E756",
+  "name": "CommandPrompt",
+  "file": "svg/uE756.svg"
+ },
+ {
+  "code": "E759",
+  "name": "SIPMove",
+  "file": "svg/uE759.svg"
+ },
+ {
+  "code": "E75A",
+  "name": "SIPUndock",
+  "file": "svg/uE75A.svg"
+ },
+ {
+  "code": "E75B",
+  "name": "SIPRedock",
+  "file": "svg/uE75B.svg"
+ },
+ {
+  "code": "E75C",
+  "name": "EraseTool",
+  "file": "svg/uE75C.svg"
+ },
+ {
+  "code": "E75D",
+  "name": "UnderscoreSpace",
+  "file": "svg/uE75D.svg"
+ },
+ {
+  "code": "E75E",
+  "name": "GripperTool",
+  "file": "svg/uE75E.svg"
+ },
+ {
+  "code": "E75F",
+  "name": "Dialpad",
+  "file": "svg/uE75F.svg"
+ },
+ {
+  "code": "E760",
+  "name": "PageLeft",
+  "file": "svg/uE760.svg"
+ },
+ {
+  "code": "E761",
+  "name": "PageRight",
+  "file": "svg/uE761.svg"
+ },
+ {
+  "code": "E762",
+  "name": "MultiSelect",
+  "file": "svg/uE762.svg"
+ },
+ {
+  "code": "E763",
+  "name": "KeyboardLeftHanded",
+  "file": "svg/uE763.svg"
+ },
+ {
+  "code": "E764",
+  "name": "KeyboardRightHanded",
+  "file": "svg/uE764.svg"
+ },
+ {
+  "code": "E765",
+  "name": "KeyboardClassic",
+  "file": "svg/uE765.svg"
+ },
+ {
+  "code": "E766",
+  "name": "KeyboardSplit",
+  "file": "svg/uE766.svg"
+ },
+ {
+  "code": "E767",
+  "name": "Volume",
+  "file": "svg/uE767.svg"
+ },
+ {
+  "code": "E768",
+  "name": "Play",
+  "file": "svg/uE768.svg"
+ },
+ {
+  "code": "E769",
+  "name": "Pause",
+  "file": "svg/uE769.svg"
+ },
+ {
+  "code": "E76B",
+  "name": "ChevronLeft",
+  "file": "svg/uE76B.svg"
+ },
+ {
+  "code": "E76C",
+  "name": "ChevronRight",
+  "file": "svg/uE76C.svg"
+ },
+ {
+  "code": "E76D",
+  "name": "InkingTool",
+  "file": "svg/uE76D.svg"
+ },
+ {
+  "code": "E76E",
+  "name": "Emoji2",
+  "file": "svg/uE76E.svg"
+ },
+ {
+  "code": "E76F",
+  "name": "GripperBarHorizontal",
+  "file": "svg/uE76F.svg"
+ },
+ {
+  "code": "E770",
+  "name": "System",
+  "file": "svg/uE770.svg"
+ },
+ {
+  "code": "E771",
+  "name": "Personalize",
+  "file": "svg/uE771.svg"
+ },
+ {
+  "code": "E772",
+  "name": "Devices",
+  "file": "svg/uE772.svg"
+ },
+ {
+  "code": "E773",
+  "name": "SearchAndApps",
+  "file": "svg/uE773.svg"
+ },
+ {
+  "code": "E774",
+  "name": "Globe",
+  "file": "svg/uE774.svg"
+ },
+ {
+  "code": "E775",
+  "name": "TimeLanguage",
+  "file": "svg/uE775.svg"
+ },
+ {
+  "code": "E776",
+  "name": "EaseOfAccess",
+  "file": "svg/uE776.svg"
+ },
+ {
+  "code": "E777",
+  "name": "UpdateRestore",
+  "file": "svg/uE777.svg"
+ },
+ {
+  "code": "E778",
+  "name": "HangUp",
+  "file": "svg/uE778.svg"
+ },
+ {
+  "code": "E779",
+  "name": "ContactInfo",
+  "file": "svg/uE779.svg"
+ },
+ {
+  "code": "E77A",
+  "name": "Unpin",
+  "file": "svg/uE77A.svg"
+ },
+ {
+  "code": "E77B",
+  "name": "Contact",
+  "file": "svg/uE77B.svg"
+ },
+ {
+  "code": "E77C",
+  "name": "Memo",
+  "file": "svg/uE77C.svg"
+ },
+ {
+  "code": "E77E",
+  "name": "IncomingCall",
+  "file": "svg/uE77E.svg"
+ },
+ {
+  "code": "E77F",
+  "name": "Paste",
+  "file": "svg/uE77F.svg"
+ },
+ {
+  "code": "E780",
+  "name": "PhoneBook",
+  "file": "svg/uE780.svg"
+ },
+ {
+  "code": "E781",
+  "name": "LEDLight",
+  "file": "svg/uE781.svg"
+ },
+ {
+  "code": "E783",
+  "name": "Error",
+  "file": "svg/uE783.svg"
+ },
+ {
+  "code": "E784",
+  "name": "GripperBarVertical",
+  "file": "svg/uE784.svg"
+ },
+ {
+  "code": "E785",
+  "name": "Unlock",
+  "file": "svg/uE785.svg"
+ },
+ {
+  "code": "E786",
+  "name": "Slideshow",
+  "file": "svg/uE786.svg"
+ },
+ {
+  "code": "E787",
+  "name": "Calendar",
+  "file": "svg/uE787.svg"
+ },
+ {
+  "code": "E788",
+  "name": "GripperResize",
+  "file": "svg/uE788.svg"
+ },
+ {
+  "code": "E789",
+  "name": "Megaphone",
+  "file": "svg/uE789.svg"
+ },
+ {
+  "code": "E78A",
+  "name": "Trim",
+  "file": "svg/uE78A.svg"
+ },
+ {
+  "code": "E78B",
+  "name": "NewWindow",
+  "file": "svg/uE78B.svg"
+ },
+ {
+  "code": "E78C",
+  "name": "SaveLocal",
+  "file": "svg/uE78C.svg"
+ },
+ {
+  "code": "E790",
+  "name": "Color",
+  "file": "svg/uE790.svg"
+ },
+ {
+  "code": "E791",
+  "name": "DataSense",
+  "file": "svg/uE791.svg"
+ },
+ {
+  "code": "E792",
+  "name": "SaveAs",
+  "file": "svg/uE792.svg"
+ },
+ {
+  "code": "E793",
+  "name": "Light",
+  "file": "svg/uE793.svg"
+ },
+ {
+  "code": "E794",
+  "name": "Effects",
+  "file": "svg/uE794.svg"
+ },
+ {
+  "code": "E799",
+  "name": "AspectRatio",
+  "file": "svg/uE799.svg"
+ },
+ {
+  "code": "E7A1",
+  "name": "Contrast",
+  "file": "svg/uE7A1.svg"
+ },
+ {
+  "code": "E7A5",
+  "name": "DataSenseBar",
+  "file": "svg/uE7A5.svg"
+ },
+ {
+  "code": "E7A6",
+  "name": "Redo",
+  "file": "svg/uE7A6.svg"
+ },
+ {
+  "code": "E7A7",
+  "name": "Undo",
+  "file": "svg/uE7A7.svg"
+ },
+ {
+  "code": "E7A8",
+  "name": "Crop",
+  "file": "svg/uE7A8.svg"
+ },
+ {
+  "code": "E7AC",
+  "name": "OpenWith",
+  "file": "svg/uE7AC.svg"
+ },
+ {
+  "code": "E7AD",
+  "name": "Rotate",
+  "file": "svg/uE7AD.svg"
+ },
+ {
+  "code": "E7B3",
+  "name": "RedEye",
+  "file": "svg/uE7B3.svg"
+ },
+ {
+  "code": "E7B5",
+  "name": "SetlockScreen",
+  "file": "svg/uE7B5.svg"
+ },
+ {
+  "code": "E7B7",
+  "name": "MapPin2",
+  "file": "svg/uE7B7.svg"
+ },
+ {
+  "code": "E7B8",
+  "name": "Package",
+  "file": "svg/uE7B8.svg"
+ },
+ {
+  "code": "E7BA",
+  "name": "Warning",
+  "file": "svg/uE7BA.svg"
+ },
+ {
+  "code": "E7BC",
+  "name": "ReadingList",
+  "file": "svg/uE7BC.svg"
+ },
+ {
+  "code": "E7BE",
+  "name": "Education",
+  "file": "svg/uE7BE.svg"
+ },
+ {
+  "code": "E7BF",
+  "name": "ShoppingCart",
+  "file": "svg/uE7BF.svg"
+ },
+ {
+  "code": "E7C0",
+  "name": "Train",
+  "file": "svg/uE7C0.svg"
+ },
+ {
+  "code": "E7C1",
+  "name": "Flag",
+  "file": "svg/uE7C1.svg"
+ },
+ {
+  "code": "E7C2",
+  "name": "Move",
+  "file": "svg/uE7C2.svg"
+ },
+ {
+  "code": "E7C3",
+  "name": "Page",
+  "file": "svg/uE7C3.svg"
+ },
+ {
+  "code": "E7C4",
+  "name": "TaskView",
+  "file": "svg/uE7C4.svg"
+ },
+ {
+  "code": "E7C5",
+  "name": "BrowsePhotos",
+  "file": "svg/uE7C5.svg"
+ },
+ {
+  "code": "E7C6",
+  "name": "HalfStarLeft",
+  "file": "svg/uE7C6.svg"
+ },
+ {
+  "code": "E7C7",
+  "name": "HalfStarRight",
+  "file": "svg/uE7C7.svg"
+ },
+ {
+  "code": "E7C8",
+  "name": "Record",
+  "file": "svg/uE7C8.svg"
+ },
+ {
+  "code": "E7C9",
+  "name": "TouchPointer",
+  "file": "svg/uE7C9.svg"
+ },
+ {
+  "code": "E7DE",
+  "name": "LangJPN",
+  "file": "svg/uE7DE.svg"
+ },
+ {
+  "code": "E7E3",
+  "name": "Ferry",
+  "file": "svg/uE7E3.svg"
+ },
+ {
+  "code": "E7E6",
+  "name": "Highlight",
+  "file": "svg/uE7E6.svg"
+ },
+ {
+  "code": "E7E7",
+  "name": "ActionCenterNotification",
+  "file": "svg/uE7E7.svg"
+ },
+ {
+  "code": "E7E8",
+  "name": "PowerButton",
+  "file": "svg/uE7E8.svg"
+ },
+ {
+  "code": "E7EA",
+  "name": "ResizeTouchNarrower",
+  "file": "svg/uE7EA.svg"
+ },
+ {
+  "code": "E7EB",
+  "name": "ResizeTouchShorter",
+  "file": "svg/uE7EB.svg"
+ },
+ {
+  "code": "E7EC",
+  "name": "DrivingMode",
+  "file": "svg/uE7EC.svg"
+ },
+ {
+  "code": "E7ED",
+  "name": "RingerSilent",
+  "file": "svg/uE7ED.svg"
+ },
+ {
+  "code": "E7EE",
+  "name": "OtherUser",
+  "file": "svg/uE7EE.svg"
+ },
+ {
+  "code": "E7EF",
+  "name": "Admin",
+  "file": "svg/uE7EF.svg"
+ },
+ {
+  "code": "E7F0",
+  "name": "CC",
+  "file": "svg/uE7F0.svg"
+ },
+ {
+  "code": "E7F1",
+  "name": "SDCard",
+  "file": "svg/uE7F1.svg"
+ },
+ {
+  "code": "E7F2",
+  "name": "CallForwarding",
+  "file": "svg/uE7F2.svg"
+ },
+ {
+  "code": "E7F3",
+  "name": "SettingsDisplaySound",
+  "file": "svg/uE7F3.svg"
+ },
+ {
+  "code": "E7F4",
+  "name": "TVMonitor",
+  "file": "svg/uE7F4.svg"
+ },
+ {
+  "code": "E7F5",
+  "name": "Speakers",
+  "file": "svg/uE7F5.svg"
+ },
+ {
+  "code": "E7F6",
+  "name": "Headphone",
+  "file": "svg/uE7F6.svg"
+ },
+ {
+  "code": "E7F7",
+  "name": "DeviceLaptopPic",
+  "file": "svg/uE7F7.svg"
+ },
+ {
+  "code": "E7F8",
+  "name": "DeviceLaptopNoPic",
+  "file": "svg/uE7F8.svg"
+ },
+ {
+  "code": "E7F9",
+  "name": "DeviceMonitorRightPic",
+  "file": "svg/uE7F9.svg"
+ },
+ {
+  "code": "E7FA",
+  "name": "DeviceMonitorLeftPic",
+  "file": "svg/uE7FA.svg"
+ },
+ {
+  "code": "E7FB",
+  "name": "DeviceMonitorNoPic",
+  "file": "svg/uE7FB.svg"
+ },
+ {
+  "code": "E7FC",
+  "name": "Game",
+  "file": "svg/uE7FC.svg"
+ },
+ {
+  "code": "E7FD",
+  "name": "HorizontalTabKey",
+  "file": "svg/uE7FD.svg"
+ },
+ {
+  "code": "E802",
+  "name": "StreetsideSplitMinimize",
+  "file": "svg/uE802.svg"
+ },
+ {
+  "code": "E803",
+  "name": "StreetsideSplitExpand",
+  "file": "svg/uE803.svg"
+ },
+ {
+  "code": "E804",
+  "name": "Car",
+  "file": "svg/uE804.svg"
+ },
+ {
+  "code": "E805",
+  "name": "Walk",
+  "file": "svg/uE805.svg"
+ },
+ {
+  "code": "E806",
+  "name": "Bus",
+  "file": "svg/uE806.svg"
+ },
+ {
+  "code": "E809",
+  "name": "TiltUp",
+  "file": "svg/uE809.svg"
+ },
+ {
+  "code": "E80A",
+  "name": "TiltDown",
+  "file": "svg/uE80A.svg"
+ },
+ {
+  "code": "E80B",
+  "name": "CallControl",
+  "file": "svg/uE80B.svg"
+ },
+ {
+  "code": "E80C",
+  "name": "RotateMapRight",
+  "file": "svg/uE80C.svg"
+ },
+ {
+  "code": "E80D",
+  "name": "RotateMapLeft",
+  "file": "svg/uE80D.svg"
+ },
+ {
+  "code": "E80F",
+  "name": "Home",
+  "file": "svg/uE80F.svg"
+ },
+ {
+  "code": "E811",
+  "name": "ParkingLocation",
+  "file": "svg/uE811.svg"
+ },
+ {
+  "code": "E812",
+  "name": "MapCompassTop",
+  "file": "svg/uE812.svg"
+ },
+ {
+  "code": "E813",
+  "name": "MapCompassBottom",
+  "file": "svg/uE813.svg"
+ },
+ {
+  "code": "E814",
+  "name": "IncidentTriangle",
+  "file": "svg/uE814.svg"
+ },
+ {
+  "code": "E815",
+  "name": "Touch",
+  "file": "svg/uE815.svg"
+ },
+ {
+  "code": "E816",
+  "name": "MapDirections",
+  "file": "svg/uE816.svg"
+ },
+ {
+  "code": "E819",
+  "name": "StartPoint",
+  "file": "svg/uE819.svg"
+ },
+ {
+  "code": "E81A",
+  "name": "StopPoint",
+  "file": "svg/uE81A.svg"
+ },
+ {
+  "code": "E81B",
+  "name": "EndPoint",
+  "file": "svg/uE81B.svg"
+ },
+ {
+  "code": "E81C",
+  "name": "History",
+  "file": "svg/uE81C.svg"
+ },
+ {
+  "code": "E81D",
+  "name": "Location",
+  "file": "svg/uE81D.svg"
+ },
+ {
+  "code": "E81E",
+  "name": "MapLayers",
+  "file": "svg/uE81E.svg"
+ },
+ {
+  "code": "E81F",
+  "name": "Accident",
+  "file": "svg/uE81F.svg"
+ },
+ {
+  "code": "E821",
+  "name": "Work",
+  "file": "svg/uE821.svg"
+ },
+ {
+  "code": "E822",
+  "name": "Construction",
+  "file": "svg/uE822.svg"
+ },
+ {
+  "code": "E823",
+  "name": "Recent",
+  "file": "svg/uE823.svg"
+ },
+ {
+  "code": "E825",
+  "name": "Bank",
+  "file": "svg/uE825.svg"
+ },
+ {
+  "code": "E826",
+  "name": "DownloadMap",
+  "file": "svg/uE826.svg"
+ },
+ {
+  "code": "E829",
+  "name": "InkingToolFill2",
+  "file": "svg/uE829.svg"
+ },
+ {
+  "code": "E82A",
+  "name": "HighlightFill2",
+  "file": "svg/uE82A.svg"
+ },
+ {
+  "code": "E82B",
+  "name": "EraseToolFill",
+  "file": "svg/uE82B.svg"
+ },
+ {
+  "code": "E82C",
+  "name": "EraseToolFill2",
+  "file": "svg/uE82C.svg"
+ },
+ {
+  "code": "E82D",
+  "name": "Dictionary",
+  "file": "svg/uE82D.svg"
+ },
+ {
+  "code": "E82E",
+  "name": "DictionaryAdd",
+  "file": "svg/uE82E.svg"
+ },
+ {
+  "code": "E82F",
+  "name": "ToolTip",
+  "file": "svg/uE82F.svg"
+ },
+ {
+  "code": "E830",
+  "name": "ChromeBack",
+  "file": "svg/uE830.svg"
+ },
+ {
+  "code": "E835",
+  "name": "ProvisioningPackage",
+  "file": "svg/uE835.svg"
+ },
+ {
+  "code": "E836",
+  "name": "AddRemoteDevice",
+  "file": "svg/uE836.svg"
+ },
+ {
+  "code": "E838",
+  "name": "FolderOpen",
+  "file": "svg/uE838.svg"
+ },
+ {
+  "code": "E839",
+  "name": "Ethernet",
+  "file": "svg/uE839.svg"
+ },
+ {
+  "code": "E83A",
+  "name": "ShareBroadband",
+  "file": "svg/uE83A.svg"
+ },
+ {
+  "code": "E83B",
+  "name": "DirectAccess",
+  "file": "svg/uE83B.svg"
+ },
+ {
+  "code": "E83C",
+  "name": "DialUp",
+  "file": "svg/uE83C.svg"
+ },
+ {
+  "code": "E83D",
+  "name": "DefenderApp",
+  "file": "svg/uE83D.svg"
+ },
+ {
+  "code": "E83E",
+  "name": "BatteryCharging9",
+  "file": "svg/uE83E.svg"
+ },
+ {
+  "code": "E83F",
+  "name": "Battery10",
+  "file": "svg/uE83F.svg"
+ },
+ {
+  "code": "E840",
+  "name": "Pinned",
+  "file": "svg/uE840.svg"
+ },
+ {
+  "code": "E841",
+  "name": "PinFill",
+  "file": "svg/uE841.svg"
+ },
+ {
+  "code": "E842",
+  "name": "PinnedFill",
+  "file": "svg/uE842.svg"
+ },
+ {
+  "code": "E843",
+  "name": "PeriodKey",
+  "file": "svg/uE843.svg"
+ },
+ {
+  "code": "E844",
+  "name": "PuncKey",
+  "file": "svg/uE844.svg"
+ },
+ {
+  "code": "E845",
+  "name": "RevToggleKey",
+  "file": "svg/uE845.svg"
+ },
+ {
+  "code": "E846",
+  "name": "RightArrowKeyTime1",
+  "file": "svg/uE846.svg"
+ },
+ {
+  "code": "E847",
+  "name": "RightArrowKeyTime2",
+  "file": "svg/uE847.svg"
+ },
+ {
+  "code": "E848",
+  "name": "LeftQuote",
+  "file": "svg/uE848.svg"
+ },
+ {
+  "code": "E849",
+  "name": "RightQuote",
+  "file": "svg/uE849.svg"
+ },
+ {
+  "code": "E84A",
+  "name": "DownShiftKey",
+  "file": "svg/uE84A.svg"
+ },
+ {
+  "code": "E84B",
+  "name": "UpShiftKey",
+  "file": "svg/uE84B.svg"
+ },
+ {
+  "code": "E84C",
+  "name": "PuncKey0",
+  "file": "svg/uE84C.svg"
+ },
+ {
+  "code": "E84D",
+  "name": "PuncKeyLeftBottom",
+  "file": "svg/uE84D.svg"
+ },
+ {
+  "code": "E84E",
+  "name": "RightArrowKeyTime3",
+  "file": "svg/uE84E.svg"
+ },
+ {
+  "code": "E84F",
+  "name": "RightArrowKeyTime4",
+  "file": "svg/uE84F.svg"
+ },
+ {
+  "code": "E850",
+  "name": "Battery0",
+  "file": "svg/uE850.svg"
+ },
+ {
+  "code": "E851",
+  "name": "Battery1",
+  "file": "svg/uE851.svg"
+ },
+ {
+  "code": "E852",
+  "name": "Battery2",
+  "file": "svg/uE852.svg"
+ },
+ {
+  "code": "E853",
+  "name": "Battery3",
+  "file": "svg/uE853.svg"
+ },
+ {
+  "code": "E854",
+  "name": "Battery4",
+  "file": "svg/uE854.svg"
+ },
+ {
+  "code": "E855",
+  "name": "Battery5",
+  "file": "svg/uE855.svg"
+ },
+ {
+  "code": "E856",
+  "name": "Battery6",
+  "file": "svg/uE856.svg"
+ },
+ {
+  "code": "E857",
+  "name": "Battery7",
+  "file": "svg/uE857.svg"
+ },
+ {
+  "code": "E858",
+  "name": "Battery8",
+  "file": "svg/uE858.svg"
+ },
+ {
+  "code": "E859",
+  "name": "Battery9",
+  "file": "svg/uE859.svg"
+ },
+ {
+  "code": "E85A",
+  "name": "BatteryCharging0",
+  "file": "svg/uE85A.svg"
+ },
+ {
+  "code": "E85B",
+  "name": "BatteryCharging1",
+  "file": "svg/uE85B.svg"
+ },
+ {
+  "code": "E85C",
+  "name": "BatteryCharging2",
+  "file": "svg/uE85C.svg"
+ },
+ {
+  "code": "E85D",
+  "name": "BatteryCharging3",
+  "file": "svg/uE85D.svg"
+ },
+ {
+  "code": "E85E",
+  "name": "BatteryCharging4",
+  "file": "svg/uE85E.svg"
+ },
+ {
+  "code": "E85F",
+  "name": "BatteryCharging5",
+  "file": "svg/uE85F.svg"
+ },
+ {
+  "code": "E860",
+  "name": "BatteryCharging6",
+  "file": "svg/uE860.svg"
+ },
+ {
+  "code": "E861",
+  "name": "BatteryCharging7",
+  "file": "svg/uE861.svg"
+ },
+ {
+  "code": "E862",
+  "name": "BatteryCharging8",
+  "file": "svg/uE862.svg"
+ },
+ {
+  "code": "E863",
+  "name": "BatterySaver0",
+  "file": "svg/uE863.svg"
+ },
+ {
+  "code": "E864",
+  "name": "BatterySaver1",
+  "file": "svg/uE864.svg"
+ },
+ {
+  "code": "E865",
+  "name": "BatterySaver2",
+  "file": "svg/uE865.svg"
+ },
+ {
+  "code": "E866",
+  "name": "BatterySaver3",
+  "file": "svg/uE866.svg"
+ },
+ {
+  "code": "E867",
+  "name": "BatterySaver4",
+  "file": "svg/uE867.svg"
+ },
+ {
+  "code": "E868",
+  "name": "BatterySaver5",
+  "file": "svg/uE868.svg"
+ },
+ {
+  "code": "E869",
+  "name": "BatterySaver6",
+  "file": "svg/uE869.svg"
+ },
+ {
+  "code": "E86A",
+  "name": "BatterySaver7",
+  "file": "svg/uE86A.svg"
+ },
+ {
+  "code": "E86B",
+  "name": "BatterySaver8",
+  "file": "svg/uE86B.svg"
+ },
+ {
+  "code": "E86C",
+  "name": "SignalBars1",
+  "file": "svg/uE86C.svg"
+ },
+ {
+  "code": "E86D",
+  "name": "SignalBars2",
+  "file": "svg/uE86D.svg"
+ },
+ {
+  "code": "E86E",
+  "name": "SignalBars3",
+  "file": "svg/uE86E.svg"
+ },
+ {
+  "code": "E86F",
+  "name": "SignalBars4",
+  "file": "svg/uE86F.svg"
+ },
+ {
+  "code": "E870",
+  "name": "SignalBars5",
+  "file": "svg/uE870.svg"
+ },
+ {
+  "code": "E871",
+  "name": "SignalNotConnected",
+  "file": "svg/uE871.svg"
+ },
+ {
+  "code": "E872",
+  "name": "Wifi1",
+  "file": "svg/uE872.svg"
+ },
+ {
+  "code": "E873",
+  "name": "Wifi2",
+  "file": "svg/uE873.svg"
+ },
+ {
+  "code": "E874",
+  "name": "Wifi3",
+  "file": "svg/uE874.svg"
+ },
+ {
+  "code": "E875",
+  "name": "MobSIMLock",
+  "file": "svg/uE875.svg"
+ },
+ {
+  "code": "E876",
+  "name": "MobSIMMissing",
+  "file": "svg/uE876.svg"
+ },
+ {
+  "code": "E877",
+  "name": "Vibrate",
+  "file": "svg/uE877.svg"
+ },
+ {
+  "code": "E878",
+  "name": "RoamingInternational",
+  "file": "svg/uE878.svg"
+ },
+ {
+  "code": "E879",
+  "name": "RoamingDomestic",
+  "file": "svg/uE879.svg"
+ },
+ {
+  "code": "E87A",
+  "name": "CallForwardInternational",
+  "file": "svg/uE87A.svg"
+ },
+ {
+  "code": "E87B",
+  "name": "CallForwardRoaming",
+  "file": "svg/uE87B.svg"
+ },
+ {
+  "code": "E87C",
+  "name": "JpnRomanji",
+  "file": "svg/uE87C.svg"
+ },
+ {
+  "code": "E87D",
+  "name": "JpnRomanjiLock",
+  "file": "svg/uE87D.svg"
+ },
+ {
+  "code": "E87E",
+  "name": "JpnRomanjiShift",
+  "file": "svg/uE87E.svg"
+ },
+ {
+  "code": "E87F",
+  "name": "JpnRomanjiShiftLock",
+  "file": "svg/uE87F.svg"
+ },
+ {
+  "code": "E880",
+  "name": "StatusDataTransfer",
+  "file": "svg/uE880.svg"
+ },
+ {
+  "code": "E881",
+  "name": "StatusDataTransferVPN",
+  "file": "svg/uE881.svg"
+ },
+ {
+  "code": "E882",
+  "name": "StatusDualSIM2",
+  "file": "svg/uE882.svg"
+ },
+ {
+  "code": "E883",
+  "name": "StatusDualSIM2VPN",
+  "file": "svg/uE883.svg"
+ },
+ {
+  "code": "E884",
+  "name": "StatusDualSIM1",
+  "file": "svg/uE884.svg"
+ },
+ {
+  "code": "E885",
+  "name": "StatusDualSIM1VPN",
+  "file": "svg/uE885.svg"
+ },
+ {
+  "code": "E886",
+  "name": "StatusSGLTE",
+  "file": "svg/uE886.svg"
+ },
+ {
+  "code": "E887",
+  "name": "StatusSGLTECell",
+  "file": "svg/uE887.svg"
+ },
+ {
+  "code": "E888",
+  "name": "StatusSGLTEDataVPN",
+  "file": "svg/uE888.svg"
+ },
+ {
+  "code": "E889",
+  "name": "StatusVPN",
+  "file": "svg/uE889.svg"
+ },
+ {
+  "code": "E88A",
+  "name": "WifiHotspot",
+  "file": "svg/uE88A.svg"
+ },
+ {
+  "code": "E88B",
+  "name": "LanguageKor",
+  "file": "svg/uE88B.svg"
+ },
+ {
+  "code": "E88C",
+  "name": "LanguageCht",
+  "file": "svg/uE88C.svg"
+ },
+ {
+  "code": "E88D",
+  "name": "LanguageChs",
+  "file": "svg/uE88D.svg"
+ },
+ {
+  "code": "E88E",
+  "name": "USB",
+  "file": "svg/uE88E.svg"
+ },
+ {
+  "code": "E88F",
+  "name": "InkingToolFill",
+  "file": "svg/uE88F.svg"
+ },
+ {
+  "code": "E890",
+  "name": "View",
+  "file": "svg/uE890.svg"
+ },
+ {
+  "code": "E891",
+  "name": "HighlightFill",
+  "file": "svg/uE891.svg"
+ },
+ {
+  "code": "E892",
+  "name": "Previous",
+  "file": "svg/uE892.svg"
+ },
+ {
+  "code": "E893",
+  "name": "Next",
+  "file": "svg/uE893.svg"
+ },
+ {
+  "code": "E894",
+  "name": "Clear",
+  "file": "svg/uE894.svg"
+ },
+ {
+  "code": "E895",
+  "name": "Sync",
+  "file": "svg/uE895.svg"
+ },
+ {
+  "code": "E896",
+  "name": "Download",
+  "file": "svg/uE896.svg"
+ },
+ {
+  "code": "E897",
+  "name": "Help",
+  "file": "svg/uE897.svg"
+ },
+ {
+  "code": "E898",
+  "name": "Upload",
+  "file": "svg/uE898.svg"
+ },
+ {
+  "code": "E899",
+  "name": "Emoji",
+  "file": "svg/uE899.svg"
+ },
+ {
+  "code": "E89A",
+  "name": "TwoPage",
+  "file": "svg/uE89A.svg"
+ },
+ {
+  "code": "E89B",
+  "name": "LeaveChat",
+  "file": "svg/uE89B.svg"
+ },
+ {
+  "code": "E89C",
+  "name": "MailForward",
+  "file": "svg/uE89C.svg"
+ },
+ {
+  "code": "E89E",
+  "name": "RotateCamera",
+  "file": "svg/uE89E.svg"
+ },
+ {
+  "code": "E89F",
+  "name": "ClosePane",
+  "file": "svg/uE89F.svg"
+ },
+ {
+  "code": "E8A0",
+  "name": "OpenPane",
+  "file": "svg/uE8A0.svg"
+ },
+ {
+  "code": "E8A1",
+  "name": "PreviewLink",
+  "file": "svg/uE8A1.svg"
+ },
+ {
+  "code": "E8A2",
+  "name": "AttachCamera",
+  "file": "svg/uE8A2.svg"
+ },
+ {
+  "code": "E8A3",
+  "name": "ZoomIn",
+  "file": "svg/uE8A3.svg"
+ },
+ {
+  "code": "E8A4",
+  "name": "Bookmarks",
+  "file": "svg/uE8A4.svg"
+ },
+ {
+  "code": "E8A5",
+  "name": "Document",
+  "file": "svg/uE8A5.svg"
+ },
+ {
+  "code": "E8A6",
+  "name": "ProtectedDocument",
+  "file": "svg/uE8A6.svg"
+ },
+ {
+  "code": "E8A7",
+  "name": "OpenInNewWindow",
+  "file": "svg/uE8A7.svg"
+ },
+ {
+  "code": "E8A8",
+  "name": "MailFill",
+  "file": "svg/uE8A8.svg"
+ },
+ {
+  "code": "E8A9",
+  "name": "ViewAll",
+  "file": "svg/uE8A9.svg"
+ },
+ {
+  "code": "E8AA",
+  "name": "VideoChat",
+  "file": "svg/uE8AA.svg"
+ },
+ {
+  "code": "E8AB",
+  "name": "Switch",
+  "file": "svg/uE8AB.svg"
+ },
+ {
+  "code": "E8AC",
+  "name": "Rename",
+  "file": "svg/uE8AC.svg"
+ },
+ {
+  "code": "E8AD",
+  "name": "Go",
+  "file": "svg/uE8AD.svg"
+ },
+ {
+  "code": "E8AE",
+  "name": "SurfaceHub",
+  "file": "svg/uE8AE.svg"
+ },
+ {
+  "code": "E8AF",
+  "name": "Remote",
+  "file": "svg/uE8AF.svg"
+ },
+ {
+  "code": "E8B0",
+  "name": "Click",
+  "file": "svg/uE8B0.svg"
+ },
+ {
+  "code": "E8B1",
+  "name": "Shuffle",
+  "file": "svg/uE8B1.svg"
+ },
+ {
+  "code": "E8B2",
+  "name": "Movies",
+  "file": "svg/uE8B2.svg"
+ },
+ {
+  "code": "E8B3",
+  "name": "SelectAll",
+  "file": "svg/uE8B3.svg"
+ },
+ {
+  "code": "E8B4",
+  "name": "Orientation",
+  "file": "svg/uE8B4.svg"
+ },
+ {
+  "code": "E8B5",
+  "name": "Import",
+  "file": "svg/uE8B5.svg"
+ },
+ {
+  "code": "E8B6",
+  "name": "ImportAll",
+  "file": "svg/uE8B6.svg"
+ },
+ {
+  "code": "E8B7",
+  "name": "Folder",
+  "file": "svg/uE8B7.svg"
+ },
+ {
+  "code": "E8B8",
+  "name": "Webcam",
+  "file": "svg/uE8B8.svg"
+ },
+ {
+  "code": "E8B9",
+  "name": "Picture",
+  "file": "svg/uE8B9.svg"
+ },
+ {
+  "code": "E8BA",
+  "name": "Caption",
+  "file": "svg/uE8BA.svg"
+ },
+ {
+  "code": "E8BB",
+  "name": "ChromeClose",
+  "file": "svg/uE8BB.svg"
+ },
+ {
+  "code": "E8BC",
+  "name": "ShowResults",
+  "file": "svg/uE8BC.svg"
+ },
+ {
+  "code": "E8BD",
+  "name": "Message",
+  "file": "svg/uE8BD.svg"
+ },
+ {
+  "code": "E8BE",
+  "name": "Leaf",
+  "file": "svg/uE8BE.svg"
+ },
+ {
+  "code": "E8BF",
+  "name": "CalendarDay",
+  "file": "svg/uE8BF.svg"
+ },
+ {
+  "code": "E8C0",
+  "name": "CalendarWeek",
+  "file": "svg/uE8C0.svg"
+ },
+ {
+  "code": "E8C1",
+  "name": "Characters",
+  "file": "svg/uE8C1.svg"
+ },
+ {
+  "code": "E8C2",
+  "name": "MailReplyAll",
+  "file": "svg/uE8C2.svg"
+ },
+ {
+  "code": "E8C3",
+  "name": "Read",
+  "file": "svg/uE8C3.svg"
+ },
+ {
+  "code": "E8C4",
+  "name": "ShowBcc",
+  "file": "svg/uE8C4.svg"
+ },
+ {
+  "code": "E8C5",
+  "name": "HideBcc",
+  "file": "svg/uE8C5.svg"
+ },
+ {
+  "code": "E8C6",
+  "name": "Cut",
+  "file": "svg/uE8C6.svg"
+ },
+ {
+  "code": "E8C7",
+  "name": "PaymentCard",
+  "file": "svg/uE8C7.svg"
+ },
+ {
+  "code": "E8C8",
+  "name": "Copy",
+  "file": "svg/uE8C8.svg"
+ },
+ {
+  "code": "E8C9",
+  "name": "Important",
+  "file": "svg/uE8C9.svg"
+ },
+ {
+  "code": "E8CA",
+  "name": "MailReply",
+  "file": "svg/uE8CA.svg"
+ },
+ {
+  "code": "E8CB",
+  "name": "Sort",
+  "file": "svg/uE8CB.svg"
+ },
+ {
+  "code": "E8CC",
+  "name": "MobileTablet",
+  "file": "svg/uE8CC.svg"
+ },
+ {
+  "code": "E8CD",
+  "name": "DisconnectDrive",
+  "file": "svg/uE8CD.svg"
+ },
+ {
+  "code": "E8CE",
+  "name": "MapDrive",
+  "file": "svg/uE8CE.svg"
+ },
+ {
+  "code": "E8CF",
+  "name": "ContactPresence",
+  "file": "svg/uE8CF.svg"
+ },
+ {
+  "code": "E8D0",
+  "name": "Priority",
+  "file": "svg/uE8D0.svg"
+ },
+ {
+  "code": "E8D1",
+  "name": "GotoToday",
+  "file": "svg/uE8D1.svg"
+ },
+ {
+  "code": "E8D2",
+  "name": "Font",
+  "file": "svg/uE8D2.svg"
+ },
+ {
+  "code": "E8D3",
+  "name": "FontColor",
+  "file": "svg/uE8D3.svg"
+ },
+ {
+  "code": "E8D4",
+  "name": "Contact2",
+  "file": "svg/uE8D4.svg"
+ },
+ {
+  "code": "E8D5",
+  "name": "FolderFill",
+  "file": "svg/uE8D5.svg"
+ },
+ {
+  "code": "E8D6",
+  "name": "Audio",
+  "file": "svg/uE8D6.svg"
+ },
+ {
+  "code": "E8D7",
+  "name": "Permissions",
+  "file": "svg/uE8D7.svg"
+ },
+ {
+  "code": "E8D8",
+  "name": "DisableUpdates",
+  "file": "svg/uE8D8.svg"
+ },
+ {
+  "code": "E8D9",
+  "name": "UnfavoriteStarSolid",
+  "file": "svg/uE8D9.svg"
+ },
+ {
+  "code": "E8DA",
+  "name": "OpenLocal",
+  "file": "svg/uE8DA.svg"
+ },
+ {
+  "code": "E8DB",
+  "name": "Italic",
+  "file": "svg/uE8DB.svg"
+ },
+ {
+  "code": "E8DC",
+  "name": "Underline",
+  "file": "svg/uE8DC.svg"
+ },
+ {
+  "code": "E8DD",
+  "name": "Bold",
+  "file": "svg/uE8DD.svg"
+ },
+ {
+  "code": "E8DE",
+  "name": "MoveToFolder",
+  "file": "svg/uE8DE.svg"
+ },
+ {
+  "code": "E8DF",
+  "name": "LikeDislike",
+  "file": "svg/uE8DF.svg"
+ },
+ {
+  "code": "E8E0",
+  "name": "Dislike",
+  "file": "svg/uE8E0.svg"
+ },
+ {
+  "code": "E8E1",
+  "name": "Like",
+  "file": "svg/uE8E1.svg"
+ },
+ {
+  "code": "E8E2",
+  "name": "AlignRight",
+  "file": "svg/uE8E2.svg"
+ },
+ {
+  "code": "E8E3",
+  "name": "AlignCenter",
+  "file": "svg/uE8E3.svg"
+ },
+ {
+  "code": "E8E4",
+  "name": "AlignLeft",
+  "file": "svg/uE8E4.svg"
+ },
+ {
+  "code": "E8E5",
+  "name": "OpenFile",
+  "file": "svg/uE8E5.svg"
+ },
+ {
+  "code": "E8E6",
+  "name": "ClearSelection",
+  "file": "svg/uE8E6.svg"
+ },
+ {
+  "code": "E8E7",
+  "name": "FontDecrease",
+  "file": "svg/uE8E7.svg"
+ },
+ {
+  "code": "E8E8",
+  "name": "FontIncrease",
+  "file": "svg/uE8E8.svg"
+ },
+ {
+  "code": "E8E9",
+  "name": "FontSize",
+  "file": "svg/uE8E9.svg"
+ },
+ {
+  "code": "E8EA",
+  "name": "CellPhone",
+  "file": "svg/uE8EA.svg"
+ },
+ {
+  "code": "E8EB",
+  "name": "Reshare",
+  "file": "svg/uE8EB.svg"
+ },
+ {
+  "code": "E8EC",
+  "name": "Tag",
+  "file": "svg/uE8EC.svg"
+ },
+ {
+  "code": "E8ED",
+  "name": "RepeatOne",
+  "file": "svg/uE8ED.svg"
+ },
+ {
+  "code": "E8EE",
+  "name": "RepeatAll",
+  "file": "svg/uE8EE.svg"
+ },
+ {
+  "code": "E8EF",
+  "name": "Calculator",
+  "file": "svg/uE8EF.svg"
+ },
+ {
+  "code": "E8F0",
+  "name": "Directions",
+  "file": "svg/uE8F0.svg"
+ },
+ {
+  "code": "E8F1",
+  "name": "Library",
+  "file": "svg/uE8F1.svg"
+ },
+ {
+  "code": "E8F2",
+  "name": "ChatBubbles",
+  "file": "svg/uE8F2.svg"
+ },
+ {
+  "code": "E8F3",
+  "name": "PostUpdate",
+  "file": "svg/uE8F3.svg"
+ },
+ {
+  "code": "E8F4",
+  "name": "NewFolder",
+  "file": "svg/uE8F4.svg"
+ },
+ {
+  "code": "E8F5",
+  "name": "CalendarReply",
+  "file": "svg/uE8F5.svg"
+ },
+ {
+  "code": "E8F6",
+  "name": "UnsyncFolder",
+  "file": "svg/uE8F6.svg"
+ },
+ {
+  "code": "E8F7",
+  "name": "SyncFolder",
+  "file": "svg/uE8F7.svg"
+ },
+ {
+  "code": "E8F8",
+  "name": "BlockContact",
+  "file": "svg/uE8F8.svg"
+ },
+ {
+  "code": "E8F9",
+  "name": "SwitchApps",
+  "file": "svg/uE8F9.svg"
+ },
+ {
+  "code": "E8FA",
+  "name": "AddFriend",
+  "file": "svg/uE8FA.svg"
+ },
+ {
+  "code": "E8FB",
+  "name": "Accept",
+  "file": "svg/uE8FB.svg"
+ },
+ {
+  "code": "E8FC",
+  "name": "GoToStart",
+  "file": "svg/uE8FC.svg"
+ },
+ {
+  "code": "E8FD",
+  "name": "BulletedList",
+  "file": "svg/uE8FD.svg"
+ },
+ {
+  "code": "E8FE",
+  "name": "Scan",
+  "file": "svg/uE8FE.svg"
+ },
+ {
+  "code": "E8FF",
+  "name": "Preview",
+  "file": "svg/uE8FF.svg"
+ },
+ {
+  "code": "E902",
+  "name": "Group",
+  "file": "svg/uE902.svg"
+ },
+ {
+  "code": "E904",
+  "name": "ZeroBars",
+  "file": "svg/uE904.svg"
+ },
+ {
+  "code": "E905",
+  "name": "OneBar",
+  "file": "svg/uE905.svg"
+ },
+ {
+  "code": "E906",
+  "name": "TwoBars",
+  "file": "svg/uE906.svg"
+ },
+ {
+  "code": "E907",
+  "name": "ThreeBars",
+  "file": "svg/uE907.svg"
+ },
+ {
+  "code": "E908",
+  "name": "FourBars",
+  "file": "svg/uE908.svg"
+ },
+ {
+  "code": "E909",
+  "name": "World",
+  "file": "svg/uE909.svg"
+ },
+ {
+  "code": "E90A",
+  "name": "Comment",
+  "file": "svg/uE90A.svg"
+ },
+ {
+  "code": "E90B",
+  "name": "MusicInfo",
+  "file": "svg/uE90B.svg"
+ },
+ {
+  "code": "E90C",
+  "name": "DockLeft",
+  "file": "svg/uE90C.svg"
+ },
+ {
+  "code": "E90D",
+  "name": "DockRight",
+  "file": "svg/uE90D.svg"
+ },
+ {
+  "code": "E90E",
+  "name": "DockBottom",
+  "file": "svg/uE90E.svg"
+ },
+ {
+  "code": "E90F",
+  "name": "Repair",
+  "file": "svg/uE90F.svg"
+ },
+ {
+  "code": "E910",
+  "name": "Accounts",
+  "file": "svg/uE910.svg"
+ },
+ {
+  "code": "E911",
+  "name": "DullSound",
+  "file": "svg/uE911.svg"
+ },
+ {
+  "code": "E912",
+  "name": "Manage",
+  "file": "svg/uE912.svg"
+ },
+ {
+  "code": "E913",
+  "name": "Street",
+  "file": "svg/uE913.svg"
+ },
+ {
+  "code": "E914",
+  "name": "Printer3D",
+  "file": "svg/uE914.svg"
+ },
+ {
+  "code": "E915",
+  "name": "RadioBullet",
+  "file": "svg/uE915.svg"
+ },
+ {
+  "code": "E916",
+  "name": "Stopwatch",
+  "file": "svg/uE916.svg"
+ },
+ {
+  "code": "E91B",
+  "name": "Photo",
+  "file": "svg/uE91B.svg"
+ },
+ {
+  "code": "E91C",
+  "name": "ActionCenter",
+  "file": "svg/uE91C.svg"
+ },
+ {
+  "code": "E91F",
+  "name": "FullCircleMask",
+  "file": "svg/uE91F.svg"
+ },
+ {
+  "code": "E921",
+  "name": "ChromeMinimize",
+  "file": "svg/uE921.svg"
+ },
+ {
+  "code": "E922",
+  "name": "ChromeMaximize",
+  "file": "svg/uE922.svg"
+ },
+ {
+  "code": "E923",
+  "name": "ChromeRestore",
+  "file": "svg/uE923.svg"
+ },
+ {
+  "code": "E924",
+  "name": "Annotation",
+  "file": "svg/uE924.svg"
+ },
+ {
+  "code": "E925",
+  "name": "BackSpaceQWERTYSm",
+  "file": "svg/uE925.svg"
+ },
+ {
+  "code": "E926",
+  "name": "BackSpaceQWERTYMd",
+  "file": "svg/uE926.svg"
+ },
+ {
+  "code": "E927",
+  "name": "Swipe",
+  "file": "svg/uE927.svg"
+ },
+ {
+  "code": "E928",
+  "name": "Fingerprint",
+  "file": "svg/uE928.svg"
+ },
+ {
+  "code": "E929",
+  "name": "Handwriting",
+  "file": "svg/uE929.svg"
+ },
+ {
+  "code": "E92C",
+  "name": "ChromeBackToWindow",
+  "file": "svg/uE92C.svg"
+ },
+ {
+  "code": "E92D",
+  "name": "ChromeFullScreen",
+  "file": "svg/uE92D.svg"
+ },
+ {
+  "code": "E92E",
+  "name": "KeyboardStandard",
+  "file": "svg/uE92E.svg"
+ },
+ {
+  "code": "E92F",
+  "name": "KeyboardDismiss",
+  "file": "svg/uE92F.svg"
+ },
+ {
+  "code": "E930",
+  "name": "Completed",
+  "file": "svg/uE930.svg"
+ },
+ {
+  "code": "E931",
+  "name": "ChromeAnnotate",
+  "file": "svg/uE931.svg"
+ },
+ {
+  "code": "E932",
+  "name": "Label",
+  "file": "svg/uE932.svg"
+ },
+ {
+  "code": "E933",
+  "name": "IBeam",
+  "file": "svg/uE933.svg"
+ },
+ {
+  "code": "E934",
+  "name": "IBeamOutline",
+  "file": "svg/uE934.svg"
+ },
+ {
+  "code": "E935",
+  "name": "FlickDown",
+  "file": "svg/uE935.svg"
+ },
+ {
+  "code": "E936",
+  "name": "FlickUp",
+  "file": "svg/uE936.svg"
+ },
+ {
+  "code": "E937",
+  "name": "FlickLeft",
+  "file": "svg/uE937.svg"
+ },
+ {
+  "code": "E938",
+  "name": "FlickRight",
+  "file": "svg/uE938.svg"
+ },
+ {
+  "code": "E939",
+  "name": "FeedbackApp",
+  "file": "svg/uE939.svg"
+ },
+ {
+  "code": "E93C",
+  "name": "MusicAlbum",
+  "file": "svg/uE93C.svg"
+ },
+ {
+  "code": "E93E",
+  "name": "Streaming",
+  "file": "svg/uE93E.svg"
+ },
+ {
+  "code": "E943",
+  "name": "Code",
+  "file": "svg/uE943.svg"
+ },
+ {
+  "code": "E944",
+  "name": "ReturnToWindow",
+  "file": "svg/uE944.svg"
+ },
+ {
+  "code": "E945",
+  "name": "LightningBolt",
+  "file": "svg/uE945.svg"
+ },
+ {
+  "code": "E946",
+  "name": "Info",
+  "file": "svg/uE946.svg"
+ },
+ {
+  "code": "E947",
+  "name": "CalculatorMultiply",
+  "file": "svg/uE947.svg"
+ },
+ {
+  "code": "E948",
+  "name": "CalculatorAddition",
+  "file": "svg/uE948.svg"
+ },
+ {
+  "code": "E949",
+  "name": "CalculatorSubtract",
+  "file": "svg/uE949.svg"
+ },
+ {
+  "code": "E94A",
+  "name": "CalculatorDivide",
+  "file": "svg/uE94A.svg"
+ },
+ {
+  "code": "E94B",
+  "name": "CalculatorSquareroot",
+  "file": "svg/uE94B.svg"
+ },
+ {
+  "code": "E94C",
+  "name": "CalculatorPercentage",
+  "file": "svg/uE94C.svg"
+ },
+ {
+  "code": "E94D",
+  "name": "CalculatorNegate",
+  "file": "svg/uE94D.svg"
+ },
+ {
+  "code": "E94E",
+  "name": "CalculatorEqualTo",
+  "file": "svg/uE94E.svg"
+ },
+ {
+  "code": "E94F",
+  "name": "CalculatorBackspace",
+  "file": "svg/uE94F.svg"
+ },
+ {
+  "code": "E950",
+  "name": "Component",
+  "file": "svg/uE950.svg"
+ },
+ {
+  "code": "E951",
+  "name": "DMC",
+  "file": "svg/uE951.svg"
+ },
+ {
+  "code": "E952",
+  "name": "Dock",
+  "file": "svg/uE952.svg"
+ },
+ {
+  "code": "E953",
+  "name": "MultimediaDMS",
+  "file": "svg/uE953.svg"
+ },
+ {
+  "code": "E954",
+  "name": "MultimediaDVR",
+  "file": "svg/uE954.svg"
+ },
+ {
+  "code": "E955",
+  "name": "MultimediaPMP",
+  "file": "svg/uE955.svg"
+ },
+ {
+  "code": "E956",
+  "name": "PrintfaxPrinterFile",
+  "file": "svg/uE956.svg"
+ },
+ {
+  "code": "E957",
+  "name": "Sensor",
+  "file": "svg/uE957.svg"
+ },
+ {
+  "code": "E958",
+  "name": "StorageOptical",
+  "file": "svg/uE958.svg"
+ },
+ {
+  "code": "E95A",
+  "name": "Communications",
+  "file": "svg/uE95A.svg"
+ },
+ {
+  "code": "E95B",
+  "name": "Headset",
+  "file": "svg/uE95B.svg"
+ },
+ {
+  "code": "E95D",
+  "name": "Projector",
+  "file": "svg/uE95D.svg"
+ },
+ {
+  "code": "E95E",
+  "name": "Health",
+  "file": "svg/uE95E.svg"
+ },
+ {
+  "code": "E95F",
+  "name": "Wire",
+  "file": "svg/uE95F.svg"
+ },
+ {
+  "code": "E960",
+  "name": "Webcam2",
+  "file": "svg/uE960.svg"
+ },
+ {
+  "code": "E961",
+  "name": "Input",
+  "file": "svg/uE961.svg"
+ },
+ {
+  "code": "E962",
+  "name": "Mouse",
+  "file": "svg/uE962.svg"
+ },
+ {
+  "code": "E963",
+  "name": "Smartcard",
+  "file": "svg/uE963.svg"
+ },
+ {
+  "code": "E964",
+  "name": "SmartcardVirtual",
+  "file": "svg/uE964.svg"
+ },
+ {
+  "code": "E965",
+  "name": "MediaStorageTower",
+  "file": "svg/uE965.svg"
+ },
+ {
+  "code": "E966",
+  "name": "ReturnKeySm",
+  "file": "svg/uE966.svg"
+ },
+ {
+  "code": "E967",
+  "name": "GameConsole",
+  "file": "svg/uE967.svg"
+ },
+ {
+  "code": "E968",
+  "name": "Network",
+  "file": "svg/uE968.svg"
+ },
+ {
+  "code": "E969",
+  "name": "StorageNetworkWireless",
+  "file": "svg/uE969.svg"
+ },
+ {
+  "code": "E96A",
+  "name": "StorageTape",
+  "file": "svg/uE96A.svg"
+ },
+ {
+  "code": "E96D",
+  "name": "ChevronUpSmall",
+  "file": "svg/uE96D.svg"
+ },
+ {
+  "code": "E96E",
+  "name": "ChevronDownSmall",
+  "file": "svg/uE96E.svg"
+ },
+ {
+  "code": "E96F",
+  "name": "ChevronLeftSmall",
+  "file": "svg/uE96F.svg"
+ },
+ {
+  "code": "E970",
+  "name": "ChevronRightSmall",
+  "file": "svg/uE970.svg"
+ },
+ {
+  "code": "E971",
+  "name": "ChevronUpMed",
+  "file": "svg/uE971.svg"
+ },
+ {
+  "code": "E972",
+  "name": "ChevronDownMed",
+  "file": "svg/uE972.svg"
+ },
+ {
+  "code": "E973",
+  "name": "ChevronLeftMed",
+  "file": "svg/uE973.svg"
+ },
+ {
+  "code": "E974",
+  "name": "ChevronRightMed",
+  "file": "svg/uE974.svg"
+ },
+ {
+  "code": "E975",
+  "name": "Devices2",
+  "file": "svg/uE975.svg"
+ },
+ {
+  "code": "E976",
+  "name": "ExpandTile",
+  "file": "svg/uE976.svg"
+ },
+ {
+  "code": "E977",
+  "name": "PC1",
+  "file": "svg/uE977.svg"
+ },
+ {
+  "code": "E978",
+  "name": "PresenceChicklet",
+  "file": "svg/uE978.svg"
+ },
+ {
+  "code": "E979",
+  "name": "PresenceChickletVideo",
+  "file": "svg/uE979.svg"
+ },
+ {
+  "code": "E97A",
+  "name": "Reply",
+  "file": "svg/uE97A.svg"
+ },
+ {
+  "code": "E97B",
+  "name": "SetTile",
+  "file": "svg/uE97B.svg"
+ },
+ {
+  "code": "E97C",
+  "name": "Type",
+  "file": "svg/uE97C.svg"
+ },
+ {
+  "code": "E97D",
+  "name": "Korean",
+  "file": "svg/uE97D.svg"
+ },
+ {
+  "code": "E97E",
+  "name": "HalfAlpha",
+  "file": "svg/uE97E.svg"
+ },
+ {
+  "code": "E97F",
+  "name": "FullAlpha",
+  "file": "svg/uE97F.svg"
+ },
+ {
+  "code": "E980",
+  "name": "Key12On",
+  "file": "svg/uE980.svg"
+ },
+ {
+  "code": "E981",
+  "name": "ChineseChangjie",
+  "file": "svg/uE981.svg"
+ },
+ {
+  "code": "E982",
+  "name": "QWERTYOn",
+  "file": "svg/uE982.svg"
+ },
+ {
+  "code": "E983",
+  "name": "QWERTYOff",
+  "file": "svg/uE983.svg"
+ },
+ {
+  "code": "E984",
+  "name": "ChineseQuick",
+  "file": "svg/uE984.svg"
+ },
+ {
+  "code": "E985",
+  "name": "Japanese",
+  "file": "svg/uE985.svg"
+ },
+ {
+  "code": "E986",
+  "name": "FullHiragana",
+  "file": "svg/uE986.svg"
+ },
+ {
+  "code": "E987",
+  "name": "FullKatakana",
+  "file": "svg/uE987.svg"
+ },
+ {
+  "code": "E988",
+  "name": "HalfKatakana",
+  "file": "svg/uE988.svg"
+ },
+ {
+  "code": "E989",
+  "name": "ChineseBoPoMoFo",
+  "file": "svg/uE989.svg"
+ },
+ {
+  "code": "E98A",
+  "name": "ChinesePinyin",
+  "file": "svg/uE98A.svg"
+ },
+ {
+  "code": "E98F",
+  "name": "ConstructionCone",
+  "file": "svg/uE98F.svg"
+ },
+ {
+  "code": "E990",
+  "name": "XboxOneConsole",
+  "file": "svg/uE990.svg"
+ },
+ {
+  "code": "E992",
+  "name": "Volume0",
+  "file": "svg/uE992.svg"
+ },
+ {
+  "code": "E993",
+  "name": "Volume1",
+  "file": "svg/uE993.svg"
+ },
+ {
+  "code": "E994",
+  "name": "Volume2",
+  "file": "svg/uE994.svg"
+ },
+ {
+  "code": "E995",
+  "name": "Volume3",
+  "file": "svg/uE995.svg"
+ },
+ {
+  "code": "E996",
+  "name": "BatteryUnknown",
+  "file": "svg/uE996.svg"
+ },
+ {
+  "code": "E998",
+  "name": "WifiAttentionOverlay",
+  "file": "svg/uE998.svg"
+ },
+ {
+  "code": "E99A",
+  "name": "Robot",
+  "file": "svg/uE99A.svg"
+ },
+ {
+  "code": "E9A1",
+  "name": "TapAndSend",
+  "file": "svg/uE9A1.svg"
+ },
+ {
+  "code": "E9A6",
+  "name": "FitPage",
+  "file": "svg/uE9A6.svg"
+ },
+ {
+  "code": "E9A8",
+  "name": "PasswordKeyShow",
+  "file": "svg/uE9A8.svg"
+ },
+ {
+  "code": "E9A9",
+  "name": "PasswordKeyHide",
+  "file": "svg/uE9A9.svg"
+ },
+ {
+  "code": "E9AA",
+  "name": "BidiLtr",
+  "file": "svg/uE9AA.svg"
+ },
+ {
+  "code": "E9AB",
+  "name": "BidiRtl",
+  "file": "svg/uE9AB.svg"
+ },
+ {
+  "code": "E9AC",
+  "name": "ForwardSm",
+  "file": "svg/uE9AC.svg"
+ },
+ {
+  "code": "E9AD",
+  "name": "CommaKey",
+  "file": "svg/uE9AD.svg"
+ },
+ {
+  "code": "E9AE",
+  "name": "DashKey",
+  "file": "svg/uE9AE.svg"
+ },
+ {
+  "code": "E9AF",
+  "name": "DullSoundKey",
+  "file": "svg/uE9AF.svg"
+ },
+ {
+  "code": "E9B0",
+  "name": "HalfDullSound",
+  "file": "svg/uE9B0.svg"
+ },
+ {
+  "code": "E9B1",
+  "name": "RightDoubleQuote",
+  "file": "svg/uE9B1.svg"
+ },
+ {
+  "code": "E9B2",
+  "name": "LeftDoubleQuote",
+  "file": "svg/uE9B2.svg"
+ },
+ {
+  "code": "E9B3",
+  "name": "PuncKeyRightBottom",
+  "file": "svg/uE9B3.svg"
+ },
+ {
+  "code": "E9B4",
+  "name": "PuncKey1",
+  "file": "svg/uE9B4.svg"
+ },
+ {
+  "code": "E9B5",
+  "name": "PuncKey2",
+  "file": "svg/uE9B5.svg"
+ },
+ {
+  "code": "E9B6",
+  "name": "PuncKey3",
+  "file": "svg/uE9B6.svg"
+ },
+ {
+  "code": "E9B7",
+  "name": "PuncKey4",
+  "file": "svg/uE9B7.svg"
+ },
+ {
+  "code": "E9B8",
+  "name": "PuncKey5",
+  "file": "svg/uE9B8.svg"
+ },
+ {
+  "code": "E9B9",
+  "name": "PuncKey6",
+  "file": "svg/uE9B9.svg"
+ },
+ {
+  "code": "E9BA",
+  "name": "PuncKey9",
+  "file": "svg/uE9BA.svg"
+ },
+ {
+  "code": "E9BB",
+  "name": "PuncKey7",
+  "file": "svg/uE9BB.svg"
+ },
+ {
+  "code": "E9BC",
+  "name": "PuncKey8",
+  "file": "svg/uE9BC.svg"
+ },
+ {
+  "code": "E9CA",
+  "name": "Frigid",
+  "file": "svg/uE9CA.svg"
+ },
+ {
+  "code": "E9CE",
+  "name": "Unknown",
+  "file": "svg/uE9CE.svg"
+ },
+ {
+  "code": "E9D2",
+  "name": "AreaChart",
+  "file": "svg/uE9D2.svg"
+ },
+ {
+  "code": "E9D5",
+  "name": "CheckList",
+  "file": "svg/uE9D5.svg"
+ },
+ {
+  "code": "E9D9",
+  "name": "Diagnostic",
+  "file": "svg/uE9D9.svg"
+ },
+ {
+  "code": "E9E9",
+  "name": "Equalizer",
+  "file": "svg/uE9E9.svg"
+ },
+ {
+  "code": "E9F3",
+  "name": "Process",
+  "file": "svg/uE9F3.svg"
+ },
+ {
+  "code": "E9F5",
+  "name": "Processing",
+  "file": "svg/uE9F5.svg"
+ },
+ {
+  "code": "E9F9",
+  "name": "ReportDocument",
+  "file": "svg/uE9F9.svg"
+ },
+ {
+  "code": "EA0C",
+  "name": "VideoSolid",
+  "file": "svg/uEA0C.svg"
+ },
+ {
+  "code": "EA0D",
+  "name": "MixedMediaBadge",
+  "file": "svg/uEA0D.svg"
+ },
+ {
+  "code": "EA14",
+  "name": "DisconnectDisplay",
+  "file": "svg/uEA14.svg"
+ },
+ {
+  "code": "EA18",
+  "name": "Shield",
+  "file": "svg/uEA18.svg"
+ },
+ {
+  "code": "EA1F",
+  "name": "Info2",
+  "file": "svg/uEA1F.svg"
+ },
+ {
+  "code": "EA21",
+  "name": "ActionCenterAsterisk",
+  "file": "svg/uEA21.svg"
+ },
+ {
+  "code": "EA24",
+  "name": "Beta",
+  "file": "svg/uEA24.svg"
+ },
+ {
+  "code": "EA35",
+  "name": "SaveCopy",
+  "file": "svg/uEA35.svg"
+ },
+ {
+  "code": "EA37",
+  "name": "List",
+  "file": "svg/uEA37.svg"
+ },
+ {
+  "code": "EA38",
+  "name": "Asterisk",
+  "file": "svg/uEA38.svg"
+ },
+ {
+  "code": "EA39",
+  "name": "ErrorBadge",
+  "file": "svg/uEA39.svg"
+ },
+ {
+  "code": "EA3A",
+  "name": "CircleRing",
+  "file": "svg/uEA3A.svg"
+ },
+ {
+  "code": "EA3B",
+  "name": "CircleFill",
+  "file": "svg/uEA3B.svg"
+ },
+ {
+  "code": "EA3C",
+  "name": "MergeCall",
+  "file": "svg/uEA3C.svg"
+ },
+ {
+  "code": "EA3D",
+  "name": "PrivateCall",
+  "file": "svg/uEA3D.svg"
+ },
+ {
+  "code": "EA3F",
+  "name": "Record2",
+  "file": "svg/uEA3F.svg"
+ },
+ {
+  "code": "EA40",
+  "name": "AllAppsMirrored",
+  "file": "svg/uEA40.svg"
+ },
+ {
+  "code": "EA41",
+  "name": "BookmarksMirrored",
+  "file": "svg/uEA41.svg"
+ },
+ {
+  "code": "EA42",
+  "name": "BulletedListMirrored",
+  "file": "svg/uEA42.svg"
+ },
+ {
+  "code": "EA43",
+  "name": "CallForwardInternationalMirrored",
+  "file": "svg/uEA43.svg"
+ },
+ {
+  "code": "EA44",
+  "name": "CallForwardRoamingMirrored",
+  "file": "svg/uEA44.svg"
+ },
+ {
+  "code": "EA47",
+  "name": "ChromeBackMirrored",
+  "file": "svg/uEA47.svg"
+ },
+ {
+  "code": "EA48",
+  "name": "ClearSelectionMirrored",
+  "file": "svg/uEA48.svg"
+ },
+ {
+  "code": "EA49",
+  "name": "ClosePaneMirrored",
+  "file": "svg/uEA49.svg"
+ },
+ {
+  "code": "EA4A",
+  "name": "ContactInfoMirrored",
+  "file": "svg/uEA4A.svg"
+ },
+ {
+  "code": "EA4B",
+  "name": "DockRightMirrored",
+  "file": "svg/uEA4B.svg"
+ },
+ {
+  "code": "EA4C",
+  "name": "DockLeftMirrored",
+  "file": "svg/uEA4C.svg"
+ },
+ {
+  "code": "EA4E",
+  "name": "ExpandTileMirrored",
+  "file": "svg/uEA4E.svg"
+ },
+ {
+  "code": "EA4F",
+  "name": "GoMirrored",
+  "file": "svg/uEA4F.svg"
+ },
+ {
+  "code": "EA50",
+  "name": "GripperResizeMirrored",
+  "file": "svg/uEA50.svg"
+ },
+ {
+  "code": "EA51",
+  "name": "HelpMirrored",
+  "file": "svg/uEA51.svg"
+ },
+ {
+  "code": "EA52",
+  "name": "ImportMirrored",
+  "file": "svg/uEA52.svg"
+ },
+ {
+  "code": "EA53",
+  "name": "ImportAllMirrored",
+  "file": "svg/uEA53.svg"
+ },
+ {
+  "code": "EA54",
+  "name": "LeaveChatMirrored",
+  "file": "svg/uEA54.svg"
+ },
+ {
+  "code": "EA55",
+  "name": "ListMirrored",
+  "file": "svg/uEA55.svg"
+ },
+ {
+  "code": "EA56",
+  "name": "MailForwardMirrored",
+  "file": "svg/uEA56.svg"
+ },
+ {
+  "code": "EA57",
+  "name": "MailReplyMirrored",
+  "file": "svg/uEA57.svg"
+ },
+ {
+  "code": "EA58",
+  "name": "MailReplyAllMirrored",
+  "file": "svg/uEA58.svg"
+ },
+ {
+  "code": "EA5B",
+  "name": "OpenPaneMirrored",
+  "file": "svg/uEA5B.svg"
+ },
+ {
+  "code": "EA5C",
+  "name": "OpenWithMirrored",
+  "file": "svg/uEA5C.svg"
+ },
+ {
+  "code": "EA5E",
+  "name": "ParkingLocationMirrored",
+  "file": "svg/uEA5E.svg"
+ },
+ {
+  "code": "EA5F",
+  "name": "ResizeMouseMediumMirrored",
+  "file": "svg/uEA5F.svg"
+ },
+ {
+  "code": "EA60",
+  "name": "ResizeMouseSmallMirrored",
+  "file": "svg/uEA60.svg"
+ },
+ {
+  "code": "EA61",
+  "name": "ResizeMouseTallMirrored",
+  "file": "svg/uEA61.svg"
+ },
+ {
+  "code": "EA62",
+  "name": "ResizeTouchNarrowerMirrored",
+  "file": "svg/uEA62.svg"
+ },
+ {
+  "code": "EA63",
+  "name": "SendMirrored",
+  "file": "svg/uEA63.svg"
+ },
+ {
+  "code": "EA64",
+  "name": "SendFillMirrored",
+  "file": "svg/uEA64.svg"
+ },
+ {
+  "code": "EA65",
+  "name": "ShowResultsMirrored",
+  "file": "svg/uEA65.svg"
+ },
+ {
+  "code": "EA69",
+  "name": "Media",
+  "file": "svg/uEA69.svg"
+ },
+ {
+  "code": "EA6A",
+  "name": "SyncError",
+  "file": "svg/uEA6A.svg"
+ },
+ {
+  "code": "EA6C",
+  "name": "Devices3",
+  "file": "svg/uEA6C.svg"
+ },
+ {
+  "code": "EA79",
+  "name": "SlowMotionOn",
+  "file": "svg/uEA79.svg"
+ },
+ {
+  "code": "EA80",
+  "name": "Lightbulb",
+  "file": "svg/uEA80.svg"
+ },
+ {
+  "code": "EA81",
+  "name": "StatusCircle",
+  "file": "svg/uEA81.svg"
+ },
+ {
+  "code": "EA82",
+  "name": "StatusTriangle",
+  "file": "svg/uEA82.svg"
+ },
+ {
+  "code": "EA83",
+  "name": "StatusError",
+  "file": "svg/uEA83.svg"
+ },
+ {
+  "code": "EA84",
+  "name": "StatusWarning",
+  "file": "svg/uEA84.svg"
+ },
+ {
+  "code": "EA85",
+  "name": "VolumeDisabled",
+  "file": "svg/uEA85.svg"
+ },
+ {
+  "code": "EA86",
+  "name": "Puzzle",
+  "file": "svg/uEA86.svg"
+ },
+ {
+  "code": "EA89",
+  "name": "CalendarSolid",
+  "file": "svg/uEA89.svg"
+ },
+ {
+  "code": "EA8A",
+  "name": "HomeSolid",
+  "file": "svg/uEA8A.svg"
+ },
+ {
+  "code": "EA8B",
+  "name": "ParkingLocationSolid",
+  "file": "svg/uEA8B.svg"
+ },
+ {
+  "code": "EA8C",
+  "name": "ContactSolid",
+  "file": "svg/uEA8C.svg"
+ },
+ {
+  "code": "EA8D",
+  "name": "ConstructionSolid",
+  "file": "svg/uEA8D.svg"
+ },
+ {
+  "code": "EA8E",
+  "name": "AccidentSolid",
+  "file": "svg/uEA8E.svg"
+ },
+ {
+  "code": "EA8F",
+  "name": "Ringer",
+  "file": "svg/uEA8F.svg"
+ },
+ {
+  "code": "EA90",
+  "name": "PDF",
+  "file": "svg/uEA90.svg"
+ },
+ {
+  "code": "EA91",
+  "name": "ThoughtBubble",
+  "file": "svg/uEA91.svg"
+ },
+ {
+  "code": "EA92",
+  "name": "HeartBroken",
+  "file": "svg/uEA92.svg"
+ },
+ {
+  "code": "EA93",
+  "name": "BatteryCharging10",
+  "file": "svg/uEA93.svg"
+ },
+ {
+  "code": "EA94",
+  "name": "BatterySaver9",
+  "file": "svg/uEA94.svg"
+ },
+ {
+  "code": "EA95",
+  "name": "BatterySaver10",
+  "file": "svg/uEA95.svg"
+ },
+ {
+  "code": "EA97",
+  "name": "CallForwardingMirrored",
+  "file": "svg/uEA97.svg"
+ },
+ {
+  "code": "EA98",
+  "name": "MultiSelectMirrored",
+  "file": "svg/uEA98.svg"
+ },
+ {
+  "code": "EA99",
+  "name": "Broom",
+  "file": "svg/uEA99.svg"
+ },
+ {
+  "code": "EAC2",
+  "name": "ForwardCall",
+  "file": "svg/uEAC2.svg"
+ },
+ {
+  "code": "EADF",
+  "name": "Trackers",
+  "file": "svg/uEADF.svg"
+ },
+ {
+  "code": "EAFC",
+  "name": "Market",
+  "file": "svg/uEAFC.svg"
+ },
+ {
+  "code": "EB05",
+  "name": "PieSingle",
+  "file": "svg/uEB05.svg"
+ },
+ {
+  "code": "EB0F",
+  "name": "StockDown",
+  "file": "svg/uEB0F.svg"
+ },
+ {
+  "code": "EB11",
+  "name": "StockUp",
+  "file": "svg/uEB11.svg"
+ },
+ {
+  "code": "EB3B",
+  "name": "GenericApp",
+  "file": "svg/uEB3B.svg"
+ },
+ {
+  "code": "EB3C",
+  "name": "Design",
+  "file": "svg/uEB3C.svg"
+ },
+ {
+  "code": "EB41",
+  "name": "Website",
+  "file": "svg/uEB41.svg"
+ },
+ {
+  "code": "EB42",
+  "name": "Drop",
+  "file": "svg/uEB42.svg"
+ },
+ {
+  "code": "EB44",
+  "name": "Radar",
+  "file": "svg/uEB44.svg"
+ },
+ {
+  "code": "EB47",
+  "name": "BusSolid",
+  "file": "svg/uEB47.svg"
+ },
+ {
+  "code": "EB48",
+  "name": "FerrySolid",
+  "file": "svg/uEB48.svg"
+ },
+ {
+  "code": "EB49",
+  "name": "StartPointSolid",
+  "file": "svg/uEB49.svg"
+ },
+ {
+  "code": "EB4A",
+  "name": "StopPointSolid",
+  "file": "svg/uEB4A.svg"
+ },
+ {
+  "code": "EB4B",
+  "name": "EndPointSolid",
+  "file": "svg/uEB4B.svg"
+ },
+ {
+  "code": "EB4C",
+  "name": "AirplaneSolid",
+  "file": "svg/uEB4C.svg"
+ },
+ {
+  "code": "EB4D",
+  "name": "TrainSolid",
+  "file": "svg/uEB4D.svg"
+ },
+ {
+  "code": "EB4E",
+  "name": "WorkSolid",
+  "file": "svg/uEB4E.svg"
+ },
+ {
+  "code": "EB4F",
+  "name": "ReminderFill",
+  "file": "svg/uEB4F.svg"
+ },
+ {
+  "code": "EB50",
+  "name": "Reminder",
+  "file": "svg/uEB50.svg"
+ },
+ {
+  "code": "EB51",
+  "name": "Heart",
+  "file": "svg/uEB51.svg"
+ },
+ {
+  "code": "EB52",
+  "name": "HeartFill",
+  "file": "svg/uEB52.svg"
+ },
+ {
+  "code": "EB55",
+  "name": "EthernetError",
+  "file": "svg/uEB55.svg"
+ },
+ {
+  "code": "EB56",
+  "name": "EthernetWarning",
+  "file": "svg/uEB56.svg"
+ },
+ {
+  "code": "EB57",
+  "name": "StatusConnecting1",
+  "file": "svg/uEB57.svg"
+ },
+ {
+  "code": "EB58",
+  "name": "StatusConnecting2",
+  "file": "svg/uEB58.svg"
+ },
+ {
+  "code": "EB59",
+  "name": "StatusUnsecure",
+  "file": "svg/uEB59.svg"
+ },
+ {
+  "code": "EB5A",
+  "name": "WifiError0",
+  "file": "svg/uEB5A.svg"
+ },
+ {
+  "code": "EB5B",
+  "name": "WifiError1",
+  "file": "svg/uEB5B.svg"
+ },
+ {
+  "code": "EB5C",
+  "name": "WifiError2",
+  "file": "svg/uEB5C.svg"
+ },
+ {
+  "code": "EB5D",
+  "name": "WifiError3",
+  "file": "svg/uEB5D.svg"
+ },
+ {
+  "code": "EB5E",
+  "name": "WifiError4",
+  "file": "svg/uEB5E.svg"
+ },
+ {
+  "code": "EB5F",
+  "name": "WifiWarning0",
+  "file": "svg/uEB5F.svg"
+ },
+ {
+  "code": "EB60",
+  "name": "WifiWarning1",
+  "file": "svg/uEB60.svg"
+ },
+ {
+  "code": "EB61",
+  "name": "WifiWarning2",
+  "file": "svg/uEB61.svg"
+ },
+ {
+  "code": "EB62",
+  "name": "WifiWarning3",
+  "file": "svg/uEB62.svg"
+ },
+ {
+  "code": "EB63",
+  "name": "WifiWarning4",
+  "file": "svg/uEB63.svg"
+ },
+ {
+  "code": "EB66",
+  "name": "Devices4",
+  "file": "svg/uEB66.svg"
+ },
+ {
+  "code": "EB67",
+  "name": "NUIIris",
+  "file": "svg/uEB67.svg"
+ },
+ {
+  "code": "EB68",
+  "name": "NUIFace",
+  "file": "svg/uEB68.svg"
+ },
+ {
+  "code": "EB77",
+  "name": "GatewayRouter",
+  "file": "svg/uEB77.svg"
+ },
+ {
+  "code": "EB7E",
+  "name": "EditMirrored",
+  "file": "svg/uEB7E.svg"
+ },
+ {
+  "code": "EB82",
+  "name": "NUIFPStartSlideHand",
+  "file": "svg/uEB82.svg"
+ },
+ {
+  "code": "EB83",
+  "name": "NUIFPStartSlideAction",
+  "file": "svg/uEB83.svg"
+ },
+ {
+  "code": "EB84",
+  "name": "NUIFPContinueSlideHand",
+  "file": "svg/uEB84.svg"
+ },
+ {
+  "code": "EB85",
+  "name": "NUIFPContinueSlideAction",
+  "file": "svg/uEB85.svg"
+ },
+ {
+  "code": "EB86",
+  "name": "NUIFPRollRightHand",
+  "file": "svg/uEB86.svg"
+ },
+ {
+  "code": "EB87",
+  "name": "NUIFPRollRightHandAction",
+  "file": "svg/uEB87.svg"
+ },
+ {
+  "code": "EB88",
+  "name": "NUIFPRollLeftHand",
+  "file": "svg/uEB88.svg"
+ },
+ {
+  "code": "EB89",
+  "name": "NUIFPRollLeftAction",
+  "file": "svg/uEB89.svg"
+ },
+ {
+  "code": "EB8A",
+  "name": "NUIFPPressHand",
+  "file": "svg/uEB8A.svg"
+ },
+ {
+  "code": "EB8B",
+  "name": "NUIFPPressAction",
+  "file": "svg/uEB8B.svg"
+ },
+ {
+  "code": "EB8C",
+  "name": "NUIFPPressRepeatHand",
+  "file": "svg/uEB8C.svg"
+ },
+ {
+  "code": "EB8D",
+  "name": "NUIFPPressRepeatAction",
+  "file": "svg/uEB8D.svg"
+ },
+ {
+  "code": "EB90",
+  "name": "StatusErrorFull",
+  "file": "svg/uEB90.svg"
+ },
+ {
+  "code": "EB91",
+  "name": "TaskViewExpanded",
+  "file": "svg/uEB91.svg"
+ },
+ {
+  "code": "EB95",
+  "name": "Certificate",
+  "file": "svg/uEB95.svg"
+ },
+ {
+  "code": "EB96",
+  "name": "BackSpaceQWERTYLg",
+  "file": "svg/uEB96.svg"
+ },
+ {
+  "code": "EB97",
+  "name": "ReturnKeyLg",
+  "file": "svg/uEB97.svg"
+ },
+ {
+  "code": "EB9D",
+  "name": "FastForward",
+  "file": "svg/uEB9D.svg"
+ },
+ {
+  "code": "EB9E",
+  "name": "Rewind",
+  "file": "svg/uEB9E.svg"
+ },
+ {
+  "code": "EB9F",
+  "name": "Photo2",
+  "file": "svg/uEB9F.svg"
+ },
+ {
+  "code": "EBA0",
+  "name": "MobBattery0",
+  "file": "svg/uEBA0.svg"
+ },
+ {
+  "code": "EBA1",
+  "name": "MobBattery1",
+  "file": "svg/uEBA1.svg"
+ },
+ {
+  "code": "EBA2",
+  "name": "MobBattery2",
+  "file": "svg/uEBA2.svg"
+ },
+ {
+  "code": "EBA3",
+  "name": "MobBattery3",
+  "file": "svg/uEBA3.svg"
+ },
+ {
+  "code": "EBA4",
+  "name": "MobBattery4",
+  "file": "svg/uEBA4.svg"
+ },
+ {
+  "code": "EBA5",
+  "name": "MobBattery5",
+  "file": "svg/uEBA5.svg"
+ },
+ {
+  "code": "EBA6",
+  "name": "MobBattery6",
+  "file": "svg/uEBA6.svg"
+ },
+ {
+  "code": "EBA7",
+  "name": "MobBattery7",
+  "file": "svg/uEBA7.svg"
+ },
+ {
+  "code": "EBA8",
+  "name": "MobBattery8",
+  "file": "svg/uEBA8.svg"
+ },
+ {
+  "code": "EBA9",
+  "name": "MobBattery9",
+  "file": "svg/uEBA9.svg"
+ },
+ {
+  "code": "EBAA",
+  "name": "MobBattery10",
+  "file": "svg/uEBAA.svg"
+ },
+ {
+  "code": "EBAB",
+  "name": "MobBatteryCharging0",
+  "file": "svg/uEBAB.svg"
+ },
+ {
+  "code": "EBAC",
+  "name": "MobBatteryCharging1",
+  "file": "svg/uEBAC.svg"
+ },
+ {
+  "code": "EBAD",
+  "name": "MobBatteryCharging2",
+  "file": "svg/uEBAD.svg"
+ },
+ {
+  "code": "EBAE",
+  "name": "MobBatteryCharging3",
+  "file": "svg/uEBAE.svg"
+ },
+ {
+  "code": "EBAF",
+  "name": "MobBatteryCharging4",
+  "file": "svg/uEBAF.svg"
+ },
+ {
+  "code": "EBB0",
+  "name": "MobBatteryCharging5",
+  "file": "svg/uEBB0.svg"
+ },
+ {
+  "code": "EBB1",
+  "name": "MobBatteryCharging6",
+  "file": "svg/uEBB1.svg"
+ },
+ {
+  "code": "EBB2",
+  "name": "MobBatteryCharging7",
+  "file": "svg/uEBB2.svg"
+ },
+ {
+  "code": "EBB3",
+  "name": "MobBatteryCharging8",
+  "file": "svg/uEBB3.svg"
+ },
+ {
+  "code": "EBB4",
+  "name": "MobBatteryCharging9",
+  "file": "svg/uEBB4.svg"
+ },
+ {
+  "code": "EBB5",
+  "name": "MobBatteryCharging10",
+  "file": "svg/uEBB5.svg"
+ },
+ {
+  "code": "EBB6",
+  "name": "MobBatterySaver0",
+  "file": "svg/uEBB6.svg"
+ },
+ {
+  "code": "EBB7",
+  "name": "MobBatterySaver1",
+  "file": "svg/uEBB7.svg"
+ },
+ {
+  "code": "EBB8",
+  "name": "MobBatterySaver2",
+  "file": "svg/uEBB8.svg"
+ },
+ {
+  "code": "EBB9",
+  "name": "MobBatterySaver3",
+  "file": "svg/uEBB9.svg"
+ },
+ {
+  "code": "EBBA",
+  "name": "MobBatterySaver4",
+  "file": "svg/uEBBA.svg"
+ },
+ {
+  "code": "EBBB",
+  "name": "MobBatterySaver5",
+  "file": "svg/uEBBB.svg"
+ },
+ {
+  "code": "EBBC",
+  "name": "MobBatterySaver6",
+  "file": "svg/uEBBC.svg"
+ },
+ {
+  "code": "EBBD",
+  "name": "MobBatterySaver7",
+  "file": "svg/uEBBD.svg"
+ },
+ {
+  "code": "EBBE",
+  "name": "MobBatterySaver8",
+  "file": "svg/uEBBE.svg"
+ },
+ {
+  "code": "EBBF",
+  "name": "MobBatterySaver9",
+  "file": "svg/uEBBF.svg"
+ },
+ {
+  "code": "EBC0",
+  "name": "MobBatterySaver10",
+  "file": "svg/uEBC0.svg"
+ },
+ {
+  "code": "EBC3",
+  "name": "DictionaryCloud",
+  "file": "svg/uEBC3.svg"
+ },
+ {
+  "code": "EBC4",
+  "name": "ResetDrive",
+  "file": "svg/uEBC4.svg"
+ },
+ {
+  "code": "EBC5",
+  "name": "VolumeBars",
+  "file": "svg/uEBC5.svg"
+ },
+ {
+  "code": "EBC6",
+  "name": "Project",
+  "file": "svg/uEBC6.svg"
+ },
+ {
+  "code": "EBD2",
+  "name": "AdjustHologram",
+  "file": "svg/uEBD2.svg"
+ },
+ {
+  "code": "EBD3",
+  "name": "CloudDownload",
+  "file": "svg/uEBD3.svg"
+ },
+ {
+  "code": "EBD4",
+  "name": "MobWifiCallBars",
+  "file": "svg/uEBD4.svg"
+ },
+ {
+  "code": "EBD5",
+  "name": "MobWifiCall0",
+  "file": "svg/uEBD5.svg"
+ },
+ {
+  "code": "EBD6",
+  "name": "MobWifiCall1",
+  "file": "svg/uEBD6.svg"
+ },
+ {
+  "code": "EBD7",
+  "name": "MobWifiCall2",
+  "file": "svg/uEBD7.svg"
+ },
+ {
+  "code": "EBD8",
+  "name": "MobWifiCall3",
+  "file": "svg/uEBD8.svg"
+ },
+ {
+  "code": "EBD9",
+  "name": "MobWifiCall4",
+  "file": "svg/uEBD9.svg"
+ },
+ {
+  "code": "EBDA",
+  "name": "Family",
+  "file": "svg/uEBDA.svg"
+ },
+ {
+  "code": "EBDB",
+  "name": "LockFeedback",
+  "file": "svg/uEBDB.svg"
+ },
+ {
+  "code": "EBDE",
+  "name": "DeviceDiscovery",
+  "file": "svg/uEBDE.svg"
+ },
+ {
+  "code": "EBE6",
+  "name": "WindDirection",
+  "file": "svg/uEBE6.svg"
+ },
+ {
+  "code": "EBE7",
+  "name": "RightArrowKeyTime0",
+  "file": "svg/uEBE7.svg"
+ },
+ {
+  "code": "EBE8",
+  "name": "Bug",
+  "file": "svg/uEBE8.svg"
+ },
+ {
+  "code": "EBFC",
+  "name": "TabletMode",
+  "file": "svg/uEBFC.svg"
+ },
+ {
+  "code": "EBFD",
+  "name": "StatusCircleLeft",
+  "file": "svg/uEBFD.svg"
+ },
+ {
+  "code": "EBFE",
+  "name": "StatusTriangleLeft",
+  "file": "svg/uEBFE.svg"
+ },
+ {
+  "code": "EBFF",
+  "name": "StatusErrorLeft",
+  "file": "svg/uEBFF.svg"
+ },
+ {
+  "code": "EC00",
+  "name": "StatusWarningLeft",
+  "file": "svg/uEC00.svg"
+ },
+ {
+  "code": "EC02",
+  "name": "MobBatteryUnknown",
+  "file": "svg/uEC02.svg"
+ },
+ {
+  "code": "EC05",
+  "name": "NetworkTower",
+  "file": "svg/uEC05.svg"
+ },
+ {
+  "code": "EC06",
+  "name": "CityNext",
+  "file": "svg/uEC06.svg"
+ },
+ {
+  "code": "EC07",
+  "name": "CityNext2",
+  "file": "svg/uEC07.svg"
+ },
+ {
+  "code": "EC08",
+  "name": "Courthouse",
+  "file": "svg/uEC08.svg"
+ },
+ {
+  "code": "EC09",
+  "name": "Groceries",
+  "file": "svg/uEC09.svg"
+ },
+ {
+  "code": "EC0A",
+  "name": "Sustainable",
+  "file": "svg/uEC0A.svg"
+ },
+ {
+  "code": "EC0B",
+  "name": "BuildingEnergy",
+  "file": "svg/uEC0B.svg"
+ },
+ {
+  "code": "EC11",
+  "name": "ToggleFilled",
+  "file": "svg/uEC11.svg"
+ },
+ {
+  "code": "EC12",
+  "name": "ToggleBorder",
+  "file": "svg/uEC12.svg"
+ },
+ {
+  "code": "EC13",
+  "name": "SliderThumb",
+  "file": "svg/uEC13.svg"
+ },
+ {
+  "code": "EC14",
+  "name": "ToggleThumb",
+  "file": "svg/uEC14.svg"
+ },
+ {
+  "code": "EC15",
+  "name": "MiracastLogoSmall",
+  "file": "svg/uEC15.svg"
+ },
+ {
+  "code": "EC16",
+  "name": "MiracastLogoLarge",
+  "file": "svg/uEC16.svg"
+ },
+ {
+  "code": "EC19",
+  "name": "PLAP",
+  "file": "svg/uEC19.svg"
+ },
+ {
+  "code": "EC1B",
+  "name": "Badge",
+  "file": "svg/uEC1B.svg"
+ },
+ {
+  "code": "EC1E",
+  "name": "SignalRoaming",
+  "file": "svg/uEC1E.svg"
+ },
+ {
+  "code": "EC20",
+  "name": "MobileLocked",
+  "file": "svg/uEC20.svg"
+ },
+ {
+  "code": "EC24",
+  "name": "InsiderHubApp",
+  "file": "svg/uEC24.svg"
+ },
+ {
+  "code": "EC25",
+  "name": "PersonalFolder",
+  "file": "svg/uEC25.svg"
+ },
+ {
+  "code": "EC26",
+  "name": "HomeGroup",
+  "file": "svg/uEC26.svg"
+ },
+ {
+  "code": "EC27",
+  "name": "MyNetwork",
+  "file": "svg/uEC27.svg"
+ },
+ {
+  "code": "EC31",
+  "name": "KeyboardFull",
+  "file": "svg/uEC31.svg"
+ },
+ {
+  "code": "EC32",
+  "name": "Cafe",
+  "file": "svg/uEC32.svg"
+ },
+ {
+  "code": "EC34",
+  "name": "FormatText",
+  "file": "svg/uEC34.svg"
+ },
+ {
+  "code": "EC37",
+  "name": "MobSignal1",
+  "file": "svg/uEC37.svg"
+ },
+ {
+  "code": "EC38",
+  "name": "MobSignal2",
+  "file": "svg/uEC38.svg"
+ },
+ {
+  "code": "EC39",
+  "name": "MobSignal3",
+  "file": "svg/uEC39.svg"
+ },
+ {
+  "code": "EC3A",
+  "name": "MobSignal4",
+  "file": "svg/uEC3A.svg"
+ },
+ {
+  "code": "EC3B",
+  "name": "MobSignal5",
+  "file": "svg/uEC3B.svg"
+ },
+ {
+  "code": "EC3C",
+  "name": "MobWifi1",
+  "file": "svg/uEC3C.svg"
+ },
+ {
+  "code": "EC3D",
+  "name": "MobWifi2",
+  "file": "svg/uEC3D.svg"
+ },
+ {
+  "code": "EC3E",
+  "name": "MobWifi3",
+  "file": "svg/uEC3E.svg"
+ },
+ {
+  "code": "EC3F",
+  "name": "MobWifi4",
+  "file": "svg/uEC3F.svg"
+ },
+ {
+  "code": "EC40",
+  "name": "MobAirplane",
+  "file": "svg/uEC40.svg"
+ },
+ {
+  "code": "EC41",
+  "name": "MobBluetooth",
+  "file": "svg/uEC41.svg"
+ },
+ {
+  "code": "EC42",
+  "name": "MobActionCenter",
+  "file": "svg/uEC42.svg"
+ },
+ {
+  "code": "EC43",
+  "name": "MobLocation",
+  "file": "svg/uEC43.svg"
+ },
+ {
+  "code": "EC44",
+  "name": "MobWifiHotspot",
+  "file": "svg/uEC44.svg"
+ },
+ {
+  "code": "EC45",
+  "name": "LanguageJpn",
+  "file": "svg/uEC45.svg"
+ },
+ {
+  "code": "EC46",
+  "name": "MobQuietHours",
+  "file": "svg/uEC46.svg"
+ },
+ {
+  "code": "EC47",
+  "name": "MobDrivingMode",
+  "file": "svg/uEC47.svg"
+ },
+ {
+  "code": "EC48",
+  "name": "SpeedOff",
+  "file": "svg/uEC48.svg"
+ },
+ {
+  "code": "EC49",
+  "name": "SpeedMedium",
+  "file": "svg/uEC49.svg"
+ },
+ {
+  "code": "EC4A",
+  "name": "SpeedHigh",
+  "file": "svg/uEC4A.svg"
+ },
+ {
+  "code": "EC4E",
+  "name": "ThisPC",
+  "file": "svg/uEC4E.svg"
+ },
+ {
+  "code": "EC4F",
+  "name": "MusicNote",
+  "file": "svg/uEC4F.svg"
+ },
+ {
+  "code": "EC50",
+  "name": "FileExplorer",
+  "file": "svg/uEC50.svg"
+ },
+ {
+  "code": "EC51",
+  "name": "FileExplorerApp",
+  "file": "svg/uEC51.svg"
+ },
+ {
+  "code": "EC52",
+  "name": "LeftArrowKeyTime0",
+  "file": "svg/uEC52.svg"
+ },
+ {
+  "code": "EC54",
+  "name": "MicOff",
+  "file": "svg/uEC54.svg"
+ },
+ {
+  "code": "EC55",
+  "name": "MicSleep",
+  "file": "svg/uEC55.svg"
+ },
+ {
+  "code": "EC56",
+  "name": "MicError",
+  "file": "svg/uEC56.svg"
+ },
+ {
+  "code": "EC57",
+  "name": "PlaybackRate1x",
+  "file": "svg/uEC57.svg"
+ },
+ {
+  "code": "EC58",
+  "name": "PlaybackRateOther",
+  "file": "svg/uEC58.svg"
+ },
+ {
+  "code": "EC59",
+  "name": "CashDrawer",
+  "file": "svg/uEC59.svg"
+ },
+ {
+  "code": "EC5A",
+  "name": "BarcodeScanner",
+  "file": "svg/uEC5A.svg"
+ },
+ {
+  "code": "EC5B",
+  "name": "ReceiptPrinter",
+  "file": "svg/uEC5B.svg"
+ },
+ {
+  "code": "EC5C",
+  "name": "MagStripeReader",
+  "file": "svg/uEC5C.svg"
+ },
+ {
+  "code": "EC61",
+  "name": "CompletedSolid",
+  "file": "svg/uEC61.svg"
+ },
+ {
+  "code": "EC64",
+  "name": "CompanionApp",
+  "file": "svg/uEC64.svg"
+ },
+ {
+  "code": "EC6C",
+  "name": "Favicon2",
+  "file": "svg/uEC6C.svg"
+ },
+ {
+  "code": "EC6D",
+  "name": "SwipeRevealArt",
+  "file": "svg/uEC6D.svg"
+ },
+ {
+  "code": "EC71",
+  "name": "MicOn",
+  "file": "svg/uEC71.svg"
+ },
+ {
+  "code": "EC72",
+  "name": "MicClipping",
+  "file": "svg/uEC72.svg"
+ },
+ {
+  "code": "EC74",
+  "name": "TabletSelected",
+  "file": "svg/uEC74.svg"
+ },
+ {
+  "code": "EC75",
+  "name": "MobileSelected",
+  "file": "svg/uEC75.svg"
+ },
+ {
+  "code": "EC76",
+  "name": "LaptopSelected",
+  "file": "svg/uEC76.svg"
+ },
+ {
+  "code": "EC77",
+  "name": "TVMonitorSelected",
+  "file": "svg/uEC77.svg"
+ },
+ {
+  "code": "EC7A",
+  "name": "DeveloperTools",
+  "file": "svg/uEC7A.svg"
+ },
+ {
+  "code": "EC7E",
+  "name": "MobCallForwarding",
+  "file": "svg/uEC7E.svg"
+ },
+ {
+  "code": "EC7F",
+  "name": "MobCallForwardingMirrored",
+  "file": "svg/uEC7F.svg"
+ },
+ {
+  "code": "EC80",
+  "name": "BodyCam",
+  "file": "svg/uEC80.svg"
+ },
+ {
+  "code": "EC81",
+  "name": "PoliceCar",
+  "file": "svg/uEC81.svg"
+ },
+ {
+  "code": "EC87",
+  "name": "Draw",
+  "file": "svg/uEC87.svg"
+ },
+ {
+  "code": "EC88",
+  "name": "DrawSolid",
+  "file": "svg/uEC88.svg"
+ },
+ {
+  "code": "EC8A",
+  "name": "LowerBrightness",
+  "file": "svg/uEC8A.svg"
+ },
+ {
+  "code": "EC8F",
+  "name": "ScrollUpDown",
+  "file": "svg/uEC8F.svg"
+ },
+ {
+  "code": "EC91",
+  "name": "Uninstall",
+  "file": "svg/uEC91.svg"
+ },
+ {
+  "code": "EC92",
+  "name": "DateTime",
+  "file": "svg/uEC92.svg"
+ },
+ {
+  "code": "EC94",
+  "name": "HoloLens",
+  "file": "svg/uEC94.svg"
+ },
+ {
+  "code": "ECA5",
+  "name": "Tiles",
+  "file": "svg/uECA5.svg"
+ },
+ {
+  "code": "ECA7",
+  "name": "PartyLeader",
+  "file": "svg/uECA7.svg"
+ },
+ {
+  "code": "ECAA",
+  "name": "AppIconDefault",
+  "file": "svg/uECAA.svg"
+ },
+ {
+  "code": "ECAD",
+  "name": "Calories",
+  "file": "svg/uECAD.svg"
+ },
+ {
+  "code": "ECAF",
+  "name": "POI",
+  "file": "svg/uECAF.svg"
+ },
+ {
+  "code": "ECB9",
+  "name": "BandBattery0",
+  "file": "svg/uECB9.svg"
+ },
+ {
+  "code": "ECBA",
+  "name": "BandBattery1",
+  "file": "svg/uECBA.svg"
+ },
+ {
+  "code": "ECBB",
+  "name": "BandBattery2",
+  "file": "svg/uECBB.svg"
+ },
+ {
+  "code": "ECBC",
+  "name": "BandBattery3",
+  "file": "svg/uECBC.svg"
+ },
+ {
+  "code": "ECBD",
+  "name": "BandBattery4",
+  "file": "svg/uECBD.svg"
+ },
+ {
+  "code": "ECBE",
+  "name": "BandBattery5",
+  "file": "svg/uECBE.svg"
+ },
+ {
+  "code": "ECBF",
+  "name": "BandBattery6",
+  "file": "svg/uECBF.svg"
+ },
+ {
+  "code": "ECC4",
+  "name": "AddSurfaceHub",
+  "file": "svg/uECC4.svg"
+ },
+ {
+  "code": "ECC5",
+  "name": "DevUpdate",
+  "file": "svg/uECC5.svg"
+ },
+ {
+  "code": "ECC6",
+  "name": "Unit",
+  "file": "svg/uECC6.svg"
+ },
+ {
+  "code": "ECC8",
+  "name": "AddTo",
+  "file": "svg/uECC8.svg"
+ },
+ {
+  "code": "ECC9",
+  "name": "RemoveFrom",
+  "file": "svg/uECC9.svg"
+ },
+ {
+  "code": "ECCA",
+  "name": "RadioBtnOff",
+  "file": "svg/uECCA.svg"
+ },
+ {
+  "code": "ECCB",
+  "name": "RadioBtnOn",
+  "file": "svg/uECCB.svg"
+ },
+ {
+  "code": "ECCC",
+  "name": "RadioBullet2",
+  "file": "svg/uECCC.svg"
+ },
+ {
+  "code": "ECCD",
+  "name": "ExploreContent",
+  "file": "svg/uECCD.svg"
+ },
+ {
+  "code": "ECE4",
+  "name": "Blocked2",
+  "file": "svg/uECE4.svg"
+ },
+ {
+  "code": "ECE7",
+  "name": "ScrollMode",
+  "file": "svg/uECE7.svg"
+ },
+ {
+  "code": "ECE8",
+  "name": "ZoomMode",
+  "file": "svg/uECE8.svg"
+ },
+ {
+  "code": "ECE9",
+  "name": "PanMode",
+  "file": "svg/uECE9.svg"
+ },
+ {
+  "code": "ECF0",
+  "name": "WiredUSB",
+  "file": "svg/uECF0.svg"
+ },
+ {
+  "code": "ECF1",
+  "name": "WirelessUSB",
+  "file": "svg/uECF1.svg"
+ },
+ {
+  "code": "ECF3",
+  "name": "USBSafeConnect",
+  "file": "svg/uECF3.svg"
+ },
+ {
+  "code": "ED0C",
+  "name": "ActionCenterNotificationMirrored",
+  "file": "svg/uED0C.svg"
+ },
+ {
+  "code": "ED0D",
+  "name": "ActionCenterMirrored",
+  "file": "svg/uED0D.svg"
+ },
+ {
+  "code": "ED0E",
+  "name": "SubscriptionAdd",
+  "file": "svg/uED0E.svg"
+ },
+ {
+  "code": "ED10",
+  "name": "ResetDevice",
+  "file": "svg/uED10.svg"
+ },
+ {
+  "code": "ED11",
+  "name": "SubscriptionAddMirrored",
+  "file": "svg/uED11.svg"
+ },
+ {
+  "code": "ED14",
+  "name": "QRCode",
+  "file": "svg/uED14.svg"
+ },
+ {
+  "code": "ED15",
+  "name": "Feedback",
+  "file": "svg/uED15.svg"
+ },
+ {
+  "code": "ED1A",
+  "name": "Hide",
+  "file": "svg/uED1A.svg"
+ },
+ {
+  "code": "ED1E",
+  "name": "Subtitles",
+  "file": "svg/uED1E.svg"
+ },
+ {
+  "code": "ED1F",
+  "name": "SubtitlesAudio",
+  "file": "svg/uED1F.svg"
+ },
+ {
+  "code": "ED25",
+  "name": "OpenFolderHorizontal",
+  "file": "svg/uED25.svg"
+ },
+ {
+  "code": "ED28",
+  "name": "CalendarMirrored",
+  "file": "svg/uED28.svg"
+ },
+ {
+  "code": "ED2A",
+  "name": "MobeSIM",
+  "file": "svg/uED2A.svg"
+ },
+ {
+  "code": "ED2B",
+  "name": "MobeSIMNoProfile",
+  "file": "svg/uED2B.svg"
+ },
+ {
+  "code": "ED2C",
+  "name": "MobeSIMLocked",
+  "file": "svg/uED2C.svg"
+ },
+ {
+  "code": "ED2D",
+  "name": "MobeSIMBusy",
+  "file": "svg/uED2D.svg"
+ },
+ {
+  "code": "ED2E",
+  "name": "SignalError",
+  "file": "svg/uED2E.svg"
+ },
+ {
+  "code": "ED2F",
+  "name": "StreamingEnterprise",
+  "file": "svg/uED2F.svg"
+ },
+ {
+  "code": "ED30",
+  "name": "Headphone0",
+  "file": "svg/uED30.svg"
+ },
+ {
+  "code": "ED31",
+  "name": "Headphone1",
+  "file": "svg/uED31.svg"
+ },
+ {
+  "code": "ED32",
+  "name": "Headphone2",
+  "file": "svg/uED32.svg"
+ },
+ {
+  "code": "ED33",
+  "name": "Headphone3",
+  "file": "svg/uED33.svg"
+ },
+ {
+  "code": "ED35",
+  "name": "Apps",
+  "file": "svg/uED35.svg"
+ },
+ {
+  "code": "ED39",
+  "name": "KeyboardBrightnessHigh",
+  "file": "svg/uED39.svg"
+ },
+ {
+  "code": "ED3A",
+  "name": "KeyboardBrightnessLow",
+  "file": "svg/uED3A.svg"
+ },
+ {
+  "code": "ED3C",
+  "name": "SkipBack10",
+  "file": "svg/uED3C.svg"
+ },
+ {
+  "code": "ED3D",
+  "name": "SkipForward30",
+  "file": "svg/uED3D.svg"
+ },
+ {
+  "code": "ED41",
+  "name": "TreeFolderFolder",
+  "file": "svg/uED41.svg"
+ },
+ {
+  "code": "ED42",
+  "name": "TreeFolderFolderFill",
+  "file": "svg/uED42.svg"
+ },
+ {
+  "code": "ED43",
+  "name": "TreeFolderFolderOpen",
+  "file": "svg/uED43.svg"
+ },
+ {
+  "code": "ED44",
+  "name": "TreeFolderFolderOpenFill",
+  "file": "svg/uED44.svg"
+ },
+ {
+  "code": "ED47",
+  "name": "MultimediaDMP",
+  "file": "svg/uED47.svg"
+ },
+ {
+  "code": "ED4C",
+  "name": "KeyboardOneHanded",
+  "file": "svg/uED4C.svg"
+ },
+ {
+  "code": "ED4D",
+  "name": "Narrator",
+  "file": "svg/uED4D.svg"
+ },
+ {
+  "code": "ED53",
+  "name": "EmojiTabPeople",
+  "file": "svg/uED53.svg"
+ },
+ {
+  "code": "ED54",
+  "name": "EmojiTabSmilesAnimals",
+  "file": "svg/uED54.svg"
+ },
+ {
+  "code": "ED55",
+  "name": "EmojiTabCelebrationObjects",
+  "file": "svg/uED55.svg"
+ },
+ {
+  "code": "ED56",
+  "name": "EmojiTabFoodPlants",
+  "file": "svg/uED56.svg"
+ },
+ {
+  "code": "ED57",
+  "name": "EmojiTabTransitPlaces",
+  "file": "svg/uED57.svg"
+ },
+ {
+  "code": "ED58",
+  "name": "EmojiTabSymbols",
+  "file": "svg/uED58.svg"
+ },
+ {
+  "code": "ED59",
+  "name": "EmojiTabTextSmiles",
+  "file": "svg/uED59.svg"
+ },
+ {
+  "code": "ED5A",
+  "name": "EmojiTabFavorites",
+  "file": "svg/uED5A.svg"
+ },
+ {
+  "code": "ED5B",
+  "name": "EmojiSwatch",
+  "file": "svg/uED5B.svg"
+ },
+ {
+  "code": "ED5C",
+  "name": "ConnectApp",
+  "file": "svg/uED5C.svg"
+ },
+ {
+  "code": "ED5D",
+  "name": "CompanionDeviceFramework",
+  "file": "svg/uED5D.svg"
+ },
+ {
+  "code": "ED5E",
+  "name": "Ruler",
+  "file": "svg/uED5E.svg"
+ },
+ {
+  "code": "ED5F",
+  "name": "FingerInking",
+  "file": "svg/uED5F.svg"
+ },
+ {
+  "code": "ED60",
+  "name": "StrokeErase",
+  "file": "svg/uED60.svg"
+ },
+ {
+  "code": "ED61",
+  "name": "PointErase",
+  "file": "svg/uED61.svg"
+ },
+ {
+  "code": "ED62",
+  "name": "ClearAllInk",
+  "file": "svg/uED62.svg"
+ },
+ {
+  "code": "ED63",
+  "name": "Pencil",
+  "file": "svg/uED63.svg"
+ },
+ {
+  "code": "ED64",
+  "name": "Marker",
+  "file": "svg/uED64.svg"
+ },
+ {
+  "code": "ED65",
+  "name": "InkingCaret",
+  "file": "svg/uED65.svg"
+ },
+ {
+  "code": "ED66",
+  "name": "InkingColorOutline",
+  "file": "svg/uED66.svg"
+ },
+ {
+  "code": "ED67",
+  "name": "InkingColorFill",
+  "file": "svg/uED67.svg"
+ },
+ {
+  "code": "EDA2",
+  "name": "HardDrive",
+  "file": "svg/uEDA2.svg"
+ },
+ {
+  "code": "EDA3",
+  "name": "NetworkAdapter",
+  "file": "svg/uEDA3.svg"
+ },
+ {
+  "code": "EDA4",
+  "name": "Touchscreen",
+  "file": "svg/uEDA4.svg"
+ },
+ {
+  "code": "EDA5",
+  "name": "NetworkPrinter",
+  "file": "svg/uEDA5.svg"
+ },
+ {
+  "code": "EDA6",
+  "name": "CloudPrinter",
+  "file": "svg/uEDA6.svg"
+ },
+ {
+  "code": "EDA7",
+  "name": "KeyboardShortcut",
+  "file": "svg/uEDA7.svg"
+ },
+ {
+  "code": "EDA8",
+  "name": "BrushSize",
+  "file": "svg/uEDA8.svg"
+ },
+ {
+  "code": "EDA9",
+  "name": "NarratorForward",
+  "file": "svg/uEDA9.svg"
+ },
+ {
+  "code": "EDAA",
+  "name": "NarratorForwardMirrored",
+  "file": "svg/uEDAA.svg"
+ },
+ {
+  "code": "EDAB",
+  "name": "SyncBadge12",
+  "file": "svg/uEDAB.svg"
+ },
+ {
+  "code": "EDAC",
+  "name": "RingerBadge12",
+  "file": "svg/uEDAC.svg"
+ },
+ {
+  "code": "EDAD",
+  "name": "AsteriskBadge12",
+  "file": "svg/uEDAD.svg"
+ },
+ {
+  "code": "EDAE",
+  "name": "ErrorBadge12",
+  "file": "svg/uEDAE.svg"
+ },
+ {
+  "code": "EDAF",
+  "name": "CircleRingBadge12",
+  "file": "svg/uEDAF.svg"
+ },
+ {
+  "code": "EDB0",
+  "name": "CircleFillBadge12",
+  "file": "svg/uEDB0.svg"
+ },
+ {
+  "code": "EDB1",
+  "name": "ImportantBadge12",
+  "file": "svg/uEDB1.svg"
+ },
+ {
+  "code": "EDB3",
+  "name": "MailBadge12",
+  "file": "svg/uEDB3.svg"
+ },
+ {
+  "code": "EDB4",
+  "name": "PauseBadge12",
+  "file": "svg/uEDB4.svg"
+ },
+ {
+  "code": "EDB5",
+  "name": "PlayBadge12",
+  "file": "svg/uEDB5.svg"
+ },
+ {
+  "code": "EDC6",
+  "name": "PenWorkspace",
+  "file": "svg/uEDC6.svg"
+ },
+ {
+  "code": "EDD5",
+  "name": "CaretLeft8",
+  "file": "svg/uEDD5.svg"
+ },
+ {
+  "code": "EDD6",
+  "name": "CaretRight8",
+  "file": "svg/uEDD6.svg"
+ },
+ {
+  "code": "EDD7",
+  "name": "CaretUp8",
+  "file": "svg/uEDD7.svg"
+ },
+ {
+  "code": "EDD8",
+  "name": "CaretDown8",
+  "file": "svg/uEDD8.svg"
+ },
+ {
+  "code": "EDD9",
+  "name": "CaretLeftSolid8",
+  "file": "svg/uEDD9.svg"
+ },
+ {
+  "code": "EDDA",
+  "name": "CaretRightSolid8",
+  "file": "svg/uEDDA.svg"
+ },
+ {
+  "code": "EDDB",
+  "name": "CaretUpSolid8",
+  "file": "svg/uEDDB.svg"
+ },
+ {
+  "code": "EDDC",
+  "name": "CaretDownSolid8",
+  "file": "svg/uEDDC.svg"
+ },
+ {
+  "code": "EDE0",
+  "name": "Strikethrough",
+  "file": "svg/uEDE0.svg"
+ },
+ {
+  "code": "EDE1",
+  "name": "Export",
+  "file": "svg/uEDE1.svg"
+ },
+ {
+  "code": "EDE2",
+  "name": "ExportMirrored",
+  "file": "svg/uEDE2.svg"
+ },
+ {
+  "code": "EDE3",
+  "name": "ButtonMenu",
+  "file": "svg/uEDE3.svg"
+ },
+ {
+  "code": "EDE4",
+  "name": "CloudSearch",
+  "file": "svg/uEDE4.svg"
+ },
+ {
+  "code": "EDE5",
+  "name": "PinyinIMELogo",
+  "file": "svg/uEDE5.svg"
+ },
+ {
+  "code": "EDFB",
+  "name": "CalligraphyPen",
+  "file": "svg/uEDFB.svg"
+ },
+ {
+  "code": "EE35",
+  "name": "ReplyMirrored",
+  "file": "svg/uEE35.svg"
+ },
+ {
+  "code": "EE3F",
+  "name": "LockscreenDesktop",
+  "file": "svg/uEE3F.svg"
+ },
+ {
+  "code": "EE40",
+  "name": "TaskViewSettings",
+  "file": "svg/uEE40.svg"
+ },
+ {
+  "code": "EE41",
+  "name": "FullHiraganaPrivateMode",
+  "file": "svg/uEE41.svg"
+ },
+ {
+  "code": "EE42",
+  "name": "FullKatakanaPrivateMode",
+  "file": "svg/uEE42.svg"
+ },
+ {
+  "code": "EE43",
+  "name": "HalfAlphaPrivateMode",
+  "file": "svg/uEE43.svg"
+ },
+ {
+  "code": "EE44",
+  "name": "HalfKatakanaPrivateMode",
+  "file": "svg/uEE44.svg"
+ },
+ {
+  "code": "EE45",
+  "name": "FullAlphaPrivateMode",
+  "file": "svg/uEE45.svg"
+ },
+ {
+  "code": "EE47",
+  "name": "MiniExpand2Mirrored",
+  "file": "svg/uEE47.svg"
+ },
+ {
+  "code": "EE49",
+  "name": "MiniContract2Mirrored",
+  "file": "svg/uEE49.svg"
+ },
+ {
+  "code": "EE4A",
+  "name": "Play36",
+  "file": "svg/uEE4A.svg"
+ },
+ {
+  "code": "EE56",
+  "name": "PenPalette",
+  "file": "svg/uEE56.svg"
+ },
+ {
+  "code": "EE57",
+  "name": "GuestUser",
+  "file": "svg/uEE57.svg"
+ },
+ {
+  "code": "EE63",
+  "name": "SettingsBattery",
+  "file": "svg/uEE63.svg"
+ },
+ {
+  "code": "EE64",
+  "name": "TaskbarPhone",
+  "file": "svg/uEE64.svg"
+ },
+ {
+  "code": "EE65",
+  "name": "LockScreenGlance",
+  "file": "svg/uEE65.svg"
+ },
+ {
+  "code": "EE6F",
+  "name": "GenericScan",
+  "file": "svg/uEE6F.svg"
+ },
+ {
+  "code": "EE71",
+  "name": "ImageExport",
+  "file": "svg/uEE71.svg"
+ },
+ {
+  "code": "EE77",
+  "name": "WifiEthernet",
+  "file": "svg/uEE77.svg"
+ },
+ {
+  "code": "EE79",
+  "name": "ActionCenterQuiet",
+  "file": "svg/uEE79.svg"
+ },
+ {
+  "code": "EE7A",
+  "name": "ActionCenterQuietNotification",
+  "file": "svg/uEE7A.svg"
+ },
+ {
+  "code": "EE92",
+  "name": "TrackersMirrored",
+  "file": "svg/uEE92.svg"
+ },
+ {
+  "code": "EE93",
+  "name": "DateTimeMirrored",
+  "file": "svg/uEE93.svg"
+ },
+ {
+  "code": "EE94",
+  "name": "Wheel",
+  "file": "svg/uEE94.svg"
+ },
+ {
+  "code": "EE95",
+  "name": "StopSolid",
+  "file": "svg/uEE95.svg"
+ },
+ {
+  "code": "EEA0",
+  "name": "RAM",
+  "file": "svg/uEEA0.svg"
+ },
+ {
+  "code": "EEA1",
+  "name": "CPU",
+  "file": "svg/uEEA1.svg"
+ },
+ {
+  "code": "EEA3",
+  "name": "VirtualMachineGroup",
+  "file": "svg/uEEA3.svg"
+ },
+ {
+  "code": "EECA",
+  "name": "ButtonView2",
+  "file": "svg/uEECA.svg"
+ },
+ {
+  "code": "EF15",
+  "name": "PenWorkspaceMirrored",
+  "file": "svg/uEF15.svg"
+ },
+ {
+  "code": "EF16",
+  "name": "PenPaletteMirrored",
+  "file": "svg/uEF16.svg"
+ },
+ {
+  "code": "EF17",
+  "name": "StrokeEraseMirrored",
+  "file": "svg/uEF17.svg"
+ },
+ {
+  "code": "EF18",
+  "name": "PointEraseMirrored",
+  "file": "svg/uEF18.svg"
+ },
+ {
+  "code": "EF19",
+  "name": "ClearAllInkMirrored",
+  "file": "svg/uEF19.svg"
+ },
+ {
+  "code": "EF1F",
+  "name": "BackgroundToggle",
+  "file": "svg/uEF1F.svg"
+ },
+ {
+  "code": "EF20",
+  "name": "Marquee",
+  "file": "svg/uEF20.svg"
+ },
+ {
+  "code": "EF2C",
+  "name": "ChromeCloseContrast",
+  "file": "svg/uEF2C.svg"
+ },
+ {
+  "code": "EF2D",
+  "name": "ChromeMinimizeContrast",
+  "file": "svg/uEF2D.svg"
+ },
+ {
+  "code": "EF2E",
+  "name": "ChromeMaximizeContrast",
+  "file": "svg/uEF2E.svg"
+ },
+ {
+  "code": "EF2F",
+  "name": "ChromeRestoreContrast",
+  "file": "svg/uEF2F.svg"
+ },
+ {
+  "code": "EF31",
+  "name": "TrafficLight",
+  "file": "svg/uEF31.svg"
+ },
+ {
+  "code": "EF3B",
+  "name": "Replay",
+  "file": "svg/uEF3B.svg"
+ },
+ {
+  "code": "EF3C",
+  "name": "Eyedropper",
+  "file": "svg/uEF3C.svg"
+ },
+ {
+  "code": "EF3D",
+  "name": "LineDisplay",
+  "file": "svg/uEF3D.svg"
+ },
+ {
+  "code": "EF3E",
+  "name": "PINPad",
+  "file": "svg/uEF3E.svg"
+ },
+ {
+  "code": "EF3F",
+  "name": "SignatureCapture",
+  "file": "svg/uEF3F.svg"
+ },
+ {
+  "code": "EF40",
+  "name": "ChipCardCreditCardReader",
+  "file": "svg/uEF40.svg"
+ },
+ {
+  "code": "EF42",
+  "name": "MarketDown",
+  "file": "svg/uEF42.svg"
+ },
+ {
+  "code": "EF58",
+  "name": "PlayerSettings",
+  "file": "svg/uEF58.svg"
+ },
+ {
+  "code": "EF60",
+  "name": "TextEdit",
+  "file": "svg/uEF60.svg"
+ },
+ {
+  "code": "EF6B",
+  "name": "LandscapeOrientation",
+  "file": "svg/uEF6B.svg"
+ },
+ {
+  "code": "EF90",
+  "name": "Flow",
+  "file": "svg/uEF90.svg"
+ },
+ {
+  "code": "EFA5",
+  "name": "Touchpad",
+  "file": "svg/uEFA5.svg"
+ },
+ {
+  "code": "EFA9",
+  "name": "Speech",
+  "file": "svg/uEFA9.svg"
+ },
+ {
+  "code": "EFDA",
+  "name": "DocumentManagement",
+  "file": "svg/uEFDA.svg"
+ },
+ {
+  "code": "F000",
+  "name": "KnowledgeArticle",
+  "file": "svg/uF000.svg"
+ },
+ {
+  "code": "F003",
+  "name": "Relationship",
+  "file": "svg/uF003.svg"
+ },
+ {
+  "code": "F012",
+  "name": "ZipFolder",
+  "file": "svg/uF012.svg"
+ },
+ {
+  "code": "F080",
+  "name": "DefaultAPN",
+  "file": "svg/uF080.svg"
+ },
+ {
+  "code": "F081",
+  "name": "UserAPN",
+  "file": "svg/uF081.svg"
+ },
+ {
+  "code": "F085",
+  "name": "DoublePinyin",
+  "file": "svg/uF085.svg"
+ },
+ {
+  "code": "F08C",
+  "name": "BlueLight",
+  "file": "svg/uF08C.svg"
+ },
+ {
+  "code": "F08D",
+  "name": "CaretSolidLeft",
+  "file": "svg/uF08D.svg"
+ },
+ {
+  "code": "F08E",
+  "name": "CaretSolidDown",
+  "file": "svg/uF08E.svg"
+ },
+ {
+  "code": "F08F",
+  "name": "CaretSolidRight",
+  "file": "svg/uF08F.svg"
+ },
+ {
+  "code": "F090",
+  "name": "CaretSolidUp",
+  "file": "svg/uF090.svg"
+ },
+ {
+  "code": "F093",
+  "name": "ButtonA",
+  "file": "svg/uF093.svg"
+ },
+ {
+  "code": "F094",
+  "name": "ButtonB",
+  "file": "svg/uF094.svg"
+ },
+ {
+  "code": "F095",
+  "name": "ButtonY",
+  "file": "svg/uF095.svg"
+ },
+ {
+  "code": "F096",
+  "name": "ButtonX",
+  "file": "svg/uF096.svg"
+ },
+ {
+  "code": "F0AD",
+  "name": "ArrowUp8",
+  "file": "svg/uF0AD.svg"
+ },
+ {
+  "code": "F0AE",
+  "name": "ArrowDown8",
+  "file": "svg/uF0AE.svg"
+ },
+ {
+  "code": "F0AF",
+  "name": "ArrowRight8",
+  "file": "svg/uF0AF.svg"
+ },
+ {
+  "code": "F0B0",
+  "name": "ArrowLeft8",
+  "file": "svg/uF0B0.svg"
+ },
+ {
+  "code": "F0B2",
+  "name": "QuarentinedItems",
+  "file": "svg/uF0B2.svg"
+ },
+ {
+  "code": "F0B3",
+  "name": "QuarentinedItemsMirrored",
+  "file": "svg/uF0B3.svg"
+ },
+ {
+  "code": "F0B4",
+  "name": "Protractor",
+  "file": "svg/uF0B4.svg"
+ },
+ {
+  "code": "F0B5",
+  "name": "ChecklistMirrored",
+  "file": "svg/uF0B5.svg"
+ },
+ {
+  "code": "F0B6",
+  "name": "StatusCircle7",
+  "file": "svg/uF0B6.svg"
+ },
+ {
+  "code": "F0B7",
+  "name": "StatusCheckmark7",
+  "file": "svg/uF0B7.svg"
+ },
+ {
+  "code": "F0B8",
+  "name": "StatusErrorCircle7",
+  "file": "svg/uF0B8.svg"
+ },
+ {
+  "code": "F0B9",
+  "name": "Connected",
+  "file": "svg/uF0B9.svg"
+ },
+ {
+  "code": "F0C6",
+  "name": "PencilFill",
+  "file": "svg/uF0C6.svg"
+ },
+ {
+  "code": "F0C7",
+  "name": "CalligraphyFill",
+  "file": "svg/uF0C7.svg"
+ },
+ {
+  "code": "F0CA",
+  "name": "QuarterStarLeft",
+  "file": "svg/uF0CA.svg"
+ },
+ {
+  "code": "F0CB",
+  "name": "QuarterStarRight",
+  "file": "svg/uF0CB.svg"
+ },
+ {
+  "code": "F0CC",
+  "name": "ThreeQuarterStarLeft",
+  "file": "svg/uF0CC.svg"
+ },
+ {
+  "code": "F0CD",
+  "name": "ThreeQuarterStarRight",
+  "file": "svg/uF0CD.svg"
+ },
+ {
+  "code": "F0CE",
+  "name": "QuietHoursBadge12",
+  "file": "svg/uF0CE.svg"
+ },
+ {
+  "code": "F0D2",
+  "name": "BackMirrored",
+  "file": "svg/uF0D2.svg"
+ },
+ {
+  "code": "F0D3",
+  "name": "ForwardMirrored",
+  "file": "svg/uF0D3.svg"
+ },
+ {
+  "code": "F0D5",
+  "name": "ChromeBackContrast",
+  "file": "svg/uF0D5.svg"
+ },
+ {
+  "code": "F0D6",
+  "name": "ChromeBackContrastMirrored",
+  "file": "svg/uF0D6.svg"
+ },
+ {
+  "code": "F0D7",
+  "name": "ChromeBackToWindowContrast",
+  "file": "svg/uF0D7.svg"
+ },
+ {
+  "code": "F0D8",
+  "name": "ChromeFullScreenContrast",
+  "file": "svg/uF0D8.svg"
+ },
+ {
+  "code": "F0E2",
+  "name": "GridView",
+  "file": "svg/uF0E2.svg"
+ },
+ {
+  "code": "F0E3",
+  "name": "ClipboardList",
+  "file": "svg/uF0E3.svg"
+ },
+ {
+  "code": "F0E4",
+  "name": "ClipboardListMirrored",
+  "file": "svg/uF0E4.svg"
+ },
+ {
+  "code": "F0E5",
+  "name": "OutlineQuarterStarLeft",
+  "file": "svg/uF0E5.svg"
+ },
+ {
+  "code": "F0E6",
+  "name": "OutlineQuarterStarRight",
+  "file": "svg/uF0E6.svg"
+ },
+ {
+  "code": "F0E7",
+  "name": "OutlineHalfStarLeft",
+  "file": "svg/uF0E7.svg"
+ },
+ {
+  "code": "F0E8",
+  "name": "OutlineHalfStarRight",
+  "file": "svg/uF0E8.svg"
+ },
+ {
+  "code": "F0E9",
+  "name": "OutlineThreeQuarterStarLeft",
+  "file": "svg/uF0E9.svg"
+ },
+ {
+  "code": "F0EA",
+  "name": "OutlineThreeQuarterStarRight",
+  "file": "svg/uF0EA.svg"
+ },
+ {
+  "code": "F0EB",
+  "name": "SpatialVolume0",
+  "file": "svg/uF0EB.svg"
+ },
+ {
+  "code": "F0EC",
+  "name": "SpatialVolume1",
+  "file": "svg/uF0EC.svg"
+ },
+ {
+  "code": "F0ED",
+  "name": "SpatialVolume2",
+  "file": "svg/uF0ED.svg"
+ },
+ {
+  "code": "F0EE",
+  "name": "SpatialVolume3",
+  "file": "svg/uF0EE.svg"
+ },
+ {
+  "code": "F0EF",
+  "name": "ApplicationGuard",
+  "file": "svg/uF0EF.svg"
+ },
+ {
+  "code": "F0F7",
+  "name": "OutlineStarLeftHalf",
+  "file": "svg/uF0F7.svg"
+ },
+ {
+  "code": "F0F8",
+  "name": "OutlineStarRightHalf",
+  "file": "svg/uF0F8.svg"
+ },
+ {
+  "code": "F0F9",
+  "name": "ChromeAnnotateContrast",
+  "file": "svg/uF0F9.svg"
+ },
+ {
+  "code": "F0FB",
+  "name": "DefenderBadge12",
+  "file": "svg/uF0FB.svg"
+ },
+ {
+  "code": "F103",
+  "name": "DetachablePC",
+  "file": "svg/uF103.svg"
+ },
+ {
+  "code": "F108",
+  "name": "LeftStick",
+  "file": "svg/uF108.svg"
+ },
+ {
+  "code": "F109",
+  "name": "RightStick",
+  "file": "svg/uF109.svg"
+ },
+ {
+  "code": "F10A",
+  "name": "TriggerLeft",
+  "file": "svg/uF10A.svg"
+ },
+ {
+  "code": "F10B",
+  "name": "TriggerRight",
+  "file": "svg/uF10B.svg"
+ },
+ {
+  "code": "F10C",
+  "name": "BumperLeft",
+  "file": "svg/uF10C.svg"
+ },
+ {
+  "code": "F10D",
+  "name": "BumperRight",
+  "file": "svg/uF10D.svg"
+ },
+ {
+  "code": "F10E",
+  "name": "Dpad",
+  "file": "svg/uF10E.svg"
+ },
+ {
+  "code": "F110",
+  "name": "EnglishPunctuation",
+  "file": "svg/uF110.svg"
+ },
+ {
+  "code": "F111",
+  "name": "ChinesePunctuation",
+  "file": "svg/uF111.svg"
+ },
+ {
+  "code": "F112",
+  "name": "ReadOutLoud",
+  "file": "svg/uF112.svg"
+ },
+ {
+  "code": "F117",
+  "name": "ProjectToDevice",
+  "file": "svg/uF117.svg"
+ },
+ {
+  "code": "F119",
+  "name": "HMD",
+  "file": "svg/uF119.svg"
+ },
+ {
+  "code": "F11B",
+  "name": "CtrlSpatialRight",
+  "file": "svg/uF11B.svg"
+ },
+ {
+  "code": "F120",
+  "name": "TaskManagerApp",
+  "file": "svg/uF120.svg"
+ },
+ {
+  "code": "F126",
+  "name": "PaginationDotOutline10",
+  "file": "svg/uF126.svg"
+ },
+ {
+  "code": "F127",
+  "name": "PaginationDotSolid10",
+  "file": "svg/uF127.svg"
+ },
+ {
+  "code": "F128",
+  "name": "StrokeErase2",
+  "file": "svg/uF128.svg"
+ },
+ {
+  "code": "F129",
+  "name": "SmallErase",
+  "file": "svg/uF129.svg"
+ },
+ {
+  "code": "F12A",
+  "name": "LargeErase",
+  "file": "svg/uF12A.svg"
+ },
+ {
+  "code": "F12B",
+  "name": "FolderHorizontal",
+  "file": "svg/uF12B.svg"
+ },
+ {
+  "code": "F12E",
+  "name": "MicrophoneListening",
+  "file": "svg/uF12E.svg"
+ },
+ {
+  "code": "F12F",
+  "name": "StatusExclamationCircle7",
+  "file": "svg/uF12F.svg"
+ },
+ {
+  "code": "F131",
+  "name": "Video360",
+  "file": "svg/uF131.svg"
+ },
+ {
+  "code": "F133",
+  "name": "GiftboxOpen",
+  "file": "svg/uF133.svg"
+ },
+ {
+  "code": "F136",
+  "name": "StatusCircleOuter",
+  "file": "svg/uF136.svg"
+ },
+ {
+  "code": "F137",
+  "name": "StatusCircleInner",
+  "file": "svg/uF137.svg"
+ },
+ {
+  "code": "F138",
+  "name": "StatusCircleRing",
+  "file": "svg/uF138.svg"
+ },
+ {
+  "code": "F139",
+  "name": "StatusTriangleOuter",
+  "file": "svg/uF139.svg"
+ },
+ {
+  "code": "F13A",
+  "name": "StatusTriangleInner",
+  "file": "svg/uF13A.svg"
+ },
+ {
+  "code": "F13B",
+  "name": "StatusTriangleExclamation",
+  "file": "svg/uF13B.svg"
+ },
+ {
+  "code": "F13C",
+  "name": "StatusCircleExclamation",
+  "file": "svg/uF13C.svg"
+ },
+ {
+  "code": "F13D",
+  "name": "StatusCircleErrorX",
+  "file": "svg/uF13D.svg"
+ },
+ {
+  "code": "F13E",
+  "name": "StatusCircleCheckmark",
+  "file": "svg/uF13E.svg"
+ },
+ {
+  "code": "F13F",
+  "name": "StatusCircleInfo",
+  "file": "svg/uF13F.svg"
+ },
+ {
+  "code": "F140",
+  "name": "StatusCircleBlock",
+  "file": "svg/uF140.svg"
+ },
+ {
+  "code": "F141",
+  "name": "StatusCircleBlock2",
+  "file": "svg/uF141.svg"
+ },
+ {
+  "code": "F142",
+  "name": "StatusCircleQuestionMark",
+  "file": "svg/uF142.svg"
+ },
+ {
+  "code": "F143",
+  "name": "StatusCircleSync",
+  "file": "svg/uF143.svg"
+ },
+ {
+  "code": "F146",
+  "name": "Dial1",
+  "file": "svg/uF146.svg"
+ },
+ {
+  "code": "F147",
+  "name": "Dial2",
+  "file": "svg/uF147.svg"
+ },
+ {
+  "code": "F148",
+  "name": "Dial3",
+  "file": "svg/uF148.svg"
+ },
+ {
+  "code": "F149",
+  "name": "Dial4",
+  "file": "svg/uF149.svg"
+ },
+ {
+  "code": "F14A",
+  "name": "Dial5",
+  "file": "svg/uF14A.svg"
+ },
+ {
+  "code": "F14B",
+  "name": "Dial6",
+  "file": "svg/uF14B.svg"
+ },
+ {
+  "code": "F14C",
+  "name": "Dial7",
+  "file": "svg/uF14C.svg"
+ },
+ {
+  "code": "F14D",
+  "name": "Dial8",
+  "file": "svg/uF14D.svg"
+ },
+ {
+  "code": "F14E",
+  "name": "Dial9",
+  "file": "svg/uF14E.svg"
+ },
+ {
+  "code": "F14F",
+  "name": "Dial10",
+  "file": "svg/uF14F.svg"
+ },
+ {
+  "code": "F150",
+  "name": "Dial11",
+  "file": "svg/uF150.svg"
+ },
+ {
+  "code": "F151",
+  "name": "Dial12",
+  "file": "svg/uF151.svg"
+ },
+ {
+  "code": "F152",
+  "name": "Dial13",
+  "file": "svg/uF152.svg"
+ },
+ {
+  "code": "F153",
+  "name": "Dial14",
+  "file": "svg/uF153.svg"
+ },
+ {
+  "code": "F154",
+  "name": "Dial15",
+  "file": "svg/uF154.svg"
+ },
+ {
+  "code": "F155",
+  "name": "Dial16",
+  "file": "svg/uF155.svg"
+ },
+ {
+  "code": "F156",
+  "name": "DialShape1",
+  "file": "svg/uF156.svg"
+ },
+ {
+  "code": "F157",
+  "name": "DialShape2",
+  "file": "svg/uF157.svg"
+ },
+ {
+  "code": "F158",
+  "name": "DialShape3",
+  "file": "svg/uF158.svg"
+ },
+ {
+  "code": "F159",
+  "name": "DialShape4",
+  "file": "svg/uF159.svg"
+ },
+ {
+  "code": "F15F",
+  "name": "ClosedCaptionsInternational",
+  "file": "svg/uF15F.svg"
+ },
+ {
+  "code": "F161",
+  "name": "TollSolid",
+  "file": "svg/uF161.svg"
+ },
+ {
+  "code": "F163",
+  "name": "TrafficCongestionSolid",
+  "file": "svg/uF163.svg"
+ },
+ {
+  "code": "F164",
+  "name": "ExploreContentSingle",
+  "file": "svg/uF164.svg"
+ },
+ {
+  "code": "F165",
+  "name": "CollapseContent",
+  "file": "svg/uF165.svg"
+ },
+ {
+  "code": "F166",
+  "name": "CollapseContentSingle",
+  "file": "svg/uF166.svg"
+ },
+ {
+  "code": "F167",
+  "name": "InfoSolid",
+  "file": "svg/uF167.svg"
+ },
+ {
+  "code": "F168",
+  "name": "GroupList",
+  "file": "svg/uF168.svg"
+ },
+ {
+  "code": "F169",
+  "name": "CaretBottomRightSolidCenter8",
+  "file": "svg/uF169.svg"
+ },
+ {
+  "code": "F16A",
+  "name": "ProgressRingDots",
+  "file": "svg/uF16A.svg"
+ },
+ {
+  "code": "F16B",
+  "name": "Checkbox14",
+  "file": "svg/uF16B.svg"
+ },
+ {
+  "code": "F16C",
+  "name": "CheckboxComposite14",
+  "file": "svg/uF16C.svg"
+ },
+ {
+  "code": "F16D",
+  "name": "CheckboxIndeterminateCombo14",
+  "file": "svg/uF16D.svg"
+ },
+ {
+  "code": "F16E",
+  "name": "CheckboxIndeterminateCombo",
+  "file": "svg/uF16E.svg"
+ },
+ {
+  "code": "F175",
+  "name": "StatusPause7",
+  "file": "svg/uF175.svg"
+ },
+ {
+  "code": "F17F",
+  "name": "CharacterAppearance",
+  "file": "svg/uF17F.svg"
+ },
+ {
+  "code": "F180",
+  "name": "Lexicon",
+  "file": "svg/uF180.svg"
+ },
+ {
+  "code": "F182",
+  "name": "ScreenTime",
+  "file": "svg/uF182.svg"
+ },
+ {
+  "code": "F191",
+  "name": "HeadlessDevice",
+  "file": "svg/uF191.svg"
+ },
+ {
+  "code": "F193",
+  "name": "NetworkSharing",
+  "file": "svg/uF193.svg"
+ },
+ {
+  "code": "F19D",
+  "name": "EyeGaze",
+  "file": "svg/uF19D.svg"
+ },
+ {
+  "code": "F19E",
+  "name": "ToggleLeft",
+  "file": "svg/uF19E.svg"
+ },
+ {
+  "code": "F19F",
+  "name": "ToggleRight",
+  "file": "svg/uF19F.svg"
+ },
+ {
+  "code": "F1AD",
+  "name": "WindowsInsider",
+  "file": "svg/uF1AD.svg"
+ },
+ {
+  "code": "F1CB",
+  "name": "ChromeSwitch",
+  "file": "svg/uF1CB.svg"
+ },
+ {
+  "code": "F1CC",
+  "name": "ChromeSwitchContast",
+  "file": "svg/uF1CC.svg"
+ },
+ {
+  "code": "F1D8",
+  "name": "StatusCheckmark",
+  "file": "svg/uF1D8.svg"
+ },
+ {
+  "code": "F1D9",
+  "name": "StatusCheckmarkLeft",
+  "file": "svg/uF1D9.svg"
+ },
+ {
+  "code": "F1DB",
+  "name": "MobQuietHoursSolid",
+  "file": "svg/uF1DB.svg"
+ },
+ {
+  "code": "F1E8",
+  "name": "LeafTwo",
+  "file": "svg/uF1E8.svg"
+ },
+ {
+  "code": "F20C",
+  "name": "KeyboardLeftAligned",
+  "file": "svg/uF20C.svg"
+ },
+ {
+  "code": "F20D",
+  "name": "KeyboardRightAligned",
+  "file": "svg/uF20D.svg"
+ },
+ {
+  "code": "F210",
+  "name": "KeyboardSettings",
+  "file": "svg/uF210.svg"
+ },
+ {
+  "code": "F211",
+  "name": "NetworkPhysical",
+  "file": "svg/uF211.svg"
+ },
+ {
+  "code": "F22C",
+  "name": "IOT",
+  "file": "svg/uF22C.svg"
+ },
+ {
+  "code": "F22E",
+  "name": "UnknownMirrored",
+  "file": "svg/uF22E.svg"
+ },
+ {
+  "code": "F232",
+  "name": "GridViewSmall",
+  "file": "svg/uF232.svg"
+ },
+ {
+  "code": "F246",
+  "name": "ViewDashboard",
+  "file": "svg/uF246.svg"
+ },
+ {
+  "code": "F259",
+  "name": "ExploitProtectionSettings",
+  "file": "svg/uF259.svg"
+ },
+ {
+  "code": "F260",
+  "name": "KeyboardNarrow",
+  "file": "svg/uF260.svg"
+ },
+ {
+  "code": "F261",
+  "name": "Keyboard12Key",
+  "file": "svg/uF261.svg"
+ },
+ {
+  "code": "F26B",
+  "name": "KeyboardDock",
+  "file": "svg/uF26B.svg"
+ },
+ {
+  "code": "F26C",
+  "name": "KeyboardUndock",
+  "file": "svg/uF26C.svg"
+ },
+ {
+  "code": "F26D",
+  "name": "KeyboardLeftDock",
+  "file": "svg/uF26D.svg"
+ },
+ {
+  "code": "F26E",
+  "name": "KeyboardRightDock",
+  "file": "svg/uF26E.svg"
+ },
+ {
+  "code": "F270",
+  "name": "Ear",
+  "file": "svg/uF270.svg"
+ },
+ {
+  "code": "F271",
+  "name": "PointerHand",
+  "file": "svg/uF271.svg"
+ },
+ {
+  "code": "F272",
+  "name": "Bullseye",
+  "file": "svg/uF272.svg"
+ },
+ {
+  "code": "F27C",
+  "name": "Earbudsingle",
+  "file": "svg/uF27C.svg"
+ },
+ {
+  "code": "F27F",
+  "name": "HearingAid",
+  "file": "svg/uF27F.svg"
+ },
+ {
+  "code": "F285",
+  "name": "MobSnooze",
+  "file": "svg/uF285.svg"
+ },
+ {
+  "code": "F28B",
+  "name": "DocumentApproval",
+  "file": "svg/uF28B.svg"
+ },
+ {
+  "code": "F2A8",
+  "name": "MobSnoozeFilled",
+  "file": "svg/uF2A8.svg"
+ },
+ {
+  "code": "F2B7",
+  "name": "LocaleLanguage",
+  "file": "svg/uF2B7.svg"
+ },
+ {
+  "code": "F2C7",
+  "name": "BulletedList2",
+  "file": "svg/uF2C7.svg"
+ },
+ {
+  "code": "F2C8",
+  "name": "BulletedList2Mirrored",
+  "file": "svg/uF2C8.svg"
+ },
+ {
+  "code": "F2D9",
+  "name": "CirclePause",
+  "file": "svg/uF2D9.svg"
+ },
+ {
+  "code": "F32A",
+  "name": "PassiveAuthentication",
+  "file": "svg/uF32A.svg"
+ },
+ {
+  "code": "F354",
+  "name": "ColorSolid",
+  "file": "svg/uF354.svg"
+ },
+ {
+  "code": "F384",
+  "name": "NetworkOffline",
+  "file": "svg/uF384.svg"
+ },
+ {
+  "code": "F385",
+  "name": "NetworkConnected",
+  "file": "svg/uF385.svg"
+ },
+ {
+  "code": "F386",
+  "name": "NetworkConnectedCheckmark",
+  "file": "svg/uF386.svg"
+ },
+ {
+  "code": "F39B",
+  "name": "NFCBadge",
+  "file": "svg/uF39B.svg"
+ },
+ {
+  "code": "F3B1",
+  "name": "SignOut",
+  "file": "svg/uF3B1.svg"
+ },
+ {
+  "code": "F3CC",
+  "name": "StatusInfo",
+  "file": "svg/uF3CC.svg"
+ },
+ {
+  "code": "F3CD",
+  "name": "StatusInfoLeft",
+  "file": "svg/uF3CD.svg"
+ },
+ {
+  "code": "F3E2",
+  "name": "NearbySharing",
+  "file": "svg/uF3E2.svg"
+ },
+ {
+  "code": "F3E7",
+  "name": "CtrlSpatialLeft",
+  "file": "svg/uF3E7.svg"
+ },
+ {
+  "code": "F404",
+  "name": "InteractiveDashboard",
+  "file": "svg/uF404.svg"
+ },
+ {
+  "code": "F405",
+  "name": "DeclineCall",
+  "file": "svg/uF405.svg"
+ },
+ {
+  "code": "F406",
+  "name": "ClippingTool",
+  "file": "svg/uF406.svg"
+ },
+ {
+  "code": "F407",
+  "name": "RectangularClipping",
+  "file": "svg/uF407.svg"
+ },
+ {
+  "code": "F408",
+  "name": "FreeFormClipping",
+  "file": "svg/uF408.svg"
+ },
+ {
+  "code": "F413",
+  "name": "CopyTo",
+  "file": "svg/uF413.svg"
+ },
+ {
+  "code": "F427",
+  "name": "IDBadge",
+  "file": "svg/uF427.svg"
+ },
+ {
+  "code": "F432",
+  "name": "BatterySaver",
+  "file": "svg/uF432.svg"
+ },
+ {
+  "code": "F439",
+  "name": "DynamicLock",
+  "file": "svg/uF439.svg"
+ },
+ {
+  "code": "F45E",
+  "name": "PenTips",
+  "file": "svg/uF45E.svg"
+ },
+ {
+  "code": "F45F",
+  "name": "PenTipsMirrored",
+  "file": "svg/uF45F.svg"
+ },
+ {
+  "code": "F460",
+  "name": "HWPJoin",
+  "file": "svg/uF460.svg"
+ },
+ {
+  "code": "F461",
+  "name": "HWPInsert",
+  "file": "svg/uF461.svg"
+ },
+ {
+  "code": "F462",
+  "name": "HWPStrikeThrough",
+  "file": "svg/uF462.svg"
+ },
+ {
+  "code": "F463",
+  "name": "HWPScratchOut",
+  "file": "svg/uF463.svg"
+ },
+ {
+  "code": "F464",
+  "name": "HWPSplit",
+  "file": "svg/uF464.svg"
+ },
+ {
+  "code": "F465",
+  "name": "HWPNewLine",
+  "file": "svg/uF465.svg"
+ },
+ {
+  "code": "F466",
+  "name": "HWPOverwrite",
+  "file": "svg/uF466.svg"
+ },
+ {
+  "code": "F473",
+  "name": "MobWifiWarning1",
+  "file": "svg/uF473.svg"
+ },
+ {
+  "code": "F474",
+  "name": "MobWifiWarning2",
+  "file": "svg/uF474.svg"
+ },
+ {
+  "code": "F475",
+  "name": "MobWifiWarning3",
+  "file": "svg/uF475.svg"
+ },
+ {
+  "code": "F476",
+  "name": "MobWifiWarning4",
+  "file": "svg/uF476.svg"
+ },
+ {
+  "code": "F47F",
+  "name": "MicLocationCombo",
+  "file": "svg/uF47F.svg"
+ },
+ {
+  "code": "F49A",
+  "name": "Globe2",
+  "file": "svg/uF49A.svg"
+ },
+ {
+  "code": "F4A5",
+  "name": "SpecialEffectSize",
+  "file": "svg/uF4A5.svg"
+ },
+ {
+  "code": "F4A9",
+  "name": "GIF",
+  "file": "svg/uF4A9.svg"
+ },
+ {
+  "code": "F4AA",
+  "name": "Sticker2",
+  "file": "svg/uF4AA.svg"
+ },
+ {
+  "code": "F4BD",
+  "name": "Snooze",
+  "file": "svg/uF4BD.svg"
+ },
+ {
+  "code": "F4BE",
+  "name": "SurfaceHubSelected",
+  "file": "svg/uF4BE.svg"
+ },
+ {
+  "code": "F4BF",
+  "name": "HoloLensSelected",
+  "file": "svg/uF4BF.svg"
+ },
+ {
+  "code": "F4C0",
+  "name": "Earbud",
+  "file": "svg/uF4C0.svg"
+ },
+ {
+  "code": "F4C3",
+  "name": "MixVolumes",
+  "file": "svg/uF4C3.svg"
+ },
+ {
+  "code": "F540",
+  "name": "Safe",
+  "file": "svg/uF540.svg"
+ },
+ {
+  "code": "F552",
+  "name": "LaptopSecure",
+  "file": "svg/uF552.svg"
+ },
+ {
+  "code": "F56D",
+  "name": "PrintDefault",
+  "file": "svg/uF56D.svg"
+ },
+ {
+  "code": "F56E",
+  "name": "PageMirrored",
+  "file": "svg/uF56E.svg"
+ },
+ {
+  "code": "F56F",
+  "name": "LandscapeOrientationMirrored",
+  "file": "svg/uF56F.svg"
+ },
+ {
+  "code": "F570",
+  "name": "ColorOff",
+  "file": "svg/uF570.svg"
+ },
+ {
+  "code": "F571",
+  "name": "PrintAllPages",
+  "file": "svg/uF571.svg"
+ },
+ {
+  "code": "F572",
+  "name": "PrintCustomRange",
+  "file": "svg/uF572.svg"
+ },
+ {
+  "code": "F573",
+  "name": "PageMarginPortraitNarrow",
+  "file": "svg/uF573.svg"
+ },
+ {
+  "code": "F574",
+  "name": "PageMarginPortraitNormal",
+  "file": "svg/uF574.svg"
+ },
+ {
+  "code": "F575",
+  "name": "PageMarginPortraitModerate",
+  "file": "svg/uF575.svg"
+ },
+ {
+  "code": "F576",
+  "name": "PageMarginPortraitWide",
+  "file": "svg/uF576.svg"
+ },
+ {
+  "code": "F577",
+  "name": "PageMarginLandscapeNarrow",
+  "file": "svg/uF577.svg"
+ },
+ {
+  "code": "F578",
+  "name": "PageMarginLandscapeNormal",
+  "file": "svg/uF578.svg"
+ },
+ {
+  "code": "F579",
+  "name": "PageMarginLandscapeModerate",
+  "file": "svg/uF579.svg"
+ },
+ {
+  "code": "F57A",
+  "name": "PageMarginLandscapeWide",
+  "file": "svg/uF57A.svg"
+ },
+ {
+  "code": "F57B",
+  "name": "CollateLandscape",
+  "file": "svg/uF57B.svg"
+ },
+ {
+  "code": "F57C",
+  "name": "CollatePortrait",
+  "file": "svg/uF57C.svg"
+ },
+ {
+  "code": "F57D",
+  "name": "CollatePortraitSeparated",
+  "file": "svg/uF57D.svg"
+ },
+ {
+  "code": "F57E",
+  "name": "DuplexLandscapeOneSided",
+  "file": "svg/uF57E.svg"
+ },
+ {
+  "code": "F57F",
+  "name": "DuplexLandscapeOneSidedMirrored",
+  "file": "svg/uF57F.svg"
+ },
+ {
+  "code": "F580",
+  "name": "DuplexLandscapeTwoSidedLongEdge",
+  "file": "svg/uF580.svg"
+ },
+ {
+  "code": "F581",
+  "name": "DuplexLandscapeTwoSidedLongEdgeMirrored",
+  "file": "svg/uF581.svg"
+ },
+ {
+  "code": "F582",
+  "name": "DuplexLandscapeTwoSidedShortEdge",
+  "file": "svg/uF582.svg"
+ },
+ {
+  "code": "F583",
+  "name": "DuplexLandscapeTwoSidedShortEdgeMirrored",
+  "file": "svg/uF583.svg"
+ },
+ {
+  "code": "F584",
+  "name": "DuplexPortraitOneSided",
+  "file": "svg/uF584.svg"
+ },
+ {
+  "code": "F585",
+  "name": "DuplexPortraitOneSidedMirrored",
+  "file": "svg/uF585.svg"
+ },
+ {
+  "code": "F586",
+  "name": "DuplexPortraitTwoSidedLongEdge",
+  "file": "svg/uF586.svg"
+ },
+ {
+  "code": "F587",
+  "name": "DuplexPortraitTwoSidedLongEdgeMirrored",
+  "file": "svg/uF587.svg"
+ },
+ {
+  "code": "F588",
+  "name": "DuplexPortraitTwoSidedShortEdge",
+  "file": "svg/uF588.svg"
+ },
+ {
+  "code": "F589",
+  "name": "DuplexPortraitTwoSidedShortEdgeMirrored",
+  "file": "svg/uF589.svg"
+ },
+ {
+  "code": "F58A",
+  "name": "PPSOneLandscape",
+  "file": "svg/uF58A.svg"
+ },
+ {
+  "code": "F58B",
+  "name": "PPSTwoLandscape",
+  "file": "svg/uF58B.svg"
+ },
+ {
+  "code": "F58C",
+  "name": "PPSTwoPortrait",
+  "file": "svg/uF58C.svg"
+ },
+ {
+  "code": "F58D",
+  "name": "PPSFourLandscape",
+  "file": "svg/uF58D.svg"
+ },
+ {
+  "code": "F58E",
+  "name": "PPSFourPortrait",
+  "file": "svg/uF58E.svg"
+ },
+ {
+  "code": "F58F",
+  "name": "HolePunchOff",
+  "file": "svg/uF58F.svg"
+ },
+ {
+  "code": "F590",
+  "name": "HolePunchPortraitLeft",
+  "file": "svg/uF590.svg"
+ },
+ {
+  "code": "F591",
+  "name": "HolePunchPortraitRight",
+  "file": "svg/uF591.svg"
+ },
+ {
+  "code": "F592",
+  "name": "HolePunchPortraitTop",
+  "file": "svg/uF592.svg"
+ },
+ {
+  "code": "F593",
+  "name": "HolePunchPortraitBottom",
+  "file": "svg/uF593.svg"
+ },
+ {
+  "code": "F594",
+  "name": "HolePunchLandscapeLeft",
+  "file": "svg/uF594.svg"
+ },
+ {
+  "code": "F595",
+  "name": "HolePunchLandscapeRight",
+  "file": "svg/uF595.svg"
+ },
+ {
+  "code": "F596",
+  "name": "HolePunchLandscapeTop",
+  "file": "svg/uF596.svg"
+ },
+ {
+  "code": "F597",
+  "name": "HolePunchLandscapeBottom",
+  "file": "svg/uF597.svg"
+ },
+ {
+  "code": "F598",
+  "name": "StaplingOff",
+  "file": "svg/uF598.svg"
+ },
+ {
+  "code": "F599",
+  "name": "StaplingPortraitTopLeft",
+  "file": "svg/uF599.svg"
+ },
+ {
+  "code": "F59A",
+  "name": "StaplingPortraitTopRight",
+  "file": "svg/uF59A.svg"
+ },
+ {
+  "code": "F59B",
+  "name": "StaplingPortraitBottomRight",
+  "file": "svg/uF59B.svg"
+ },
+ {
+  "code": "F59C",
+  "name": "StaplingPortraitTwoLeft",
+  "file": "svg/uF59C.svg"
+ },
+ {
+  "code": "F59D",
+  "name": "StaplingPortraitTwoRight",
+  "file": "svg/uF59D.svg"
+ },
+ {
+  "code": "F59E",
+  "name": "StaplingPortraitTwoTop",
+  "file": "svg/uF59E.svg"
+ },
+ {
+  "code": "F59F",
+  "name": "StaplingPortraitTwoBottom",
+  "file": "svg/uF59F.svg"
+ },
+ {
+  "code": "F5A0",
+  "name": "StaplingPortraitBookBinding",
+  "file": "svg/uF5A0.svg"
+ },
+ {
+  "code": "F5A1",
+  "name": "StaplingLandscapeTopLeft",
+  "file": "svg/uF5A1.svg"
+ },
+ {
+  "code": "F5A2",
+  "name": "StaplingLandscapeTopRight",
+  "file": "svg/uF5A2.svg"
+ },
+ {
+  "code": "F5A3",
+  "name": "StaplingLandscapeBottomLeft",
+  "file": "svg/uF5A3.svg"
+ },
+ {
+  "code": "F5A4",
+  "name": "StaplingLandscapeBottomRight",
+  "file": "svg/uF5A4.svg"
+ },
+ {
+  "code": "F5A5",
+  "name": "StaplingLandscapeTwoLeft",
+  "file": "svg/uF5A5.svg"
+ },
+ {
+  "code": "F5A6",
+  "name": "StaplingLandscapeTwoRight",
+  "file": "svg/uF5A6.svg"
+ },
+ {
+  "code": "F5A7",
+  "name": "StaplingLandscapeTwoTop",
+  "file": "svg/uF5A7.svg"
+ },
+ {
+  "code": "F5A8",
+  "name": "StaplingLandscapeTwoBottom",
+  "file": "svg/uF5A8.svg"
+ },
+ {
+  "code": "F5A9",
+  "name": "StaplingLandscapeBookBinding",
+  "file": "svg/uF5A9.svg"
+ },
+ {
+  "code": "F5AA",
+  "name": "StatusDataTransferRoaming",
+  "file": "svg/uF5AA.svg"
+ },
+ {
+  "code": "F5AB",
+  "name": "MobSIMError",
+  "file": "svg/uF5AB.svg"
+ },
+ {
+  "code": "F5AC",
+  "name": "CollateLandscapeSeparated",
+  "file": "svg/uF5AC.svg"
+ },
+ {
+  "code": "F5AD",
+  "name": "PPSOnePortrait",
+  "file": "svg/uF5AD.svg"
+ },
+ {
+  "code": "F5AE",
+  "name": "StaplingPortraitBottomLeft",
+  "file": "svg/uF5AE.svg"
+ },
+ {
+  "code": "F5B0",
+  "name": "PlaySolid",
+  "file": "svg/uF5B0.svg"
+ },
+ {
+  "code": "F5E7",
+  "name": "RepeatOff",
+  "file": "svg/uF5E7.svg"
+ },
+ {
+  "code": "F5ED",
+  "name": "Set",
+  "file": "svg/uF5ED.svg"
+ },
+ {
+  "code": "F5EE",
+  "name": "SetSolid",
+  "file": "svg/uF5EE.svg"
+ },
+ {
+  "code": "F5EF",
+  "name": "FuzzyReading",
+  "file": "svg/uF5EF.svg"
+ },
+ {
+  "code": "F5F2",
+  "name": "VerticalBattery0",
+  "file": "svg/uF5F2.svg"
+ },
+ {
+  "code": "F5F3",
+  "name": "VerticalBattery1",
+  "file": "svg/uF5F3.svg"
+ },
+ {
+  "code": "F5F4",
+  "name": "VerticalBattery2",
+  "file": "svg/uF5F4.svg"
+ },
+ {
+  "code": "F5F5",
+  "name": "VerticalBattery3",
+  "file": "svg/uF5F5.svg"
+ },
+ {
+  "code": "F5F6",
+  "name": "VerticalBattery4",
+  "file": "svg/uF5F6.svg"
+ },
+ {
+  "code": "F5F7",
+  "name": "VerticalBattery5",
+  "file": "svg/uF5F7.svg"
+ },
+ {
+  "code": "F5F8",
+  "name": "VerticalBattery6",
+  "file": "svg/uF5F8.svg"
+ },
+ {
+  "code": "F5F9",
+  "name": "VerticalBattery7",
+  "file": "svg/uF5F9.svg"
+ },
+ {
+  "code": "F5FA",
+  "name": "VerticalBattery8",
+  "file": "svg/uF5FA.svg"
+ },
+ {
+  "code": "F5FB",
+  "name": "VerticalBattery9",
+  "file": "svg/uF5FB.svg"
+ },
+ {
+  "code": "F5FC",
+  "name": "VerticalBattery10",
+  "file": "svg/uF5FC.svg"
+ },
+ {
+  "code": "F5FD",
+  "name": "VerticalBatteryCharging0",
+  "file": "svg/uF5FD.svg"
+ },
+ {
+  "code": "F5FE",
+  "name": "VerticalBatteryCharging1",
+  "file": "svg/uF5FE.svg"
+ },
+ {
+  "code": "F5FF",
+  "name": "VerticalBatteryCharging2",
+  "file": "svg/uF5FF.svg"
+ },
+ {
+  "code": "F600",
+  "name": "VerticalBatteryCharging3",
+  "file": "svg/uF600.svg"
+ },
+ {
+  "code": "F601",
+  "name": "VerticalBatteryCharging4",
+  "file": "svg/uF601.svg"
+ },
+ {
+  "code": "F602",
+  "name": "VerticalBatteryCharging5",
+  "file": "svg/uF602.svg"
+ },
+ {
+  "code": "F603",
+  "name": "VerticalBatteryCharging6",
+  "file": "svg/uF603.svg"
+ },
+ {
+  "code": "F604",
+  "name": "VerticalBatteryCharging7",
+  "file": "svg/uF604.svg"
+ },
+ {
+  "code": "F605",
+  "name": "VerticalBatteryCharging8",
+  "file": "svg/uF605.svg"
+ },
+ {
+  "code": "F606",
+  "name": "VerticalBatteryCharging9",
+  "file": "svg/uF606.svg"
+ },
+ {
+  "code": "F607",
+  "name": "VerticalBatteryCharging10",
+  "file": "svg/uF607.svg"
+ },
+ {
+  "code": "F608",
+  "name": "VerticalBatteryUnknown",
+  "file": "svg/uF608.svg"
+ },
+ {
+  "code": "F618",
+  "name": "SIMError",
+  "file": "svg/uF618.svg"
+ },
+ {
+  "code": "F619",
+  "name": "SIMMissing",
+  "file": "svg/uF619.svg"
+ },
+ {
+  "code": "F61A",
+  "name": "SIMLock",
+  "file": "svg/uF61A.svg"
+ },
+ {
+  "code": "F61B",
+  "name": "eSIM",
+  "file": "svg/uF61B.svg"
+ },
+ {
+  "code": "F61C",
+  "name": "eSIMNoProfile",
+  "file": "svg/uF61C.svg"
+ },
+ {
+  "code": "F61D",
+  "name": "eSIMLocked",
+  "file": "svg/uF61D.svg"
+ },
+ {
+  "code": "F61E",
+  "name": "eSIMBusy",
+  "file": "svg/uF61E.svg"
+ },
+ {
+  "code": "F61F",
+  "name": "NoiseCancelation",
+  "file": "svg/uF61F.svg"
+ },
+ {
+  "code": "F620",
+  "name": "NoiseCancelationOff",
+  "file": "svg/uF620.svg"
+ },
+ {
+  "code": "F623",
+  "name": "MusicSharing",
+  "file": "svg/uF623.svg"
+ },
+ {
+  "code": "F624",
+  "name": "MusicSharingOff",
+  "file": "svg/uF624.svg"
+ },
+ {
+  "code": "F63C",
+  "name": "CircleShapeSolid",
+  "file": "svg/uF63C.svg"
+ },
+ {
+  "code": "F657",
+  "name": "WifiCallBars",
+  "file": "svg/uF657.svg"
+ },
+ {
+  "code": "F658",
+  "name": "WifiCall0",
+  "file": "svg/uF658.svg"
+ },
+ {
+  "code": "F659",
+  "name": "WifiCall1",
+  "file": "svg/uF659.svg"
+ },
+ {
+  "code": "F65A",
+  "name": "WifiCall2",
+  "file": "svg/uF65A.svg"
+ },
+ {
+  "code": "F65B",
+  "name": "WifiCall3",
+  "file": "svg/uF65B.svg"
+ },
+ {
+  "code": "F65C",
+  "name": "WifiCall4",
+  "file": "svg/uF65C.svg"
+ },
+ {
+  "code": "F67B",
+  "name": "Pen",
+  "file": "svg/uF67B.svg"
+ },
+ {
+  "code": "F683",
+  "name": "TextSelect",
+  "file": "svg/uF683.svg"
+ },
+ {
+  "code": "F684",
+  "name": "TextNavigate",
+  "file": "svg/uF684.svg"
+ },
+ {
+  "code": "F698",
+  "name": "PinyinIMELogo2",
+  "file": "svg/uF698.svg"
+ },
+ {
+  "code": "F69B",
+  "name": "UserRemove",
+  "file": "svg/uF69B.svg"
+ },
+ {
+  "code": "F69E",
+  "name": "CHTLanguageBar",
+  "file": "svg/uF69E.svg"
+ },
+ {
+  "code": "F6A9",
+  "name": "ComposeMode",
+  "file": "svg/uF6A9.svg"
+ },
+ {
+  "code": "F6B8",
+  "name": "ExpressiveInputEntry",
+  "file": "svg/uF6B8.svg"
+ },
+ {
+  "code": "F6BA",
+  "name": "EmojiTabMoreSymbols",
+  "file": "svg/uF6BA.svg"
+ },
+ {
+  "code": "F6FA",
+  "name": "WebSearch",
+  "file": "svg/uF6FA.svg"
+ },
+ {
+  "code": "F712",
+  "name": "Kiosk",
+  "file": "svg/uF712.svg"
+ },
+ {
+  "code": "F714",
+  "name": "RTTLogo",
+  "file": "svg/uF714.svg"
+ },
+ {
+  "code": "F715",
+  "name": "VoiceCall",
+  "file": "svg/uF715.svg"
+ },
+ {
+  "code": "F716",
+  "name": "GoToMessage",
+  "file": "svg/uF716.svg"
+ },
+ {
+  "code": "F71A",
+  "name": "ReturnToCall",
+  "file": "svg/uF71A.svg"
+ },
+ {
+  "code": "F71C",
+  "name": "StartPresenting",
+  "file": "svg/uF71C.svg"
+ },
+ {
+  "code": "F71D",
+  "name": "StopPresenting",
+  "file": "svg/uF71D.svg"
+ },
+ {
+  "code": "F71E",
+  "name": "ProductivityMode",
+  "file": "svg/uF71E.svg"
+ },
+ {
+  "code": "F736",
+  "name": "WarningSolid",
+  "file": "svg/uF736.svg"
+ },
+ {
+  "code": "F738",
+  "name": "SetHistoryStatus",
+  "file": "svg/uF738.svg"
+ },
+ {
+  "code": "F739",
+  "name": "SetHistoryStatus2",
+  "file": "svg/uF739.svg"
+ },
+ {
+  "code": "F73D",
+  "name": "Keyboardsettings20",
+  "file": "svg/uF73D.svg"
+ },
+ {
+  "code": "F73E",
+  "name": "OneHandedRight20",
+  "file": "svg/uF73E.svg"
+ },
+ {
+  "code": "F73F",
+  "name": "OneHandedLeft20",
+  "file": "svg/uF73F.svg"
+ },
+ {
+  "code": "F740",
+  "name": "Split20",
+  "file": "svg/uF740.svg"
+ },
+ {
+  "code": "F741",
+  "name": "Full20",
+  "file": "svg/uF741.svg"
+ },
+ {
+  "code": "F742",
+  "name": "Handwriting20",
+  "file": "svg/uF742.svg"
+ },
+ {
+  "code": "F743",
+  "name": "ChevronLeft20",
+  "file": "svg/uF743.svg"
+ },
+ {
+  "code": "F744",
+  "name": "ChevronLeft32",
+  "file": "svg/uF744.svg"
+ },
+ {
+  "code": "F745",
+  "name": "ChevronRight20",
+  "file": "svg/uF745.svg"
+ },
+ {
+  "code": "F746",
+  "name": "ChevronRight32",
+  "file": "svg/uF746.svg"
+ },
+ {
+  "code": "F763",
+  "name": "Event12",
+  "file": "svg/uF763.svg"
+ },
+ {
+  "code": "F781",
+  "name": "MicOff2",
+  "file": "svg/uF781.svg"
+ },
+ {
+  "code": "F785",
+  "name": "DeliveryOptimization",
+  "file": "svg/uF785.svg"
+ },
+ {
+  "code": "F78A",
+  "name": "CancelMedium",
+  "file": "svg/uF78A.svg"
+ },
+ {
+  "code": "F78B",
+  "name": "SearchMedium",
+  "file": "svg/uF78B.svg"
+ },
+ {
+  "code": "F78C",
+  "name": "AcceptMedium",
+  "file": "svg/uF78C.svg"
+ },
+ {
+  "code": "F78D",
+  "name": "RevealPasswordMedium",
+  "file": "svg/uF78D.svg"
+ },
+ {
+  "code": "F7AD",
+  "name": "DeleteWord",
+  "file": "svg/uF7AD.svg"
+ },
+ {
+  "code": "F7AE",
+  "name": "DeleteWordFill",
+  "file": "svg/uF7AE.svg"
+ },
+ {
+  "code": "F7AF",
+  "name": "DeleteLines",
+  "file": "svg/uF7AF.svg"
+ },
+ {
+  "code": "F7B0",
+  "name": "DeleteLinesFill",
+  "file": "svg/uF7B0.svg"
+ },
+ {
+  "code": "F7B1",
+  "name": "InstertWords",
+  "file": "svg/uF7B1.svg"
+ },
+ {
+  "code": "F7B2",
+  "name": "InstertWordsFill",
+  "file": "svg/uF7B2.svg"
+ },
+ {
+  "code": "F7B3",
+  "name": "JoinWords",
+  "file": "svg/uF7B3.svg"
+ },
+ {
+  "code": "F7B4",
+  "name": "JoinWordsFill",
+  "file": "svg/uF7B4.svg"
+ },
+ {
+  "code": "F7B5",
+  "name": "OverwriteWords",
+  "file": "svg/uF7B5.svg"
+ },
+ {
+  "code": "F7B6",
+  "name": "OverwriteWordsFill",
+  "file": "svg/uF7B6.svg"
+ },
+ {
+  "code": "F7B7",
+  "name": "AddNewLine",
+  "file": "svg/uF7B7.svg"
+ },
+ {
+  "code": "F7B8",
+  "name": "AddNewLineFill",
+  "file": "svg/uF7B8.svg"
+ },
+ {
+  "code": "F7B9",
+  "name": "OverwriteWordsKorean",
+  "file": "svg/uF7B9.svg"
+ },
+ {
+  "code": "F7BA",
+  "name": "OverwriteWordsFillKorean",
+  "file": "svg/uF7BA.svg"
+ },
+ {
+  "code": "F7BB",
+  "name": "EducationIcon",
+  "file": "svg/uF7BB.svg"
+ },
+ {
+  "code": "F7DB",
+  "name": "LearningTools",
+  "file": "svg/uF7DB.svg"
+ },
+ {
+  "code": "F7EC",
+  "name": "Task",
+  "file": "svg/uF7EC.svg"
+ },
+ {
+  "code": "F7ED",
+  "name": "WindowSnipping",
+  "file": "svg/uF7ED.svg"
+ },
+ {
+  "code": "F7EE",
+  "name": "VideoCapture",
+  "file": "svg/uF7EE.svg"
+ },
+ {
+  "code": "F809",
+  "name": "StatusSecured",
+  "file": "svg/uF809.svg"
+ },
+ {
+  "code": "F83B",
+  "name": "NarratorApp",
+  "file": "svg/uF83B.svg"
+ },
+ {
+  "code": "F83D",
+  "name": "PowerButtonUpdate",
+  "file": "svg/uF83D.svg"
+ },
+ {
+  "code": "F83E",
+  "name": "RestartUpdate",
+  "file": "svg/uF83E.svg"
+ },
+ {
+  "code": "F83F",
+  "name": "UpdateStatusDot",
+  "file": "svg/uF83F.svg"
+ },
+ {
+  "code": "F847",
+  "name": "Eject",
+  "file": "svg/uF847.svg"
+ },
+ {
+  "code": "F87B",
+  "name": "Spelling",
+  "file": "svg/uF87B.svg"
+ },
+ {
+  "code": "F87C",
+  "name": "SpellingKorean",
+  "file": "svg/uF87C.svg"
+ },
+ {
+  "code": "F87D",
+  "name": "SpellingSerbian",
+  "file": "svg/uF87D.svg"
+ },
+ {
+  "code": "F87E",
+  "name": "SpellingChinese",
+  "file": "svg/uF87E.svg"
+ },
+ {
+  "code": "F89A",
+  "name": "FolderSelect",
+  "file": "svg/uF89A.svg"
+ },
+ {
+  "code": "F8A5",
+  "name": "SmartScreen",
+  "file": "svg/uF8A5.svg"
+ },
+ {
+  "code": "F8A6",
+  "name": "ExploitProtection",
+  "file": "svg/uF8A6.svg"
+ },
+ {
+  "code": "F8AA",
+  "name": "AddBold",
+  "file": "svg/uF8AA.svg"
+ },
+ {
+  "code": "F8AB",
+  "name": "SubtractBold",
+  "file": "svg/uF8AB.svg"
+ },
+ {
+  "code": "F8AC",
+  "name": "BackSolidBold",
+  "file": "svg/uF8AC.svg"
+ },
+ {
+  "code": "F8AD",
+  "name": "ForwardSolidBold",
+  "file": "svg/uF8AD.svg"
+ },
+ {
+  "code": "F8AE",
+  "name": "PauseBold",
+  "file": "svg/uF8AE.svg"
+ },
+ {
+  "code": "F8AF",
+  "name": "ClickSolid",
+  "file": "svg/uF8AF.svg"
+ },
+ {
+  "code": "F8B0",
+  "name": "SettingsSolid",
+  "file": "svg/uF8B0.svg"
+ },
+ {
+  "code": "F8B1",
+  "name": "MicrophoneSolidBold",
+  "file": "svg/uF8B1.svg"
+ },
+ {
+  "code": "F8B2",
+  "name": "SpeechSolidBold",
+  "file": "svg/uF8B2.svg"
+ },
+ {
+  "code": "F8B3",
+  "name": "ClickedOutLoudSolidBold",
+  "file": "svg/uF8B3.svg"
+ },
+ {
+  "code": "F8C0",
+  "name": "VPNOverlay",
+  "file": "svg/uF8C0.svg"
+ },
+ {
+  "code": "F8C1",
+  "name": "VPNRoamingOverly",
+  "file": "svg/uF8C1.svg"
+ },
+ {
+  "code": "F8C2",
+  "name": "WifiVPN3",
+  "file": "svg/uF8C2.svg"
+ },
+ {
+  "code": "F8C3",
+  "name": "WifiVPN4",
+  "file": "svg/uF8C3.svg"
+ },
+ {
+  "code": "F8C4",
+  "name": "WifiVPN5",
+  "file": "svg/uF8C4.svg"
+ },
+ {
+  "code": "F8C5",
+  "name": "SignalBarsVPN2",
+  "file": "svg/uF8C5.svg"
+ },
+ {
+  "code": "F8C6",
+  "name": "SignalBarsVPN3",
+  "file": "svg/uF8C6.svg"
+ },
+ {
+  "code": "F8C7",
+  "name": "SignalBarsVPN4",
+  "file": "svg/uF8C7.svg"
+ },
+ {
+  "code": "F8C8",
+  "name": "SignalBarsVPN5",
+  "file": "svg/uF8C8.svg"
+ },
+ {
+  "code": "F8C9",
+  "name": "SignalBarsVPNRoaming3",
+  "file": "svg/uF8C9.svg"
+ },
+ {
+  "code": "F8CA",
+  "name": "SignalBarsVPNRoaming4",
+  "file": "svg/uF8CA.svg"
+ },
+ {
+  "code": "F8CB",
+  "name": "SignalBarsVPNRoaming5",
+  "file": "svg/uF8CB.svg"
+ },
+ {
+  "code": "F8CC",
+  "name": "EthernetVPN",
+  "file": "svg/uF8CC.svg"
+ }
+]

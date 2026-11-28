@@ -1,0 +1,112 @@
+/*
+ * WinUI 3's materials as CSS.
+ *
+ * Each material is a ::before layer that blurs what is behind it and tints the result. The
+ * parameters come from Microsoft's generic.xaml through src/tokens.css; nothing here
+ * guesses a colour. Mica is the window backdrop (no grain), acrylic is an in-app surface
+ * (tint plus the framework's noise).
+ */
+
+.winui-material {
+  position: relative;
+  isolation: isolate;
+  color: var(--winui-material-text);
+}
+
+.winui-material::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: color-mix(
+    in srgb,
+    var(--material-tint) calc(var(--material-tint-opacity) * 100%),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(var(--material-blur)) saturate(var(--material-saturate, 1));
+  backdrop-filter: blur(var(--material-blur)) saturate(var(--material-saturate, 1));
+  mix-blend-mode: var(--material-blend, normal);
+}
+
+/* The grain acrylic has and Mica does not: one tiled turbulence tile, at the framework's opacity. */
+.winui-material--grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--winui-acrylic-noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.winui-mica {
+  --material-tint: var(--winui-mica-tint);
+  --material-tint-opacity: 1;
+  --material-blur: var(--winui-mica-blur);
+  /*
+   * Mica is a luminosity blend, not a wash: the desktop keeps its hue while the theme's base
+   * colour supplies the brightness. That is why light Mica is light grey over a dark wallpaper.
+   */
+  --material-blend: luminosity;
+  --material-saturate: 0.45;
+}
+
+.winui-mica-alt {
+  --material-tint: var(--winui-mica-alt-tint);
+  --material-tint-opacity: 1;
+  --material-blur: var(--winui-mica-alt-blur);
+  --material-blend: luminosity;
+  --material-saturate: 0.45;
+}
+
+.winui-acrylic {
+  --material-tint: var(--winui-acrylic-tint);
+  --material-tint-opacity: var(--winui-acrylic-tint-opacity);
+  --material-blur: var(--winui-acrylic-blur);
+  --material-saturate: 1.1;
+}
+
+/* AcrylicInAppFillColorDefaultBrush: a TintOpacity layer over the blurred backdrop, then the
+   same tint again at TintLuminosityOpacity with a luminosity blend. The light tint is #FCFCFC
+   with TintOpacity 0, so the visible coat is the 85% luminosity layer. */
+.winui-acrylic-inapp {
+  position: relative;
+  isolation: isolate;
+  color: var(--winui-material-text);
+  -webkit-backdrop-filter: blur(var(--winui-acrylic-blur)) saturate(1.1);
+  backdrop-filter: blur(var(--winui-acrylic-blur)) saturate(1.1);
+}
+
+.winui-acrylic-inapp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background-color: color-mix(
+    in srgb,
+    var(--winui-acrylic-inapp-tint) calc(var(--winui-acrylic-inapp-tint-opacity) * 100%),
+    transparent
+  );
+}
+
+.winui-acrylic-inapp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--winui-acrylic-inapp-tint);
+  opacity: var(--winui-acrylic-inapp-luminosity);
+  mix-blend-mode: luminosity;
+  pointer-events: none;
+}
+
+.winui-acrylic-window {
+  --material-tint: var(--winui-acrylic-window-tint);
+  --material-tint-opacity: var(--winui-acrylic-window-tint-opacity);
+  --material-blur: var(--winui-acrylic-window-blur);
+  --material-saturate: 1.1;
+}

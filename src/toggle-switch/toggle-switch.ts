@@ -1,0 +1,193 @@
+import { css, html } from "lit";
+import { customElement, property } from "lit/decorators.js";
+import { resetStyles } from "../internal/base.js";
+import { WinUIFormElement } from "../internal/form.js";
+import { generatedStyles } from "./toggle-switch.generated.js";
+
+/**
+ * `winui-toggle-switch`: the WinUI 3 switch.
+ *
+ * The template paints two tracks and two knobs and cross-fades between them: OuterBorder and
+ * SwitchKnobOff for Off, SwitchKnobBounds and SwitchKnobOn for On. Those are separate named
+ * parts, so they are separate elements here and the generated styles own their colours. This
+ * file owns the layout, the opacity swap and the knob slide.
+ */
+@customElement("winui-toggle-switch")
+export class WinUIToggleSwitch extends WinUIFormElement {
+  static override styles = [
+    resetStyles,
+    css`
+      :host {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 154px;
+        min-height: 40px;
+        margin: 10px 0;
+        cursor: default;
+      }
+      .label {
+        flex: 1;
+      }
+      .track {
+        position: relative;
+        flex: none;
+        width: 40px;
+        height: 20px;
+      }
+      .area {
+        position: absolute;
+        inset: -5px 0;
+        pointer-events: none;
+      }
+      .track-off,
+      .track-on {
+        position: absolute;
+        inset: 0;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        transition:
+          opacity var(--winui-duration-faster) var(--winui-ease-standard),
+          background var(--winui-duration-faster) var(--winui-ease-standard),
+          border-color var(--winui-duration-faster) var(--winui-ease-standard);
+      }
+      .track-on {
+        opacity: 0;
+      }
+      :host([checked]) .track-on {
+        opacity: 1;
+      }
+      :host([checked]) .track-off {
+        opacity: 0;
+      }
+      .knobs {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: grid;
+        width: 20px;
+        height: 20px;
+        transition: transform var(--winui-duration-normal) var(--winui-ease-standard);
+      }
+      .knob {
+        position: relative;
+        grid-area: 1 / 1;
+        align-self: center;
+        justify-self: center;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        transition:
+          width var(--winui-duration-faster) var(--winui-ease-standard),
+          height var(--winui-duration-faster) var(--winui-ease-standard),
+          opacity var(--winui-duration-faster) var(--winui-ease-standard);
+      }
+      .knob-on {
+        opacity: 0;
+        margin-inline-end: 1px;
+      }
+      .knob-off {
+        margin-inline-start: -1px;
+      }
+      .knob-on::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        pointer-events: none;
+        -webkit-mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+      }
+      :host([checked]) .knobs {
+        transform: translateX(20px);
+      }
+      :host([checked]) .knob-off {
+        opacity: 0;
+      }
+      :host([checked]) .knob-on {
+        opacity: 1;
+      }
+      :host(:hover) .knob {
+        width: 14px;
+        height: 14px;
+      }
+      :host([disabled]) button {
+        pointer-events: none;
+      }
+      button {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: start;
+        cursor: default;
+      }
+    `,
+    generatedStyles,
+    css`
+      @media (forced-colors: active) {
+        .track-off,
+        .track-on {
+          border-color: ButtonText !important;
+        }
+        :host([checked]) .track-on {
+          forced-color-adjust: none;
+          background: Highlight !important;
+          border-color: Highlight !important;
+        }
+        :host([checked]) .knob-on {
+          forced-color-adjust: none;
+          background: HighlightText !important;
+        }
+      }
+    `,
+  ];
+
+  @property({ type: Boolean, reflect: true }) checked = false;
+  @property({ type: Boolean, reflect: true }) disabled = false;
+
+  protected override render() {
+    return html`
+      <button
+        type="button"
+        role="switch"
+        aria-checked=${this.checked}
+        ?disabled=${this.disabled}
+        @click=${this.toggle}
+      >
+        <span class="label"><slot></slot></span>
+        <span class="track">
+          <span class="area"></span>
+          <span class="track-off"></span>
+          <span class="track-on"></span>
+          <span class="knobs">
+            <span class="knob knob-off"></span>
+            <span class="knob knob-on"></span>
+          </span>
+        </span>
+      </button>
+    `;
+  }
+
+  private toggle() {
+    this.checked = !this.checked;
+    this.dispatchEvent(
+      new CustomEvent("toggled", { detail: this.checked, bubbles: true, composed: true }),
+    );
+  }
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "winui-toggle-switch": WinUIToggleSwitch;
+  }
+}

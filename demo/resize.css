@@ -1,0 +1,113 @@
+/* Demo window chrome: eight resize handles and the WinUI resize transition. The handles sit
+   inside the window because the Mica surface clips its own overflow. */
+.window {
+  position: relative;
+  transition:
+    width 160ms var(--winui-ease-standard),
+    height 160ms var(--winui-ease-standard);
+}
+
+.window.resizing {
+  transition: none;
+}
+
+.resize-handle {
+  position: absolute;
+  z-index: 100;
+  touch-action: none;
+}
+
+.edge-n {
+  top: 0;
+  left: 10px;
+  right: 10px;
+  height: 5px;
+  cursor: ns-resize;
+}
+
+.edge-s {
+  bottom: 0;
+  left: 10px;
+  right: 10px;
+  height: 5px;
+  cursor: ns-resize;
+}
+
+.edge-e {
+  right: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 5px;
+  cursor: ew-resize;
+}
+
+.edge-w {
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 5px;
+  cursor: ew-resize;
+}
+
+.edge-ne,
+.edge-nw,
+.edge-se,
+.edge-sw {
+  width: 16px;
+  height: 16px;
+}
+
+/* The bottom-right grip WinUI draws on a resizable window. */
+.edge-se::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 7px;
+  height: 7px;
+  border-inline-end: 1px solid var(--winui-text-secondary);
+  border-block-end: 1px solid var(--winui-text-secondary);
+  opacity: 0.6;
+}
+
+.edge-ne {
+  top: 0;
+  right: 0;
+  cursor: nesw-resize;
+}
+
+.edge-nw {
+  top: 0;
+  left: 0;
+  cursor: nwse-resize;
+}
+
+.edge-se {
+  right: 0;
+  bottom: 0;
+  cursor: nwse-resize;
+}
+
+.edge-sw {
+  left: 0;
+  bottom: 0;
+  cursor: nesw-resize;
+}
+
+/* The adaptive item layout changes shape across the 641 boundary; WinUI's item containers
+   reflow over its fast duration instead of jumping. */
+.window .list .sample,
+.window .samples .sample,
+.window .list,
+.window .samples,
+.window .page-header {
+  transition:
+    width 200ms var(--winui-ease-standard),
+    height 200ms var(--winui-ease-standard),
+    margin 200ms var(--winui-ease-standard),
+    padding 200ms var(--winui-ease-standard);
+}
+
+.window .shell {
+  transition: grid-template-columns 200ms var(--winui-ease-standard);
+}

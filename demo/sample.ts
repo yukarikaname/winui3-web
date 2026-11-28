@@ -1,0 +1,472 @@
+// Render the sample content of an item page from the gallery's compiled XBF.
+//
+// A sample page is XAML, but the app ships it compiled, and openwasdk's xbf dump already
+// resolves that into a typed tree (tools/sample-json.mjs prunes it into public/samples/).
+// This module maps the element types onto the components in src/, so the detail page shows
+// the sample itself instead of a hand-copied approximation.
+
+import { symbols } from "../src/internal/symbols.js";
+import { assetUrl } from "./base.js";
+import {
+  RAMP,
+  WEIGHT,
+  childNodes,
+  color,
+  paint,
+  div,
+  enumValue,
+  flag,
+  frame,
+  isNode,
+  kebab,
+  nodeList,
+  num,
+  resourceKey,
+  str,
+  type XbfFile,
+  type XbfNode,
+} from "./xaml/node.js";
+
+export type { XbfFile, XbfNode } from "./xaml/node.js";
+
+import { bindSample } from "./xaml/bind.js";
+
+function slot(el: HTMLElement, nodes: XbfNode[]) {
+  for (const node of nodes) {
+    const child = render(node);
+    if (child) el.append(child);
+  }
+  return el;
+}
+
+function stack(node: XbfNode): HTMLElement {
+  const el = div("x-stack");
+  el.style.flexDirection = enumValue(node, "Orientation") === 1 ? "row" : "column";
+  const spacing = num(node, "Spacing");
+  if (spacing !== undefined) el.style.gap = spacing + "px";
+  frame(node, el);
+  return slot(el, childNodes(node));
+}
+
+/* GridLength keeps its unit in the dump: 0 Auto, 1 Pixel, 2 Star. A definition with
+   no length is a 1* row or column, which is the XAML default. */
+function gridSize(definition: XbfNode | undefined, axis: "Height" | "Width"): string {
+  const value = definition?.p[axis] as { g?: [number, number] } | number | undefined;
+  if (value === undefined) return "1fr";
+  if (typeof value === "number") return value + "px";
+  if (!value.g) return "1fr";
+  const [unit, length] = value.g;
+  if (unit === 0) return "auto";
+  if (unit === 2) return length + "fr";
+  return length + "px";
+}
+
+function grid(node: XbfNode): HTMLElement {
+  const el = div("x-grid");
+  const rows = nodeList(node.p.RowDefinitions);
+  const columns = nodeList(node.p.ColumnDefinitions);
+  el.style.gridTemplateRows = rows.map((row) => gridSize(row, "Height")).join(" ") || "auto";
+  el.style.gridTemplateColumns =
+    columns.map((column) => gridSize(column, "Width")).join(" ") || "auto";
+  const rowGap = num(node, "RowSpacing");
+  const columnGap = num(node, "ColumnSpacing");
+  if (rowGap !== undefined) el.style.rowGap = rowGap + "px";
+  if (columnGap !== undefined) el.style.columnGap = columnGap + "px";
+  frame(node, el);
+
+  for (const child of childNodes(node)) {
+    const rendered = render(child);
+    if (!rendered) continue;
+    const row = num(child, "Row");
+    const column = num(child, "Column");
+    if (row !== undefined) rendered.style.gridRow = String(row + 1);
+    if (column !== undefined) rendered.style.gridColumn = String(column + 1);
+    const rowSpan = num(child, "RowSpan");
+    const columnSpan = num(child, "ColumnSpan");
+    if (rowSpan !== undefined) rendered.style.gridRowEnd = `span ${rowSpan}`;
+    if (columnSpan !== undefined) rendered.style.gridColumnEnd = `span ${columnSpan}`;
+    el.append(rendered);
+  }
+  return el;
+}
+
+function canvas(node: XbfNode): HTMLElement {
+  const el = div("x-canvas");
+  frame(node, el);
+  for (const child of childNodes(node)) {
+    const rendered = render(child);
+    if (!rendered) continue;
+    const left = num(child, "Left");
+    const top = num(child, "Top");
+    if (left !== undefined) rendered.style.left = left + "px";
+    if (top !== undefined) rendered.style.top = top + "px";
+    el.append(rendered);
+  }
+  return el;
+}
+
+function border(node: XbfNode): HTMLElement {
+  const el = div("x-border");
+  frame(node, el);
+  return slot(el, childNodes(node));
+}
+
+function scrollViewer(node: XbfNode): HTMLElement {
+  const el = div("x-scroll");
+  frame(node, el);
+  return slot(el, childNodes(node));
+}
+
+/* ---- text and media ----------------------------------------------------- */
+
+function textBlock(node: XbfNode): HTMLElement {
+  const el = document.createElement("winui-text-block") as HTMLElement;
+  const inline = node.p.Inlines as string | undefined;
+  el.textContent = str(node, "Text") || (typeof inline === "string" ? inline : "");
+  // A plain TextBlock is Body; BaseTextBlockStyle is the SemiBold style samples name.
+  el.setAttribute("size", RAMP[resourceKey(node, "Style")] ?? "body");
+  const weight = node.p.FontWeight;
+  if (typeof weight === "string") el.style.fontWeight = WEIGHT[weight] ?? weight;
+  const size = num(node, "FontSize");
+  if (size !== undefined) el.style.fontSize = size + "px";
+  const family = str(node, "FontFamily");
+  if (family)
+    el.style.fontFamily = family === "Consolas" ? "Consolas, ui-monospace, monospace" : family;
+  if (enumValue(node, "TextWrapping") !== undefined) el.setAttribute("wrap", "true");
+  const align = enumValue(node, "TextAlignment");
+  if (align !== undefined) el.style.textAlign = ["left", "center", "right", "justify"][align] ?? "";
+  frame(node, el);
+  return el;
+}
+
+function image(node: XbfNode): HTMLElement {
+  const el = document.createElement("img");
+  const source = str(node, "Source");
+  if (source) el.src = assetUrl(source.replace(/^ms-appx:\/\/\//, ""));
+  el.alt = str(node, "Name");
+  frame(node, el);
+  return el;
+}
+
+/* ---- the gallery's own wrapper ------------------------------------------ */
+
+function parseDefinition(source: string): { header: string; xaml: string; sharp: string } {
+  const sections: Record<string, string[]> = { header: [], xaml: [], "c#": [] };
+  let current = "";
+  for (const line of source.split("\n")) {
+    if (line.startsWith("--- ")) {
+      current = line.slice(4).trim().toLowerCase();
+      if (!sections[current]) sections[current] = [];
+      continue;
+    }
+    if (current) sections[current].push(line.replace(/\r$/, ""));
+  }
+  const join = (lines: string[]) => lines.join("\n").trim();
+  return { header: join(sections.header), xaml: join(sections.xaml), sharp: join(sections["c#"]) };
+}
+
+function codeBlock(): HTMLElement {
+  const el = div("x-code");
+  el.hidden = true;
+  const tabs = div("x-code-tabs");
+  const pre = document.createElement("pre");
+  pre.className = "x-code-body";
+  const pick = (text: string) => {
+    pre.textContent = text;
+    el.hidden = !text;
+  };
+  for (const [label, key] of [
+    ["XAML", "xaml"],
+    ["C#", "sharp"],
+  ] as const) {
+    const tab = document.createElement("button");
+    tab.className = "x-code-tab";
+    tab.textContent = label;
+    tab.dataset.key = key;
+    tab.addEventListener("click", () => {
+      for (const other of tabs.children) other.removeAttribute("aria-selected");
+      tab.setAttribute("aria-selected", "true");
+      pick(el.dataset[key] ?? "");
+    });
+    tabs.append(tab);
+  }
+  el.append(tabs, pre);
+  return el;
+}
+
+function controlExample(node: XbfNode): HTMLElement {
+  const section = div("x-example");
+  frame(node, section);
+
+  // The header comes from the "--- header" section of the .txt, so it is filled in below.
+  const header = div("x-example-header");
+  header.hidden = !str(node, "HeaderText");
+  header.textContent = str(node, "HeaderText");
+  section.append(header);
+
+  const display = div("x-example-display");
+  const example = div("x-example-card");
+  const content = node.p.Example;
+  if (isNode(content)) slot(example, [content]);
+  display.append(example);
+
+  const output = node.p.Output;
+  if (isNode(output)) {
+    const panel = div("x-example-output");
+    const caption = document.createElement("winui-text-block");
+    caption.textContent = "Output:";
+    panel.append(caption);
+    slot(panel, [output]);
+    display.append(panel);
+  }
+  const options = node.p.Options;
+  if (isNode(options)) {
+    const panel = div("x-example-options");
+    slot(panel, [options]);
+    display.append(panel);
+  }
+  section.append(display);
+
+  // Source code: the .txt beside the page holds the header, the XAML and the C# the app shows.
+  const definition = str(node, "SampleDefinition");
+  const expander = document.createElement("winui-expander");
+  expander.setAttribute("heading", "Source code");
+  if (definition) {
+    const body = codeBlock();
+    expander.append(body);
+    fetch(assetUrl("Samples/" + definition.replace(/\\/g, "/")))
+      .then((response) => (response.ok ? response.text() : ""))
+      .then((text) => {
+        if (!text) return;
+        const parts = parseDefinition(text);
+        body.dataset.xaml = parts.xaml;
+        body.dataset.sharp = parts.sharp;
+        if (parts.header) {
+          header.textContent = parts.header;
+          header.hidden = false;
+        }
+        const first = body.querySelector(".x-code-tab") as HTMLElement | null;
+        first?.click();
+      })
+      .catch(() => {});
+    section.append(expander);
+  }
+  return section;
+}
+
+/* ---- icons and shapes --------------------------------------------------- */
+
+/* SymbolIcon resolves its enum through the framework's table, then paints the glyph in
+   Segoe Fluent Icons; FontIcon names a glyph directly. */
+function glyphIcon(glyph: string, node: XbfNode): HTMLElement {
+  const el = document.createElement("span");
+  el.className = "x-glyph";
+  el.textContent = glyph;
+  el.setAttribute("aria-hidden", "true");
+  const size = num(node, "FontSize");
+  if (size !== undefined) el.style.fontSize = size + "px";
+  const foreground = node.p.Foreground;
+  if (typeof foreground === "string") el.style.color = color(foreground);
+  frame(node, el);
+  return el;
+}
+
+function icon(node: XbfNode, name: "FontIcon" | "SymbolIcon"): HTMLElement {
+  if (name === "FontIcon") return glyphIcon(str(node, "Glyph"), node);
+  const value = enumValue(node, "Symbol");
+  return glyphIcon(value === undefined ? "" : (symbols[value] ?? ""), node);
+}
+
+/* Rectangle and Ellipse only carry a brush and a corner radius in the samples. */
+function shape(node: XbfNode, name: "Rectangle" | "Ellipse"): HTMLElement {
+  const el = div("x-shape");
+  frame(node, el);
+  paint(node, el, "Fill", "background");
+  paint(node, el, "Stroke", "borderColor");
+  const strokeThickness = num(node, "StrokeThickness");
+  if (strokeThickness !== undefined) {
+    el.style.borderStyle = "solid";
+    el.style.borderWidth = strokeThickness + "px";
+  }
+  if (name === "Ellipse") el.style.borderRadius = "50%";
+  else {
+    const radiusX = num(node, "RadiusX");
+    const radiusY = num(node, "RadiusY");
+    if (radiusX !== undefined) el.style.borderRadius = `${radiusX}px ${radiusY ?? radiusX}px`;
+  }
+  return el;
+}
+
+/* ---- controls ----------------------------------------------------------- */
+
+/* The component names do not all follow WinUI's spacing: CheckBox is winui-checkbox. */
+const TAG: Record<string, string> = {
+  CheckBox: "winui-checkbox",
+  ComboBoxItem: "winui-combo-box-item",
+  NavigationViewItem: "winui-navigation-item",
+};
+
+const TEXT_CONTROLS = new Set([
+  "CheckBox",
+  "RadioButton",
+  "ToggleButton",
+  "ToggleSwitch",
+  "HyperlinkButton",
+  "Button",
+]);
+
+function control(node: XbfNode, name: string): HTMLElement | null {
+  const tag = TAG[name] ?? "winui-" + kebab(name);
+  if (!customElements.get(tag)) return null;
+  const el = document.createElement(tag) as HTMLElement;
+
+  for (const [prop, attr] of [
+    ["Title", "title"],
+    ["Header", "header"],
+    ["PlaceholderText", "placeholder"],
+    ["Text", "value"],
+  ] as const) {
+    const value = node.p[prop];
+    if (typeof value === "string" && value) el.setAttribute(attr, value);
+  }
+  if (name === "HyperlinkButton" && typeof node.p.NavigateUri === "string") {
+    el.setAttribute("href", node.p.NavigateUri);
+  }
+  if (name === "PersonPicture") {
+    const initials = str(node, "Initials");
+    if (initials) el.setAttribute("initials", initials);
+  }
+  const value = num(node, "Value");
+  if (value !== undefined) el.setAttribute("value", String(value));
+  const onChange = node.p.IsOn ?? node.p.IsChecked;
+  if (onChange === true) el.setAttribute("checked", "");
+  const minimum = num(node, "Minimum");
+  const maximum = num(node, "Maximum");
+  if (minimum !== undefined) el.setAttribute("min", String(minimum));
+  if (maximum !== undefined) el.setAttribute("max", String(maximum));
+  if (flag(node, "IsEnabled") === false) el.setAttribute("disabled", "");
+
+  const content = node.p.Content;
+  if (isNode(content)) slot(el, [content]);
+  else if (typeof content === "string" && TEXT_CONTROLS.has(name)) {
+    const label = document.createElement("span");
+    label.textContent = content;
+    el.append(label);
+  }
+  if (!TEXT_CONTROLS.has(name)) slot(el, childNodes(node));
+  frame(node, el);
+  return el;
+}
+
+/* ---- dispatch ----------------------------------------------------------- */
+
+/* The elements an x:Name points at, filled while the page renders. */
+let context: { names: Map<string, HTMLElement> } | null = null;
+
+function render(node: XbfNode): HTMLElement | null {
+  const el = renderNode(node);
+  if (el && context && node.n) context.names.set(node.n, el);
+  return el;
+}
+
+function renderNode(node: XbfNode): HTMLElement | null {
+  const name = node.t;
+  switch (name) {
+    case "Page":
+    case "UserControl":
+    case "Frame":
+    case "SplitView":
+    case "SemanticZoom":
+    case "Viewbox":
+    case "RelativePanel":
+    case "ItemsRepeater":
+    case "ItemsControl": {
+      const el = div("x-page");
+      frame(node, el);
+      return slot(el, childNodes(node));
+    }
+    case "StackPanel":
+      return stack(node);
+    case "Grid":
+      return grid(node);
+    case "Canvas":
+      return canvas(node);
+    case "Border":
+      return border(node);
+    case "ScrollViewer":
+    case "ScrollView":
+      return scrollViewer(node);
+    case "WrapPanel": {
+      const el = div("x-stack");
+      el.style.flexDirection = enumValue(node, "Orientation") === 1 ? "row" : "column";
+      el.style.flexWrap = "wrap";
+      frame(node, el);
+      return slot(el, childNodes(node));
+    }
+    case "TextBlock":
+    case "RichTextBlock":
+      return textBlock(node);
+    case "Image":
+      return image(node);
+    case "FontIcon":
+      return icon(node, "FontIcon");
+    case "SymbolIcon":
+      return icon(node, "SymbolIcon");
+    case "Rectangle":
+    case "Ellipse":
+      return shape(node, name);
+    case "ControlExample":
+      return controlExample(node);
+    case "RadioButtons":
+    case "SampleThemeListener":
+    case "DeferredElement": {
+      const el = div("x-page");
+      frame(node, el);
+      return slot(el, childNodes(node));
+    }
+    case "PathIcon": {
+      const el = div("x-path");
+      el.innerHTML = `<svg viewBox="0 0 24 24"><path d="${str(node, "Data")}" /></svg>`;
+      frame(node, el);
+      return el;
+    }
+    case "ResourceDictionary":
+    case "Style":
+    case "DataTemplate":
+    case "ItemsPanelTemplate":
+    case "UniformGridLayout":
+    case "StackLayout":
+    case "Flyout":
+    case "MenuFlyout":
+    case "TransitionCollection":
+    case "NavigationThemeTransition":
+    case "SolidColorBrush":
+    case "TranslateTransform":
+    case "Color":
+      return null;
+    default: {
+      const fallback = control(node, name);
+      if (fallback) return fallback;
+      const el = slot(div("x-unknown"), childNodes(node));
+      el.dataset.type = name;
+      return el;
+    }
+  }
+}
+
+/** Renders one sample page from its pruned XBF dump. */
+export function renderSample(file: XbfFile): HTMLElement {
+  const root = div("x-sample");
+  context = { names: new Map() };
+  try {
+    for (const node of file.roots) {
+      const rendered = render(node);
+      if (rendered) root.append(rendered);
+    }
+    // x:Bind is applied once the page exists, then kept live by the source controls.
+    bindSample(file.roots, context.names);
+  } finally {
+    context = null;
+  }
+  return root;
+}

@@ -1,0 +1,74 @@
+{
+  "name": "winui3-web-components",
+  "version": "0.1.0",
+  "description": "WinUI 3 controls, materials and motion for the web, ported from Microsoft's own sources",
+  "license": "MIT",
+  "type": "module",
+  "customElements": "custom-elements.json",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/winui3-web-components.js"
+    },
+    "./tokens.css": "./src/tokens.css",
+    "./materials.css": "./src/materials.css",
+    "./iconset/*": "./iconset/*"
+  },
+  "files": [
+    "dist",
+    "custom-elements.json",
+    "iconset",
+    "src/tokens.css",
+    "src/materials.css",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "vite --config vite.demo.config.ts",
+    "build": "vite build",
+    "build:demo": "vite build --config vite.demo.config.ts",
+    "typecheck": "tsc --noEmit",
+    "lint:tokens": "node tools/tokens-lint.mjs",
+    "manifest": "node tools/manifest.mjs",
+    "tokens": "python3 tools/tokens.py",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "playwright test",
+    "test:metrics": "python3 tools/metrics.py > tests/expected.json && playwright test"
+  },
+  "sideEffects": [
+    "./src/material/material.ts"
+  ],
+  "main": "index.js",
+  "keywords": [
+    "winui",
+    "winui3",
+    "web-components",
+    "lit",
+    "fluent-design",
+    "windows-app-sdk",
+    "mica",
+    "acrylic"
+  ],
+  "author": "Yukari Kaname",
+  "dependencies": {
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.11.0",
+    "@fluentui/svg-icons": "^1.1.347",
+    "@playwright/test": "^1.65.1",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yukarikaname/winui3-web.git"
+  },
+  "homepage": "https://github.com/yukarikaname/winui3-web#readme",
+  "bugs": {
+    "url": "https://github.com/yukarikaname/winui3-web/issues"
+  },
+  "customElements": "custom-elements.json"
+}

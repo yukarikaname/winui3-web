@@ -1,0 +1,206 @@
+// One-way evaluation of the x:Bind expressions the gallery's XAML declares.
+//
+// The compiled page keeps no binding paths (they live in the connection table, which the
+// dump does not decode), so tools/sample-json.mjs reads them from the page's .xaml and
+// writes them onto the node under "b". This module resolves those paths against the
+// rendered elements and re-runs them when a source control reports a change.
+//
+// It covers what the samples actually use -- a named control's IsChecked/IsOn/Value, the
+// nullable .Value hop, and Equals(x:False) -- and leaves pages bound to code-behind
+// properties alone, because there is nothing to resolve them against.
+
+import { isNode, isNodeList, type BindingSpec, type XbfNode } from "./node.js";
+
+type Binding = BindingSpec;
+
+interface Pending {
+  el: HTMLElement;
+  bindings: Record<string, Binding>;
+}
+
+const read = (target: unknown, property: string): unknown => {
+  if (target instanceof HTMLElement) {
+    switch (property) {
+      case "IsChecked":
+      case "IsOn":
+        return (
+          (target as HTMLElement & { checked?: boolean }).checked ?? target.hasAttribute("checked")
+        );
+      case "Value": {
+        const value = (target as HTMLElement & { value?: unknown }).value;
+        return typeof value === "number"
+          ? value
+          : Number(value ?? target.getAttribute("value") ?? 0);
+      }
+      case "Text":
+      case "Content":
+        return target.textContent ?? "";
+      case "Orientation":
+        return target.getAttribute("orientation") ?? "";
+      default: {
+        const value = (target as unknown as Record<string, unknown>)[property];
+        return value ?? target.getAttribute(property.toLowerCase()) ?? undefined;
+      }
+    }
+  }
+  return undefined;
+};
+
+const literal = (argument: string): unknown => {
+  const value = argument.trim();
+  if (value === "x:False") return false;
+  if (value === "x:True") return true;
+  if (value === "x:null") return null;
+  if (/^-?\d+(\.\d+)?$/.test(value)) return Number(value);
+  return value.replace(/^['"]|['"]$/g, "");
+};
+
+/** Splits "A.B.Equals(x:False)" at the dots that are not inside an argument list. */
+function segments(path: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let current = "";
+  for (const char of path) {
+    if (char === "(") depth += 1;
+    if (char === ")") depth -= 1;
+    if (char === "." && depth === 0) {
+      out.push(current);
+      current = "";
+    } else {
+      current += char;
+    }
+  }
+  out.push(current);
+  return out.filter(Boolean);
+}
+
+function evaluate(path: string, names: Map<string, HTMLElement>): unknown {
+  const [first, ...rest] = segments(path);
+  let value: unknown = names.get(first) ?? undefined;
+  if (value === undefined) return undefined;
+
+  for (const segment of rest) {
+    const call = /^(\w+)\(([^)]*)\)$/.exec(segment);
+    if (call) {
+      const [name, arg] = [call[1], call[2]];
+      if (name === "Equals") value = value === literal(arg);
+      else return undefined;
+      continue;
+    }
+    // Nullable<T>.Value unwraps to the value itself.
+    if (segment === "Value" && typeof value !== "object") continue;
+    value = read(value, segment);
+    if (value === undefined) return undefined;
+  }
+  return value;
+}
+
+const setChecked = (el: HTMLElement, value: unknown) => {
+  const checked = Boolean(value);
+  (el as HTMLElement & { checked?: boolean }).checked = checked;
+  el.toggleAttribute("checked", checked);
+};
+
+function apply(el: HTMLElement, property: string, value: unknown): boolean {
+  switch (property) {
+    case "IsEnabled":
+      (el as HTMLElement & { disabled?: boolean }).disabled = !value;
+      el.toggleAttribute("disabled", !value);
+      return true;
+    case "Visibility":
+      el.hidden = value === false || value === 1;
+      return true;
+    case "Text":
+    case "Content":
+      if (value === undefined) return false;
+      el.textContent = String(value);
+      return true;
+    case "Maximum":
+    case "Minimum": {
+      const numeric = Number(value);
+      if (Number.isNaN(numeric)) return false;
+      (el as HTMLElement & { max?: number; min?: number })[property === "Maximum" ? "max" : "min"] =
+        numeric;
+      return true;
+    }
+    case "Value": {
+      const numeric = Number(value);
+      if (Number.isNaN(numeric)) return false;
+      (el as HTMLElement & { value?: number }).value = numeric;
+      el.setAttribute("value", String(numeric));
+      return true;
+    }
+    case "IsOn":
+    case "IsChecked":
+      setChecked(el, value);
+      return true;
+    default:
+      return false;
+  }
+}
+
+/**
+ * Runs every binding in the sample and keeps the one-way ones live: a change on the
+ * source control re-evaluates the expressions that start at that control.
+ */
+export function bindSample(nodes: XbfNode[], names: Map<string, HTMLElement>) {
+  const pending: Pending[] = [];
+  const seen = new Set<XbfNode>();
+  const named = new Set<HTMLElement>();
+  const collect = (node: XbfNode) => {
+    if (seen.has(node)) return;
+    seen.add(node);
+    const el = node.n ? names.get(node.n) : undefined;
+    // The dump serialises content both in the node's list and in its properties, so the
+    // same element can be reached twice; its bindings only need running once.
+    if (el && node.b && !named.has(el)) {
+      named.add(el);
+      pending.push({ el, bindings: node.b });
+    }
+    // Children live in c, in a named property (Panel.Children), or in a content property
+    // of a custom control (ControlExample.Example), so all three are walked.
+    for (const child of node.c) collect(child);
+    for (const value of Object.values(node.p)) {
+      if (isNode(value)) collect(value);
+      else if (isNodeList(value)) for (const item of value) collect(item);
+    }
+  };
+  for (const node of nodes) collect(node);
+
+  const live: Array<{
+    el: HTMLElement;
+    sources: Set<HTMLElement>;
+    bindings: Array<[string, Binding]>;
+  }> = [];
+  for (const entry of pending) {
+    if (!entry.el) continue;
+    // A converter sits between value and attribute; the sample's converters are not ported.
+    const bindings = Object.entries(entry.bindings).filter(([, binding]) => !binding.converter);
+    const sources = new Set<HTMLElement>();
+    for (const [property, binding] of bindings) {
+      const value = evaluate(binding.path, names);
+      if (value === undefined) continue;
+      if (!apply(entry.el, property, value)) continue;
+      if (binding.mode === "OneTime") continue;
+      const source = names.get(segments(binding.path)[0]);
+      if (source) sources.add(source);
+    }
+    if (sources.size) live.push({ el: entry.el, sources, bindings });
+  }
+
+  const refresh = (source: EventTarget) => {
+    for (const entry of live) {
+      if (!entry.sources.has(source as HTMLElement)) continue;
+      for (const [property, binding] of entry.bindings) {
+        const value = evaluate(binding.path, names);
+        if (value !== undefined) apply(entry.el, property, value);
+      }
+    }
+  };
+
+  for (const source of new Set(live.flatMap((entry) => [...entry.sources]))) {
+    for (const name of ["change", "input", "toggled"]) {
+      source.addEventListener(name, () => refresh(source));
+    }
+  }
+}

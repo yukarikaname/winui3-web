@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run lint:tokens
+      - run: python3 tools/conformance.py --check
+      - run: npm run manifest
+      - run: git diff --exit-code custom-elements.json
+      - run: npm run build
+
+      - name: install the browser
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - run: npm test
+
+      # The generated styles must match their generators. They need the microsoft-ui-xaml
+      # checkout, which CI does not have, so only the committed output is checked for drift
+      # against a fresh generation from the palette if it is present.
+      - name: check generated css
+        run: |
+          if [ -f ../openwasdk/crates/openxaml/src/theme/palette.txt ]; then
+            python3 tools/tokens.py ../openwasdk/crates/openxaml/src/theme/palette.txt > /tmp/tokens.css
+            diff -u src/tokens.css /tmp/tokens.css
+          else
+            echo 'palette not available, skipping the token check'
+          fi

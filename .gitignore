@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+AGENTS.md
+dist/
+dist-demo/
+__pycache__/
+*.pyc
+refs/
+
+test-results/
