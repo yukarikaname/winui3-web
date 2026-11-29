@@ -22,7 +22,14 @@ export class WinUIFlyout extends WinUIElement {
         padding: 11px 12px 12px;
         border: 1px solid var(--winui-surface-stroke-flyout);
         border-radius: 8px;
-        background: var(--winui-card-fill);
+        /* FlyoutPresenterBackground is AcrylicInAppFillColorDefaultBrush. */
+        background: color-mix(
+          in srgb,
+          var(--winui-acrylic-inapp-tint) calc(var(--winui-acrylic-inapp-luminosity) * 100%),
+          transparent
+        );
+        -webkit-backdrop-filter: blur(var(--winui-acrylic-blur)) saturate(1.1);
+        backdrop-filter: blur(var(--winui-acrylic-blur)) saturate(1.1);
         box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
         box-sizing: border-box;
       }
