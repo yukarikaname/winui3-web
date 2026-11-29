@@ -1,7 +1,7 @@
 import { css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
-import "./../menu-flyout/menu-flyout.js";
+import { WinUIMenuFlyout } from "./../menu-flyout/menu-flyout.js";
 
 /**
  * `winui-menu-bar`: a strip of top-level menus.
@@ -10,8 +10,9 @@ import "./../menu-flyout/menu-flyout.js";
  * item `MenuBarItemMargin` 4,4,4,4 and no border, and opens a MenuFlyout. The item's own padding
  * is not published, so 8,5,8,6 is this library's and said so here.
  *
- * MenuBar.cpp walks the bar with Left/Right, opens the focused menu with Down/Enter/Space, and
- * Escape closes it and returns focus to the item.
+ * MenuBarItem.cpp walks the bar with Left/Right, opens the focused menu with Down/Enter/Space,
+ * and hands Escape to the flyout's popup. While one flyout is open, Left/Right closes it and
+ * opens the neighbour, and hovering another item opens that item's flyout instead.
  */
 @customElement("winui-menu-bar")
 export class WinUIMenuBar extends WinUIElement {
@@ -71,12 +72,19 @@ export class WinUIMenuBar extends WinUIElement {
       items.find((item) => item.open) ??
       items[0];
     const index = items.indexOf(current);
+    /* Keydown reaches the bar from inside an open flyout too, which the source separates:
+       MenuBarItem::OnPresenterKeyDown runs for the open presenter and
+       MenuBarItem::OnMenuBarItemKeyDown runs for the bar button. */
+    const fromMenu = event.composedPath().some((node) => node instanceof WinUIMenuFlyout);
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault();
       const delta = event.key === "ArrowRight" ? 1 : -1;
       const next = items[(index + delta + items.length) % items.length];
+      /* OpenFlyoutFrom closes the flyout, focuses the neighbour and opens its flyout
+         (MenuBarItem.cpp:295-320), which is what Left/Right do from an open menu. */
       for (const item of items) item.hideMenu();
       next.focusButton();
+      if (fromMenu) next.showMenu();
       this.syncTabStops();
     } else if (event.key === "Home" || event.key === "End") {
       event.preventDefault();
@@ -84,6 +92,9 @@ export class WinUIMenuBar extends WinUIElement {
       (event.key === "Home" ? items[0] : items[items.length - 1]).focusButton();
       this.syncTabStops();
     } else if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+      /* Inside the flyout these keys belong to the command: up/down move the focus and
+         Enter/Space invoke the item (MenuFlyoutKeyPressProcess.h:13-26,101-145). */
+      if (fromMenu) return;
       event.preventDefault();
       if (active && active !== current) active.hideMenu();
       current.showMenu();
@@ -153,6 +164,7 @@ export class WinUIMenuBarItem extends WinUIElement {
 
   protected override firstUpdated() {
     this.addEventListener("keydown", this.onKeyDown);
+    this.addEventListener("pointerenter", this.onPointerEnter);
     this.addEventListener("click", (event) => {
       if (!this.open) return;
       if ((event.target as HTMLElement).closest("winui-menu-flyout-item")) this.hideMenu();
@@ -188,23 +200,25 @@ export class WinUIMenuBarItem extends WinUIElement {
     });
   }
 
+  /** With a flyout open in the bar, another item's flyout opens on hover
+      (MenuBarItem::OnMenuBarItemPointerEntered, MenuBarItem.cpp:130-141). */
+  private onPointerEnter = () => {
+    const bar = this.closest<WinUIMenuBar>("winui-menu-bar");
+    if (!bar || this.open) return;
+    const items = [...bar.querySelectorAll<WinUIMenuBarItem>("winui-menu-bar-item")];
+    if (!items.some((item) => item.open)) return;
+    for (const item of items) item.hideMenu();
+    this.showMenu();
+  };
+
+  /** Escape belongs to the popup, which closes the flyout and returns the focus
+      (KeyPress::MenuFlyoutPresenter leaves Escape to the popup, MenuFlyoutKeyPressProcess.h:34-46). */
   private onKeyDown = (event: KeyboardEvent) => {
-    if (!this.open) return;
-    if (event.key === "Escape") {
-      event.preventDefault();
-      event.stopPropagation();
-      this.hideMenu();
-      this.focusButton();
-      return;
-    }
-    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-    event.stopPropagation();
-    const buttons = this.menuButtons();
-    if (!buttons.length) return;
+    if (!this.open || event.key !== "Escape") return;
     event.preventDefault();
-    const index = buttons.findIndex((button) => button === document.activeElement);
-    const delta = event.key === "ArrowDown" ? 1 : -1;
-    buttons[(index + delta + buttons.length) % buttons.length].focus();
+    event.stopPropagation();
+    this.hideMenu();
+    this.focusButton();
   };
 }
 
