@@ -7,6 +7,9 @@ import { LitElement, css, type CSSResult } from "lit";
 export const resetStyles: CSSResult = css`
   :host {
     box-sizing: border-box;
+    /* Safari's automatic dark mode darkens elements that declare light only. Every control
+       carries both theme token sets, so opt out globally. */
+    color-scheme: light dark;
     display: inline-flex;
     align-items: center;
     font-family: var(
