@@ -26,6 +26,8 @@ const params = new URLSearchParams(location.search);
 // ?w= / ?h= pin the window so a screenshot can be compared against the app at the same size.
 const width = params.get("w");
 const height = params.get("h");
+const theme = params.get("theme");
+if (theme === "light" || theme === "dark") root.dataset.theme = theme;
 if (width) root.style.setProperty("--demo-window-width", width + "px");
 if (height) root.style.setProperty("--demo-window-height", height + "px");
 

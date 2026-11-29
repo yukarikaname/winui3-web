@@ -35,6 +35,7 @@ body {
 .window {
   display: grid;
   grid-template-rows: 48px 1fr;
+  grid-template-columns: minmax(0, 1fr);
   /* ?w= / ?h= size the window to match a screenshot; the defaults are the demo's own. */
   width: min(var(--demo-window-width, 1080px), 94vw);
   height: min(var(--demo-window-height, 720px), 90vh);
@@ -49,9 +50,10 @@ body {
   /* The pane anchors to the shell, not the window, so an overlay pane starts below the title
      bar instead of covering it. */
   position: relative;
+  min-width: 0;
   display: grid;
   /* The pane's layout column: 48px in compact, 320px when expanded and open, 0 in minimal. */
-  grid-template-columns: var(--nav-column, auto) 1fr;
+  grid-template-columns: var(--nav-column, auto) minmax(0, 1fr);
   overflow: hidden;
 }
 
@@ -65,6 +67,8 @@ body {
   /* The pane is absolutely positioned in compact/minimal mode, so the page is placed in the
      content column explicitly instead of relying on auto-placement. */
   grid-column: 2;
+  /* A grid item's auto minimum lets long content widen the track past the window. */
+  min-width: 0;
   /* NavigationViewContentBackground is LayerFillColorDefaultBrush: the content sits on a
      translucent layer above the window's Mica, not directly on it. */
   background: var(--winui-layer-fill);
