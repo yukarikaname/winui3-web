@@ -315,6 +315,7 @@ export class WinUINavigationView extends WinUIElement {
     for (const item of this.querySelectorAll("winui-navigation-item")) {
       // A child sits inside another item's children slot.
       const nested = item.parentElement?.closest("winui-navigation-item") != null;
+      item.toggleAttribute("nested", nested);
       item.toggleAttribute("top", top);
       item.toggleAttribute("pane-open", top ? nested : open);
     }
@@ -493,9 +494,9 @@ export class WinUINavigationItem extends WinUIElement {
       :host([expanded][pane-open]) .children {
         display: block;
       }
-      /* Child items sit in the icon column: 40px of inset, as the template indents them. */
-      :host([pane-open]) ::slotted(winui-navigation-item) {
-        padding-inline-start: 40px;
+      /* Child content sits in the icon column, but the row background still spans the pane. */
+      :host([pane-open][nested]) button {
+        padding-inline-start: 52px;
       }
       /*
        * Top mode: a row of 48px items (NavigationViewTopPaneHeight) with 12px inner margins

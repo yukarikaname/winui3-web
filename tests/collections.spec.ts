@@ -146,3 +146,39 @@ test("command bar keeps its 40px transparent row", async ({ page }) => {
   expect(state.background).toBe("rgba(0, 0, 0, 0)");
   expect(state.gap).toBe("4px");
 });
+
+test("nested navigation hover fills the whole row, not just the label", async ({ page }) => {
+  await page.goto("/tests/fixture.html");
+  await page.evaluate(async () => {
+    const nav = document.createElement("winui-navigation-view") as HTMLElement & {
+      id: string;
+      open: boolean;
+      updateComplete: Promise<unknown>;
+    };
+    nav.id = "probe";
+    nav.open = true;
+    nav.innerHTML =
+      '<winui-navigation-item id="group" value="group" expandable>Group<winui-navigation-item id="child" slot="children" value="child">Child</winui-navigation-item></winui-navigation-item>';
+    document.body.append(nav);
+    await nav.updateComplete;
+    (document.querySelector("#group") as HTMLElement & { shadowRoot: ShadowRoot }).shadowRoot
+      .querySelector<HTMLButtonElement>("button")!
+      .click();
+    await nav.updateComplete;
+  });
+  await page.waitForTimeout(400);
+  const value = await page.evaluate(() => {
+    const child = document.querySelector("#child") as HTMLElement & { shadowRoot: ShadowRoot };
+    const host = child.getBoundingClientRect();
+    const button = child.shadowRoot.querySelector("button")!.getBoundingClientRect();
+    return {
+      left: Math.round(button.left - host.left),
+      right: Math.round(host.right - button.right),
+      width: Math.round(button.width),
+      host: Math.round(host.width),
+    };
+  });
+  expect(value.left).toBe(4);
+  expect(value.right).toBe(4);
+  expect(value.width).toBe(value.host - 8);
+});
