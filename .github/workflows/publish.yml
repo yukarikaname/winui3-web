@@ -1,7 +1,8 @@
 name: publish
 
-# A release is a tag. The job rebuilds, reruns the gates and publishes with provenance;
-# NPM_TOKEN is an npm automation token kept in the repository secrets.
+# A release is a tag. Publishing uses npm trusted publishing (OIDC): the package's settings on
+# npmjs.com name this repository and workflow, so no token is stored. The first publish of a
+# new package has to be made by hand to create it and to add the trusted publisher.
 on:
   push:
     tags: ["v*"]
@@ -22,9 +23,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
+          node-version: 24
+          # npm trusted publishing needs npm >= 11.5.1 and Node >= 22.14.
           registry-url: https://registry.npmjs.org
+          package-manager-cache: false
       - run: npm ci
       - run: npm run format:check
       - run: npm run typecheck
@@ -39,6 +41,6 @@ jobs:
         run: npx playwright install --with-deps chromium
       - run: npm test -- --project=chromium
 
-      - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # OIDC authentication; provenance is attached automatically because this is a public
+      # repository publishing a public package.
+      - run: npm publish --access public
