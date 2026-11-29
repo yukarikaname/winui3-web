@@ -151,23 +151,6 @@ carry:
 Materials are opt-in classes (`class="winui-material winui-mica"`) and the tokens CSS must be
 loaded before `materials.css`.
 
-## Publishing
-
-The package is `winui3-web-components` (name free as of 0.1.0). There is no build step for
-consumers; the tarball contains `dist/`, the element manifest, the CSS entries, `iconset/`,
-`LICENSE` and `NOTICE.md`.
-
-```sh
-npm login                 # once, or set NODE_AUTH_TOKEN in CI
-npm version patch         # or minor/major; commits the tag
-npm publish --dry-run     # shows the tarball first
-npm publish               # prepublishOnly runs build, typecheck, manifest and check:icons
-git push --follow-tags
-```
-
-If the icon outlines must not be redistributed in your context, drop `iconset` from
-`files` and ship only the compiled table; `NOTICE.md` explains the split.
-
 ## Development
 
 ```sh
