@@ -387,8 +387,11 @@ test("home cards use the theme's translucent fills", async ({ page }) => {
 });
 
 test("the gallery's own assets are used", async ({ page }) => {
+  // Below-the-fold images are lazy now, so only the eager ones have to be decoded here.
   await page.waitForFunction(() =>
-    [...document.querySelectorAll("img")].every((img) => img.complete && img.naturalWidth > 0),
+    [...document.querySelectorAll("img")]
+      .filter((img) => img.getAttribute("loading") !== "lazy")
+      .every((img) => img.complete && img.naturalWidth > 0),
   );
 
   const assets = await page.evaluate(() => ({
@@ -404,27 +407,21 @@ test("the gallery's own assets are used", async ({ page }) => {
 
 test("the pane uses the gallery's own Segoe glyphs", async ({ page }) => {
   const pathOf = (item: Element) =>
-    (item as HTMLElement).shadowRoot
-      ?.querySelector("winui-icon")
-      ?.shadowRoot?.querySelector("path")
-      ?.getAttribute("d") ?? "";
+    (item as HTMLElement).shadowRoot?.querySelector(".icon svg path")?.getAttribute("d") ?? "";
 
   await page.waitForFunction(() => {
     const items = [...document.querySelectorAll("winui-navigation-item")];
     return ["home", "FundamentalsItem", "DesignItem"].every((value) => {
       const item = items.find((candidate) => candidate.getAttribute("value") === value);
       return (
-        item?.shadowRoot?.querySelector("winui-icon")?.shadowRoot?.querySelector("path") !== null
+        (item?.shadowRoot?.querySelector(".icon svg path")?.getAttribute("d") ?? "").length > 0
       );
     });
   });
 
   const glyphs = await page.evaluate(() => {
     const pathOf = (item: Element) =>
-      (item as HTMLElement).shadowRoot
-        ?.querySelector("winui-icon")
-        ?.shadowRoot?.querySelector("path")
-        ?.getAttribute("d") ?? "";
+      (item as HTMLElement).shadowRoot?.querySelector(".icon svg path")?.getAttribute("d") ?? "";
     return ["home", "FundamentalsItem", "DesignItem"].map((value) => {
       const item = [...document.querySelectorAll("winui-navigation-item")].find(
         (candidate) => candidate.getAttribute("value") === value,
