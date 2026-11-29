@@ -14,15 +14,17 @@ export class WinUICheckBox extends WinUIFormElement {
     css`
       :host {
         gap: 8px;
+        min-height: 32px;
         cursor: pointer;
         justify-content: flex-start;
-        padding: 4px 0;
+        padding: 0;
       }
       .box {
         width: 20px;
         height: 20px;
         border: 1px solid;
-        border-radius: 2px;
+        /* CheckBoxSize 20 on ControlCornerRadius 4. */
+        border-radius: 4px;
         display: grid;
         place-items: center;
         flex: none;
@@ -34,8 +36,8 @@ export class WinUICheckBox extends WinUIFormElement {
       .box > * {
         grid-area: 1 / 1;
       }
-      /* CheckBoxCheckedGlyph is E73E, CheckBoxIndeterminateGlyph E9AE; the font is not
-         redistributable, so the matching Fluent vector at the same 12px stands in. */
+      /* CheckBoxCheckedGlyph is E73E and CheckBoxIndeterminateGlyph E9AE, both at
+         CheckBoxGlyphSize 12; the outlines come from the Segoe table. */
       .box svg {
         width: 12px;
         height: 12px;
@@ -78,7 +80,7 @@ export class WinUICheckBox extends WinUIFormElement {
     return html`
       <span class="box" part="box">
         <span class="check" aria-hidden="true">${unsafeSVG(iconMarkup("CheckMark"))}</span>
-        <span class="dash" part="dash" aria-hidden="true">${unsafeSVG(iconMarkup("Remove"))}</span>
+        <span class="dash" part="dash" aria-hidden="true">${unsafeSVG(iconMarkup("DashKey"))}</span>
       </span>
       <slot></slot>
     `;
