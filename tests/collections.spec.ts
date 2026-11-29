@@ -182,3 +182,39 @@ test("nested navigation hover fills the whole row, not just the label", async ({
   expect(value.right).toBe(4);
   expect(value.width).toBe(value.host - 8);
 });
+
+test("top navigation flyout children fill the flyout row", async ({ page }) => {
+  await page.goto("/tests/fixture.html");
+  await page.evaluate(async () => {
+    const nav = document.createElement("winui-navigation-view") as HTMLElement & {
+      id: string;
+      updateComplete: Promise<unknown>;
+    };
+    nav.id = "probe";
+    nav.setAttribute("pane-display-mode", "top");
+    nav.innerHTML =
+      '<winui-navigation-item id="group" value="group" expandable>Group<winui-navigation-item id="child" slot="children" value="child">Child</winui-navigation-item></winui-navigation-item>';
+    document.body.append(nav);
+    await nav.updateComplete;
+    (document.querySelector("#group") as HTMLElement & { shadowRoot: ShadowRoot }).shadowRoot
+      .querySelector<HTMLButtonElement>("button")!
+      .click();
+    await nav.updateComplete;
+  });
+  await page.waitForTimeout(400);
+  const value = await page.evaluate(() => {
+    const child = document.querySelector("#child") as HTMLElement & { shadowRoot: ShadowRoot };
+    const host = child.getBoundingClientRect();
+    const button = child.shadowRoot.querySelector("button")!.getBoundingClientRect();
+    return {
+      host: Math.round(host.width),
+      button: Math.round(button.width),
+      left: Math.round(button.left - host.left),
+      right: Math.round(host.right - button.right),
+    };
+  });
+  expect(value.host).toBeGreaterThanOrEqual(200);
+  expect(value.button).toBe(value.host - 8);
+  expect(value.left).toBe(4);
+  expect(value.right).toBe(4);
+});

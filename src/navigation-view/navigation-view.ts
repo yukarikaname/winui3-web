@@ -316,7 +316,8 @@ export class WinUINavigationView extends WinUIElement {
       // A child sits inside another item's children slot.
       const nested = item.parentElement?.closest("winui-navigation-item") != null;
       item.toggleAttribute("nested", nested);
-      item.toggleAttribute("top", top);
+      item.style.width = nested ? "100%" : "";
+      item.toggleAttribute("top", top && !nested);
       item.toggleAttribute("pane-open", top ? nested : open);
     }
   }
@@ -543,6 +544,9 @@ export class WinUINavigationItem extends WinUIElement {
       }
       :host([top][expanded]) .children {
         display: block;
+      }
+      :host([top]) ::slotted(winui-navigation-item) {
+        width: 100%;
       }
       :host([top][selected]) button {
         background: var(--winui-subtle-fill-secondary);
