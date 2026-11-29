@@ -686,7 +686,7 @@ function noResults(query: string): HTMLElement {
   const panel = document.createElement("div");
   panel.className = "no-results";
 
-  const image = themeImage("/assets/NoResults.light.png", "/assets/NoResults.dark.png");
+  const image = themeImage("/assets/NoResults.light.webp", "/assets/NoResults.dark.webp");
   image.className = "no-results-image";
   image.alt = "";
 

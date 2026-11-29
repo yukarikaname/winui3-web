@@ -400,7 +400,7 @@ test("the gallery's own assets are used", async ({ page }) => {
     icon: document.querySelector("winui-title-bar")?.getAttribute("app-icon") ?? "",
   }));
 
-  expect(assets.hero).toContain("GalleryHeaderImage.png");
+  expect(assets.hero).toContain("GalleryHeaderImage.webp");
   expect(assets.tiles.join(" ")).toContain("HomeHeaderTiles/Header-");
   expect(assets.icon).toContain("GalleryIcon.ico");
 });

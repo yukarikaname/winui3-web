@@ -80,20 +80,20 @@ async function noResults(page: Page) {
 test("the no-results picture follows the app theme, not the colour scheme", async ({ page }) => {
   await noResults(page);
   const picture = page.locator(".page-view:not([hidden]) .no-results img");
-  await expect(picture).toHaveAttribute("src", "/assets/NoResults.light.png");
+  await expect(picture).toHaveAttribute("src", "/assets/NoResults.light.webp");
 
   // SearchResultsPage.xaml:16-21 maps Default to the dark asset and Light to the light one, so
   // switching RequestedTheme swaps the file without a reload.
   await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
-  await expect(picture).toHaveAttribute("src", "/assets/NoResults.dark.png");
+  await expect(picture).toHaveAttribute("src", "/assets/NoResults.dark.webp");
   await page.evaluate(() => (document.documentElement.dataset.theme = "light"));
-  await expect(picture).toHaveAttribute("src", "/assets/NoResults.light.png");
+  await expect(picture).toHaveAttribute("src", "/assets/NoResults.light.webp");
 
   // A dark system setting only applies while the app leaves the theme unset.
   await page.emulateMedia({ colorScheme: "dark" });
-  await expect(picture).toHaveAttribute("src", "/assets/NoResults.light.png");
+  await expect(picture).toHaveAttribute("src", "/assets/NoResults.light.webp");
   await page.evaluate(() => delete document.documentElement.dataset.theme);
-  await expect(picture).toHaveAttribute("src", "/assets/NoResults.dark.png");
+  await expect(picture).toHaveAttribute("src", "/assets/NoResults.dark.webp");
 });
 
 test("the no-results panel is centred in the page area", async ({ page }) => {
