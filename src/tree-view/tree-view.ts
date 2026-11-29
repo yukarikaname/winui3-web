@@ -70,6 +70,9 @@ export class WinUITreeView extends WinUIElement {
     all.forEach((item) => {
       item.setAttribute("role", "treeitem");
       item.setAttribute("aria-level", String(this.depth(item) + 1));
+      // TreeViewItem::UpdateIndentation: depth * 16, applied as padding so the row fill still
+      // spans the tree's width.
+      item.style.setProperty("--tree-indent", this.depth(item) * this.indent + "px");
       if (item.expandable) item.setAttribute("aria-expanded", String(item.expanded));
       else item.removeAttribute("aria-expanded");
       item.tabIndex = item === active ? 0 : -1;
@@ -160,14 +163,14 @@ export class WinUITreeViewItem extends WinUIElement {
     css`
       :host {
         display: block;
+        position: relative;
       }
       .row {
         display: flex;
         align-items: center;
-        gap: 8px;
         min-height: 28px;
+        padding-inline: var(--tree-indent, 0px) 8px;
         border-radius: 4px;
-        padding-inline-end: 8px;
         cursor: default;
       }
       .row:hover {
@@ -176,18 +179,39 @@ export class WinUITreeViewItem extends WinUIElement {
       :host([selected]) .row {
         background: var(--winui-subtle-fill-secondary);
       }
+      :host([selected]) .row:hover {
+        background: var(--winui-subtle-fill-tertiary);
+      }
+      /* TreeViewItemSelectionIndicator: 3x16 accent bar at the row's leading edge. */
+      .indicator {
+        position: absolute;
+        inset-inline-start: 0;
+        top: calc(50% - 8px);
+        width: 3px;
+        height: 16px;
+        border-radius: 2px;
+        background: var(--winui-accent);
+        opacity: 0;
+        pointer-events: none;
+      }
+      :host([selected]) .indicator {
+        opacity: 1;
+      }
       .chevron {
         display: inline-flex;
-        width: 16px;
         justify-content: center;
+        width: 28px;
+        flex: none;
         font-size: 12px;
+      }
+      :host([expandable]) .chevron {
+        width: 40px;
       }
       :host(:not([expandable])) .chevron {
         visibility: hidden;
       }
       .children {
         display: none;
-        padding-inline-start: 16px;
       }
       :host([expanded]) .children {
         display: block;
@@ -215,6 +239,7 @@ export class WinUITreeViewItem extends WinUIElement {
 
   protected override render() {
     return html`
+      <span class="indicator" part="indicator" aria-hidden="true"></span>
       <div class="row" part="row" role="treeitem" tabindex="0" @click=${this.select}>
         <span class="chevron icon flip" aria-hidden="true" @click=${this.toggle}>
           ${unsafeSVG(iconMarkup(this.expanded ? "chevron-down" : "chevron-right"))}
