@@ -504,13 +504,13 @@ export function settingsPage(
 
   body.append(
     appearance,
-    settingsCard("App theme", "Select which app theme to display", "color", combo),
-    settingsCard("Navigation style", "", "grid", location),
+    settingsCard("App theme", "Select which app theme to display", "Color", combo),
+    settingsCard("Navigation style", "", "NavigationStyle", location),
     soundCard(),
     settingsCard(
       "Manage samples",
       "Clear your recent or favorite samples",
-      "grid",
+      "ViewAll",
       (() => {
         const row = document.createElement("div");
         row.className = "settings-row";
@@ -530,7 +530,7 @@ export function settingsPage(
 function soundCard(): HTMLElement {
   const toggle = document.createElement("winui-toggle-switch") as HTMLElement;
   toggle.setAttribute("aria-label", "Sound");
-  const card = settingsCard("Sound", "Controls provide audible feedback", "", toggle);
+  const card = settingsCard("Sound", "Controls provide audible feedback", "MusicNote", toggle);
   card.setAttribute("expandable", "");
 
   const spatialToggle = document.createElement("winui-toggle-switch") as HTMLElement;

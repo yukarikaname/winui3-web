@@ -33,11 +33,11 @@ NAMES = [
     'Undo', 'ViewAll', 'Warning', 'World',
     # Symbols the Gallery samples pass as Icon="..."; the enum names mostly match the font.
     'Contact', 'Dislike', 'Download', 'Help', 'Like', 'Mail', 'MapPin', 'NewFolder',
-    'OpenLocal', 'Orientation', 'Shop', 'Shuffle', 'Tag',
+    'OpenLocal', 'Orientation', 'Shop', 'Shuffle', 'Tag', 'MusicNote',
 ]
 
 # Glyphs the font leaves unnamed but a control needs; the alias is ours.
-EXTRA = {'MoreCompact': 'E10C'}
+EXTRA = {'MoreCompact': 'E10C', 'NavigationStyle': 'F594'}
 
 # The GitHub mark is not in the font; it is this repository's own drawing.
 LOCAL = {'GitHub': 'github.svg'}
@@ -72,6 +72,16 @@ def main():
         view_box, body = read(os.path.join(iconset, entry['file']))
         entries.append(
             f'  {json.dumps(name)}: {{ code: {json.dumps(entry["code"])}, '
+            f'viewBox: {json.dumps(view_box)}, body: {json.dumps(body)} }},'
+        )
+    by_code = {entry['code']: entry for entry in manifest}
+    for name, code in EXTRA.items():
+        entry = by_code.get(code)
+        if not entry:
+            raise SystemExit(f'iconset/manifest.json has no glyph {code}')
+        view_box, body = read(os.path.join(iconset, entry['file']))
+        entries.append(
+            f'  {json.dumps(name)}: {{ code: {json.dumps(code)}, '
             f'viewBox: {json.dumps(view_box)}, body: {json.dumps(body)} }},'
         )
     local_dir = os.path.join(ROOT, 'src', 'internal', 'icons')
