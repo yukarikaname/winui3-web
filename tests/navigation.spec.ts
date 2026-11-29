@@ -110,3 +110,67 @@ test("top-mode tabs are content-sized and the selected hint matches the tab", as
   expect(tabs[1].tab).toBe(tabs[1].host);
   expect(tabs[1].tab).toBeGreaterThan(tabs[0].tab);
 });
+
+test("closing the pane hides an expanded group's rows in the rail", async ({ page }) => {
+  await page.goto("/tests/fixture.html");
+  await page.evaluate(async () => {
+    const nav = document.createElement("winui-navigation-view") as HTMLElement & {
+      id: string;
+      open: boolean;
+      updateComplete: Promise<unknown>;
+    };
+    nav.id = "probe";
+    nav.style.width = "320px";
+    nav.open = true;
+    nav.innerHTML =
+      '<winui-navigation-item id="group" value="group" icon="Home" expandable>Group' +
+      Array.from(
+        { length: 5 },
+        (_, index) =>
+          '<winui-navigation-item slot="children" value="child' +
+          index +
+          '">Child ' +
+          index +
+          "</winui-navigation-item>",
+      ).join("") +
+      "</winui-navigation-item>";
+    document.body.append(nav);
+    await nav.updateComplete;
+    const group = document.querySelector("#group") as HTMLElement & {
+      shadowRoot: ShadowRoot;
+      expanded: boolean;
+    };
+    group.shadowRoot.querySelector<HTMLButtonElement>("button")!.click();
+    await nav.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  });
+  const state = () =>
+    page.evaluate(() => {
+      const group = document.querySelector("#group") as HTMLElement & {
+        shadowRoot: ShadowRoot;
+        expanded: boolean;
+      };
+      const button = group.shadowRoot.querySelector("button") as HTMLElement;
+      const children = group.shadowRoot.querySelector(".children") as HTMLElement;
+      return {
+        expanded: group.expanded,
+        button: Math.round(button.getBoundingClientRect().width),
+        children: getComputedStyle(children).display,
+        inline: children.style.display,
+      };
+    });
+  expect(await state()).toMatchObject({ expanded: true, children: "block" });
+
+  await page.evaluate(() => {
+    (document.querySelector("#probe") as HTMLElement & { open: boolean }).open = false;
+  });
+  await page.waitForTimeout(500);
+  // The rail is 48px: a 40px item and hidden rows, with the group still expanded.
+  expect(await state()).toMatchObject({ expanded: true, button: 40, children: "none" });
+
+  await page.evaluate(() => {
+    (document.querySelector("#probe") as HTMLElement & { open: boolean }).open = true;
+  });
+  await page.waitForTimeout(400);
+  expect(await state()).toMatchObject({ expanded: true, children: "block" });
+});

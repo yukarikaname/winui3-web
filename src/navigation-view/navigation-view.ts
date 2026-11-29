@@ -342,6 +342,16 @@ export class WinUINavigationView extends WinUIElement {
       item.style.width = nested ? "100%" : "";
       item.toggleAttribute("top", top && !nested);
       item.toggleAttribute("pane-open", top ? nested : open);
+      // The children's open animation leaves an inline display; the rail hides the slot by CSS,
+      // so a group that stays expanded must not keep its rows in the 48px layout.
+      const children = item.shadowRoot?.querySelector<HTMLElement>(".children");
+      if (children) {
+        for (const animation of children.getAnimations()) animation.cancel();
+        children.style.display = "";
+        children.style.height = "";
+        children.style.overflow = "";
+        children.style.opacity = "";
+      }
     }
   }
 

@@ -205,7 +205,9 @@ export function expand(el: HTMLElement, open: boolean, done?: () => void) {
     el.style.height = "";
     el.style.overflow = "";
     el.style.opacity = "";
-    if (!open) el.style.display = "none";
+    // Opening hands the element back to its CSS rule; only a closed one needs the inline
+    // display, which is why a group left expanded could stay block in the compact rail.
+    el.style.display = open ? "" : "none";
     done?.();
   };
   if (animation) animation.finished.then(finish).catch(finish);
