@@ -45,15 +45,26 @@ export class WinUIInfoBar extends WinUIElement {
         font-size: 16px;
         color: var(--info-foreground, var(--winui-text-primary));
       }
+      /*
+       * InfoBarPanel: the title and message share one line while they fit, with
+       * InfoBarMessageHorizontalOrientationMargin's 12px between them, and stack with
+       * InfoBarMessageVerticalOrientationMargin's 4px row gap once they do not.
+       * InfoBarPanelMargin adds the 16px on the trailing edge.
+       */
       .text {
-        margin: 16px 16px 16px 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 12px;
+        row-gap: 4px;
+        margin: 14px 16px 18px 0;
         min-width: 0;
       }
       .title {
         font-weight: 600;
       }
       .message {
-        margin: 4px 0 0;
+        margin: 0;
       }
       .close {
         display: grid;
