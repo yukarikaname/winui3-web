@@ -88,10 +88,10 @@ export class WinUISlider extends WinUIFormElement {
       }
       .ticks.inline {
         top: 14px;
-        color: var(--winui-control-fill-input-active, var(--winui-control-fill-default));
+        color: var(--winui-control-fill-input-active);
       }
       :host([disabled]) .ticks {
-        color: var(--winui-control-strong-fill-disabled, var(--winui-text-disabled));
+        color: var(--winui-control-strong-fill-disabled);
       }
       .dot {
         width: 12px;

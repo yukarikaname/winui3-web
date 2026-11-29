@@ -29,6 +29,11 @@
   --winui-material-text: rgba(0, 0, 0, 0.894);
   /* Control surfaces. */
   --winui-control-fill-default: rgba(255, 255, 255, 0.702);
+  /* ControlFillColorInputActiveBrush and ControlStrongFillColorDisabledBrush are not in
+     the flattened palette; the values come from the framework's own theme dictionary
+     (dxaml/test/resources/.../SystemColorOverrideResourceDictionary.xaml:157,159). */
+  --winui-control-fill-input-active: rgba(255, 255, 255, 1.000);
+  --winui-control-strong-fill-disabled: rgba(0, 0, 0, 0.318);
   --winui-control-fill-secondary: rgba(249, 249, 249, 0.502);
   --winui-control-fill-tertiary: rgba(249, 249, 249, 0.302);
   --winui-control-fill-disabled: rgba(249, 249, 249, 0.302);
@@ -115,6 +120,8 @@
     --winui-material-text: rgba(255, 255, 255, 1.000);
     /* Control surfaces. */
     --winui-control-fill-default: rgba(255, 255, 255, 0.059);
+    --winui-control-fill-input-active: rgba(30, 30, 30, 0.702);
+    --winui-control-strong-fill-disabled: rgba(255, 255, 255, 0.247);
     --winui-control-fill-secondary: rgba(255, 255, 255, 0.082);
     --winui-control-fill-tertiary: rgba(255, 255, 255, 0.031);
     --winui-control-fill-disabled: rgba(255, 255, 255, 0.043);
@@ -205,6 +212,8 @@
   --winui-control-fill-secondary: rgba(255, 255, 255, 0.082);
   --winui-control-fill-tertiary: rgba(255, 255, 255, 0.031);
   --winui-control-fill-disabled: rgba(255, 255, 255, 0.043);
+  --winui-control-fill-input-active: rgba(30, 30, 30, 0.702);
+  --winui-control-strong-fill-disabled: rgba(255, 255, 255, 0.247);
   --winui-control-strong-fill: rgba(255, 255, 255, 0.545);
   --winui-control-stroke-default: rgba(255, 255, 255, 0.071);
   --winui-control-stroke-secondary: rgba(255, 255, 255, 0.094);
