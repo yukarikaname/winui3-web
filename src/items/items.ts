@@ -53,6 +53,9 @@ export class WinUIItemsRepeater extends WinUIElement {
  * ItemContainer.xaml gives each item the `ControlCornerRadius` 4 and the same selected and
  * pointer-over treatments as a list row; items here are `winui-list-view-item`, which already
  * carries that treatment and the 40px minimum height, so this element sets out the column.
+ *
+ * The default Layout is a `StackLayout` (ItemsView.xaml:11) whose item spacing is 0
+ * (StackLayout.h:144), and ItemContainer adds no margin, so the rows sit flush.
  */
 @customElement("winui-items-view")
 export class WinUIItemsView extends WinUIElement {
@@ -65,7 +68,6 @@ export class WinUIItemsView extends WinUIElement {
       .items {
         display: flex;
         flex-direction: column;
-        gap: 2px;
       }
     `,
   ];

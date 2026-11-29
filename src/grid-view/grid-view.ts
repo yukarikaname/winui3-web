@@ -39,8 +39,10 @@ export class WinUIGridView extends WinUIElement {
         flex-wrap: wrap;
         gap: 4px;
       }
+      /* ItemsWrapGrid leaves ItemWidth unset and packs each item at its own size with
+         the GridViewItem margin of 0,0,4,4; the flex gap stands in for that margin. */
       ::slotted(winui-list-view-item) {
-        width: 300px;
+        min-width: 44px;
       }
       :host([selection-mode="multiple"]) ::slotted(winui-list-view-item),
       :host([selection-mode="extended"]) ::slotted(winui-list-view-item) {
@@ -98,36 +100,94 @@ export class WinUIGridView extends WinUIElement {
     });
   }
 
+  /** Flips one item, the way `MakeToggleSelection` does. */
+  private toggle(index: number) {
+    if (this.chosen.has(index)) this.chosen.delete(index);
+    else this.chosen.add(index);
+  }
+
+  /**
+   * Selects the items between the anchor and `index`, dropping the rest when `clear` is set.
+   * In Multiple mode `MakeRangeSelection` deselects the range while the anchor is unselected.
+   */
+  private range(index: number, clear: boolean) {
+    if (this.anchor < 0) this.anchor = index;
+    const first = Math.min(this.anchor, index);
+    const last = Math.max(this.anchor, index);
+    const chosen = clear ? new Set<number>() : new Set(this.chosen);
+    const remove = this.mode() === "multiple" && !this.chosen.has(this.anchor);
+    for (let position = first; position <= last; position += 1) {
+      if (remove) chosen.delete(position);
+      else chosen.add(position);
+    }
+    this.chosen = chosen;
+  }
+
+  private commit(index: number) {
+    this.syncSelection();
+    const single = this.mode() === "single";
+    this.dispatchEvent(
+      new CustomEvent("selection-change", {
+        detail: single ? (this.chosen.has(index) ? index : -1) : [...this.chosen],
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+
   private apply(index: number, modifiers: { shift?: boolean; toggle?: boolean } = {}) {
     const mode = this.mode();
     if (mode === "none") return;
     if (mode === "single") {
-      this.chosen = new Set([index]);
+      // Ctrl+click is the secondary gesture: it toggles instead of selecting, and the
+      // mode still allows one row, so toggling a row off leaves the selection empty.
+      const selected = this.chosen.has(index);
+      this.chosen = modifiers.toggle && selected ? new Set() : new Set([index]);
       this.anchor = index;
     } else if (mode === "multiple") {
-      if (this.chosen.has(index)) this.chosen.delete(index);
-      else this.chosen.add(index);
-    } else if (modifiers.shift && this.anchor >= 0) {
-      const start = Math.min(this.anchor, index);
-      const end = Math.max(this.anchor, index);
-      this.chosen = new Set();
-      for (let position = start; position <= end; position += 1) this.chosen.add(position);
+      if (modifiers.shift) {
+        // Shift extends from the anchor without clearing, ListViewBase_Partial_Interaction.cpp:404.
+        this.range(index, false);
+      } else {
+        this.toggle(index);
+        this.anchor = index;
+      }
+    } else if (modifiers.shift) {
+      this.range(index, !modifiers.toggle);
     } else if (modifiers.toggle) {
-      if (this.chosen.has(index)) this.chosen.delete(index);
-      else this.chosen.add(index);
+      this.toggle(index);
       this.anchor = index;
     } else {
       this.chosen = new Set([index]);
       this.anchor = index;
     }
-    this.syncSelection();
-    this.dispatchEvent(
-      new CustomEvent("selection-change", {
-        detail: mode === "single" ? index : [...this.chosen],
-        bubbles: true,
-        composed: true,
-      }),
-    );
+    this.commit(index);
+  }
+
+  /**
+   * Selection rules for the navigation keys, ListViewBase_Partial_Interaction.cpp:1256:
+   * Shift extends a range in Extended and Multiple, Ctrl only moves the focus, and a plain
+   * arrow in Multiple re-anchors without touching the selection.
+   */
+  private navigate(index: number, event: KeyboardEvent) {
+    const mode = this.mode();
+    const control = event.ctrlKey || event.metaKey;
+    if (mode === "extended" && event.shiftKey) {
+      this.range(index, !control);
+      this.commit(index);
+    } else if (mode === "multiple") {
+      if (event.shiftKey) {
+        this.range(index, false);
+        this.commit(index);
+      } else {
+        this.anchor = index;
+        this.syncSelection();
+      }
+    } else if (control || mode === "none") {
+      this.syncSelection();
+    } else {
+      this.apply(index);
+    }
   }
 
   private columns() {
@@ -181,8 +241,11 @@ export class WinUIGridView extends WinUIElement {
     } else if (event.key.toLowerCase() === "a" && (event.ctrlKey || event.metaKey)) {
       const mode = this.mode();
       if (mode !== "multiple" && mode !== "extended") return;
+      if (event.shiftKey || event.altKey) return;
       event.preventDefault();
-      this.chosen = new Set(this.items.map((_, position) => position));
+      // Ctrl+A selects all, and clears the selection when every item is already selected.
+      const all = this.chosen.size === this.items.length;
+      this.chosen = all ? new Set() : new Set(this.items.map((_, position) => position));
       this.syncSelection();
       this.dispatchEvent(
         new CustomEvent("selection-change", {
@@ -197,11 +260,7 @@ export class WinUIGridView extends WinUIElement {
     }
     event.preventDefault();
     this.items[next].focus();
-    if (this.mode() === "single" || this.mode() === "extended") {
-      this.apply(next, { shift: event.shiftKey });
-    } else {
-      this.syncSelection();
-    }
+    this.navigate(next, event);
   };
 
   protected override updated() {

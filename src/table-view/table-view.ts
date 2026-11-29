@@ -23,10 +23,12 @@ export class WinUITableView extends WinUIElement {
         grid-template-columns: repeat(var(--table-columns), minmax(0, 1fr));
         border-bottom: 1px solid var(--winui-divider);
       }
+      /* TableViewHeaderFontWeight is Normal; SemiBold is the opt-in
+         StrongTableViewColumnHeaderStyle. */
       .header span {
         padding: 6px 12px;
         font-size: 14px;
-        font-weight: 600;
+        font-weight: 400;
         color: var(--winui-text-primary);
       }
       .rows {
@@ -127,15 +129,31 @@ export class WinUITableViewRow extends WinUIElement {
     resetStyles,
     css`
       :host {
+        position: relative;
         display: grid;
         grid-template-columns: repeat(var(--table-columns, 1), minmax(0, 1fr));
         min-height: 32px;
         border-bottom: 1px solid var(--winui-divider);
         cursor: default;
       }
-      :host(:hover),
-      :host([selected]) {
+      /* The hover and selected fills inset by TableViewSelectionIndicatorMargin 3,2,3,2 and
+         round to ControlCornerRadius 4; a selected row adds its 1px accent outline. */
+      :host(:hover)::before,
+      :host([selected])::before {
+        content: "";
+        position: absolute;
+        inset: 2px 3px;
+        border: 0 solid transparent;
+        border-radius: 4px;
         background: var(--winui-subtle-fill-secondary);
+        pointer-events: none;
+      }
+      :host([selected])::before {
+        border-width: 1px;
+        border-color: var(--winui-accent);
+      }
+      :host([selected]:hover)::before {
+        background: var(--winui-subtle-fill-tertiary);
       }
       ::slotted(*) {
         display: flex;
