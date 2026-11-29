@@ -388,7 +388,6 @@ async function start() {
   // The title bar's icon is a custom attribute, which the HTML build cannot rebase.
   const titleBar = document.querySelector("winui-title-bar");
   titleBar?.setAttribute("app-icon", assetUrl("assets/GalleryIcon.ico"));
-  titleBar?.setAttribute("icon-set", assetUrl("iconset"));
 
   const response = await fetch(assetUrl("controls.json"));
   catalogue = (await response.json()).groups;

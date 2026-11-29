@@ -19,6 +19,6 @@ test("the pane draws its glyphs from the built-in table, not a fetched set", asy
   // The pane's glyphs live in the library's Segoe table, so no attribute points at the set.
   expect(pane.set).toBeNull();
   expect(pane.path).toBeGreaterThan(10);
-  // Only the title bar's Chrome* glyphs still need the generated set.
-  expect(fetched.filter((url) => url.endsWith("manifest.json")).length).toBeLessThanOrEqual(1);
+  // The home page draws everything from the built-in table: no icon set, no manifest fetch.
+  expect(fetched).toEqual([]);
 });

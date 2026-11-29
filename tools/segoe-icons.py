@@ -20,15 +20,24 @@ import re
 # The glyphs the controls draw inline. The generated iconset carries every other name, so
 # <winui-icon name="Clock" set="iconset"> reaches all 1900 glyphs without inlining them.
 NAMES = [
-    'Add', 'BulletedList', 'Calendar', 'Cancel', 'CheckMark', 'ChevronDown',
-    'ChevronLeft', 'ChevronRight', 'ChevronUp', 'Code', 'Color', 'Completed',
-    'Copy', 'Delete', 'Design', 'EaseOfAccess', 'Edit', 'Emoji', 'ErrorBadge',
+    'Add', 'AttachCamera', 'Back', 'BulletedList', 'Calendar', 'Cancel', 'CheckMark',
+    'ChevronDown',
+    'ChevronLeft', 'ChevronRight', 'ChevronUp', 'ChromeClose', 'ChromeMaximize',
+    'ChromeMinimize', 'Code', 'Color', 'Completed',
+    'Copy', 'DashKey', 'Delete', 'Design', 'EaseOfAccess', 'Edit', 'Emoji', 'ErrorBadge',
     'FavoriteStar', 'FavoriteStarFill', 'Filter', 'FolderOpen', 'Font',
     'GlobalNavButton', 'GridView', 'Home', 'Info', 'Library', 'Lightbulb',
-    'More', 'OpenFile', 'Page', 'Pause', 'Play', 'Recent', 'RedEye', 'Refresh',
+    'More', 'Next', 'OpenFile', 'Page', 'Pause', 'Play', 'Previous', 'Recent', 'RedEye',
+    'Refresh',
     'Remove', 'Save', 'Search', 'Send', 'Settings', 'Share', 'Sort', 'Stop',
     'Undo', 'ViewAll', 'Warning', 'World',
+    # Symbols the Gallery samples pass as Icon="..."; the enum names mostly match the font.
+    'Contact', 'Dislike', 'Download', 'Help', 'Like', 'Mail', 'MapPin', 'NewFolder',
+    'OpenLocal', 'Orientation', 'Shop', 'Shuffle', 'Tag',
 ]
+
+# Glyphs the font leaves unnamed but a control needs; the alias is ours.
+EXTRA = {'MoreCompact': 'E10C'}
 
 # The GitHub mark is not in the font; it is this repository's own drawing.
 LOCAL = {'GitHub': 'github.svg'}

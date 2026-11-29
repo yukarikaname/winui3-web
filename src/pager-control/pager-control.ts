@@ -3,9 +3,6 @@ import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 import { customElement, property, state } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
 import { iconMarkup } from "../internal/icons.js";
-import firstPageGlyph from "../../iconset/svg/uE892.svg?raw";
-import lastPageGlyph from "../../iconset/svg/uE893.svg?raw";
-import moreGlyph from "../../iconset/svg/uE10C.svg?raw";
 
 /** A number panel entry: a page index, or the gap WinUI draws as a More symbol. */
 type PanelItem = number | "ellipsis";
@@ -123,7 +120,7 @@ export class WinUIPagerControl extends WinUIElement {
         ?disabled=${atStart}
         @click=${() => this.go(0)}
       >
-        <span class="icon">${unsafeSVG(firstPageGlyph)}</span>
+        <span class="icon">${unsafeSVG(iconMarkup("Previous"))}</span>
       </button>
       <button
         class="nav flip"
@@ -138,7 +135,7 @@ export class WinUIPagerControl extends WinUIElement {
         ${this.items(total).map((item) =>
           item === "ellipsis"
             ? html`<span class="ellipsis" aria-hidden="true"
-                ><span class="icon">${unsafeSVG(moreGlyph)}</span></span
+                ><span class="icon">${unsafeSVG(iconMarkup("MoreCompact"))}</span></span
               >`
             : html`
                 <button
@@ -173,7 +170,7 @@ export class WinUIPagerControl extends WinUIElement {
         ?disabled=${atEnd}
         @click=${() => this.go(total - 1)}
       >
-        <span class="icon">${unsafeSVG(lastPageGlyph)}</span>
+        <span class="icon">${unsafeSVG(iconMarkup("Next"))}</span>
       </button>
     `;
   }

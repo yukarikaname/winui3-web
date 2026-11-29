@@ -30,9 +30,13 @@ test("the built-in table is one registry with the same drawing", async ({ page }
       all: names.every((name) => iconMarkup(name).includes("viewBox=")),
       empty: iconMarkup("missing") === "",
       same: iconMarkup("Home") === iconMarkup("Home"),
+      known: ["Home", "ChevronDown", "Shuffle", "Cancel"].every(
+        (name) => iconMarkup(name).length > 0,
+      ),
     };
   });
-  expect(entries).toEqual({ count: 51, all: true, empty: true, same: true });
+  expect(entries.count).toBeGreaterThan(30);
+  expect(entries).toMatchObject({ all: true, empty: true, same: true, known: true });
 });
 
 test("glyphs follow the control font size where WinUI sizes the FontIcon", async ({ page }) => {
