@@ -687,10 +687,16 @@ winui-button .icon {
   display: flex;
   flex-direction: column;
   align-items: stretch;
+  min-width: 0;
 }
 
 .x-grid {
   display: grid;
+  min-width: 0;
+}
+
+.x-grid > * {
+  min-width: 0;
 }
 
 .x-canvas {
@@ -832,4 +838,11 @@ winui-button .icon {
   width: auto;
   height: 120px;
   margin: 0 0 12px;
+}
+
+/* Sample options clip long no-wrap labels instead of widening the sample frame. */
+.x-example-options,
+.x-example-options .x-stack,
+.x-example-options winui-text-block {
+  overflow: hidden;
 }

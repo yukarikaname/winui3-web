@@ -52,12 +52,12 @@ function stack(node: XbfNode): HTMLElement {
    no length is a 1* row or column, which is the XAML default. */
 function gridSize(definition: XbfNode | undefined, axis: "Height" | "Width"): string {
   const value = definition?.p[axis] as { g?: [number, number] } | number | undefined;
-  if (value === undefined) return "1fr";
+  if (value === undefined) return "minmax(0, 1fr)";
   if (typeof value === "number") return value + "px";
-  if (!value.g) return "1fr";
+  if (!value.g) return "minmax(0, 1fr)";
   const [unit, length] = value.g;
   if (unit === 0) return "auto";
-  if (unit === 2) return length + "fr";
+  if (unit === 2) return "minmax(0, " + length + "fr)";
   return length + "px";
 }
 
@@ -67,7 +67,7 @@ function grid(node: XbfNode): HTMLElement {
   const columns = nodeList(node.p.ColumnDefinitions);
   el.style.gridTemplateRows = rows.map((row) => gridSize(row, "Height")).join(" ") || "auto";
   el.style.gridTemplateColumns =
-    columns.map((column) => gridSize(column, "Width")).join(" ") || "auto";
+    columns.map((column) => gridSize(column, "Width")).join(" ") || "minmax(0, auto)";
   const rowGap = num(node, "RowSpacing");
   const columnGap = num(node, "ColumnSpacing");
   if (rowGap !== undefined) el.style.rowGap = rowGap + "px";
