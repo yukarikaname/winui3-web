@@ -854,15 +854,3 @@ winui-button .icon {
   max-width: 100%;
   overflow: hidden;
 }
-
-/* ThemeHelper only swaps RequestedTheme; WinUI's BrushTransition default is 150ms
-   (1,500,000 TimeSpan ticks in SimplePropertiesMetadata). Surfaces cross-fade for that
-   duration while the attribute changes, then return to their normal transitions. */
-.window.theme-animating,
-.window.theme-animating * {
-  transition:
-    background-color 150ms var(--winui-ease-standard),
-    color 150ms var(--winui-ease-standard),
-    border-color 150ms var(--winui-ease-standard),
-    fill 150ms var(--winui-ease-standard) !important;
-}
