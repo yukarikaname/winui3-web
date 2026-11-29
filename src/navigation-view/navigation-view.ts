@@ -4,7 +4,7 @@ import { customElement, property } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
 import { onChildrenChange } from "../internal/children.js";
 import "../icon/icon.js";
-import { popupEnter } from "../motion/motion.js";
+import { expand, popupEnter } from "../motion/motion.js";
 import { iconMarkup } from "../internal/icons.js";
 
 /*
@@ -626,10 +626,26 @@ export class WinUINavigationItem extends WinUIElement {
 
   @property({ type: Boolean, reflect: true }) disabled = false;
 
+  /**
+   * Expanded children animate over Expander's 333ms open / 167ms close. The XAML only swaps
+   * Visibility, but a tree that appears in one frame reads as broken; the chevron already has
+   * its own 167ms rotation.
+   */
+  protected override updated(changed: Map<PropertyKey, unknown>) {
+    if (!changed.has("expanded") || !this.hasAttribute("pane-open") || !this.expandable) return;
+    const children = this.renderRoot.querySelector<HTMLElement>(".children");
+    if (children) expand(children, this.expanded);
+  }
+
   protected override render() {
     return html`
       <span class="indicator" part="indicator" aria-hidden="true"></span>
-      <button type="button" part="item" @click=${this.onClick}>
+      <button
+        type="button"
+        part="item"
+        aria-expanded=${this.expandable ? String(this.expanded) : null}
+        @click=${this.onClick}
+      >
         <span class="icon" aria-hidden="true"
           >${
             this.iconSet

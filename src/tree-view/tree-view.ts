@@ -3,6 +3,7 @@ import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 import { customElement, property } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
 import { iconMarkup } from "../internal/icons.js";
+import { expand } from "../motion/motion.js";
 
 /**
  * `winui-tree-view`: the item container.
@@ -187,6 +188,13 @@ export class WinUITreeViewItem extends WinUIElement {
   @property({ type: Boolean, reflect: true }) expanded = false;
   @property({ type: Boolean, reflect: true }) expandable = false;
   @property({ type: Boolean, reflect: true }) selected = false;
+
+  /** TreeViewItem expands its repeater; animate the height like Expander rather than pop. */
+  protected override updated(changed: Map<PropertyKey, unknown>) {
+    if (!changed.has("expanded") || !this.expandable) return;
+    const children = this.renderRoot.querySelector<HTMLElement>(".children");
+    if (children) expand(children, this.expanded);
+  }
 
   protected override render() {
     return html`
