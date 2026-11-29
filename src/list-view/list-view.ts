@@ -177,6 +177,7 @@ export class WinUIListViewItem extends WinUIElement {
         background: transparent;
         box-sizing: border-box;
         cursor: default;
+        transition: background var(--winui-duration-faster) var(--winui-ease-standard);
       }
       :host(:hover) {
         background: var(--winui-subtle-fill-secondary);

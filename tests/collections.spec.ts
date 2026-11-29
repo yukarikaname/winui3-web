@@ -1,0 +1,148 @@
+import { test, expect, type Page } from "@playwright/test";
+
+async function mount(page: Page, tag: string, html = "") {
+  await page.goto("/tests/fixture.html");
+  await page.evaluate(
+    ({ tag, html }) => {
+      const el = document.createElement(tag);
+      el.id = "probe";
+      if (html) el.innerHTML = html;
+      document.body.append(el);
+    },
+    { tag, html },
+  );
+  await page.evaluate(async () => {
+    const el = document.querySelector("#probe") as HTMLElement & {
+      updateComplete?: Promise<unknown>;
+    };
+    if (el.updateComplete) await el.updateComplete;
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+  });
+}
+
+test("pivot headers keep 48px, a 2px-inset pipe and 333ms colour transition", async ({ page }) => {
+  await mount(
+    page,
+    "winui-pivot",
+    '<winui-pivot-item heading="One">One</winui-pivot-item><winui-pivot-item heading="Two">Two</winui-pivot-item>',
+  );
+  const state = await page.evaluate(() => {
+    const host = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
+    const headers = [...host.shadowRoot.querySelectorAll<HTMLElement>(".header")];
+    const first = headers[0];
+    const pipe = getComputedStyle(first, "::after");
+    return {
+      height: Math.round(first.getBoundingClientRect().height),
+      transition: getComputedStyle(first).transitionDuration,
+      pipeHeight: pipe.height,
+      pipeBottom: pipe.bottom,
+      pipeOpacity: pipe.opacity,
+      selectedOpacity: getComputedStyle(headers[0], "::after").opacity,
+    };
+  });
+  expect(state.height).toBe(48);
+  expect(state.transition).toBe("0.333s");
+  expect(state.pipeHeight).toBe("3px");
+  expect(state.pipeBottom).toBe("2px");
+  expect(state.pipeOpacity).toBe("1");
+
+  await page.locator("#probe .header").nth(1).click();
+  await page.waitForTimeout(400);
+  const selected = await page.evaluate(() => {
+    const host = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
+    const headers = [...host.shadowRoot.querySelectorAll<HTMLElement>(".header")];
+    return headers.map((header) => getComputedStyle(header, "::after").opacity);
+  });
+  expect(selected).toEqual(["0", "1"]);
+});
+
+test("tab view tabs are 32px with the card fill and a fast hover fill", async ({ page }) => {
+  await mount(
+    page,
+    "winui-tab-view",
+    '<winui-tab-view-item heading="One">One</winui-tab-view-item><winui-tab-view-item heading="Two">Two</winui-tab-view-item>',
+  );
+  const before = await page.evaluate(() => {
+    const host = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
+    const tabs = [...host.shadowRoot.querySelectorAll<HTMLElement>(".tab")];
+    const style = getComputedStyle(tabs[0]);
+    return {
+      height: Math.round(tabs[0].getBoundingClientRect().height),
+      minWidth: style.minWidth,
+      maxWidth: style.maxWidth,
+      transition: style.transitionDuration,
+      selectedFill: style.backgroundColor,
+      unselectedFill: getComputedStyle(tabs[1]).backgroundColor,
+    };
+  });
+  expect(before.height).toBe(32);
+  expect(before.minWidth).toBe("100px");
+  expect(before.maxWidth).toBe("240px");
+  expect(before.transition).toContain("0.083s");
+  expect(before.selectedFill).not.toBe(before.unselectedFill);
+
+  await page.locator("#probe .tab").nth(1).hover();
+  await page.waitForTimeout(120);
+  const hover = await page.evaluate(() => {
+    const host = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
+    return getComputedStyle(host.shadowRoot.querySelectorAll(".tab")[1]!).backgroundColor;
+  });
+  expect(hover).not.toBe(before.unselectedFill);
+});
+
+test("list rows are 40px, fill on hover/selection and keep the 3x16 bar", async ({ page }) => {
+  await mount(page, "winui-list-view-item", "Row");
+  const base = await page.evaluate(() => {
+    const host = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
+    const style = getComputedStyle(host);
+    return {
+      height: Math.round(host.getBoundingClientRect().height),
+      padding: style.padding,
+      transition: style.transitionDuration,
+      fill: style.backgroundColor,
+    };
+  });
+  expect(base.height).toBe(40);
+  expect(base.padding).toBe("0px 12px 0px 16px");
+  expect(base.transition).toContain("0.083s");
+
+  await page.hover("#probe");
+  await page.waitForTimeout(120);
+  const hover = await page.evaluate(() => {
+    const host = document.querySelector("#probe") as HTMLElement;
+    return getComputedStyle(host).backgroundColor;
+  });
+  expect(hover).not.toBe(base.fill);
+
+  await page.evaluate(() => document.querySelector("#probe")!.setAttribute("selected", ""));
+  const selected = await page.evaluate(() => {
+    const host = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
+    const bar = getComputedStyle(host, "::before");
+    return {
+      fill: getComputedStyle(host).backgroundColor,
+      width: bar.width,
+      height: bar.height,
+      left: bar.left,
+    };
+  });
+  expect(selected.fill).not.toBe(base.fill);
+  expect(selected.width).toBe("3px");
+  expect(selected.height).toBe("16px");
+  expect(selected.left).toBe("0px");
+});
+
+test("command bar keeps its 40px transparent row", async ({ page }) => {
+  await mount(page, "winui-command-bar", "<winui-button>Run</winui-button>");
+  const state = await page.evaluate(() => {
+    const host = document.querySelector("#probe") as HTMLElement;
+    const style = getComputedStyle(host);
+    return {
+      height: Math.round(host.getBoundingClientRect().height),
+      background: style.backgroundColor,
+      gap: style.gap,
+    };
+  });
+  expect(state.height).toBe(40);
+  expect(state.background).toBe("rgba(0, 0, 0, 0)");
+  expect(state.gap).toBe("4px");
+});

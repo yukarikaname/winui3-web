@@ -47,6 +47,13 @@ export class WinUITabView extends WinUIElement {
         overflow: hidden;
         text-overflow: ellipsis;
         cursor: default;
+        transition:
+          background var(--winui-duration-faster) var(--winui-ease-standard),
+          border-color var(--winui-duration-faster) var(--winui-ease-standard),
+          color var(--winui-duration-faster) var(--winui-ease-standard);
+      }
+      .tab:not([aria-selected="true"]):hover {
+        background: var(--winui-subtle-fill-secondary);
       }
       .tab[aria-selected="true"] {
         background: var(--winui-card-fill);

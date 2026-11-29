@@ -45,7 +45,7 @@ export class WinUIPivot extends WinUIElement {
       .header[aria-selected="true"] {
         color: var(--winui-text-primary);
       }
-      .header[aria-selected="true"]::after {
+      .header::after {
         content: "";
         position: absolute;
         inset-inline-start: 0;
@@ -54,6 +54,11 @@ export class WinUIPivot extends WinUIElement {
         height: 3px;
         border-radius: 2px;
         background: var(--winui-accent);
+        opacity: 0;
+        transition: opacity var(--winui-duration-medium) var(--winui-ease-standard);
+      }
+      .header[aria-selected="true"]::after {
+        opacity: 1;
       }
       .content {
         padding-top: 8px;
