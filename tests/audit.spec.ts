@@ -75,3 +75,54 @@ test("no custom element is a zero-sized hole", async ({ page }) => {
   );
   expect(failures, JSON.stringify(failures.slice(0, 5), null, 1)).toEqual([]);
 });
+
+test("interactive elements have names and no positive tab order", async ({ page }) => {
+  const results = await page.evaluate(async (tags) => {
+    const out: Array<Record<string, unknown>> = [];
+    const label = (element: Element) => {
+      const aria = element.getAttribute("aria-label")?.trim();
+      if (aria) return aria;
+      const by = element.getAttribute("aria-labelledby");
+      if (by) {
+        const text = by
+          .split(/\s+/)
+          .map((id) => document.getElementById(id)?.textContent ?? "")
+          .join(" ")
+          .trim();
+        if (text) return text;
+      }
+      const title = element.getAttribute("title")?.trim();
+      if (title) return title;
+      const alt = element.getAttribute("alt")?.trim();
+      if (alt) return alt;
+      return (element.textContent ?? "").trim();
+    };
+    const focusable = (element: Element) =>
+      /^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(element.tagName) ||
+      element.hasAttribute("tabindex");
+    const walk = (root: ParentNode, tag: string) => {
+      for (const element of root.querySelectorAll("*")) {
+        if (!focusable(element)) continue;
+        if (element.getAttribute("aria-hidden") === "true") continue;
+        if (element.hasAttribute("disabled")) continue;
+        const tabindex = Number(element.getAttribute("tabindex") ?? "0");
+        if (tabindex > 0) out.push({ tag, element: element.tagName, reason: "positive-tabindex" });
+        if (!label(element))
+          out.push({ tag, element: element.tagName + "." + element.className, reason: "no-name" });
+        if ((element as HTMLElement).shadowRoot) walk((element as HTMLElement).shadowRoot!, tag);
+      }
+    };
+    for (const tag of tags) {
+      const host = document.createElement(tag);
+      host.id = "probe";
+      host.textContent = "Sample";
+      document.body.replaceChildren(host);
+      await customElements.whenDefined(tag);
+      await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+      walk(host.shadowRoot ?? host, tag);
+      walk(host, tag);
+    }
+    return out;
+  }, tags);
+  expect(results, JSON.stringify(results.slice(0, 8), null, 1)).toEqual([]);
+});
