@@ -4,14 +4,15 @@ async function start(page: Page) {
   await page.setViewportSize({ width: 1400, height: 900 });
   await page.goto("/index.html?w=1200&h=800&theme=light");
   await page.waitForFunction(() => customElements.get("winui-tile") !== undefined);
-  await page.waitForTimeout(500);
+  await page.waitForSelector("winui-navigation-item");
   await page.evaluate(() => {
     const item = [...document.querySelectorAll("winui-navigation-item")].find(
       (node) => (node as HTMLElement & { value: string }).value === "all",
     ) as HTMLElement & { shadowRoot: ShadowRoot };
     item.shadowRoot.querySelector<HTMLButtonElement>("button")!.click();
   });
-  await page.waitForTimeout(500);
+  await page.waitForSelector(".list .sample", { timeout: 15_000 });
+  await page.waitForTimeout(300);
 }
 
 const measure = (page: Page) =>
