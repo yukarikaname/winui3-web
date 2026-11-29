@@ -22,6 +22,10 @@ SYMBOL_IDL = os.path.join(
     ROOT, '..', 'microsoft-ui-xaml', 'dxaml', 'xcp', 'dxaml', 'idl', 'winrt',
     'controls', 'microsoft.ui.xaml.controls.controls2.idl',
 )
+# The framework's Symbol -> glyph switch; this is the drawing XAML actually shows.
+SYMBOL_CPP = os.path.join(
+    ROOT, '..', 'microsoft-ui-xaml', 'dxaml', 'xcp', 'core', 'core', 'elements', 'icon.cpp',
+)
 # The parsed enum, so the table can be rebuilt (and CI-checked) without the WinUI checkout.
 SYMBOL_JSON = os.path.join(ROOT, 'tools', 'symbols.json')
 
@@ -94,20 +98,32 @@ def parse_symbols(path):
     return names
 
 
+def parse_icon_switch(path):
+    """The Symbol name each enum value is converted to, from the framework's switch."""
+    pattern = re.compile(
+        r'case 0x([0-9A-Fa-f]+): return static_cast<WCHAR>\(0x([0-9A-Fa-f]+)\); // (\w+)'
+    )
+    with open(path, encoding='utf-8') as handle:
+        return {name: int(glyph, 16) for _, glyph, name in pattern.findall(handle.read())}
+
+
 def symbols(args):
-    """Symbol names -> codepoints, from the IDL, its committed JSON, or --write-symbols."""
-    idl = next((arg for arg in args if arg.endswith('.idl')), SYMBOL_IDL)
+    """Symbol name -> glyph codepoint, from icon.cpp, its committed JSON, or the IDL."""
     if args and args[0] == '--write-symbols':
-        parsed = parse_symbols(idl)
+        parsed = parse_icon_switch(SYMBOL_CPP) if os.path.exists(SYMBOL_CPP) else {}
+        if not parsed:
+            raise SystemExit(f'{SYMBOL_CPP} is missing; pass the icon.cpp path')
         with open(SYMBOL_JSON, 'w', encoding='utf-8') as handle:
             json.dump(parsed, handle, indent=2, sort_keys=True, ensure_ascii=False)
             handle.write('\n')
         print(f'icons: {len(parsed)} Symbol names -> {os.path.relpath(SYMBOL_JSON, ROOT)}')
         return parsed
-    if os.path.exists(idl):
-        return parse_symbols(idl)
-    with open(SYMBOL_JSON, encoding='utf-8') as handle:
-        return json.load(handle)
+    if os.path.exists(SYMBOL_CPP):
+        return parse_icon_switch(SYMBOL_CPP)
+    if os.path.exists(SYMBOL_JSON):
+        with open(SYMBOL_JSON, encoding='utf-8') as handle:
+            return json.load(handle)
+    return parse_symbols(SYMBOL_IDL)
 
 
 def main():
@@ -119,10 +135,13 @@ def main():
     by_name = {entry['name']: entry for entry in manifest}
 
     entries = []
+    skipped = []
     for name, code in symbols(args).items():
         entry = by_code.get(f'{code:04X}')
         if not entry:
-            raise SystemExit(f'iconset has no glyph for Symbol.{name} ({code:04X})')
+            # icon.cpp also maps a few codepoints the font does not draw; leave them out.
+            skipped.append(name)
+            continue
         view_box, body = read(os.path.join(iconset, entry['file']))
         entries.append(
             f'  {json.dumps(name)}: {{ code: {json.dumps(entry["code"])}, '
@@ -152,6 +171,8 @@ def main():
         handle.write('export const iconPaths = {\n')
         handle.write('\n'.join(entries))
         handle.write('\n} as const;\n')
+    if skipped:
+        print(f'icons: no glyph in the set for {", ".join(skipped)}')
     print(f'icons: {len(entries)} glyphs -> {os.path.relpath(out, ROOT)}')
 
 

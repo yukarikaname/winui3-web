@@ -24,15 +24,16 @@ this repository's MIT licence. The generated set is committed under `iconset` be
 ## The library's table
 
 The controls do not ship the set; they ship the glyphs they use.
-`tools/segoe-icons.py` parses the `Symbol` enum from Microsoft.UI.Xaml's IDL
-(`dxaml/xcp/dxaml/idl/winrt/controls/microsoft.ui.xaml.controls.controls2.idl`), so every
-XAML name — `Icon="Clock"`, `Symbol="Favorite"`, `Find`, `Setting`, `Share` — maps to its
-glyph automatically; the enum's codepoints are byte-identical duplicates of the font's named
-ones. FontIcon-only glyphs (`Color`, `CheckMark`, `ChromeClose`, `ChevronDown`) have no
-Symbol member and are listed in the tool's `EXTRA` table with their font codepoints.
+`tools/segoe-icons.py` reads the framework's Symbol switch
+(`dxaml/xcp/core/core/elements/icon.cpp`), which maps each `Symbol` value to the exact glyph
+XAML draws, so `Icon="Clock"`, `Symbol="Favorite"`, `Find`, `Setting`, `Share` all resolve to
+WinUI's own drawings (for example Favorite is the star at E734, not the enum value E113).
+FontIcon-only glyphs (`Color`, `CheckMark`, `ChromeClose`, `ChevronDown`) have no Symbol
+member and are listed in the tool's `EXTRA` table with their font codepoints.
 
 ```
-python3 tools/segoe-icons.py            # writes src/internal/icons.generated.ts
+python3 tools/segoe-icons.py --write-symbols   # tools/symbols.json, the switch map
+python3 tools/segoe-icons.py                  # src/internal/icons.generated.ts
 ```
 
 ## Names

@@ -1,10 +1,10 @@
 /**
  * The icons WinUI uses for the controls this library ships.
  *
- * The names are WinUI's own: every `Symbol` enum member (`Icon="Clock"`, `Symbol="Favorite"`)
- * maps automatically to its glyph by `tools/segoe-icons.py`, which reads the enum from the
- * Microsoft.UI.Xaml IDL and the outlines from the generated `iconset`. Glyphs that are only
- * drawn as FontIcons (`Color`, `ChromeClose`, `CheckMark`) keep the font's name.
+ * The names are WinUI's own: every `Symbol` member (`Icon="Clock"`, `Symbol="Favorite"`)
+ * maps automatically to the glyph the framework draws, taken from its Symbol switch in
+ * `icon.cpp`, with the outlines from the generated `iconset`. Glyphs that are only drawn as
+ * FontIcons (`Color`, `ChromeClose`, `CheckMark`) keep the font's name.
  * Both `iconMarkup` and `<winui-icon>` read the table by name. The outlines are Microsoft's,
  * not MIT; see NOTICE.md.
  */
