@@ -109,22 +109,18 @@ def parse_icon_switch(path):
 
 
 def symbols(args):
-    """Symbol name -> glyph codepoint, from icon.cpp, its committed JSON, or the IDL."""
+    """The Symbol switch: refreshed from icon.cpp with --write-symbols, read from JSON else."""
     if args and args[0] == '--write-symbols':
-        parsed = parse_icon_switch(SYMBOL_CPP) if os.path.exists(SYMBOL_CPP) else {}
-        if not parsed:
-            raise SystemExit(f'{SYMBOL_CPP} is missing; pass the icon.cpp path')
+        if not os.path.exists(SYMBOL_CPP):
+            raise SystemExit(f'{SYMBOL_CPP} is missing; run this where the WinUI tree is')
+        parsed = parse_icon_switch(SYMBOL_CPP)
         with open(SYMBOL_JSON, 'w', encoding='utf-8') as handle:
             json.dump(parsed, handle, indent=2, sort_keys=True, ensure_ascii=False)
             handle.write('\n')
         print(f'icons: {len(parsed)} Symbol names -> {os.path.relpath(SYMBOL_JSON, ROOT)}')
         return parsed
-    if os.path.exists(SYMBOL_CPP):
-        return parse_icon_switch(SYMBOL_CPP)
-    if os.path.exists(SYMBOL_JSON):
-        with open(SYMBOL_JSON, encoding='utf-8') as handle:
-            return json.load(handle)
-    return parse_symbols(SYMBOL_IDL)
+    with open(SYMBOL_JSON, encoding='utf-8') as handle:
+        return json.load(handle)
 
 
 def main():
@@ -137,7 +133,7 @@ def main():
 
     entries = []
     skipped = []
-    for name, code in symbols(args).items():
+    for name, code in sorted(symbols(args).items()):
         entry = by_code.get(f'{code:04X}')
         if not entry:
             # icon.cpp also maps a few codepoints the font does not draw; leave them out.
