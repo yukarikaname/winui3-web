@@ -1,4 +1,10 @@
 import { test, expect, type Page } from "@playwright/test";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const symbols = JSON.parse(
+  fs.readFileSync(fileURLToPath(new URL("../tools/symbols.json", import.meta.url)), "utf8"),
+) as Record<string, number>;
 
 async function mount(page: Page, tag: string, props: Record<string, string>) {
   await page.evaluate(
@@ -72,4 +78,14 @@ test("winui-icon uses the built-in table when no font set is named", async ({ pa
   });
   expect(icon.path).toBeGreaterThan(10);
   expect(icon.width).toBe(16);
+});
+
+test("every WinUI Symbol name is in the compiled table", async ({ page }) => {
+  await page.goto("/tests/fixture.html");
+  const missing = await page.evaluate(async (names) => {
+    const { iconMarkup } = await import("/src/internal/icons.ts");
+    return names.filter((name) => iconMarkup(name).length === 0);
+  }, Object.keys(symbols));
+  expect(Object.keys(symbols).length).toBeGreaterThan(190);
+  expect(missing).toEqual([]);
 });
