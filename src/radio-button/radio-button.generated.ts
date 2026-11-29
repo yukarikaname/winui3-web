@@ -11,7 +11,12 @@ export const generatedStyles = css`
 
 /* Checked .glyph */
 :host([checked]) button .glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* Checked .glyph dark */
+:where(:host([data-theme="dark"])):host([checked]) button .glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* Checked .glyph::after */
@@ -20,13 +25,18 @@ export const generatedStyles = css`
 }
 
 /* Checked .glyph::after dark */
-:host([data-theme="dark"]):host([checked]) button .glyph::after {
+:where(:host([data-theme="dark"])):host([checked]) button .glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* Checked .pressed-glyph */
 :host([checked]) button .pressed-glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* Checked .pressed-glyph dark */
+:where(:host([data-theme="dark"])):host([checked]) button .pressed-glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* Checked .pressed-glyph::after */
@@ -35,14 +45,20 @@ export const generatedStyles = css`
 }
 
 /* Checked .pressed-glyph::after dark */
-:host([data-theme="dark"]):host([checked]) button .pressed-glyph::after {
+:where(:host([data-theme="dark"])):host([checked]) button .pressed-glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* Checked .ring */
 :host([checked]) button .ring {
-  background-color: light-dark(rgba(0, 0, 0, 0.024), rgba(0, 0, 0, 0.098));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  background-color: rgba(0, 0, 0, 0.024);
+  border-color: rgba(0, 0, 0, 0.447);
+}
+
+/* Checked .ring dark */
+:where(:host([data-theme="dark"])):host([checked]) button .ring {
+  background-color: rgba(0, 0, 0, 0.098);
+  border-color: rgba(255, 255, 255, 0.545);
 }
 
 /* Checked .ring-checked */
@@ -60,7 +76,12 @@ export const generatedStyles = css`
 
 /* Normal .glyph */
 :host button .glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* Normal .glyph dark */
+:where(:host([data-theme="dark"])):host button .glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* Normal .glyph::after */
@@ -69,13 +90,18 @@ export const generatedStyles = css`
 }
 
 /* Normal .glyph::after dark */
-:host([data-theme="dark"]):host button .glyph::after {
+:where(:host([data-theme="dark"])):host button .glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* Normal .pressed-glyph */
 :host button .pressed-glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* Normal .pressed-glyph dark */
+:where(:host([data-theme="dark"])):host button .pressed-glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* Normal .pressed-glyph::after */
@@ -84,14 +110,20 @@ export const generatedStyles = css`
 }
 
 /* Normal .pressed-glyph::after dark */
-:host([data-theme="dark"]):host button .pressed-glyph::after {
+:where(:host([data-theme="dark"])):host button .pressed-glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* Normal .ring */
 :host button .ring {
-  background-color: light-dark(rgba(0, 0, 0, 0.024), rgba(0, 0, 0, 0.098));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  background-color: rgba(0, 0, 0, 0.024);
+  border-color: rgba(0, 0, 0, 0.447);
+}
+
+/* Normal .ring dark */
+:where(:host([data-theme="dark"])):host button .ring {
+  background-color: rgba(0, 0, 0, 0.098);
+  border-color: rgba(255, 255, 255, 0.545);
 }
 
 /* Normal .ring-checked */
@@ -109,7 +141,12 @@ export const generatedStyles = css`
 
 /* Indeterminate .glyph */
 :host([indeterminate]) button .glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* Indeterminate .glyph dark */
+:where(:host([data-theme="dark"])):host([indeterminate]) button .glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* Indeterminate .glyph::after */
@@ -118,13 +155,18 @@ export const generatedStyles = css`
 }
 
 /* Indeterminate .glyph::after dark */
-:host([data-theme="dark"]):host([indeterminate]) button .glyph::after {
+:where(:host([data-theme="dark"])):host([indeterminate]) button .glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* Indeterminate .pressed-glyph */
 :host([indeterminate]) button .pressed-glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* Indeterminate .pressed-glyph dark */
+:where(:host([data-theme="dark"])):host([indeterminate]) button .pressed-glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* Indeterminate .pressed-glyph::after */
@@ -133,14 +175,20 @@ export const generatedStyles = css`
 }
 
 /* Indeterminate .pressed-glyph::after dark */
-:host([data-theme="dark"]):host([indeterminate]) button .pressed-glyph::after {
+:where(:host([data-theme="dark"])):host([indeterminate]) button .pressed-glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* Indeterminate .ring */
 :host([indeterminate]) button .ring {
-  background-color: light-dark(rgba(0, 0, 0, 0.024), rgba(0, 0, 0, 0.098));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  background-color: rgba(0, 0, 0, 0.024);
+  border-color: rgba(0, 0, 0, 0.447);
+}
+
+/* Indeterminate .ring dark */
+:where(:host([data-theme="dark"])):host([indeterminate]) button .ring {
+  background-color: rgba(0, 0, 0, 0.098);
+  border-color: rgba(255, 255, 255, 0.545);
 }
 
 /* Indeterminate .ring-checked */
@@ -153,12 +201,22 @@ export const generatedStyles = css`
 :host([checked]:not([disabled]):hover) button {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.894), rgba(255, 255, 255, 1.000));
+  color: rgba(0, 0, 0, 0.894);
+}
+
+/* CheckedPointerOver dark */
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):hover) button {
+  color: rgba(255, 255, 255, 1.000);
 }
 
 /* CheckedPointerOver .glyph */
 :host([checked]:not([disabled]):hover) button .glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* CheckedPointerOver .glyph dark */
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):hover) button .glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* CheckedPointerOver .glyph::after */
@@ -167,13 +225,18 @@ export const generatedStyles = css`
 }
 
 /* CheckedPointerOver .glyph::after dark */
-:host([data-theme="dark"]):host([checked]:not([disabled]):hover) button .glyph::after {
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):hover) button .glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* CheckedPointerOver .pressed-glyph */
 :host([checked]:not([disabled]):hover) button .pressed-glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* CheckedPointerOver .pressed-glyph dark */
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):hover) button .pressed-glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* CheckedPointerOver .pressed-glyph::after */
@@ -182,14 +245,20 @@ export const generatedStyles = css`
 }
 
 /* CheckedPointerOver .pressed-glyph::after dark */
-:host([data-theme="dark"]):host([checked]:not([disabled]):hover) button .pressed-glyph::after {
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):hover) button .pressed-glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* CheckedPointerOver .ring */
 :host([checked]:not([disabled]):hover) button .ring {
-  background-color: light-dark(rgba(0, 0, 0, 0.059), rgba(255, 255, 255, 0.043));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  background-color: rgba(0, 0, 0, 0.059);
+  border-color: rgba(0, 0, 0, 0.447);
+}
+
+/* CheckedPointerOver .ring dark */
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):hover) button .ring {
+  background-color: rgba(255, 255, 255, 0.043);
+  border-color: rgba(255, 255, 255, 0.545);
 }
 
 /* CheckedPointerOver .ring-checked */
@@ -202,12 +271,22 @@ export const generatedStyles = css`
 :host(:hover:not([disabled])) button {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.894), rgba(255, 255, 255, 1.000));
+  color: rgba(0, 0, 0, 0.894);
+}
+
+/* PointerOver dark */
+:where(:host([data-theme="dark"])):host(:hover:not([disabled])) button {
+  color: rgba(255, 255, 255, 1.000);
 }
 
 /* PointerOver .glyph */
 :host(:hover:not([disabled])) button .glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* PointerOver .glyph dark */
+:where(:host([data-theme="dark"])):host(:hover:not([disabled])) button .glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* PointerOver .glyph::after */
@@ -216,13 +295,18 @@ export const generatedStyles = css`
 }
 
 /* PointerOver .glyph::after dark */
-:host([data-theme="dark"]):host(:hover:not([disabled])) button .glyph::after {
+:where(:host([data-theme="dark"])):host(:hover:not([disabled])) button .glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* PointerOver .pressed-glyph */
 :host(:hover:not([disabled])) button .pressed-glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* PointerOver .pressed-glyph dark */
+:where(:host([data-theme="dark"])):host(:hover:not([disabled])) button .pressed-glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* PointerOver .pressed-glyph::after */
@@ -231,14 +315,20 @@ export const generatedStyles = css`
 }
 
 /* PointerOver .pressed-glyph::after dark */
-:host([data-theme="dark"]):host(:hover:not([disabled])) button .pressed-glyph::after {
+:where(:host([data-theme="dark"])):host(:hover:not([disabled])) button .pressed-glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* PointerOver .ring */
 :host(:hover:not([disabled])) button .ring {
-  background-color: light-dark(rgba(0, 0, 0, 0.059), rgba(255, 255, 255, 0.043));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  background-color: rgba(0, 0, 0, 0.059);
+  border-color: rgba(0, 0, 0, 0.447);
+}
+
+/* PointerOver .ring dark */
+:where(:host([data-theme="dark"])):host(:hover:not([disabled])) button .ring {
+  background-color: rgba(255, 255, 255, 0.043);
+  border-color: rgba(255, 255, 255, 0.545);
 }
 
 /* PointerOver .ring-checked */
@@ -251,12 +341,22 @@ export const generatedStyles = css`
 :host([indeterminate]:not([disabled]):hover) button {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.894), rgba(255, 255, 255, 1.000));
+  color: rgba(0, 0, 0, 0.894);
+}
+
+/* IndeterminatePointerOver dark */
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):hover) button {
+  color: rgba(255, 255, 255, 1.000);
 }
 
 /* IndeterminatePointerOver .glyph */
 :host([indeterminate]:not([disabled]):hover) button .glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* IndeterminatePointerOver .glyph dark */
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):hover) button .glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* IndeterminatePointerOver .glyph::after */
@@ -265,13 +365,18 @@ export const generatedStyles = css`
 }
 
 /* IndeterminatePointerOver .glyph::after dark */
-:host([data-theme="dark"]):host([indeterminate]:not([disabled]):hover) button .glyph::after {
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):hover) button .glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* IndeterminatePointerOver .pressed-glyph */
 :host([indeterminate]:not([disabled]):hover) button .pressed-glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* IndeterminatePointerOver .pressed-glyph dark */
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):hover) button .pressed-glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* IndeterminatePointerOver .pressed-glyph::after */
@@ -280,14 +385,20 @@ export const generatedStyles = css`
 }
 
 /* IndeterminatePointerOver .pressed-glyph::after dark */
-:host([data-theme="dark"]):host([indeterminate]:not([disabled]):hover) button .pressed-glyph::after {
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):hover) button .pressed-glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* IndeterminatePointerOver .ring */
 :host([indeterminate]:not([disabled]):hover) button .ring {
-  background-color: light-dark(rgba(0, 0, 0, 0.059), rgba(255, 255, 255, 0.043));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  background-color: rgba(0, 0, 0, 0.059);
+  border-color: rgba(0, 0, 0, 0.447);
+}
+
+/* IndeterminatePointerOver .ring dark */
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):hover) button .ring {
+  background-color: rgba(255, 255, 255, 0.043);
+  border-color: rgba(255, 255, 255, 0.545);
 }
 
 /* IndeterminatePointerOver .ring-checked */
@@ -300,12 +411,22 @@ export const generatedStyles = css`
 :host([checked]:not([disabled]):active) button {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.894), rgba(255, 255, 255, 1.000));
+  color: rgba(0, 0, 0, 0.894);
+}
+
+/* CheckedPressed dark */
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):active) button {
+  color: rgba(255, 255, 255, 1.000);
 }
 
 /* CheckedPressed .glyph */
 :host([checked]:not([disabled]):active) button .glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* CheckedPressed .glyph dark */
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):active) button .glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* CheckedPressed .glyph::after */
@@ -314,13 +435,18 @@ export const generatedStyles = css`
 }
 
 /* CheckedPressed .glyph::after dark */
-:host([data-theme="dark"]):host([checked]:not([disabled]):active) button .glyph::after {
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):active) button .glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* CheckedPressed .pressed-glyph */
 :host([checked]:not([disabled]):active) button .pressed-glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* CheckedPressed .pressed-glyph dark */
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):active) button .pressed-glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* CheckedPressed .pressed-glyph::after */
@@ -329,14 +455,20 @@ export const generatedStyles = css`
 }
 
 /* CheckedPressed .pressed-glyph::after dark */
-:host([data-theme="dark"]):host([checked]:not([disabled]):active) button .pressed-glyph::after {
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):active) button .pressed-glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* CheckedPressed .ring */
 :host([checked]:not([disabled]):active) button .ring {
-  background-color: light-dark(rgba(0, 0, 0, 0.094), rgba(255, 255, 255, 0.071));
-  border-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
+  background-color: rgba(0, 0, 0, 0.094);
+  border-color: rgba(0, 0, 0, 0.216);
+}
+
+/* CheckedPressed .ring dark */
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):active) button .ring {
+  background-color: rgba(255, 255, 255, 0.071);
+  border-color: rgba(255, 255, 255, 0.157);
 }
 
 /* CheckedPressed .ring-checked */
@@ -349,12 +481,22 @@ export const generatedStyles = css`
 :host(:hover:active:not([disabled])) button {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.894), rgba(255, 255, 255, 1.000));
+  color: rgba(0, 0, 0, 0.894);
+}
+
+/* Pressed dark */
+:where(:host([data-theme="dark"])):host(:hover:active:not([disabled])) button {
+  color: rgba(255, 255, 255, 1.000);
 }
 
 /* Pressed .glyph */
 :host(:hover:active:not([disabled])) button .glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* Pressed .glyph dark */
+:where(:host([data-theme="dark"])):host(:hover:active:not([disabled])) button .glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* Pressed .glyph::after */
@@ -363,13 +505,18 @@ export const generatedStyles = css`
 }
 
 /* Pressed .glyph::after dark */
-:host([data-theme="dark"]):host(:hover:active:not([disabled])) button .glyph::after {
+:where(:host([data-theme="dark"])):host(:hover:active:not([disabled])) button .glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* Pressed .pressed-glyph */
 :host(:hover:active:not([disabled])) button .pressed-glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* Pressed .pressed-glyph dark */
+:where(:host([data-theme="dark"])):host(:hover:active:not([disabled])) button .pressed-glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* Pressed .pressed-glyph::after */
@@ -378,14 +525,20 @@ export const generatedStyles = css`
 }
 
 /* Pressed .pressed-glyph::after dark */
-:host([data-theme="dark"]):host(:hover:active:not([disabled])) button .pressed-glyph::after {
+:where(:host([data-theme="dark"])):host(:hover:active:not([disabled])) button .pressed-glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* Pressed .ring */
 :host(:hover:active:not([disabled])) button .ring {
-  background-color: light-dark(rgba(0, 0, 0, 0.094), rgba(255, 255, 255, 0.071));
-  border-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
+  background-color: rgba(0, 0, 0, 0.094);
+  border-color: rgba(0, 0, 0, 0.216);
+}
+
+/* Pressed .ring dark */
+:where(:host([data-theme="dark"])):host(:hover:active:not([disabled])) button .ring {
+  background-color: rgba(255, 255, 255, 0.071);
+  border-color: rgba(255, 255, 255, 0.157);
 }
 
 /* Pressed .ring-checked */
@@ -398,12 +551,22 @@ export const generatedStyles = css`
 :host([indeterminate]:not([disabled]):active) button {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.894), rgba(255, 255, 255, 1.000));
+  color: rgba(0, 0, 0, 0.894);
+}
+
+/* IndeterminatePressed dark */
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):active) button {
+  color: rgba(255, 255, 255, 1.000);
 }
 
 /* IndeterminatePressed .glyph */
 :host([indeterminate]:not([disabled]):active) button .glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* IndeterminatePressed .glyph dark */
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):active) button .glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* IndeterminatePressed .glyph::after */
@@ -412,13 +575,18 @@ export const generatedStyles = css`
 }
 
 /* IndeterminatePressed .glyph::after dark */
-:host([data-theme="dark"]):host([indeterminate]:not([disabled]):active) button .glyph::after {
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):active) button .glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* IndeterminatePressed .pressed-glyph */
 :host([indeterminate]:not([disabled]):active) button .pressed-glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* IndeterminatePressed .pressed-glyph dark */
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):active) button .pressed-glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* IndeterminatePressed .pressed-glyph::after */
@@ -427,14 +595,20 @@ export const generatedStyles = css`
 }
 
 /* IndeterminatePressed .pressed-glyph::after dark */
-:host([data-theme="dark"]):host([indeterminate]:not([disabled]):active) button .pressed-glyph::after {
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):active) button .pressed-glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* IndeterminatePressed .ring */
 :host([indeterminate]:not([disabled]):active) button .ring {
-  background-color: light-dark(rgba(0, 0, 0, 0.094), rgba(255, 255, 255, 0.071));
-  border-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
+  background-color: rgba(0, 0, 0, 0.094);
+  border-color: rgba(0, 0, 0, 0.216);
+}
+
+/* IndeterminatePressed .ring dark */
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):active) button .ring {
+  background-color: rgba(255, 255, 255, 0.071);
+  border-color: rgba(255, 255, 255, 0.157);
 }
 
 /* IndeterminatePressed .ring-checked */
@@ -447,12 +621,22 @@ export const generatedStyles = css`
 :host([checked][disabled]) button {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.361), rgba(255, 255, 255, 0.365));
+  color: rgba(0, 0, 0, 0.361);
+}
+
+/* CheckedDisabled dark */
+:where(:host([data-theme="dark"])):host([checked][disabled]) button {
+  color: rgba(255, 255, 255, 0.365);
 }
 
 /* CheckedDisabled .glyph */
 :host([checked][disabled]) button .glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* CheckedDisabled .glyph dark */
+:where(:host([data-theme="dark"])):host([checked][disabled]) button .glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* CheckedDisabled .glyph::after */
@@ -461,13 +645,18 @@ export const generatedStyles = css`
 }
 
 /* CheckedDisabled .glyph::after dark */
-:host([data-theme="dark"]):host([checked][disabled]) button .glyph::after {
+:where(:host([data-theme="dark"])):host([checked][disabled]) button .glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* CheckedDisabled .pressed-glyph */
 :host([checked][disabled]) button .pressed-glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* CheckedDisabled .pressed-glyph dark */
+:where(:host([data-theme="dark"])):host([checked][disabled]) button .pressed-glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* CheckedDisabled .pressed-glyph::after */
@@ -476,32 +665,53 @@ export const generatedStyles = css`
 }
 
 /* CheckedDisabled .pressed-glyph::after dark */
-:host([data-theme="dark"]):host([checked][disabled]) button .pressed-glyph::after {
+:where(:host([data-theme="dark"])):host([checked][disabled]) button .pressed-glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* CheckedDisabled .ring */
 :host([checked][disabled]) button .ring {
   background-color: rgba(255, 255, 255, 0.000);
-  border-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
+  border-color: rgba(0, 0, 0, 0.216);
+}
+
+/* CheckedDisabled .ring dark */
+:where(:host([data-theme="dark"])):host([checked][disabled]) button .ring {
+  border-color: rgba(255, 255, 255, 0.157);
 }
 
 /* CheckedDisabled .ring-checked */
 :host([checked][disabled]) button .ring-checked {
-  background-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
-  border-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
+  background-color: rgba(0, 0, 0, 0.216);
+  border-color: rgba(0, 0, 0, 0.216);
+}
+
+/* CheckedDisabled .ring-checked dark */
+:where(:host([data-theme="dark"])):host([checked][disabled]) button .ring-checked {
+  background-color: rgba(255, 255, 255, 0.157);
+  border-color: rgba(255, 255, 255, 0.157);
 }
 
 /* Disabled */
 :host([disabled]) button {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.361), rgba(255, 255, 255, 0.365));
+  color: rgba(0, 0, 0, 0.361);
+}
+
+/* Disabled dark */
+:where(:host([data-theme="dark"])):host([disabled]) button {
+  color: rgba(255, 255, 255, 0.365);
 }
 
 /* Disabled .glyph */
 :host([disabled]) button .glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* Disabled .glyph dark */
+:where(:host([data-theme="dark"])):host([disabled]) button .glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* Disabled .glyph::after */
@@ -510,13 +720,18 @@ export const generatedStyles = css`
 }
 
 /* Disabled .glyph::after dark */
-:host([data-theme="dark"]):host([disabled]) button .glyph::after {
+:where(:host([data-theme="dark"])):host([disabled]) button .glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* Disabled .pressed-glyph */
 :host([disabled]) button .pressed-glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* Disabled .pressed-glyph dark */
+:where(:host([data-theme="dark"])):host([disabled]) button .pressed-glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* Disabled .pressed-glyph::after */
@@ -525,32 +740,53 @@ export const generatedStyles = css`
 }
 
 /* Disabled .pressed-glyph::after dark */
-:host([data-theme="dark"]):host([disabled]) button .pressed-glyph::after {
+:where(:host([data-theme="dark"])):host([disabled]) button .pressed-glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* Disabled .ring */
 :host([disabled]) button .ring {
   background-color: rgba(255, 255, 255, 0.000);
-  border-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
+  border-color: rgba(0, 0, 0, 0.216);
+}
+
+/* Disabled .ring dark */
+:where(:host([data-theme="dark"])):host([disabled]) button .ring {
+  border-color: rgba(255, 255, 255, 0.157);
 }
 
 /* Disabled .ring-checked */
 :host([disabled]) button .ring-checked {
-  background-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
-  border-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
+  background-color: rgba(0, 0, 0, 0.216);
+  border-color: rgba(0, 0, 0, 0.216);
+}
+
+/* Disabled .ring-checked dark */
+:where(:host([data-theme="dark"])):host([disabled]) button .ring-checked {
+  background-color: rgba(255, 255, 255, 0.157);
+  border-color: rgba(255, 255, 255, 0.157);
 }
 
 /* IndeterminateDisabled */
 :host([indeterminate][disabled]) button {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.361), rgba(255, 255, 255, 0.365));
+  color: rgba(0, 0, 0, 0.361);
+}
+
+/* IndeterminateDisabled dark */
+:where(:host([data-theme="dark"])):host([indeterminate][disabled]) button {
+  color: rgba(255, 255, 255, 0.365);
 }
 
 /* IndeterminateDisabled .glyph */
 :host([indeterminate][disabled]) button .glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* IndeterminateDisabled .glyph dark */
+:where(:host([data-theme="dark"])):host([indeterminate][disabled]) button .glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* IndeterminateDisabled .glyph::after */
@@ -559,13 +795,18 @@ export const generatedStyles = css`
 }
 
 /* IndeterminateDisabled .glyph::after dark */
-:host([data-theme="dark"]):host([indeterminate][disabled]) button .glyph::after {
+:where(:host([data-theme="dark"])):host([indeterminate][disabled]) button .glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* IndeterminateDisabled .pressed-glyph */
 :host([indeterminate][disabled]) button .pressed-glyph {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* IndeterminateDisabled .pressed-glyph dark */
+:where(:host([data-theme="dark"])):host([indeterminate][disabled]) button .pressed-glyph {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* IndeterminateDisabled .pressed-glyph::after */
@@ -574,19 +815,30 @@ export const generatedStyles = css`
 }
 
 /* IndeterminateDisabled .pressed-glyph::after dark */
-:host([data-theme="dark"]):host([indeterminate][disabled]) button .pressed-glyph::after {
+:where(:host([data-theme="dark"])):host([indeterminate][disabled]) button .pressed-glyph::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* IndeterminateDisabled .ring */
 :host([indeterminate][disabled]) button .ring {
   background-color: rgba(255, 255, 255, 0.000);
-  border-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
+  border-color: rgba(0, 0, 0, 0.216);
+}
+
+/* IndeterminateDisabled .ring dark */
+:where(:host([data-theme="dark"])):host([indeterminate][disabled]) button .ring {
+  border-color: rgba(255, 255, 255, 0.157);
 }
 
 /* IndeterminateDisabled .ring-checked */
 :host([indeterminate][disabled]) button .ring-checked {
-  background-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
-  border-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
+  background-color: rgba(0, 0, 0, 0.216);
+  border-color: rgba(0, 0, 0, 0.216);
+}
+
+/* IndeterminateDisabled .ring-checked dark */
+:where(:host([data-theme="dark"])):host([indeterminate][disabled]) button .ring-checked {
+  background-color: rgba(255, 255, 255, 0.157);
+  border-color: rgba(255, 255, 255, 0.157);
 }
 `;

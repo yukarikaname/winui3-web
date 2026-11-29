@@ -11,130 +11,224 @@ export const generatedStyles = css`
 
 /* UncheckedNormal .box */
 :host(:not([checked]):not([indeterminate]):not([disabled])) .box {
-  background-color: light-dark(rgba(0, 0, 0, 0.024), rgba(0, 0, 0, 0.098));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
-  color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(0, 0, 0, 0.024);
+  border-color: rgba(0, 0, 0, 0.447);
+  color: rgba(255, 255, 255, 1.000);
+}
+
+/* UncheckedNormal .box dark */
+:where(:host([data-theme="dark"])):host(:not([checked]):not([indeterminate]):not([disabled])) .box {
+  background-color: rgba(0, 0, 0, 0.098);
+  border-color: rgba(255, 255, 255, 0.545);
+  color: rgba(0, 0, 0, 1.000);
 }
 
 /* UncheckedPointerOver */
 :host(:not([checked]):not([indeterminate]):not([disabled]):hover) {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.894), rgba(255, 255, 255, 1.000));
+  color: rgba(0, 0, 0, 0.894);
+}
+
+/* UncheckedPointerOver dark */
+:where(:host([data-theme="dark"])):host(:not([checked]):not([indeterminate]):not([disabled]):hover) {
+  color: rgba(255, 255, 255, 1.000);
 }
 
 /* UncheckedPointerOver .box */
 :host(:not([checked]):not([indeterminate]):not([disabled]):hover) .box {
-  background-color: light-dark(rgba(0, 0, 0, 0.059), rgba(255, 255, 255, 0.043));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
-  color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(0, 0, 0, 0.059);
+  border-color: rgba(0, 0, 0, 0.447);
+  color: rgba(255, 255, 255, 1.000);
   --winui-icon-state: PointerOverOff;
+}
+
+/* UncheckedPointerOver .box dark */
+:where(:host([data-theme="dark"])):host(:not([checked]):not([indeterminate]):not([disabled]):hover) .box {
+  background-color: rgba(255, 255, 255, 0.043);
+  border-color: rgba(255, 255, 255, 0.545);
+  color: rgba(0, 0, 0, 1.000);
 }
 
 /* UncheckedPressed */
 :host(:not([checked]):not([indeterminate]):not([disabled]):active) {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.894), rgba(255, 255, 255, 1.000));
+  color: rgba(0, 0, 0, 0.894);
+}
+
+/* UncheckedPressed dark */
+:where(:host([data-theme="dark"])):host(:not([checked]):not([indeterminate]):not([disabled]):active) {
+  color: rgba(255, 255, 255, 1.000);
 }
 
 /* UncheckedPressed .box */
 :host(:not([checked]):not([indeterminate]):not([disabled]):active) .box {
-  background-color: light-dark(rgba(0, 0, 0, 0.094), rgba(255, 255, 255, 0.071));
-  border-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
-  color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(0, 0, 0, 0.094);
+  border-color: rgba(0, 0, 0, 0.216);
+  color: rgba(255, 255, 255, 1.000);
   --winui-icon-state: PressedOff;
+}
+
+/* UncheckedPressed .box dark */
+:where(:host([data-theme="dark"])):host(:not([checked]):not([indeterminate]):not([disabled]):active) .box {
+  background-color: rgba(255, 255, 255, 0.071);
+  border-color: rgba(255, 255, 255, 0.157);
+  color: rgba(0, 0, 0, 1.000);
 }
 
 /* UncheckedDisabled */
 :host(:not([checked]):not([indeterminate])[disabled]) {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.361), rgba(255, 255, 255, 0.365));
+  color: rgba(0, 0, 0, 0.361);
+}
+
+/* UncheckedDisabled dark */
+:where(:host([data-theme="dark"])):host(:not([checked]):not([indeterminate])[disabled]) {
+  color: rgba(255, 255, 255, 0.365);
 }
 
 /* UncheckedDisabled .box */
 :host(:not([checked]):not([indeterminate])[disabled]) .box {
   background-color: rgba(255, 255, 255, 0.000);
-  border-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
-  color: light-dark(rgba(255, 255, 255, 1.000), rgba(255, 255, 255, 0.529));
+  border-color: rgba(0, 0, 0, 0.216);
+  color: rgba(255, 255, 255, 1.000);
   --winui-icon-state: NormalOff;
+}
+
+/* UncheckedDisabled .box dark */
+:where(:host([data-theme="dark"])):host(:not([checked]):not([indeterminate])[disabled]) .box {
+  border-color: rgba(255, 255, 255, 0.157);
+  color: rgba(255, 255, 255, 0.529);
 }
 
 /* CheckedNormal */
 :host([checked]:not([disabled])) {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.894), rgba(255, 255, 255, 1.000));
+  color: rgba(0, 0, 0, 0.894);
+}
+
+/* CheckedNormal dark */
+:where(:host([data-theme="dark"])):host([checked]:not([disabled])) {
+  color: rgba(255, 255, 255, 1.000);
 }
 
 /* CheckedNormal .box */
 :host([checked]:not([disabled])) .box {
   background-color: var(--winui-accent);
   border-color: var(--winui-accent);
-  color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  color: rgba(255, 255, 255, 1.000);
   --winui-icon-state: NormalOn;
+}
+
+/* CheckedNormal .box dark */
+:where(:host([data-theme="dark"])):host([checked]:not([disabled])) .box {
+  color: rgba(0, 0, 0, 1.000);
 }
 
 /* CheckedPointerOver */
 :host([checked]:not([disabled]):hover) {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.894), rgba(255, 255, 255, 1.000));
+  color: rgba(0, 0, 0, 0.894);
+}
+
+/* CheckedPointerOver dark */
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):hover) {
+  color: rgba(255, 255, 255, 1.000);
 }
 
 /* CheckedPointerOver .box */
 :host([checked]:not([disabled]):hover) .box {
   background-color: color-mix(in srgb, var(--winui-accent) 90%, transparent);
   border-color: color-mix(in srgb, var(--winui-accent) 90%, transparent);
-  color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  color: rgba(255, 255, 255, 1.000);
   --winui-icon-state: PointerOverOn;
+}
+
+/* CheckedPointerOver .box dark */
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):hover) .box {
+  color: rgba(0, 0, 0, 1.000);
 }
 
 /* CheckedPressed */
 :host([checked]:not([disabled]):active) {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.894), rgba(255, 255, 255, 1.000));
+  color: rgba(0, 0, 0, 0.894);
+}
+
+/* CheckedPressed dark */
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):active) {
+  color: rgba(255, 255, 255, 1.000);
 }
 
 /* CheckedPressed .box */
 :host([checked]:not([disabled]):active) .box {
   background-color: color-mix(in srgb, var(--winui-accent) 80%, transparent);
   border-color: color-mix(in srgb, var(--winui-accent) 80%, transparent);
-  color: light-dark(rgba(255, 255, 255, 0.702), rgba(0, 0, 0, 0.502));
+  color: rgba(255, 255, 255, 0.702);
   --winui-icon-state: PressedOn;
+}
+
+/* CheckedPressed .box dark */
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):active) .box {
+  color: rgba(0, 0, 0, 0.502);
 }
 
 /* CheckedDisabled */
 :host([checked][disabled]) {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.361), rgba(255, 255, 255, 0.365));
+  color: rgba(0, 0, 0, 0.361);
+}
+
+/* CheckedDisabled dark */
+:where(:host([data-theme="dark"])):host([checked][disabled]) {
+  color: rgba(255, 255, 255, 0.365);
 }
 
 /* CheckedDisabled .box */
 :host([checked][disabled]) .box {
-  background-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
-  border-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
-  color: light-dark(rgba(255, 255, 255, 1.000), rgba(255, 255, 255, 0.529));
+  background-color: rgba(0, 0, 0, 0.216);
+  border-color: rgba(0, 0, 0, 0.216);
+  color: rgba(255, 255, 255, 1.000);
   --winui-icon-state: NormalOn;
+}
+
+/* CheckedDisabled .box dark */
+:where(:host([data-theme="dark"])):host([checked][disabled]) .box {
+  background-color: rgba(255, 255, 255, 0.157);
+  border-color: rgba(255, 255, 255, 0.157);
+  color: rgba(255, 255, 255, 0.529);
 }
 
 /* IndeterminateNormal */
 :host([indeterminate]:not([disabled])) {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.894), rgba(255, 255, 255, 1.000));
+  color: rgba(0, 0, 0, 0.894);
+}
+
+/* IndeterminateNormal dark */
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled])) {
+  color: rgba(255, 255, 255, 1.000);
 }
 
 /* IndeterminateNormal .box */
 :host([indeterminate]:not([disabled])) .box {
   background-color: var(--winui-accent);
   border-color: var(--winui-accent);
-  color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  color: rgba(255, 255, 255, 1.000);
   --winui-icon-state: NormalIndeterminate;
   margin: 0px;
+}
+
+/* IndeterminateNormal .box dark */
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled])) .box {
+  color: rgba(0, 0, 0, 1.000);
 }
 
 /* IndeterminateNormal .dash */
@@ -146,16 +240,26 @@ export const generatedStyles = css`
 :host([indeterminate]:not([disabled]):hover) {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.894), rgba(255, 255, 255, 1.000));
+  color: rgba(0, 0, 0, 0.894);
+}
+
+/* IndeterminatePointerOver dark */
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):hover) {
+  color: rgba(255, 255, 255, 1.000);
 }
 
 /* IndeterminatePointerOver .box */
 :host([indeterminate]:not([disabled]):hover) .box {
   background-color: color-mix(in srgb, var(--winui-accent) 90%, transparent);
   border-color: color-mix(in srgb, var(--winui-accent) 90%, transparent);
-  color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  color: rgba(255, 255, 255, 1.000);
   --winui-icon-state: PointerOverIndeterminate;
   margin: 0px;
+}
+
+/* IndeterminatePointerOver .box dark */
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):hover) .box {
+  color: rgba(0, 0, 0, 1.000);
 }
 
 /* IndeterminatePointerOver .dash */
@@ -167,16 +271,26 @@ export const generatedStyles = css`
 :host([indeterminate]:not([disabled]):active) {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.894), rgba(255, 255, 255, 1.000));
+  color: rgba(0, 0, 0, 0.894);
+}
+
+/* IndeterminatePressed dark */
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):active) {
+  color: rgba(255, 255, 255, 1.000);
 }
 
 /* IndeterminatePressed .box */
 :host([indeterminate]:not([disabled]):active) .box {
   background-color: color-mix(in srgb, var(--winui-accent) 80%, transparent);
   border-color: color-mix(in srgb, var(--winui-accent) 80%, transparent);
-  color: light-dark(rgba(255, 255, 255, 0.702), rgba(0, 0, 0, 0.502));
+  color: rgba(255, 255, 255, 0.702);
   --winui-icon-state: PressedIndeterminate;
   margin: 0px;
+}
+
+/* IndeterminatePressed .box dark */
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):active) .box {
+  color: rgba(0, 0, 0, 0.502);
 }
 
 /* IndeterminatePressed .dash */
@@ -188,16 +302,28 @@ export const generatedStyles = css`
 :host([indeterminate][disabled]) {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.361), rgba(255, 255, 255, 0.365));
+  color: rgba(0, 0, 0, 0.361);
+}
+
+/* IndeterminateDisabled dark */
+:where(:host([data-theme="dark"])):host([indeterminate][disabled]) {
+  color: rgba(255, 255, 255, 0.365);
 }
 
 /* IndeterminateDisabled .box */
 :host([indeterminate][disabled]) .box {
-  background-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
-  border-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
-  color: light-dark(rgba(255, 255, 255, 1.000), rgba(255, 255, 255, 0.529));
+  background-color: rgba(0, 0, 0, 0.216);
+  border-color: rgba(0, 0, 0, 0.216);
+  color: rgba(255, 255, 255, 1.000);
   --winui-icon-state: NormalIndeterminate;
   margin: 0px;
+}
+
+/* IndeterminateDisabled .box dark */
+:where(:host([data-theme="dark"])):host([indeterminate][disabled]) .box {
+  background-color: rgba(255, 255, 255, 0.157);
+  border-color: rgba(255, 255, 255, 0.157);
+  color: rgba(255, 255, 255, 0.529);
 }
 
 /* IndeterminateDisabled .dash */

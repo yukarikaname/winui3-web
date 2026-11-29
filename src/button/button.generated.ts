@@ -11,10 +11,16 @@ export const generatedStyles = css`
 
 /* PointerOver */
 :host(:hover:not([disabled]):not([appearance="accent"]):not([appearance="subtle"])) {
-  background-color: light-dark(rgba(249, 249, 249, 0.502), rgba(255, 255, 255, 0.082));
+  background-color: rgba(249, 249, 249, 0.502);
   border-color: var(--winui-control-stroke-default);
-  color: light-dark(rgba(0, 0, 0, 0.894), rgba(255, 255, 255, 1.000));
+  color: rgba(0, 0, 0, 0.894);
   --winui-icon-state: PointerOver;
+}
+
+/* PointerOver dark */
+:where(:host([data-theme="dark"])):host(:hover:not([disabled]):not([appearance="accent"]):not([appearance="subtle"])) {
+  background-color: rgba(255, 255, 255, 0.082);
+  color: rgba(255, 255, 255, 1.000);
 }
 
 /* PointerOver ::after */
@@ -23,23 +29,37 @@ export const generatedStyles = css`
 }
 
 /* PointerOver ::after dark */
-:host([data-theme="dark"]):host(:hover:not([disabled]):not([appearance="accent"]):not([appearance="subtle"]))::after {
+:where(:host([data-theme="dark"])):host(:hover:not([disabled]):not([appearance="accent"]):not([appearance="subtle"]))::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.094) 33%, rgba(255, 255, 255, 0.071) 100%);
 }
 
 /* Pressed */
 :host(:hover:active:not([disabled]):not([appearance="accent"]):not([appearance="subtle"])) {
-  background-color: light-dark(rgba(249, 249, 249, 0.302), rgba(255, 255, 255, 0.031));
-  border-color: light-dark(rgba(0, 0, 0, 0.059), rgba(255, 255, 255, 0.071));
-  color: light-dark(rgba(0, 0, 0, 0.620), rgba(255, 255, 255, 0.773));
+  background-color: rgba(249, 249, 249, 0.302);
+  border-color: rgba(0, 0, 0, 0.059);
+  color: rgba(0, 0, 0, 0.620);
   --winui-icon-state: Pressed;
+}
+
+/* Pressed dark */
+:where(:host([data-theme="dark"])):host(:hover:active:not([disabled]):not([appearance="accent"]):not([appearance="subtle"])) {
+  background-color: rgba(255, 255, 255, 0.031);
+  border-color: rgba(255, 255, 255, 0.071);
+  color: rgba(255, 255, 255, 0.773);
 }
 
 /* Disabled */
 :host([disabled]:not([appearance="accent"]):not([appearance="subtle"])) {
-  background-color: light-dark(rgba(249, 249, 249, 0.302), rgba(255, 255, 255, 0.043));
-  border-color: light-dark(rgba(0, 0, 0, 0.059), rgba(255, 255, 255, 0.071));
-  color: light-dark(rgba(0, 0, 0, 0.361), rgba(255, 255, 255, 0.365));
+  background-color: rgba(249, 249, 249, 0.302);
+  border-color: rgba(0, 0, 0, 0.059);
+  color: rgba(0, 0, 0, 0.361);
   --winui-icon-state: Normal;
+}
+
+/* Disabled dark */
+:where(:host([data-theme="dark"])):host([disabled]:not([appearance="accent"]):not([appearance="subtle"])) {
+  background-color: rgba(255, 255, 255, 0.043);
+  border-color: rgba(255, 255, 255, 0.071);
+  color: rgba(255, 255, 255, 0.365);
 }
 `;

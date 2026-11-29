@@ -469,35 +469,27 @@ def main():
             selector = selector[:close] + guard + selector[close:]
         for part_selector, pair in state['parts'].items():
             light, dark = pair['light'], pair['dark']
-            merged, images = [], []
-            for css, value in light.items():
-                other = dark.get(css)
-                # light-dark() takes a colour, not an image, so a gradient gets its own
-                # rules. It also lets the direction differ between themes.
-                if css == 'background-image' and value.startswith('linear-gradient('):
-                    images.append(value)
-                    continue
-                merged.append((css, 'light-dark(%s, %s)' % (value, other)
-                               if other and other != value else value))
             target_selector = selector + ((' ' + target) if target else '')
             if part_selector.startswith('::'):
                 target_selector += part_selector
             elif part_selector:
                 target_selector += ' ' + part_selector
-            body = ''.join('\n  %s: %s;' % (css, value) for css, value in merged)
-            body += ''.join('\n  background-image: %s;' % value for value in images)
+            label = state['name'] + (' ' + part_selector if part_selector else '')
+            body = ''.join('\n  %s: %s;' % (css, value) for css, value in light.items())
             if not body:
                 continue
-            label = state['name'] + (' ' + part_selector if part_selector else '')
             rules.append('/* %s */\n%s {%s\n}' % (label, target_selector, body))
-            dark_image = dark.get('background-image')
-            if images and dark_image and dark_image not in images:
-                # base.ts mirrors the document theme onto the host, so this works in engines
-                # without :host-context().
-                theme_selector = ':host([data-theme="dark"])' + target_selector
-                declaration = '\n  background-image: %s;' % dark_image
-                rules.append('/* %s dark */\n%s {%s\n}' % (label, theme_selector,
-                                                            declaration))
+            dark_items = [(css, value) for css, value in dark.items()
+                          if light.get(css) != value]
+            if dark_items:
+                # base.ts mirrors the document theme onto the host, so no light-dark() and no
+                # :host-context(); both are engine-dependent.
+                dark_body = ''.join('\n  %s: %s;' % (css, value)
+                                    for css, value in dark_items)
+                # :where() keeps the dark rule at the base state's specificity; otherwise the
+                # extra attribute would outrank a later, more specific checked state.
+                dark_selector = ':where(:host([data-theme="dark"]))' + target_selector
+                rules.append('/* %s dark */\n%s {%s\n}' % (label, dark_selector, dark_body))
     css = '\n\n'.join(rules)
     markup_text = markup(data['tree'])
 

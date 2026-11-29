@@ -14,12 +14,22 @@ export const generatedStyles = css`
 
 /* Dragging .knob-off */
 :host([dragging]) button .knob-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.620), rgba(255, 255, 255, 0.773));
+  background-color: rgba(0, 0, 0, 0.620);
+}
+
+/* Dragging .knob-off dark */
+:where(:host([data-theme="dark"])):host([dragging]) button .knob-off {
+  background-color: rgba(255, 255, 255, 0.773);
 }
 
 /* Dragging .knob-on */
 :host([dragging]) button .knob-on {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* Dragging .knob-on dark */
+:where(:host([data-theme="dark"])):host([dragging]) button .knob-on {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* Dragging .knob-on::after */
@@ -28,14 +38,20 @@ export const generatedStyles = css`
 }
 
 /* Dragging .knob-on::after dark */
-:host([data-theme="dark"]):host([dragging]) button .knob-on::after {
+:where(:host([data-theme="dark"])):host([dragging]) button .knob-on::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* Dragging .track-off */
 :host([dragging]) button .track-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.024), rgba(0, 0, 0, 0.098));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  background-color: rgba(0, 0, 0, 0.024);
+  border-color: rgba(0, 0, 0, 0.447);
+}
+
+/* Dragging .track-off dark */
+:where(:host([data-theme="dark"])):host([dragging]) button .track-off {
+  background-color: rgba(0, 0, 0, 0.098);
+  border-color: rgba(255, 255, 255, 0.545);
 }
 
 /* Dragging .track-on */
@@ -56,12 +72,22 @@ export const generatedStyles = css`
 
 /* Normal .knob-off */
 :host button .knob-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.620), rgba(255, 255, 255, 0.773));
+  background-color: rgba(0, 0, 0, 0.620);
+}
+
+/* Normal .knob-off dark */
+:where(:host([data-theme="dark"])):host button .knob-off {
+  background-color: rgba(255, 255, 255, 0.773);
 }
 
 /* Normal .knob-on */
 :host button .knob-on {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* Normal .knob-on dark */
+:where(:host([data-theme="dark"])):host button .knob-on {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* Normal .knob-on::after */
@@ -70,14 +96,20 @@ export const generatedStyles = css`
 }
 
 /* Normal .knob-on::after dark */
-:host([data-theme="dark"]):host button .knob-on::after {
+:where(:host([data-theme="dark"])):host button .knob-on::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* Normal .track-off */
 :host button .track-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.024), rgba(0, 0, 0, 0.098));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  background-color: rgba(0, 0, 0, 0.024);
+  border-color: rgba(0, 0, 0, 0.447);
+}
+
+/* Normal .track-off dark */
+:where(:host([data-theme="dark"])):host button .track-off {
+  background-color: rgba(0, 0, 0, 0.098);
+  border-color: rgba(255, 255, 255, 0.545);
 }
 
 /* Normal .track-on */
@@ -98,12 +130,22 @@ export const generatedStyles = css`
 
 /* On .knob-off */
 :host([checked]) button .knob-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.620), rgba(255, 255, 255, 0.773));
+  background-color: rgba(0, 0, 0, 0.620);
+}
+
+/* On .knob-off dark */
+:where(:host([data-theme="dark"])):host([checked]) button .knob-off {
+  background-color: rgba(255, 255, 255, 0.773);
 }
 
 /* On .knob-on */
 :host([checked]) button .knob-on {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* On .knob-on dark */
+:where(:host([data-theme="dark"])):host([checked]) button .knob-on {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* On .knob-on::after */
@@ -112,14 +154,20 @@ export const generatedStyles = css`
 }
 
 /* On .knob-on::after dark */
-:host([data-theme="dark"]):host([checked]) button .knob-on::after {
+:where(:host([data-theme="dark"])):host([checked]) button .knob-on::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* On .track-off */
 :host([checked]) button .track-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.024), rgba(0, 0, 0, 0.098));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  background-color: rgba(0, 0, 0, 0.024);
+  border-color: rgba(0, 0, 0, 0.447);
+}
+
+/* On .track-off dark */
+:where(:host([data-theme="dark"])):host([checked]) button .track-off {
+  background-color: rgba(0, 0, 0, 0.098);
+  border-color: rgba(255, 255, 255, 0.545);
 }
 
 /* On .track-on */
@@ -140,12 +188,22 @@ export const generatedStyles = css`
 
 /* DraggingPointerOver .knob-off */
 :host([dragging]:hover:not([disabled])) button .knob-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.620), rgba(255, 255, 255, 0.773));
+  background-color: rgba(0, 0, 0, 0.620);
+}
+
+/* DraggingPointerOver .knob-off dark */
+:where(:host([data-theme="dark"])):host([dragging]:hover:not([disabled])) button .knob-off {
+  background-color: rgba(255, 255, 255, 0.773);
 }
 
 /* DraggingPointerOver .knob-on */
 :host([dragging]:hover:not([disabled])) button .knob-on {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* DraggingPointerOver .knob-on dark */
+:where(:host([data-theme="dark"])):host([dragging]:hover:not([disabled])) button .knob-on {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* DraggingPointerOver .knob-on::after */
@@ -154,14 +212,20 @@ export const generatedStyles = css`
 }
 
 /* DraggingPointerOver .knob-on::after dark */
-:host([data-theme="dark"]):host([dragging]:hover:not([disabled])) button .knob-on::after {
+:where(:host([data-theme="dark"])):host([dragging]:hover:not([disabled])) button .knob-on::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* DraggingPointerOver .track-off */
 :host([dragging]:hover:not([disabled])) button .track-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.024), rgba(0, 0, 0, 0.098));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  background-color: rgba(0, 0, 0, 0.024);
+  border-color: rgba(0, 0, 0, 0.447);
+}
+
+/* DraggingPointerOver .track-off dark */
+:where(:host([data-theme="dark"])):host([dragging]:hover:not([disabled])) button .track-off {
+  background-color: rgba(0, 0, 0, 0.098);
+  border-color: rgba(255, 255, 255, 0.545);
 }
 
 /* DraggingPointerOver .track-on */
@@ -182,12 +246,22 @@ export const generatedStyles = css`
 
 /* PointerOver .knob-off */
 :host(:hover:not([disabled])) button .knob-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.620), rgba(255, 255, 255, 0.773));
+  background-color: rgba(0, 0, 0, 0.620);
+}
+
+/* PointerOver .knob-off dark */
+:where(:host([data-theme="dark"])):host(:hover:not([disabled])) button .knob-off {
+  background-color: rgba(255, 255, 255, 0.773);
 }
 
 /* PointerOver .knob-on */
 :host(:hover:not([disabled])) button .knob-on {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* PointerOver .knob-on dark */
+:where(:host([data-theme="dark"])):host(:hover:not([disabled])) button .knob-on {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* PointerOver .knob-on::after */
@@ -196,14 +270,20 @@ export const generatedStyles = css`
 }
 
 /* PointerOver .knob-on::after dark */
-:host([data-theme="dark"]):host(:hover:not([disabled])) button .knob-on::after {
+:where(:host([data-theme="dark"])):host(:hover:not([disabled])) button .knob-on::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* PointerOver .track-off */
 :host(:hover:not([disabled])) button .track-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.024), rgba(0, 0, 0, 0.098));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  background-color: rgba(0, 0, 0, 0.024);
+  border-color: rgba(0, 0, 0, 0.447);
+}
+
+/* PointerOver .track-off dark */
+:where(:host([data-theme="dark"])):host(:hover:not([disabled])) button .track-off {
+  background-color: rgba(0, 0, 0, 0.098);
+  border-color: rgba(255, 255, 255, 0.545);
 }
 
 /* PointerOver .track-on */
@@ -224,12 +304,22 @@ export const generatedStyles = css`
 
 /* OnPointerOver .knob-off */
 :host([checked]:hover:not([disabled])) button .knob-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.620), rgba(255, 255, 255, 0.773));
+  background-color: rgba(0, 0, 0, 0.620);
+}
+
+/* OnPointerOver .knob-off dark */
+:where(:host([data-theme="dark"])):host([checked]:hover:not([disabled])) button .knob-off {
+  background-color: rgba(255, 255, 255, 0.773);
 }
 
 /* OnPointerOver .knob-on */
 :host([checked]:hover:not([disabled])) button .knob-on {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* OnPointerOver .knob-on dark */
+:where(:host([data-theme="dark"])):host([checked]:hover:not([disabled])) button .knob-on {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* OnPointerOver .knob-on::after */
@@ -238,14 +328,20 @@ export const generatedStyles = css`
 }
 
 /* OnPointerOver .knob-on::after dark */
-:host([data-theme="dark"]):host([checked]:hover:not([disabled])) button .knob-on::after {
+:where(:host([data-theme="dark"])):host([checked]:hover:not([disabled])) button .knob-on::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* OnPointerOver .track-off */
 :host([checked]:hover:not([disabled])) button .track-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.024), rgba(0, 0, 0, 0.098));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  background-color: rgba(0, 0, 0, 0.024);
+  border-color: rgba(0, 0, 0, 0.447);
+}
+
+/* OnPointerOver .track-off dark */
+:where(:host([data-theme="dark"])):host([checked]:hover:not([disabled])) button .track-off {
+  background-color: rgba(0, 0, 0, 0.098);
+  border-color: rgba(255, 255, 255, 0.545);
 }
 
 /* OnPointerOver .track-on */
@@ -266,16 +362,26 @@ export const generatedStyles = css`
 
 /* DraggingPressed .knob-off */
 :host([dragging]:hover:active:not([disabled])) button .knob-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.620), rgba(255, 255, 255, 0.773));
+  background-color: rgba(0, 0, 0, 0.620);
   justify-self: start;
   margin: 0px 0px 0px 3px;
 }
 
+/* DraggingPressed .knob-off dark */
+:where(:host([data-theme="dark"])):host([dragging]:hover:active:not([disabled])) button .knob-off {
+  background-color: rgba(255, 255, 255, 0.773);
+}
+
 /* DraggingPressed .knob-on */
 :host([dragging]:hover:active:not([disabled])) button .knob-on {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
   justify-self: end;
   margin: 0px 3px 0px 0px;
+}
+
+/* DraggingPressed .knob-on dark */
+:where(:host([data-theme="dark"])):host([dragging]:hover:active:not([disabled])) button .knob-on {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* DraggingPressed .knob-on::after */
@@ -284,14 +390,20 @@ export const generatedStyles = css`
 }
 
 /* DraggingPressed .knob-on::after dark */
-:host([data-theme="dark"]):host([dragging]:hover:active:not([disabled])) button .knob-on::after {
+:where(:host([data-theme="dark"])):host([dragging]:hover:active:not([disabled])) button .knob-on::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* DraggingPressed .track-off */
 :host([dragging]:hover:active:not([disabled])) button .track-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.024), rgba(0, 0, 0, 0.098));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  background-color: rgba(0, 0, 0, 0.024);
+  border-color: rgba(0, 0, 0, 0.447);
+}
+
+/* DraggingPressed .track-off dark */
+:where(:host([data-theme="dark"])):host([dragging]:hover:active:not([disabled])) button .track-off {
+  background-color: rgba(0, 0, 0, 0.098);
+  border-color: rgba(255, 255, 255, 0.545);
 }
 
 /* DraggingPressed .track-on */
@@ -312,16 +424,26 @@ export const generatedStyles = css`
 
 /* Pressed .knob-off */
 :host(:hover:active:not([disabled])) button .knob-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.620), rgba(255, 255, 255, 0.773));
+  background-color: rgba(0, 0, 0, 0.620);
   justify-self: start;
   margin: 0px 0px 0px 3px;
 }
 
+/* Pressed .knob-off dark */
+:where(:host([data-theme="dark"])):host(:hover:active:not([disabled])) button .knob-off {
+  background-color: rgba(255, 255, 255, 0.773);
+}
+
 /* Pressed .knob-on */
 :host(:hover:active:not([disabled])) button .knob-on {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
   justify-self: end;
   margin: 0px 3px 0px 0px;
+}
+
+/* Pressed .knob-on dark */
+:where(:host([data-theme="dark"])):host(:hover:active:not([disabled])) button .knob-on {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* Pressed .knob-on::after */
@@ -330,14 +452,20 @@ export const generatedStyles = css`
 }
 
 /* Pressed .knob-on::after dark */
-:host([data-theme="dark"]):host(:hover:active:not([disabled])) button .knob-on::after {
+:where(:host([data-theme="dark"])):host(:hover:active:not([disabled])) button .knob-on::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* Pressed .track-off */
 :host(:hover:active:not([disabled])) button .track-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.024), rgba(0, 0, 0, 0.098));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  background-color: rgba(0, 0, 0, 0.024);
+  border-color: rgba(0, 0, 0, 0.447);
+}
+
+/* Pressed .track-off dark */
+:where(:host([data-theme="dark"])):host(:hover:active:not([disabled])) button .track-off {
+  background-color: rgba(0, 0, 0, 0.098);
+  border-color: rgba(255, 255, 255, 0.545);
 }
 
 /* Pressed .track-on */
@@ -358,16 +486,26 @@ export const generatedStyles = css`
 
 /* OnPressed .knob-off */
 :host([checked]:hover:active:not([disabled])) button .knob-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.620), rgba(255, 255, 255, 0.773));
+  background-color: rgba(0, 0, 0, 0.620);
   justify-self: start;
   margin: 0px 0px 0px 3px;
 }
 
+/* OnPressed .knob-off dark */
+:where(:host([data-theme="dark"])):host([checked]:hover:active:not([disabled])) button .knob-off {
+  background-color: rgba(255, 255, 255, 0.773);
+}
+
 /* OnPressed .knob-on */
 :host([checked]:hover:active:not([disabled])) button .knob-on {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  background-color: rgba(255, 255, 255, 1.000);
   justify-self: end;
   margin: 0px 3px 0px 0px;
+}
+
+/* OnPressed .knob-on dark */
+:where(:host([data-theme="dark"])):host([checked]:hover:active:not([disabled])) button .knob-on {
+  background-color: rgba(0, 0, 0, 1.000);
 }
 
 /* OnPressed .knob-on::after */
@@ -376,14 +514,20 @@ export const generatedStyles = css`
 }
 
 /* OnPressed .knob-on::after dark */
-:host([data-theme="dark"]):host([checked]:hover:active:not([disabled])) button .knob-on::after {
+:where(:host([data-theme="dark"])):host([checked]:hover:active:not([disabled])) button .knob-on::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* OnPressed .track-off */
 :host([checked]:hover:active:not([disabled])) button .track-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.024), rgba(0, 0, 0, 0.098));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  background-color: rgba(0, 0, 0, 0.024);
+  border-color: rgba(0, 0, 0, 0.447);
+}
+
+/* OnPressed .track-off dark */
+:where(:host([data-theme="dark"])):host([checked]:hover:active:not([disabled])) button .track-off {
+  background-color: rgba(0, 0, 0, 0.098);
+  border-color: rgba(255, 255, 255, 0.545);
 }
 
 /* OnPressed .track-on */
@@ -394,7 +538,12 @@ export const generatedStyles = css`
 
 /* DraggingDisabled */
 :host([disabled][dragging]) button {
-  color: light-dark(rgba(0, 0, 0, 0.361), rgba(255, 255, 255, 0.365));
+  color: rgba(0, 0, 0, 0.361);
+}
+
+/* DraggingDisabled dark */
+:where(:host([data-theme="dark"])):host([disabled][dragging]) button {
+  color: rgba(255, 255, 255, 0.365);
 }
 
 /* DraggingDisabled .area */
@@ -404,12 +553,22 @@ export const generatedStyles = css`
 
 /* DraggingDisabled .knob-off */
 :host([disabled][dragging]) button .knob-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.361), rgba(255, 255, 255, 0.365));
+  background-color: rgba(0, 0, 0, 0.361);
+}
+
+/* DraggingDisabled .knob-off dark */
+:where(:host([data-theme="dark"])):host([disabled][dragging]) button .knob-off {
+  background-color: rgba(255, 255, 255, 0.365);
 }
 
 /* DraggingDisabled .knob-on */
 :host([disabled][dragging]) button .knob-on {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(255, 255, 255, 0.529));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* DraggingDisabled .knob-on dark */
+:where(:host([data-theme="dark"])):host([disabled][dragging]) button .knob-on {
+  background-color: rgba(255, 255, 255, 0.529);
 }
 
 /* DraggingDisabled .knob-on::after */
@@ -418,25 +577,42 @@ export const generatedStyles = css`
 }
 
 /* DraggingDisabled .knob-on::after dark */
-:host([data-theme="dark"]):host([disabled][dragging]) button .knob-on::after {
+:where(:host([data-theme="dark"])):host([disabled][dragging]) button .knob-on::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* DraggingDisabled .track-off */
 :host([disabled][dragging]) button .track-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.024), rgba(0, 0, 0, 0.098));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  background-color: rgba(0, 0, 0, 0.024);
+  border-color: rgba(0, 0, 0, 0.447);
+}
+
+/* DraggingDisabled .track-off dark */
+:where(:host([data-theme="dark"])):host([disabled][dragging]) button .track-off {
+  background-color: rgba(0, 0, 0, 0.098);
+  border-color: rgba(255, 255, 255, 0.545);
 }
 
 /* DraggingDisabled .track-on */
 :host([disabled][dragging]) button .track-on {
-  background-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
-  border-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
+  background-color: rgba(0, 0, 0, 0.216);
+  border-color: rgba(0, 0, 0, 0.216);
+}
+
+/* DraggingDisabled .track-on dark */
+:where(:host([data-theme="dark"])):host([disabled][dragging]) button .track-on {
+  background-color: rgba(255, 255, 255, 0.157);
+  border-color: rgba(255, 255, 255, 0.157);
 }
 
 /* Disabled */
 :host([disabled]) button {
-  color: light-dark(rgba(0, 0, 0, 0.361), rgba(255, 255, 255, 0.365));
+  color: rgba(0, 0, 0, 0.361);
+}
+
+/* Disabled dark */
+:where(:host([data-theme="dark"])):host([disabled]) button {
+  color: rgba(255, 255, 255, 0.365);
 }
 
 /* Disabled .area */
@@ -446,12 +622,22 @@ export const generatedStyles = css`
 
 /* Disabled .knob-off */
 :host([disabled]) button .knob-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.361), rgba(255, 255, 255, 0.365));
+  background-color: rgba(0, 0, 0, 0.361);
+}
+
+/* Disabled .knob-off dark */
+:where(:host([data-theme="dark"])):host([disabled]) button .knob-off {
+  background-color: rgba(255, 255, 255, 0.365);
 }
 
 /* Disabled .knob-on */
 :host([disabled]) button .knob-on {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(255, 255, 255, 0.529));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* Disabled .knob-on dark */
+:where(:host([data-theme="dark"])):host([disabled]) button .knob-on {
+  background-color: rgba(255, 255, 255, 0.529);
 }
 
 /* Disabled .knob-on::after */
@@ -460,25 +646,42 @@ export const generatedStyles = css`
 }
 
 /* Disabled .knob-on::after dark */
-:host([data-theme="dark"]):host([disabled]) button .knob-on::after {
+:where(:host([data-theme="dark"])):host([disabled]) button .knob-on::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* Disabled .track-off */
 :host([disabled]) button .track-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.024), rgba(0, 0, 0, 0.098));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  background-color: rgba(0, 0, 0, 0.024);
+  border-color: rgba(0, 0, 0, 0.447);
+}
+
+/* Disabled .track-off dark */
+:where(:host([data-theme="dark"])):host([disabled]) button .track-off {
+  background-color: rgba(0, 0, 0, 0.098);
+  border-color: rgba(255, 255, 255, 0.545);
 }
 
 /* Disabled .track-on */
 :host([disabled]) button .track-on {
-  background-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
-  border-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
+  background-color: rgba(0, 0, 0, 0.216);
+  border-color: rgba(0, 0, 0, 0.216);
+}
+
+/* Disabled .track-on dark */
+:where(:host([data-theme="dark"])):host([disabled]) button .track-on {
+  background-color: rgba(255, 255, 255, 0.157);
+  border-color: rgba(255, 255, 255, 0.157);
 }
 
 /* OnDisabled */
 :host([checked][disabled]) button {
-  color: light-dark(rgba(0, 0, 0, 0.361), rgba(255, 255, 255, 0.365));
+  color: rgba(0, 0, 0, 0.361);
+}
+
+/* OnDisabled dark */
+:where(:host([data-theme="dark"])):host([checked][disabled]) button {
+  color: rgba(255, 255, 255, 0.365);
 }
 
 /* OnDisabled .area */
@@ -488,12 +691,22 @@ export const generatedStyles = css`
 
 /* OnDisabled .knob-off */
 :host([checked][disabled]) button .knob-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.361), rgba(255, 255, 255, 0.365));
+  background-color: rgba(0, 0, 0, 0.361);
+}
+
+/* OnDisabled .knob-off dark */
+:where(:host([data-theme="dark"])):host([checked][disabled]) button .knob-off {
+  background-color: rgba(255, 255, 255, 0.365);
 }
 
 /* OnDisabled .knob-on */
 :host([checked][disabled]) button .knob-on {
-  background-color: light-dark(rgba(255, 255, 255, 1.000), rgba(255, 255, 255, 0.529));
+  background-color: rgba(255, 255, 255, 1.000);
+}
+
+/* OnDisabled .knob-on dark */
+:where(:host([data-theme="dark"])):host([checked][disabled]) button .knob-on {
+  background-color: rgba(255, 255, 255, 0.529);
 }
 
 /* OnDisabled .knob-on::after */
@@ -502,19 +715,31 @@ export const generatedStyles = css`
 }
 
 /* OnDisabled .knob-on::after dark */
-:host([data-theme="dark"]):host([checked][disabled]) button .knob-on::after {
+:where(:host([data-theme="dark"])):host([checked][disabled]) button .knob-on::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.071) 50%, rgba(255, 255, 255, 0.094) 70%);
 }
 
 /* OnDisabled .track-off */
 :host([checked][disabled]) button .track-off {
-  background-color: light-dark(rgba(0, 0, 0, 0.024), rgba(0, 0, 0, 0.098));
-  border-color: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  background-color: rgba(0, 0, 0, 0.024);
+  border-color: rgba(0, 0, 0, 0.447);
+}
+
+/* OnDisabled .track-off dark */
+:where(:host([data-theme="dark"])):host([checked][disabled]) button .track-off {
+  background-color: rgba(0, 0, 0, 0.098);
+  border-color: rgba(255, 255, 255, 0.545);
 }
 
 /* OnDisabled .track-on */
 :host([checked][disabled]) button .track-on {
-  background-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
-  border-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
+  background-color: rgba(0, 0, 0, 0.216);
+  border-color: rgba(0, 0, 0, 0.216);
+}
+
+/* OnDisabled .track-on dark */
+:where(:host([data-theme="dark"])):host([checked][disabled]) button .track-on {
+  background-color: rgba(255, 255, 255, 0.157);
+  border-color: rgba(255, 255, 255, 0.157);
 }
 `;

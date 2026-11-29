@@ -13,9 +13,15 @@ export const templateStyles = css`
 
 /* PointerOver */
 :host(:hover:not([disabled])) {
-  background-color: light-dark(rgba(249, 249, 249, 0.502), rgba(255, 255, 255, 0.082));
+  background-color: rgba(249, 249, 249, 0.502);
   border-color: var(--winui-control-stroke-default);
-  color: light-dark(rgba(0, 0, 0, 0.894), rgba(255, 255, 255, 1.000));
+  color: rgba(0, 0, 0, 0.894);
+}
+
+/* PointerOver dark */
+:where(:host([data-theme="dark"])):host(:hover:not([disabled])) {
+  background-color: rgba(255, 255, 255, 0.082);
+  color: rgba(255, 255, 255, 1.000);
 }
 
 /* PointerOver ::after */
@@ -24,30 +30,49 @@ export const templateStyles = css`
 }
 
 /* PointerOver ::after dark */
-:host([data-theme="dark"]):host(:hover:not([disabled]))::after {
+:where(:host([data-theme="dark"])):host(:hover:not([disabled]))::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.094) 33%, rgba(255, 255, 255, 0.071) 100%);
 }
 
 /* Pressed */
 :host(:hover:active:not([disabled])) {
-  background-color: light-dark(rgba(249, 249, 249, 0.302), rgba(255, 255, 255, 0.031));
-  border-color: light-dark(rgba(0, 0, 0, 0.059), rgba(255, 255, 255, 0.071));
-  color: light-dark(rgba(0, 0, 0, 0.620), rgba(255, 255, 255, 0.773));
+  background-color: rgba(249, 249, 249, 0.302);
+  border-color: rgba(0, 0, 0, 0.059);
+  color: rgba(0, 0, 0, 0.620);
+}
+
+/* Pressed dark */
+:where(:host([data-theme="dark"])):host(:hover:active:not([disabled])) {
+  background-color: rgba(255, 255, 255, 0.031);
+  border-color: rgba(255, 255, 255, 0.071);
+  color: rgba(255, 255, 255, 0.773);
 }
 
 /* Disabled */
 :host([disabled]) {
-  background-color: light-dark(rgba(249, 249, 249, 0.302), rgba(255, 255, 255, 0.043));
-  border-color: light-dark(rgba(0, 0, 0, 0.059), rgba(255, 255, 255, 0.071));
-  color: light-dark(rgba(0, 0, 0, 0.361), rgba(255, 255, 255, 0.365));
+  background-color: rgba(249, 249, 249, 0.302);
+  border-color: rgba(0, 0, 0, 0.059);
+  color: rgba(0, 0, 0, 0.361);
+}
+
+/* Disabled dark */
+:where(:host([data-theme="dark"])):host([disabled]) {
+  background-color: rgba(255, 255, 255, 0.043);
+  border-color: rgba(255, 255, 255, 0.071);
+  color: rgba(255, 255, 255, 0.365);
 }
 
 /* Checked */
 :host([checked]) {
   background-color: var(--winui-accent);
   border-color: var(--winui-control-stroke-default);
-  color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  color: rgba(255, 255, 255, 1.000);
   background-origin: border-box;
+}
+
+/* Checked dark */
+:where(:host([data-theme="dark"])):host([checked]) {
+  color: rgba(0, 0, 0, 1.000);
 }
 
 /* Checked ::after */
@@ -56,7 +81,7 @@ export const templateStyles = css`
 }
 
 /* Checked ::after dark */
-:host([data-theme="dark"]):host([checked])::after {
+:where(:host([data-theme="dark"])):host([checked])::after {
   background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.137) 33%, rgba(255, 255, 255, 0.078) 100%);
 }
 
@@ -64,8 +89,13 @@ export const templateStyles = css`
 :host([checked]:not([disabled]):hover) {
   background-color: color-mix(in srgb, var(--winui-accent) 90%, transparent);
   border-color: var(--winui-control-stroke-default);
-  color: light-dark(rgba(255, 255, 255, 1.000), rgba(0, 0, 0, 1.000));
+  color: rgba(255, 255, 255, 1.000);
   background-origin: border-box;
+}
+
+/* CheckedPointerOver dark */
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):hover) {
+  color: rgba(0, 0, 0, 1.000);
 }
 
 /* CheckedPointerOver ::after */
@@ -74,7 +104,7 @@ export const templateStyles = css`
 }
 
 /* CheckedPointerOver ::after dark */
-:host([data-theme="dark"]):host([checked]:not([disabled]):hover)::after {
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):hover)::after {
   background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.137) 33%, rgba(255, 255, 255, 0.078) 100%);
 }
 
@@ -82,22 +112,39 @@ export const templateStyles = css`
 :host([checked]:not([disabled]):active) {
   background-color: color-mix(in srgb, var(--winui-accent) 80%, transparent);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(255, 255, 255, 0.702), rgba(0, 0, 0, 0.502));
+  color: rgba(255, 255, 255, 0.702);
   background-origin: border-box;
+}
+
+/* CheckedPressed dark */
+:where(:host([data-theme="dark"])):host([checked]:not([disabled]):active) {
+  color: rgba(0, 0, 0, 0.502);
 }
 
 /* CheckedDisabled */
 :host([checked][disabled]) {
-  background-color: light-dark(rgba(0, 0, 0, 0.216), rgba(255, 255, 255, 0.157));
+  background-color: rgba(0, 0, 0, 0.216);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(255, 255, 255, 1.000), rgba(255, 255, 255, 0.529));
+  color: rgba(255, 255, 255, 1.000);
+}
+
+/* CheckedDisabled dark */
+:where(:host([data-theme="dark"])):host([checked][disabled]) {
+  background-color: rgba(255, 255, 255, 0.157);
+  color: rgba(255, 255, 255, 0.529);
 }
 
 /* Indeterminate */
 :host([indeterminate]) {
-  background-color: light-dark(rgba(255, 255, 255, 0.702), rgba(255, 255, 255, 0.059));
+  background-color: rgba(255, 255, 255, 0.702);
   border-color: var(--winui-control-stroke-default);
-  color: light-dark(rgba(0, 0, 0, 0.894), rgba(255, 255, 255, 1.000));
+  color: rgba(0, 0, 0, 0.894);
+}
+
+/* Indeterminate dark */
+:where(:host([data-theme="dark"])):host([indeterminate]) {
+  background-color: rgba(255, 255, 255, 0.059);
+  color: rgba(255, 255, 255, 1.000);
 }
 
 /* Indeterminate ::after */
@@ -106,15 +153,21 @@ export const templateStyles = css`
 }
 
 /* Indeterminate ::after dark */
-:host([data-theme="dark"]):host([indeterminate])::after {
+:where(:host([data-theme="dark"])):host([indeterminate])::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.094) 33%, rgba(255, 255, 255, 0.071) 100%);
 }
 
 /* IndeterminatePointerOver */
 :host([indeterminate]:not([disabled]):hover) {
-  background-color: light-dark(rgba(249, 249, 249, 0.502), rgba(255, 255, 255, 0.082));
+  background-color: rgba(249, 249, 249, 0.502);
   border-color: var(--winui-control-stroke-default);
-  color: light-dark(rgba(0, 0, 0, 0.894), rgba(255, 255, 255, 1.000));
+  color: rgba(0, 0, 0, 0.894);
+}
+
+/* IndeterminatePointerOver dark */
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):hover) {
+  background-color: rgba(255, 255, 255, 0.082);
+  color: rgba(255, 255, 255, 1.000);
 }
 
 /* IndeterminatePointerOver ::after */
@@ -123,21 +176,35 @@ export const templateStyles = css`
 }
 
 /* IndeterminatePointerOver ::after dark */
-:host([data-theme="dark"]):host([indeterminate]:not([disabled]):hover)::after {
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):hover)::after {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.094) 33%, rgba(255, 255, 255, 0.071) 100%);
 }
 
 /* IndeterminatePressed */
 :host([indeterminate]:not([disabled]):active) {
-  background-color: light-dark(rgba(249, 249, 249, 0.302), rgba(255, 255, 255, 0.031));
-  border-color: light-dark(rgba(0, 0, 0, 0.059), rgba(255, 255, 255, 0.071));
-  color: light-dark(rgba(0, 0, 0, 0.620), rgba(255, 255, 255, 0.773));
+  background-color: rgba(249, 249, 249, 0.302);
+  border-color: rgba(0, 0, 0, 0.059);
+  color: rgba(0, 0, 0, 0.620);
+}
+
+/* IndeterminatePressed dark */
+:where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):active) {
+  background-color: rgba(255, 255, 255, 0.031);
+  border-color: rgba(255, 255, 255, 0.071);
+  color: rgba(255, 255, 255, 0.773);
 }
 
 /* IndeterminateDisabled */
 :host([indeterminate][disabled]) {
-  background-color: light-dark(rgba(249, 249, 249, 0.302), rgba(255, 255, 255, 0.043));
-  border-color: light-dark(rgba(0, 0, 0, 0.059), rgba(255, 255, 255, 0.071));
-  color: light-dark(rgba(0, 0, 0, 0.361), rgba(255, 255, 255, 0.365));
+  background-color: rgba(249, 249, 249, 0.302);
+  border-color: rgba(0, 0, 0, 0.059);
+  color: rgba(0, 0, 0, 0.361);
+}
+
+/* IndeterminateDisabled dark */
+:where(:host([data-theme="dark"])):host([indeterminate][disabled]) {
+  background-color: rgba(255, 255, 255, 0.043);
+  border-color: rgba(255, 255, 255, 0.071);
+  color: rgba(255, 255, 255, 0.365);
 }
 `;

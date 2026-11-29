@@ -10,22 +10,37 @@ export const generatedStyles = css`
 
 /* PointerOver */
 :host(:hover:not([disabled])) a {
-  background-color: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.059));
+  background-color: rgba(0, 0, 0, 0.035);
   border-color: rgba(255, 255, 255, 0.000);
   color: var(--winui-accent);
 }
 
+/* PointerOver dark */
+:where(:host([data-theme="dark"])):host(:hover:not([disabled])) a {
+  background-color: rgba(255, 255, 255, 0.059);
+}
+
 /* Pressed */
 :host(:hover:active:not([disabled])) a {
-  background-color: light-dark(rgba(0, 0, 0, 0.024), rgba(255, 255, 255, 0.039));
+  background-color: rgba(0, 0, 0, 0.024);
   border-color: rgba(255, 255, 255, 0.000);
   color: var(--winui-accent);
+}
+
+/* Pressed dark */
+:where(:host([data-theme="dark"])):host(:hover:active:not([disabled])) a {
+  background-color: rgba(255, 255, 255, 0.039);
 }
 
 /* Disabled */
 :host([disabled]) a {
   background-color: rgba(255, 255, 255, 0.000);
   border-color: rgba(255, 255, 255, 0.000);
-  color: light-dark(rgba(0, 0, 0, 0.361), rgba(255, 255, 255, 0.365));
+  color: rgba(0, 0, 0, 0.361);
+}
+
+/* Disabled dark */
+:where(:host([data-theme="dark"])):host([disabled]) a {
+  color: rgba(255, 255, 255, 0.365);
 }
 `;
