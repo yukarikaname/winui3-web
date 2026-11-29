@@ -23,9 +23,9 @@ export async function startAll(page: Page) {
 export async function openCard(page: Page, index: number) {
   const card = page.locator(".list .sample").nth(index);
   await card.waitFor({ state: "visible", timeout: 20_000 });
-  // The page entrance still moves the list for 400ms; a crawl only needs the navigation, and
-  // waiting for stability here made a slow card time out.
-  await card.click({ force: true });
+  // The page entrance still moves the list, so a mouse click can land on a stale point and
+  // leave the All page current; dispatch the card's own click instead.
+  await card.evaluate((element) => (element as HTMLElement).click());
   await page.waitForFunction(
     () => {
       const view = document.querySelector(".page-view:not([hidden])");
