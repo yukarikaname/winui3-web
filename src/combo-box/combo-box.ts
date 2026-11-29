@@ -129,6 +129,13 @@ export class WinUIComboBox extends WinUIFormElement {
       .option:disabled {
         color: var(--winui-text-disabled);
       }
+      /* Measure every label so the trigger keeps the widest item's width, as ComboBox does. */
+      .measure {
+        position: absolute;
+        visibility: hidden;
+        pointer-events: none;
+        white-space: nowrap;
+      }
     `,
   ];
 
@@ -158,6 +165,9 @@ export class WinUIComboBox extends WinUIFormElement {
         >
       </button>
       ${this.open ? this.renderList() : null}
+      <div class="measure" aria-hidden="true">
+        ${this.options.map((option) => html`<span>${option.label}</span>`)}
+      </div>
     `;
   }
 
@@ -187,6 +197,12 @@ export class WinUIComboBox extends WinUIFormElement {
 
   protected override updated(changed: Map<string, unknown>) {
     super.updated(changed);
+    const labels = [...this.renderRoot.querySelectorAll<HTMLElement>(".measure span")];
+    if (labels.length) {
+      const widest = Math.max(...labels.map((label) => label.getBoundingClientRect().width));
+      const width = Math.max(64, Math.ceil(widest) + 52);
+      if (this.style.minWidth !== width + "px") this.style.minWidth = width + "px";
+    }
     if (changed.has("open") && this.open) {
       if (this.highlight < 0) {
         this.highlight = this.options.findIndex((option) => option.value === this.selected);
