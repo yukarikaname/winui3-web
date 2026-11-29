@@ -74,6 +74,7 @@ test("solid surfaces use their source fills", async ({ page }) => {
   await page.waitForTimeout(50);
   const tip = await style(page, ".tip", "background-color");
   expect(tip).not.toBe("rgba(0, 0, 0, 0)");
+  expect(await style(page, ".tip", "backdrop-filter")).toContain("blur(30px)");
 });
 
 test("the compact navigation flyout is in-app acrylic", async ({ page }) => {

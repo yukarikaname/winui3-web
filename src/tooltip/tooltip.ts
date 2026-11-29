@@ -31,7 +31,14 @@ export class WinUITooltip extends WinUIElement {
         padding: 6px 9px 8px;
         border: 1px solid var(--winui-surface-stroke-flyout);
         border-radius: 4px;
-        background: var(--winui-tooltip-background);
+        /* ToolTipBackgroundBrush is AcrylicInAppFillColorDefaultBrush. */
+        background: color-mix(
+          in srgb,
+          var(--winui-acrylic-inapp-tint) calc(var(--winui-acrylic-inapp-luminosity) * 100%),
+          transparent
+        );
+        -webkit-backdrop-filter: blur(var(--winui-acrylic-blur)) saturate(1.1);
+        backdrop-filter: blur(var(--winui-acrylic-blur)) saturate(1.1);
         color: var(--winui-text-primary);
         font-size: 12px;
         line-height: 16px;
