@@ -846,3 +846,11 @@ winui-button .icon {
 .x-example-options winui-text-block {
   overflow: hidden;
 }
+
+/* Sample TextBlocks default to NoWrap; constrain them to the sample frame and clip like
+   the XAML presenter instead of letting the glyph run widen the page. */
+.x-sample winui-text-block,
+.x-page winui-text-block {
+  max-width: 100%;
+  overflow: hidden;
+}

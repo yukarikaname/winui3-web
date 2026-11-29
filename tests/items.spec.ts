@@ -31,6 +31,26 @@ const measure = (page: Page) =>
       mainOverflowX: getComputedStyle(main).overflowX,
       pageOverflow: active ? active.scrollWidth - active.clientWidth : 0,
       pageOverflowX: active ? getComputedStyle(active).overflowX : "visible",
+      bad: (() => {
+        const out: Array<Record<string, unknown>> = [];
+        for (const element of active.querySelectorAll(
+          "img, input, winui-text-block, winui-button",
+        )) {
+          if (element.closest("#recent-row")) continue;
+          const parent = element.parentElement;
+          if (!parent) continue;
+          const rect = element.getBoundingClientRect();
+          const bounds = parent.getBoundingClientRect();
+          if (rect.width > 0 && (rect.right > bounds.right + 1 || rect.left < bounds.left - 1)) {
+            out.push({
+              tag: element.tagName,
+              cls: element.className,
+              width: Math.round(rect.width),
+            });
+          }
+        }
+        return out.slice(0, 5);
+      })(),
     };
   });
 
@@ -48,7 +68,8 @@ test("every All-page item fits the content column", async ({ page }) => {
       value.mainRight > value.winRight + 1 ||
       value.documentScroll > value.viewport ||
       (value.mainOverflow > 1 && !["hidden", "clip"].includes(String(value.mainOverflowX))) ||
-      (value.pageOverflow > 1 && !["hidden", "clip"].includes(String(value.pageOverflowX)))
+      (value.pageOverflow > 1 && !["hidden", "clip"].includes(String(value.pageOverflowX))) ||
+      (Array.isArray(value.bad) && value.bad.length > 0)
     ) {
       failures.push({ index, ...value });
     }
