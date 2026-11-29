@@ -199,11 +199,14 @@ test("pips pager draws 12x24 pip buttons with a 12px pitch", async ({ page }) =>
 
   /* The same CircleFill glyph at 4px and 6px (:107-108); its disc is 0.9375em. */
   expect(await computed(page, '.pip:not([aria-current="true"])', "font-size")).toBe("4px");
-  expect(await computed(page, '.pip:not([aria-current="true"])', "width", "::before")).toBe(
-    "3.75px",
-  );
+  // The disc is 0.9375em, so engines may round the computed length slightly.
+  expect(
+    parseFloat(await computed(page, '.pip:not([aria-current="true"])', "width", "::before")),
+  ).toBeCloseTo(3.75, 1);
   expect(await computed(page, '.pip[aria-current="true"]', "font-size")).toBe("6px");
-  expect(await computed(page, '.pip[aria-current="true"]', "width", "::before")).toBe("5.625px");
+  expect(
+    parseFloat(await computed(page, '.pip[aria-current="true"]', "width", "::before")),
+  ).toBeCloseTo(5.625, 1);
 
   /* PipsPager.xaml:99-101 - a StackLayout without spacing: the box is the pitch. */
   expect(await hostStyle(page, "gap")).toBe("0px");

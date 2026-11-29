@@ -31,6 +31,17 @@ async function show(page: Page) {
     (document.querySelector("#probe") as HTMLElement & { hidden: boolean }).hidden = false;
   });
   await settle(page);
+  // The first WebKit frame can still be mid-layout; wait for a stable height before measuring.
+  await page.evaluate(async () => {
+    const host = document.querySelector("#probe") as HTMLElement;
+    let last = -1;
+    for (let frame = 0; frame < 20; frame += 1) {
+      await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+      const height = host.getBoundingClientRect().height;
+      if (height > 0 && height === last) return;
+      last = height;
+    }
+  });
 }
 
 const MENU = `
