@@ -256,8 +256,11 @@ test("settings card, tile and selector bar", async ({ page }) => {
 
 test("small status controls", async ({ page }) => {
   await mount(page, "winui-pips-pager", { pages: "4", selected: "1" });
-  expect(await style(page, "button", "width")).toBe("8px");
-  expect(await style(page, null, "gap")).toBe("12px");
+  // PipsPagerHorizontalOrientationButtonWidth/Height are 12x24; the pitch is the button box.
+  expect(await style(page, ".pip", "width")).toBe("12px");
+  expect(await style(page, ".pip", "height")).toBe("24px");
+  expect(await style(page, ".pip", "font-size")).toBe("4px");
+  expect(await style(page, ".pips", "gap")).toBe("normal");
 
   await mount(page, "winui-info-badge");
   expect(await style(page, ".badge", "min-width")).toBe("4px");
@@ -268,8 +271,8 @@ test("small status controls", async ({ page }) => {
   expect(await style(page, ".badge", "font-size")).toBe("11px");
 
   await mount(page, "winui-pager-control", { "page-count": "3" });
-  expect(await style(page, "button", "width")).toBe("32px");
-  expect(await style(page, "button", "height")).toBe("32px");
+  expect(await style(page, "button", "width")).toBe("40px");
+  expect(await style(page, "button", "height")).toBe("40px");
 
   await mount(page, "winui-rating-control");
   expect(await style(page, null, "gap")).toBe("8px");
@@ -783,17 +786,24 @@ test("the check box draws the check and indeterminate glyphs", async ({ page }) 
   expect(mixed.dash).toBe(true);
 });
 
-test("winui-icon draws only from a generated set", async ({ page }) => {
-  await mount(page, "winui-icon", { name: "Home" });
-  const withoutSet = await page.evaluate(() => {
+test("winui-icon draws the built-in table until a set is named", async ({ page }) => {
+  await mount(page, "winui-icon", { name: "home" });
+  const builtIn = await page.evaluate(() => {
     const host = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
     return {
-      path: host.shadowRoot.querySelector(".icon svg path"),
+      path: host.shadowRoot.querySelector(".icon svg path")?.getAttribute("d")?.length ?? 0,
       size: getComputedStyle(host).width,
     };
   });
-  expect(withoutSet.path).toBeNull();
-  expect(withoutSet.size).toBe("20px");
+  expect(builtIn.path).toBeGreaterThan(10);
+  expect(builtIn.size).toBe("20px");
+
+  await mount(page, "winui-icon", { name: "not-a-glyph" });
+  const missing = await page.evaluate(() => {
+    const host = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
+    return host.shadowRoot.querySelector(".icon svg path");
+  });
+  expect(missing).toBeNull();
 
   await mount(page, "winui-icon", {
     name: "TestGlyph",

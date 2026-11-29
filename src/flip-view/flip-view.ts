@@ -1,4 +1,4 @@
-import { css, html } from "lit";
+import { css, html, type PropertyValues } from "lit";
 import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 import { customElement, property, state } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
@@ -8,9 +8,16 @@ import { iconMarkup } from "../internal/icons.js";
 /**
  * `winui-flip-view`: one page at a time with previous and next buttons.
  *
- * FlipView_themeresources.xaml: the horizontal buttons are 16x38 with a 1px margin at the left
- * and right edges, their arrows are `FlipViewButtonFontSize` 8 (EDD9 back, EDDA forward) and a
- * press scales them by `FlipViewButtonScalePressed` 0.875 over the button's own fills.
+ * FlipView_themeresources.xaml:300-301 lays the horizontal buttons out 16x38 with a 1px
+ * margin flush against the left and right edges, and :74-75 set the arrow at
+ * `FlipViewButtonFontSize` 8 with the pressed state scaling it by 0.875. The pressed
+ * state only touches the arrow (FlipView_themeresources.xaml:133-140), and the button
+ * keeps the same acrylic fill while the arrow changes colour (:7-12).
+ *
+ * FlipView_Partial.cpp:1251-1278 collapses the previous button on the first page and the
+ * next button on the last page, so the control never wraps. FlipViewItem_Partial.cpp:153-232
+ * routes the navigation keys to a clamped selection change: Left/Right step, Home/End jump
+ * to the ends and PageUp/PageDown move one page.
  */
 @customElement("winui-flip-view")
 export class WinUIFlipView extends WinUIElement {
@@ -28,26 +35,34 @@ export class WinUIFlipView extends WinUIElement {
         place-items: center;
         width: 16px;
         height: 38px;
+        /* Margin="1" in the template; the -19px top margin centres the 38px box. */
         margin: 1px;
+        margin-top: -19px;
+        padding: 0;
         border: 0;
         border-radius: 4px;
-        background: var(--winui-flip-button, var(--winui-subtle-fill-secondary));
-        color: var(--winui-text-primary);
+        /* FlipViewNextPreviousButtonBackground is AcrylicInAppFillColorDefaultBrush; without
+           the acrylic recipe on a 16px strip this library uses the subtle fill instead. */
+        background: var(--winui-subtle-fill-secondary);
+        color: var(--winui-control-strong-fill);
         font-size: 8px;
-        margin-top: -19px;
         cursor: default;
       }
       .nav:hover {
-        background: var(--winui-subtle-fill-tertiary);
+        color: var(--winui-text-secondary);
       }
-      .nav:active {
+      /* Only the arrow is scaled while pressed. */
+      .nav:active .icon {
         transform: scale(0.875);
       }
+      .nav[hidden] {
+        display: none;
+      }
       .previous {
-        inset-inline-start: 1px;
+        inset-inline-start: 0;
       }
       .next {
-        inset-inline-end: 1px;
+        inset-inline-end: 0;
       }
       :host([hidden]) {
         display: none;
@@ -59,18 +74,29 @@ export class WinUIFlipView extends WinUIElement {
   @state() private pages: HTMLElement[] = [];
 
   protected override render() {
+    /* FlipView_Partial.cpp:1236-1244: a single item counts as both ends. */
+    const single = this.pages.length <= 1;
+    const atStart = single || this.selected <= 0;
+    const atEnd = single || this.selected >= this.pages.length - 1;
     return html`
       <button
         class="nav previous flip"
         part="previous"
-        aria-label="Previous"
+        aria-label="Previous page"
+        ?hidden=${atStart}
         @click=${() => this.step(-1)}
       >
-        ${unsafeSVG(iconMarkup("chevron-left"))}
+        <span class="icon">${unsafeSVG(iconMarkup("chevron-left"))}</span>
       </button>
       <slot></slot>
-      <button class="nav next flip" part="next" aria-label="Next" @click=${() => this.step(1)}>
-        ${unsafeSVG(iconMarkup("chevron-right"))}
+      <button
+        class="nav next flip"
+        part="next"
+        aria-label="Next page"
+        ?hidden=${atEnd}
+        @click=${() => this.step(1)}
+      >
+        <span class="icon">${unsafeSVG(iconMarkup("chevron-right"))}</span>
       </button>
     `;
   }
@@ -78,26 +104,66 @@ export class WinUIFlipView extends WinUIElement {
   protected override firstUpdated() {
     this.readPages();
     onChildrenChange(this, () => this.readPages());
+    /* FlipViewItem is the tab stop in WinUI; the page elements carry no focusable part. */
+    if (!this.hasAttribute("tabindex")) this.tabIndex = 0;
+    this.addEventListener("keydown", this.onKeyDown);
+  }
+
+  protected override updated(changed: PropertyValues) {
+    if (changed.has("selected")) this.syncPages();
   }
 
   private readPages() {
-    this.pages = [...this.querySelectorAll("winui-flip-view-item")];
+    this.pages = [...this.querySelectorAll<HTMLElement>("winui-flip-view-item")];
+    this.syncPages();
+  }
+
+  private syncPages() {
     this.pages.forEach((page, index) => {
       page.hidden = index !== this.selected;
     });
   }
 
-  private step(direction: number) {
-    if (this.pages.length === 0) return;
-    const next = (this.selected + direction + this.pages.length) % this.pages.length;
+  private step(delta: number) {
+    this.select(this.selected + delta);
+  }
+
+  private select(index: number) {
+    const count = this.pages.length;
+    if (!count) return;
+    const next = Math.min(count - 1, Math.max(0, index));
+    if (next === this.selected) return;
     this.selected = next;
-    this.pages.forEach((page, index) => {
-      page.hidden = index !== next;
-    });
+    this.syncPages();
     this.dispatchEvent(
       new CustomEvent("selection-change", { detail: next, bubbles: true, composed: true }),
     );
   }
+
+  /* FlipViewItem_Partial.cpp:153-232 with Selector::HandleNavigationKey at Selector_Partial.cpp:3768-3771. */
+  private onKeyDown = (event: KeyboardEvent) => {
+    let next: number;
+    switch (event.key) {
+      case "ArrowLeft":
+      case "PageUp":
+        next = this.selected - 1;
+        break;
+      case "ArrowRight":
+      case "PageDown":
+        next = this.selected + 1;
+        break;
+      case "Home":
+        next = 0;
+        break;
+      case "End":
+        next = this.pages.length - 1;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    this.select(next);
+  };
 }
 
 /** One page. */
