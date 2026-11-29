@@ -494,6 +494,9 @@ export class WinUINavigationItem extends WinUIElement {
         line-height: 20px;
         white-space: nowrap;
         text-overflow: ellipsis;
+        /* A button centres its text by default; the label fills the row, so without this the
+           words sit in the middle of that box instead of at its start. */
+        text-align: start;
       }
       /*
        * NavigationViewItem's ExpandCollapseChevron: right aligned, 8px glyph in a 40px hit area
@@ -556,6 +559,7 @@ export class WinUINavigationItem extends WinUIElement {
         font-size: 14px;
         line-height: 20px;
         white-space: nowrap;
+        text-align: start;
       }
       :host([top]) .chevron {
         display: inline-flex;

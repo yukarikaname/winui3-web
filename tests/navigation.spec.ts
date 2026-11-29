@@ -45,21 +45,29 @@ test("compact flyout rows drop the pane indent and size to their content", async
     const parent = document.querySelector("#parent") as HTMLElement & { shadowRoot: ShadowRoot };
     parent.shadowRoot.querySelector<HTMLButtonElement>("button")!.click();
   });
-  await page.waitForTimeout(400);
+  await page.waitForFunction(() => {
+    const surface = document.querySelector("[data-nav-flyout]");
+    const row = surface?.querySelector("winui-navigation-item") as
+      (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
+    return row?.shadowRoot?.querySelector(".label") != null;
+  });
   const flyout = await page.evaluate(() => {
     const surface = document.querySelector("[data-nav-flyout]") as HTMLElement;
     const child = surface.querySelector("winui-navigation-item") as HTMLElement & {
       shadowRoot: ShadowRoot;
     };
     const button = child.shadowRoot.querySelector("button")!.getBoundingClientRect();
-    const label = child.shadowRoot.querySelector(".label")!.getBoundingClientRect();
+    const label = child.shadowRoot.querySelector(".label") as HTMLElement;
     return {
       width: Math.round(surface.getBoundingClientRect().width),
-      inset: Math.round(label.left - button.left),
+      inset: Math.round(label.getBoundingClientRect().left - button.left),
+      align: getComputedStyle(label).textAlign,
     };
   });
   // The flyout is a menu: it does not reserve the pane's icon column, so the label starts at
   // the 4px presenter margin plus the content presenter's 4px, like a MenuFlyout row.
   expect(flyout.inset).toBe(12);
+  // The label fills the row, so it must not let the button's default centring move the words.
+  expect(flyout.align).toBe("start");
   expect(flyout.width).toBeLessThan(200);
 });
