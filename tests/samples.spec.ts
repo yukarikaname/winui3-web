@@ -14,7 +14,7 @@ test("the selector bar sample renders its items with icons and a first selection
   await expect(bars.nth(2).locator("winui-selector-bar-item")).toHaveCount(3);
   await expect(bars.nth(0).locator("winui-selector-bar-item").nth(1)).toHaveAttribute(
     "icon",
-    "share",
+    "Share",
   );
   const geom = await bars.nth(0).evaluate((bar) => {
     const items = [...bar.querySelectorAll("winui-selector-bar-item")] as Array<
