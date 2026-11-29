@@ -167,7 +167,7 @@ element reads, with CI failing on a regression.
 | AcrylicBrush | covered | src/materials.css |
 | AnimatedIcon | blocked | same: the animation lives in an AnimatedVisuals Lottie asset |
 | Compact Sizing | covered | tokens in src/tokens.css |
-| IconElement | covered | src/internal/icons.ts (Fluent icons) |
+| IconElement | covered | src/internal/icons.ts (Segoe Fluent Icons names) |
 | Line | covered | SVG |
 | Shape | covered | SVG |
 | RadialGradientBrush | covered | CSS radial-gradient |

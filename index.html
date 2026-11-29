@@ -6,6 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="supported-color-schemes" content="light dark" />
     <title>WinUI Gallery</title>
+    <script>
+      // ?w= / ?h= / ?theme= pin the window before the first paint, so it opens at its final
+      // size instead of growing once the module runs.
+      (() => {
+        const params = new URLSearchParams(location.search);
+        const theme = params.get("theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+        const width = params.get("w");
+        const height = params.get("h");
+        if (width) document.documentElement.style.setProperty("--demo-window-width", width + "px");
+        if (height)
+          document.documentElement.style.setProperty("--demo-window-height", height + "px");
+      })();
+    </script>
     <link rel="stylesheet" href="/src/tokens.css" />
     <link rel="stylesheet" href="/src/motion-tokens.css" />
     <link rel="stylesheet" href="/src/materials.css" />
@@ -89,8 +103,8 @@
             </header>
 
             <winui-selector-bar class="filters" selected="Recent">
-              <winui-selector-bar-item value="Recent" icon="clock">Recent</winui-selector-bar-item>
-              <winui-selector-bar-item value="Favorites" icon="star"
+              <winui-selector-bar-item value="Recent" icon="Recent">Recent</winui-selector-bar-item>
+              <winui-selector-bar-item value="Favorites" icon="FavoriteStar"
                 >Favorites</winui-selector-bar-item
               >
             </winui-selector-bar>

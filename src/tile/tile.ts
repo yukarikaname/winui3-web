@@ -112,7 +112,7 @@ export class WinUITile extends WinUIElement {
           <h3>${this.heading}</h3>
           <p>${this.description}</p>
         </div>
-        <span class="open icon" aria-hidden="true">${unsafeSVG(iconMarkup("open"))}</span>
+        <span class="open icon" aria-hidden="true">${unsafeSVG(iconMarkup("OpenFile"))}</span>
       </a>
     `;
   }

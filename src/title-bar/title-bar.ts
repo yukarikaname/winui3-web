@@ -164,7 +164,7 @@ export class WinUITitleBar extends WinUIElement {
                 aria-label="Back"
                 @click=${this.onBack}
               >
-                ${this.icon("Back", "chevron-left")}
+                ${this.icon("Back", "ChevronLeft")}
               </button>`
             : null
         }
@@ -176,7 +176,7 @@ export class WinUITitleBar extends WinUIElement {
                 aria-label="Toggle pane"
                 @click=${this.onPaneToggle}
               >
-                ${this.icon("GlobalNavButton", "menu")}
+                ${this.icon("GlobalNavButton", "GlobalNavButton")}
               </button>`
             : null
         }
@@ -185,9 +185,9 @@ export class WinUITitleBar extends WinUIElement {
         <div class="content"><slot></slot></div>
         <div class="drag" aria-hidden="true"></div>
         <div class="caption">
-          <button aria-label="Minimize">${this.icon("ChromeMinimize", "subtract")}</button>
-          <button aria-label="Maximize">${this.icon("ChromeMaximize", "square")}</button>
-          <button class="close" aria-label="Close">${this.icon("ChromeClose", "close")}</button>
+          <button aria-label="Minimize">${this.icon("ChromeMinimize", "Remove")}</button>
+          <button aria-label="Maximize">${this.icon("ChromeMaximize", "Stop")}</button>
+          <button class="close" aria-label="Close">${this.icon("ChromeClose", "Cancel")}</button>
         </div>
       </header>
     `;

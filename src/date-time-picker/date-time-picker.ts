@@ -143,7 +143,7 @@ export class WinUIDatePicker extends WinUIElement {
         @click=${() => (this.open = !this.open)}
       >
         <span>${label}</span>
-        <span class="glyph icon" aria-hidden="true">${unsafeSVG(iconMarkup("calendar"))}</span>
+        <span class="glyph icon" aria-hidden="true">${unsafeSVG(iconMarkup("Calendar"))}</span>
       </button>
       <div class="flyout" role="dialog" ?hidden=${!this.open}>
         ${(["month", "day", "year"] as const).map(
@@ -232,7 +232,7 @@ export class WinUITimePicker extends WinUIElement {
         @click=${() => (this.open = !this.open)}
       >
         <span>${hours[hour]}:${minutes[minute]}</span>
-        <span class="glyph icon" aria-hidden="true">${unsafeSVG(iconMarkup("clock"))}</span>
+        <span class="glyph icon" aria-hidden="true">${unsafeSVG(iconMarkup("Recent"))}</span>
       </button>
       <div class="flyout" role="dialog" ?hidden=${!this.open}>
         <div class="column">

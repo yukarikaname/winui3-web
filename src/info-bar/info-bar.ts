@@ -7,10 +7,10 @@ import { iconMarkup } from "../internal/icons.js";
 export type InfoBarSeverity = "informational" | "success" | "warning" | "error";
 
 const GLYPHS: Record<InfoBarSeverity, string> = {
-  informational: "info",
-  success: "checkmark-circle",
-  warning: "warning",
-  error: "error-circle",
+  informational: "Info",
+  success: "Completed",
+  warning: "Warning",
+  error: "ErrorBadge",
 };
 
 /**
@@ -122,7 +122,7 @@ export class WinUIInfoBar extends WinUIElement {
                 aria-label="Close"
                 @click=${this.dismiss}
               >
-                ${unsafeSVG(iconMarkup("close"))}
+                ${unsafeSVG(iconMarkup("Cancel"))}
               </button>`
             : null
         }

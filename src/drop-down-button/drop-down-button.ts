@@ -71,9 +71,7 @@ export class WinUIDropDownButton extends WinUIElement {
         @click=${this.invoke}
       >
         <slot></slot>
-        <span class="chevron icon" aria-hidden="true"
-          >${unsafeSVG(iconMarkup("chevron-down"))}</span
-        >
+        <span class="chevron icon" aria-hidden="true">${unsafeSVG(iconMarkup("ChevronDown"))}</span>
       </button>
     `;
   }

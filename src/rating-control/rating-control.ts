@@ -69,7 +69,7 @@ export class WinUIRatingControl extends WinUIElement {
             style=${"--rating-star-size: " + this.starSize + "px"}
             @click=${() => this.rate(index + 1)}
           >
-            ${unsafeSVG(iconMarkup(set ? "star-filled" : "star"))}
+            ${unsafeSVG(iconMarkup(set ? "FavoriteStarFill" : "FavoriteStar"))}
           </button>
         `;
       })}

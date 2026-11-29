@@ -92,7 +92,8 @@ Microsoft's own `generic.xaml`.
 
 ## Icons
 
-The library's own icons are the Fluent UI System Icons (MIT). The gallery draws Segoe Fluent
+The library's own icons are Segoe Fluent Icons glyphs compiled from the generated icon set
+(see `NOTICE.md`). The gallery draws Segoe Fluent
 Icons, which are a different drawing set, so `iconset/` carries all 1906 glyphs extracted from
 the font, and `<winui-icon>` reads that set:
 
@@ -135,5 +136,5 @@ still take over. Generators live in `tools/`: `tokens.py`, `metrics.py`, `motion
 
 ## Licence
 
-MIT for this repository's code, generated CSS and the Fluent icons it imports. The Segoe
+MIT for this repository's code and generated CSS. The Segoe
 outlines under `iconset/` are Microsoft's and are covered by `NOTICE.md`, not by MIT.

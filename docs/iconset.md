@@ -22,8 +22,8 @@ this repository's MIT licence. The full set lives in `iconset` behind
 generator and the name table (`tools/seg-names.json`). Microsoft publishes the font at
 <https://aka.ms/SegoeFluentIcons>.
 
-The library's own icons stay the Fluent vectors in `src/internal/icons` — the official
-Fluent UI System Icons, MIT, same family but not the same drawings. The demo uses extracted
+The library's controls draw the same font: `tools/segoe-icons.py` compiles the glyphs they
+use from this set into `src/internal/icons.generated.ts`, keyed by the font's names. The demo uses extracted
 glyphs only where the difference is visible (the navigation pane, in `demo/glyphs`).
 
 ## Names

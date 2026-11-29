@@ -29,10 +29,10 @@ test("the built-in table is one registry with the same drawing", async ({ page }
       count: names.length,
       all: names.every((name) => iconMarkup(name).includes("viewBox=")),
       empty: iconMarkup("missing") === "",
-      same: iconMarkup("home") === iconMarkup("home"),
+      same: iconMarkup("Home") === iconMarkup("Home"),
     };
   });
-  expect(entries).toEqual({ count: 31, all: true, empty: true, same: true });
+  expect(entries).toEqual({ count: 51, all: true, empty: true, same: true });
 });
 
 test("glyphs follow the control font size where WinUI sizes the FontIcon", async ({ page }) => {
@@ -60,7 +60,7 @@ test("glyphs follow the control font size where WinUI sizes the FontIcon", async
 
 test("winui-icon uses the built-in table when no font set is named", async ({ page }) => {
   await page.goto("/tests/fixture.html");
-  await mount(page, "winui-icon", { name: "copy", size: "16" });
+  await mount(page, "winui-icon", { name: "Copy", size: "16" });
   const icon = await page.evaluate(() => {
     const host = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
     return {

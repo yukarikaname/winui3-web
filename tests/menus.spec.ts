@@ -35,7 +35,7 @@ async function show(page: Page) {
 
 const MENU = `
   <winui-menu-flyout-item>New</winui-menu-flyout-item>
-  <winui-menu-flyout-item icon="copy" accelerator="Ctrl+Shift+O">Copy</winui-menu-flyout-item>
+  <winui-menu-flyout-item icon="Copy" accelerator="Ctrl+Shift+O">Copy</winui-menu-flyout-item>
   <winui-menu-flyout-separator></winui-menu-flyout-separator>
   <winui-menu-flyout-item>Delete</winui-menu-flyout-item>
 `;

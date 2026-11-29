@@ -140,7 +140,7 @@ export class WinUIPipsPager extends WinUIElement {
         @click=${() => this.select(this.selected + (kind === "previous" ? -1 : 1))}
       >
         <span class="icon">
-          ${unsafeSVG(iconMarkup(kind === "previous" ? "chevron-left" : "chevron-right"))}
+          ${unsafeSVG(iconMarkup(kind === "previous" ? "ChevronLeft" : "ChevronRight"))}
         </span>
       </button>
     `;

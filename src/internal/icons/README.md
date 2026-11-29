@@ -1,10 +1,11 @@
 # icons
 
-The vectors are copied from [Fluent System Icons](https://github.com/microsoft/fluentui-system-icons)
-(MIT, see LICENSE), the set WinUI's Segoe Fluent Icons glyphs match. They are checked in here so
-the library builds without pulling the whole icon package, and so a missing glyph is visible in
-review instead of resolved at build time.
+The library's glyphs are **Segoe Fluent Icons**, the font WinUI draws its chrome from, so the
+names in the table are the font's own: `Home`, `ChevronDown`, `Cancel`.
 
-Names keep the source file's Suffix: `_20_regular` is the 20px regular weight WinUI uses for
-content, `_12_regular` the 12px one the small chrome glyphs use, and `_20_filled` the filled
-state of a toggle.
+`tools/segoe-icons.py` compiles the glyphs the controls use from the generated `iconset`
+folder into `../icons.generated.ts` as one name -> outline table; no per-icon SVG lives in
+the tree. The one local vector, `github.svg`, is this repository's own drawing.
+
+The outlines are Microsoft's and not MIT; see the repository's `NOTICE.md`. Regenerate the
+set from a licensed font with `tools/iconset.py`, then run the compiler again.

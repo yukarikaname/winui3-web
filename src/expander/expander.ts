@@ -121,9 +121,7 @@ export class WinUIExpander extends WinUIElement {
     return html`
       <button class="header" part="header" aria-expanded=${this.expanded} @click=${this.toggle}>
         <span class="label">${this.heading}<slot name="header"></slot></span>
-        <span class="chevron icon" aria-hidden="true"
-          >${unsafeSVG(iconMarkup("chevron-down"))}</span
-        >
+        <span class="chevron icon" aria-hidden="true">${unsafeSVG(iconMarkup("ChevronDown"))}</span>
       </button>
       <div class="content" part="content" ?hidden=${!this.expanded}><slot></slot></div>
     `;

@@ -102,7 +102,7 @@ export class WinUIPasswordBox extends WinUIFormElement {
                 aria-label="Show password"
                 @click=${() => (this.revealed = !this.revealed)}
               >
-                ${unsafeSVG(iconMarkup("eye"))}
+                ${unsafeSVG(iconMarkup("RedEye"))}
               </button>`
             : null
         }

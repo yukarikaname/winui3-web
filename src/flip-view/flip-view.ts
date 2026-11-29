@@ -86,7 +86,7 @@ export class WinUIFlipView extends WinUIElement {
         ?hidden=${atStart}
         @click=${() => this.step(-1)}
       >
-        <span class="icon">${unsafeSVG(iconMarkup("chevron-left"))}</span>
+        <span class="icon">${unsafeSVG(iconMarkup("ChevronLeft"))}</span>
       </button>
       <slot></slot>
       <button
@@ -96,7 +96,7 @@ export class WinUIFlipView extends WinUIElement {
         ?hidden=${atEnd}
         @click=${() => this.step(1)}
       >
-        <span class="icon">${unsafeSVG(iconMarkup("chevron-right"))}</span>
+        <span class="icon">${unsafeSVG(iconMarkup("ChevronRight"))}</span>
       </button>
     `;
   }

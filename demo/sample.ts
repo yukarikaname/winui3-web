@@ -306,13 +306,27 @@ const TAG: Record<string, string> = {
   NavigationViewItem: "winui-navigation-item",
 };
 
-/* Symbol enum names the samples pass as Icon="Clock"; the port names the Fluent vectors after
-   the same glyph. */
+/* Symbol enum names the samples pass as Icon="Clock"; the library's icon table is keyed by the
+   Segoe Fluent Icons names, which differ for a few symbols. */
 const SYMBOL: Record<string, string> = {
-  Clock: "clock",
-  Share: "share",
-  Favorite: "star",
-  Find: "search",
+  Clock: "Recent",
+  Favorite: "FavoriteStar",
+  Find: "Search",
+  Setting: "Settings",
+  Delete: "Delete",
+  Save: "Save",
+  Add: "Add",
+  Remove: "Remove",
+  Edit: "Edit",
+  Refresh: "Refresh",
+  More: "More",
+  Play: "Play",
+  Pause: "Pause",
+  View: "RedEye",
+  Folder: "FolderOpen",
+  Document: "Page",
+  Bullets: "BulletedList",
+  Share: "Share",
 };
 
 const TEXT_CONTROLS = new Set([
@@ -374,7 +388,7 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   if (name === "SelectorBarItem") {
     if (typeof node.p.Text === "string") el.textContent = node.p.Text;
     if (typeof node.p.Icon === "string") {
-      el.setAttribute("icon", SYMBOL[node.p.Icon] ?? node.p.Icon.toLowerCase());
+      el.setAttribute("icon", SYMBOL[node.p.Icon] ?? node.p.Icon);
     }
     if (node.p.IsSelected === true) el.setAttribute("selected", "");
   }

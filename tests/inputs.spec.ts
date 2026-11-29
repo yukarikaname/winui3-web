@@ -57,10 +57,10 @@ const inside = (child: Box | null, parent: Box) =>
     child.bottom <= parent.bottom + 1);
 
 for (const [tag, props] of [
-  ["winui-text-box", { placeholder: "Search", "leading-icon": "search" }],
+  ["winui-text-box", { placeholder: "Search", "leading-icon": "Search" }],
   ["winui-text-box", { value: "A very long value that keeps the field at its width" }],
   ["winui-password-box", { placeholder: "Password", "reveal-mode": "button" }],
-  ["winui-auto-suggest-box", { placeholder: "Search", "query-icon": "search" }],
+  ["winui-auto-suggest-box", { placeholder: "Search", "query-icon": "Search" }],
   ["winui-number-box", { value: "123456789" }],
 ] as const) {
   test(

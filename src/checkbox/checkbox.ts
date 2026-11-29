@@ -77,10 +77,8 @@ export class WinUICheckBox extends WinUIFormElement {
   protected override render() {
     return html`
       <span class="box" part="box">
-        <span class="check" aria-hidden="true">${unsafeSVG(iconMarkup("checkmark-12"))}</span>
-        <span class="dash" part="dash" aria-hidden="true"
-          >${unsafeSVG(iconMarkup("subtract-12"))}</span
-        >
+        <span class="check" aria-hidden="true">${unsafeSVG(iconMarkup("CheckMark"))}</span>
+        <span class="dash" part="dash" aria-hidden="true">${unsafeSVG(iconMarkup("Remove"))}</span>
       </span>
       <slot></slot>
     `;

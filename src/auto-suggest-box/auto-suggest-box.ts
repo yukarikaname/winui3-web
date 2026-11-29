@@ -10,10 +10,12 @@ import { unsafeSVG } from "lit/directives/unsafe-svg.js";
  *
  * AutoSuggestBox_themeresources.xaml keeps the TextBox surface and adds `QueryIcon`; its
  * suggestions container is the acrylic fill with `AutoSuggestBoxSuggestionsListBorderBrush`, a 1px
- * `AutoSuggestListBorderThemeThickness`, `AutoSuggestListMargin` 0,2,0,2 and
- * `AutoSuggestListMaxHeight` 374, with `AutoSuggestListPadding` -1,0,-1,0 so the rows line up with
- * the field. Suggestions come from the `suggestions` attribute, one per line; the page filters
- * them, so it can also supply the "No results found" row the Gallery shows.
+ * `AutoSuggestListBorderThemeThickness`, `AutoSuggestListMargin` 0,2,0,2 as padding and
+ * `AutoSuggestListMaxHeight` 374. The rows are default ListViewItems, so they carry
+ * `ListViewItemMinHeight` 40 and the 16,0,12,0 ListViewItem padding. `QueryIcon` fills a query
+ * button that is collapsed while the icon is unset (AutoSuggestBox_Partial.cpp). Suggestions come
+ * from the `suggestions` attribute, one per line; the page filters them, so it can also supply
+ * the "No results found" row the Gallery shows.
  */
 @customElement("winui-auto-suggest-box")
 export class WinUIAutoSuggestBox extends WinUIElement {
@@ -58,12 +60,14 @@ export class WinUIAutoSuggestBox extends WinUIElement {
         position: absolute;
         inset-inline-start: 0;
         inset-inline-end: 0;
-        top: calc(100% + 2px);
+        /* The popup hangs from the field's bottom edge: the placement offsets it by the text
+           box height, and AutoSuggestListMargin becomes the container's 2px padding. */
+        top: 100%;
         z-index: 40;
         max-height: 374px;
-        overflow: auto;
-        margin: 2px 0;
-        padding: 0 -1px;
+        overflow: hidden auto;
+        margin: 0;
+        padding: 2px 0;
         border: 1px solid var(--winui-surface-stroke-flyout);
         border-radius: 8px;
         /* AutoSuggestBoxSuggestionsListBackground is AcrylicBackgroundFillColorDefaultBrush,
@@ -85,8 +89,10 @@ export class WinUIAutoSuggestBox extends WinUIElement {
         display: flex;
         align-items: center;
         width: 100%;
-        min-height: 32px;
-        padding: 0 12px;
+        /* ListViewItem_themeresources.xaml: MinHeight 40, Padding 16,0,12,0, corner radius 4. */
+        min-height: 40px;
+        padding: 0 12px 0 16px;
+        border-radius: 4px;
         white-space: nowrap;
         overflow: hidden;
         border: 0;
@@ -107,6 +113,8 @@ export class WinUIAutoSuggestBox extends WinUIElement {
   @property() value = "";
   /** One suggestion per line. */
   @property() suggestions = "";
+  /** Icon name for the query button; the button is hidden while this is empty. */
+  @property({ attribute: "query-icon" }) queryIcon = "";
   @state() private open = false;
   @state() private highlight = -1;
   /** The list animates when it first becomes visible, not when the page sets suggestions. */
@@ -153,7 +161,13 @@ export class WinUIAutoSuggestBox extends WinUIElement {
           @input=${this.onInput}
           @keydown=${this.onKey}
         />
-        <span class="query" aria-hidden="true">${unsafeSVG(iconMarkup("search"))}</span>
+        ${
+          this.queryIcon
+            ? html`<span class="query" aria-hidden="true"
+                >${unsafeSVG(iconMarkup(this.queryIcon))}</span
+              >`
+            : null
+        }
       </div>
       <div class="list" role="listbox" ?hidden=${!this.open || options.length === 0}>
         ${options.map(

@@ -221,12 +221,12 @@ test("the type ramp", async ({ page }) => {
 });
 
 test("app bar, command bar and their flyout", async ({ page }) => {
-  await mount(page, "winui-app-bar-button", { icon: "home", label: "Home" });
+  await mount(page, "winui-app-bar-button", { icon: "Home", label: "Home" });
   expect(await style(page, "button", "min-height")).toBe("56px");
   expect(await style(page, ".icon", "font-size")).toBe("16px");
   expect(await style(page, ".label", "font-size")).toBe("12px");
 
-  await mount(page, "winui-app-bar-button", { icon: "home", label: "Home", compact: "" });
+  await mount(page, "winui-app-bar-button", { icon: "Home", label: "Home", compact: "" });
   expect(await style(page, "button", "min-height")).toBe("40px");
 
   await mount(page, "winui-app-bar-separator");
@@ -787,7 +787,7 @@ test("the check box draws the check and indeterminate glyphs", async ({ page }) 
 });
 
 test("winui-icon draws the built-in table until a set is named", async ({ page }) => {
-  await mount(page, "winui-icon", { name: "home" });
+  await mount(page, "winui-icon", { name: "Home" });
   const builtIn = await page.evaluate(() => {
     const host = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
     return {

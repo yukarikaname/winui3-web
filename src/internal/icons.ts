@@ -1,10 +1,10 @@
 /**
  * The icons WinUI uses for the controls this library ships.
  *
- * The vectors are Fluent System Icons (MIT), compiled into `iconPaths` by
- * `tools/fluent-icons.py`: the set WinUI's Segoe Fluent Icons glyphs match, and the font
- * itself is not redistributable. Every control looks a glyph up by name; `iconMarkup` returns
- * one inline SVG, tinted with `currentColor` like WinUI tints a FontIcon.
+ * They are Segoe Fluent Icons, the font WinUI draws its chrome from, so the names are the
+ * font's own: "Home", "ChevronDown", "Cancel". `tools/segoe-icons.py` compiles the outlines
+ * from the generated `iconset` into one table, and both `iconMarkup` and `<winui-icon>` read
+ * it by name. The glyphs are Microsoft's, not MIT; see NOTICE.md.
  */
 import { iconPaths } from "./icons.generated.js";
 
@@ -24,8 +24,8 @@ export function iconMarkup(name: string): string {
   return (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' +
     icon.viewBox +
-    '" width="1em" height="1em"><path fill="currentColor" d="' +
-    icon.d +
-    '"/></svg>'
+    '" width="1em" height="1em" fill="currentColor">' +
+    icon.body +
+    "</svg>"
   );
 }

@@ -196,7 +196,7 @@ export class WinUIComboBox extends WinUIFormElement {
           ${current ? current.label : this.placeholder}
         </span>
         <span class="chevron icon ${this.open ? "open" : ""}" aria-hidden="true"
-          >${unsafeSVG(iconMarkup("chevron-down"))}</span
+          >${unsafeSVG(iconMarkup("ChevronDown"))}</span
         >
       </button>
       ${this.open ? this.renderList() : null}

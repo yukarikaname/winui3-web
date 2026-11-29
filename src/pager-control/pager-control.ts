@@ -132,7 +132,7 @@ export class WinUIPagerControl extends WinUIElement {
         ?disabled=${atStart}
         @click=${() => this.go(this.selected - 1)}
       >
-        <span class="icon">${unsafeSVG(iconMarkup("chevron-left"))}</span>
+        <span class="icon">${unsafeSVG(iconMarkup("ChevronLeft"))}</span>
       </button>
       <div class="panel" part="panel">
         ${this.items(total).map((item) =>
@@ -164,7 +164,7 @@ export class WinUIPagerControl extends WinUIElement {
         ?disabled=${atEnd}
         @click=${() => this.go(this.selected + 1)}
       >
-        <span class="icon">${unsafeSVG(iconMarkup("chevron-right"))}</span>
+        <span class="icon">${unsafeSVG(iconMarkup("ChevronRight"))}</span>
       </button>
       <button
         class="nav flip"

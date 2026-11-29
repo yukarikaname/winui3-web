@@ -92,7 +92,7 @@ export class WinUITeachingTip extends WinUIElement {
           ${this.subtitle ? html`<p class="subtitle">${this.subtitle}</p>` : null}
         </div>
         <button class="close" part="close" aria-label="Close" @click=${this.close}>
-          ${unsafeSVG(iconMarkup("close"))}
+          ${unsafeSVG(iconMarkup("Cancel"))}
         </button>
       </div>
       <div class="body"><slot></slot></div>

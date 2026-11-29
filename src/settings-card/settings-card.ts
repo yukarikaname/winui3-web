@@ -136,7 +136,7 @@ export class WinUISettingsCard extends WinUIElement {
                 aria-label="Expand"
                 @click=${this.toggle}
               >
-                ${unsafeSVG(iconMarkup("chevron-down"))}
+                ${unsafeSVG(iconMarkup("ChevronDown"))}
               </button>`
             : null
         }

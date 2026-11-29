@@ -71,7 +71,7 @@ export class WinUIBreadcrumbBarItem extends WinUIElement {
     return html`
       <button type="button" part="item" @click=${this.invoke}><slot></slot></button>
       <span class="chevron icon flip" aria-hidden="true"
-        >${unsafeSVG(iconMarkup("chevron-right"))}</span
+        >${unsafeSVG(iconMarkup("ChevronRight"))}</span
       >
     `;
   }

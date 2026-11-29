@@ -90,7 +90,7 @@ export class WinUISplitButton extends WinUIElement {
           ?disabled=${this.disabled}
           @click=${() => this.emit("expand")}
         >
-          <span class="icon" aria-hidden="true">${unsafeSVG(iconMarkup("chevron-down"))}</span>
+          <span class="icon" aria-hidden="true">${unsafeSVG(iconMarkup("ChevronDown"))}</span>
         </button>
       </div>
     `;

@@ -1,20 +1,37 @@
-import { css, html } from "lit";
+import { css, html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
+import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
 import { onChildrenChange } from "../internal/children.js";
+import { iconMarkup } from "../internal/icons.js";
+
+/* Fluent System Icons add_20_regular (MIT): the library's substitute for Segoe's E710. */
+const addGlyph =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M10 2.5C10.2761 2.5 10.5 2.72386 10.5 3V9.5H17C17.2761 9.5 17.5 9.72386 17.5 10C17.5 10.2761 17.2761 10.5 17 10.5H10.5V17C10.5 17.2761 10.2761 17.5 10 17.5C9.72386 17.5 9.5 17.2761 9.5 17V10.5H3C2.72386 10.5 2.5 10.2761 2.5 10C2.5 9.72386 2.72386 9.5 3 9.5H9.5V3C9.5 2.72386 9.72386 2.5 10 2.5Z"/></svg>';
 
 interface TabEntry {
   heading: string;
   element: HTMLElement;
 }
 
+/* TabView booleans default to true, so the XAML spelling "false" must survive the attribute. */
+const trueUnlessFalse = {
+  fromAttribute: (value: string | null) => value !== "false",
+  toAttribute: (value: boolean) => (value ? "" : "false"),
+};
+
 /**
  * `winui-tab-view`: a strip of tabs over a content area.
  *
  * TabView_themeresources.xaml: an item is at least `TabViewItemMinHeight` 32 tall and between
- * `TabViewItemMinWidth` 100 and `TabViewItemMaxWidth` 240 wide, with
- * `TabViewItemHeaderPaddingWithoutCloseButton` 8,3,8,3 around its label. The close button is
- * not ported: a page that needs one drops a button into the item's header slot.
+ * `TabViewItemMinWidth` 100 and `TabViewItemMaxWidth` 240 wide, with a 12px header and
+ * `TabViewItemHeaderPaddingWithoutCloseButton` 8,3,8,3 (8,3,4,3 once the
+ * `TabViewItemHeaderCloseButtonWidth` 32 close button shows). The strip itself carries
+ * `TabViewHeaderPadding` 0,8,0,0.
+ *
+ * A close click only raises `tab-close-requested`; the page removes the item, as in
+ * TabViewPage.xaml.cs, and TabView.cpp:764 then selects the tab that took its index. The add
+ * button raises `add-tab-button-click` for the same reason.
  */
 @customElement("winui-tab-view")
 export class WinUITabView extends WinUIElement {
@@ -26,12 +43,26 @@ export class WinUITabView extends WinUIElement {
       }
       .strip {
         display: flex;
-        align-items: stretch;
-        gap: 2px;
+        align-items: flex-end;
+        padding-top: 8px;
         border-bottom: 1px solid var(--winui-card-stroke);
       }
-      .tab {
+      .tabs {
         display: flex;
+        flex: 1 1 auto;
+        align-items: stretch;
+        min-width: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+      }
+      .tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .tab {
+        position: relative;
+        display: flex;
+        flex: 0 1 auto;
         align-items: center;
         min-width: 100px;
         max-width: 240px;
@@ -39,13 +70,10 @@ export class WinUITabView extends WinUIElement {
         padding: 3px 8px;
         border: 1px solid transparent;
         border-bottom: 0;
-        border-radius: 4px 4px 0 0;
+        border-radius: 8px 8px 0 0;
         background: transparent;
         color: var(--winui-text-secondary);
-        font: inherit;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        font-size: 12px;
         cursor: default;
         transition:
           background var(--winui-duration-faster) var(--winui-ease-standard),
@@ -56,53 +84,276 @@ export class WinUITabView extends WinUIElement {
         background: var(--winui-subtle-fill-secondary);
       }
       .tab[aria-selected="true"] {
-        background: var(--winui-card-fill);
+        background: var(--winui-solid-tertiary);
         border-color: var(--winui-card-stroke);
         color: var(--winui-text-primary);
       }
-      .content {
-        padding: 8px 0;
+      /* TabView.xaml: the selected header moves to SemiBold. */
+      .tab[aria-selected="true"] .label {
+        font-weight: 600;
+      }
+      .label {
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .close {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 32px;
+        height: 24px;
+        margin: 0 -4px 0 4px;
+        padding: 0;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: inherit;
+        cursor: default;
+      }
+      .close:hover {
+        background: var(--winui-subtle-fill-secondary);
+      }
+      .close .icon {
+        font-size: 12px;
+      }
+      /* OnPointerOver keeps the button only on the selected or hovered tab (TabViewItem.cpp:251). */
+      :host([close-button-overlay-mode="on-pointer-over"])
+        .tab:not(:hover):not([aria-selected="true"])
+        .close {
+        display: none;
+      }
+      .scroll-container.previous {
+        padding: 0 3px 3px 8px;
+      }
+      .scroll-container.next {
+        padding: 0 8px 3px 3px;
+      }
+      .scroll-button {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 24px;
+        padding: 0;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--winui-text-secondary);
+        cursor: default;
+      }
+      .scroll-button:hover {
+        background: var(--winui-subtle-fill-secondary);
+      }
+      .scroll-button:active {
+        background: var(--winui-subtle-fill-tertiary);
+      }
+      .scroll-button:disabled {
+        background: transparent;
+        color: var(--winui-text-disabled);
+      }
+      .scroll-button .icon {
+        font-size: 8px;
+      }
+      .add {
+        padding: 0 0 3px 3px;
+      }
+      .add-button {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 24px;
+        padding: 0;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--winui-text-primary);
+        cursor: default;
+      }
+      .add-button:hover {
+        background: var(--winui-subtle-fill-secondary);
+      }
+      .add-button:active {
+        background: var(--winui-subtle-fill-tertiary);
+      }
+      .add-button .icon {
+        font-size: 12px;
+      }
+      .strip > [hidden] {
+        display: none;
       }
     `,
   ];
 
   @property({ type: Number }) selected = 0;
+  @property({
+    type: Boolean,
+    attribute: "is-add-tab-button-visible",
+    converter: trueUnlessFalse,
+  })
+  isAddTabButtonVisible = true;
+  /* "auto" and "always" both show every closable tab's button; see TabViewItem.cpp:251. */
+  @property({ reflect: true, attribute: "close-button-overlay-mode" })
+  closeButtonOverlayMode: "auto" | "on-pointer-over" | "always" = "auto";
+
   @state() private entries: TabEntry[] = [];
+  @state() private scrollable = false;
+  @state() private canScrollBack = false;
+  @state() private canScrollForward = false;
+
+  private resizeObserver?: ResizeObserver;
 
   protected override render() {
     return html`
-      <div class="strip" part="strip" role="tablist" @keydown=${this.onKeyDown}>
-        ${this.entries.map(
-          (entry, index) => html`
-            <button
-              class="tab"
-              role="tab"
-              aria-selected=${String(index === this.selected)}
-              tabindex=${index === this.selected ? "0" : "-1"}
-              @click=${() => this.select(index)}
-            >
-              ${entry.heading}
-            </button>
-          `,
-        )}
+      <div class="strip" part="strip">
+        <div class="scroll-container previous" ?hidden=${!this.scrollable}>
+          <button
+            class="scroll-button"
+            aria-label="Scroll tabs left"
+            ?disabled=${!this.canScrollBack}
+            @click=${() => this.scrollStrip(-50)}
+          >
+            <span class="icon">${unsafeSVG(iconMarkup("ChevronLeft"))}</span>
+          </button>
+        </div>
+        <div class="tabs" role="tablist" @keydown=${this.onKeyDown} @scroll=${this.onScroll}>
+          ${this.entries.map((entry, index) => this.renderTab(entry, index))}
+        </div>
+        <div class="scroll-container next" ?hidden=${!this.scrollable}>
+          <button
+            class="scroll-button"
+            aria-label="Scroll tabs right"
+            ?disabled=${!this.canScrollForward}
+            @click=${() => this.scrollStrip(50)}
+          >
+            <span class="icon">${unsafeSVG(iconMarkup("ChevronRight"))}</span>
+          </button>
+        </div>
+        <div class="add" ?hidden=${!this.isAddTabButtonVisible}>
+          <button class="add-button" aria-label="New tab" @click=${this.onAddTab}>
+            <span class="icon">${unsafeSVG(addGlyph)}</span>
+          </button>
+        </div>
       </div>
       <div class="content" part="content"><slot></slot></div>
+    `;
+  }
+
+  private renderTab(entry: TabEntry, index: number) {
+    const closable = (entry.element as WinUITabViewItem).isClosable;
+    return html`
+      <div
+        class="tab"
+        role="tab"
+        aria-selected=${String(index === this.selected)}
+        tabindex=${index === this.selected ? "0" : "-1"}
+        @click=${() => this.select(index)}
+      >
+        <span class="label">${entry.heading}</span>
+        ${
+          closable
+            ? html`<button
+                class="close"
+                tabindex="-1"
+                aria-label="Close"
+                @click=${(event: Event) => this.requestClose(index, event)}
+              >
+                <span class="icon">${unsafeSVG(iconMarkup("Cancel"))}</span>
+              </button>`
+            : nothing
+        }
+      </div>
     `;
   }
 
   protected override firstUpdated() {
     this.readItems();
     onChildrenChange(this, () => this.readItems());
+    this.resizeObserver = new ResizeObserver(() => this.measureOverflow());
+    this.resizeObserver.observe(this);
   }
 
-  private readItems() {
-    this.entries = [...this.querySelectorAll("winui-tab-view-item")].map((item) => ({
-      heading: item.getAttribute("heading") ?? "",
-      element: item as HTMLElement,
-    }));
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    this.resizeObserver?.disconnect();
+  }
+
+  protected override updated() {
+    if (this.selected > this.entries.length - 1) {
+      this.selected = Math.max(0, this.entries.length - 1);
+    }
     this.entries.forEach((entry, index) => {
       entry.element.hidden = index !== this.selected;
     });
+    this.measureOverflow();
+  }
+
+  /* Keep the selected tab across removals and pick the successor of a closed tab. */
+  private readItems() {
+    const items = [...this.querySelectorAll<HTMLElement>("winui-tab-view-item")];
+    const previous = this.entries[this.selected]?.element;
+    const closedIndex = this.selected;
+    this.entries = items.map((element) => ({
+      heading: element.getAttribute("heading") ?? "",
+      element,
+    }));
+    if (previous && items.includes(previous)) {
+      this.selected = items.indexOf(previous);
+    } else if (previous) {
+      /* TabView.cpp: OnItemsChanged selects the closest tab to the removed index. */
+      this.selected = Math.min(closedIndex, Math.max(0, items.length - 1));
+      if (items.length) {
+        this.dispatchEvent(
+          new CustomEvent("selection-change", {
+            detail: this.selected,
+            bubbles: true,
+            composed: true,
+          }),
+        );
+      }
+    }
+  }
+
+  private select(index: number) {
+    this.selected = index;
+    this.dispatchEvent(
+      new CustomEvent("selection-change", { detail: index, bubbles: true, composed: true }),
+    );
+  }
+
+  private requestClose(index: number, event: Event) {
+    event.stopPropagation();
+    const entry = this.entries[index];
+    if (!entry) return;
+    this.dispatchEvent(
+      new CustomEvent("tab-close-requested", {
+        detail: { index, tab: entry.element },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+
+  private onAddTab = () => {
+    this.dispatchEvent(new CustomEvent("add-tab-button-click", { bubbles: true, composed: true }));
+  };
+
+  private scrollStrip(delta: number) {
+    this.renderRoot.querySelector<HTMLElement>(".tabs")?.scrollBy({ left: delta });
+  }
+
+  private onScroll = () => this.measureOverflow();
+
+  /* TabView.cpp: the 32x24 scroll buttons exist only while the strip overflows and step 50px. */
+  private measureOverflow() {
+    const tabs = this.renderRoot.querySelector<HTMLElement>(".tabs");
+    if (!tabs) return;
+    const scrollable = tabs.scrollWidth > tabs.clientWidth + 1;
+    const back = scrollable && tabs.scrollLeft > 0.5;
+    const forward = scrollable && tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 0.5;
+    if (scrollable !== this.scrollable) this.scrollable = scrollable;
+    if (back !== this.canScrollBack) this.canScrollBack = back;
+    if (forward !== this.canScrollForward) this.canScrollForward = forward;
   }
 
   private onKeyDown = (event: KeyboardEvent) => {
@@ -118,17 +369,8 @@ export class WinUITabView extends WinUIElement {
     this.select(next);
     const tabs = this.renderRoot.querySelectorAll<HTMLElement>(".tab");
     tabs[next]?.focus();
+    tabs[next]?.scrollIntoView({ block: "nearest", inline: "nearest" });
   };
-
-  private select(index: number) {
-    this.selected = index;
-    this.entries.forEach((entry, position) => {
-      entry.element.hidden = position !== index;
-    });
-    this.dispatchEvent(
-      new CustomEvent("selection-change", { detail: index, bubbles: true, composed: true }),
-    );
-  }
 }
 
 /** One tab page; the slot is its content. */
@@ -145,6 +387,10 @@ export class WinUITabViewItem extends WinUIElement {
       }
     `,
   ];
+
+  /* TabView.idl: IsClosable defaults to true. */
+  @property({ type: Boolean, attribute: "is-closable", converter: trueUnlessFalse })
+  isClosable = true;
 }
 
 declare global {

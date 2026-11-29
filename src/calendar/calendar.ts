@@ -161,11 +161,11 @@ export class WinUICalendarView extends WinUIElement {
           aria-label="Previous month"
           @click=${() => (this.offset -= 1)}
         >
-          ${unsafeSVG(iconMarkup("chevron-left"))}
+          ${unsafeSVG(iconMarkup("ChevronLeft"))}
         </button>
         <span class="title">${title}</span>
         <button class="nav flip" part="next" aria-label="Next month" @click=${() => this.step(1)}>
-          ${unsafeSVG(iconMarkup("chevron-right"))}
+          ${unsafeSVG(iconMarkup("ChevronRight"))}
         </button>
       </div>
       <div class="weekdays">${weekdays.map((name) => html`<span>${name}</span>`)}</div>
@@ -284,7 +284,7 @@ export class WinUICalendarDatePicker extends WinUIElement {
         @click=${() => (this.open = !this.open)}
       >
         <span>${label}</span>
-        <span class="nav icon" aria-hidden="true">${unsafeSVG(iconMarkup("calendar"))}</span>
+        <span class="nav icon" aria-hidden="true">${unsafeSVG(iconMarkup("Calendar"))}</span>
       </button>
       <div class="flyout" role="dialog" ?hidden=${!this.open}>
         <winui-calendar-view
