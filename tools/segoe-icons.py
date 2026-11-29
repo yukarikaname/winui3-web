@@ -49,6 +49,7 @@ EXTRA = {
     'FavoriteStar': 'E734',
     'FavoriteStarFill': 'E735',
     'FolderOpen': 'E838',
+    'GlobalNavButton': 'E700',
     'Info': 'E946',
     'Light': 'E793',
     'Lightbulb': 'EA80',

@@ -22,3 +22,19 @@ test("the pane draws its glyphs from the built-in table, not a fetched set", asy
   // The home page draws everything from the built-in table: no icon set, no manifest fetch.
   expect(fetched).toEqual([]);
 });
+
+test("the title bar's pane toggle draws the hamburger without an icon set", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/index.html?w=900&h=800&theme=light");
+  await page.waitForFunction(() => customElements.get("winui-tile") !== undefined);
+  await page.waitForTimeout(500);
+  const toggle = await page.evaluate(() => {
+    const bar = document.querySelector("winui-title-bar") as HTMLElement & {
+      shadowRoot: ShadowRoot;
+    };
+    const button = bar.shadowRoot.querySelector(".pane-toggle") as HTMLElement;
+    return { path: button.querySelector("svg path")?.getAttribute("d")?.length ?? 0 };
+  });
+  // GlobalNavButton (E700) is a FontIcon glyph, not a Symbol, so it lives in EXTRA.
+  expect(toggle.path).toBeGreaterThan(10);
+});
