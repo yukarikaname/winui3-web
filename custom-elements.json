@@ -5786,6 +5786,16 @@
               "reflects": true
             },
             {
+              "kind": "field",
+              "name": "initialized",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Expanded children animate over Expander's 333ms open / 167ms close. The XAML only swaps\nVisibility, but a tree that appears in one frame reads as broken; the chevron already has\nits own 167ms rotation."
+            },
+            {
               "kind": "method",
               "name": "onClick",
               "privacy": "private",
@@ -11544,6 +11554,15 @@
               "default": "false",
               "attribute": "selected",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "initialized",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
             },
             {
               "kind": "method",
