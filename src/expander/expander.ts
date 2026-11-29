@@ -23,10 +23,16 @@ export class WinUIExpander extends WinUIElement {
     resetStyles,
     css`
       :host {
-        display: block;
+        display: flex;
+        flex-direction: column;
         border: 1px solid var(--winui-card-stroke);
         border-radius: 4px;
         overflow: hidden;
+      }
+      /* ExpandDirection=Up moves the header to the second row; the template keeps the tree
+         order and only sets Grid.Row, so the content still comes first in the DOM. */
+      :host([expand-direction="up" i]) {
+        flex-direction: column-reverse;
       }
       .header {
         display: flex;
@@ -42,8 +48,13 @@ export class WinUIExpander extends WinUIElement {
         cursor: default;
         width: 100%;
       }
-      .header:hover {
-        background: var(--winui-control-fill-secondary);
+      /* ExpanderHeaderBackground stays CardBackgroundFillColorDefault in every state; the
+         PointerOver/Pressed storyboards only tint the chevron box. */
+      .header:hover .chevron {
+        background: var(--winui-subtle-fill-secondary);
+      }
+      .header:active .chevron {
+        background: var(--winui-subtle-fill-tertiary);
       }
       .label {
         flex: 1;
@@ -54,16 +65,46 @@ export class WinUIExpander extends WinUIElement {
         width: 32px;
         height: 32px;
         margin: 0 8px 0 20px;
+        border-radius: 4px;
         font-size: 12px;
-        transition: transform var(--winui-duration-faster) var(--winui-ease-standard);
+        transition:
+          transform var(--winui-duration-faster) var(--winui-ease-standard),
+          background var(--winui-duration-faster) var(--winui-ease-standard);
       }
       :host([expanded]) .chevron {
         transform: rotate(180deg);
       }
+      /* ExpandUp swaps ExpanderChevronDownGlyph for ExpanderChevronUpGlyph. */
+      :host([expand-direction="up" i]) .chevron {
+        transform: rotate(180deg);
+      }
+      :host([expand-direction="up" i][expanded]) .chevron {
+        transform: none;
+      }
+      /* ExpandDown: header keeps its top corners; ExpandUp the opposite. */
+      :host([expanded]) .header {
+        border-radius: 4px 4px 0 0;
+      }
+      :host([expand-direction="up" i][expanded]) .header {
+        border-radius: 0 0 4px 4px;
+      }
       .content {
+        box-sizing: border-box;
+        min-height: 48px;
         padding: 16px;
+        /* ExpanderContentDownBorderThickness is 1,0,1,1: the header draws the shared edge. */
         border-top: 1px solid var(--winui-card-stroke);
         background: var(--winui-expander-content, transparent);
+      }
+      :host([expanded]) .content {
+        border-radius: 0 0 4px 4px;
+      }
+      :host([expand-direction="up" i]) .content {
+        border-top: 0;
+        border-bottom: 1px solid var(--winui-card-stroke);
+      }
+      :host([expand-direction="up" i][expanded]) .content {
+        border-radius: 4px 4px 0 0;
       }
       .content[hidden] {
         display: none;
@@ -73,6 +114,8 @@ export class WinUIExpander extends WinUIElement {
 
   @property({ reflect: true }) heading = "";
   @property({ type: Boolean, reflect: true }) expanded = false;
+  /** ExpandDirection: Down (content below) or Up (content above). */
+  @property({ attribute: "expand-direction" }) expandDirection = "Down";
 
   protected override render() {
     return html`
@@ -95,11 +138,13 @@ export class WinUIExpander extends WinUIElement {
     const content = this.renderRoot.querySelector<HTMLElement>(".content");
     if (!content) return;
 
+    // ExpandUp uses TemplateSettings.ContentHeight where ExpandDown uses its negative.
+    const sign = this.expandDirection.toLowerCase() === "up" ? 1 : -1;
     if (this.expanded) {
       const height = content.getBoundingClientRect().height;
       animate(
         content,
-        [{ transform: "translateY(" + -height + "px)" }, { transform: "translateY(0)" }],
+        [{ transform: "translateY(" + sign * height + "px)" }, { transform: "translateY(0)" }],
         { duration: 333, easing: "cubic-bezier(0, 0, 0, 1)", fill: "both" },
         "content",
       );
@@ -109,7 +154,7 @@ export class WinUIExpander extends WinUIElement {
     const height = content.getBoundingClientRect().height;
     const closing = animate(
       content,
-      [{ transform: "translateY(0)" }, { transform: "translateY(" + height + "px)" }],
+      [{ transform: "translateY(0)" }, { transform: "translateY(" + -sign * height + "px)" }],
       { duration: 167, easing: "cubic-bezier(1, 1, 0, 1)", fill: "both" },
       "content",
     );
