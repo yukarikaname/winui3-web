@@ -444,9 +444,22 @@ test("the content sits on the layer WinUI paints behind it", async ({ page }) =>
   expect(alpha).toBeCloseTo(0.502, 2);
 });
 
+/** The demo applies the mode's attributes in the same task it records the mode. */
+const settleNav = (page: Page, mode: "minimal" | "compact" | "expanded") =>
+  page.waitForFunction((mode) => {
+    const win = document.querySelector(".window") as HTMLElement | null;
+    const nav = document.querySelector("winui-navigation-view") as HTMLElement | null;
+    if (!win || !nav) return false;
+    return (
+      win.dataset.navMode === mode &&
+      nav.hasAttribute("overlay") === (mode !== "expanded") &&
+      nav.hasAttribute("open") === (mode === "expanded")
+    );
+  }, mode);
+
 test("the pane follows NavigationView's display modes", async ({ page }) => {
   await page.goto("/index.html?w=1200&h=800&theme=light");
-  await page.waitForTimeout(700);
+  await settleNav(page, "expanded");
   const expanded = await page.evaluate(() => {
     const nav = document.querySelector("winui-navigation-view") as HTMLElement & { open: boolean };
     const shell = document.querySelector(".shell") as HTMLElement;
@@ -459,7 +472,7 @@ test("the pane follows NavigationView's display modes", async ({ page }) => {
   expect(expanded).toEqual({ open: true, overlay: false, column: "320px" });
 
   await page.goto("/index.html?w=600&h=800&theme=light");
-  await page.waitForTimeout(700);
+  await settleNav(page, "minimal");
   const minimal = await page.evaluate(() => {
     const nav = document.querySelector("winui-navigation-view") as HTMLElement & { open: boolean };
     const shell = document.querySelector(".shell") as HTMLElement;
@@ -554,8 +567,7 @@ test("narrow window uses the Gallery's small card layout", async ({ page }) => {
 test("the demo window resizes across the pane thresholds", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/index.html?w=900&h=700&theme=light");
-  await page.waitForFunction(() => customElements.get("winui-tile") !== undefined);
-  await page.waitForTimeout(700);
+  await settleNav(page, "compact");
 
   const state = () =>
     page.evaluate(() => {
