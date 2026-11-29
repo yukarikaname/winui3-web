@@ -1,0 +1,64 @@
+import { test, expect } from "@playwright/test";
+
+async function mountNav(page: import("@playwright/test").Page, open: boolean) {
+  await page.goto("/tests/fixture.html");
+  await page.evaluate(async (isOpen) => {
+    const nav = document.createElement("winui-navigation-view") as HTMLElement & {
+      id: string;
+      open: boolean;
+      updateComplete: Promise<unknown>;
+    };
+    nav.id = "probe";
+    nav.open = isOpen;
+    nav.innerHTML =
+      '<winui-navigation-item id="parent" value="parent" icon="Home" expandable>Parent' +
+      '<winui-navigation-item id="child" slot="children" value="child">Child</winui-navigation-item>' +
+      "</winui-navigation-item>";
+    document.body.append(nav);
+    await nav.updateComplete;
+    // The child row only lays out while its group is open.
+    (document.querySelector("#parent") as HTMLElement & { expanded: boolean }).expanded = isOpen;
+    await nav.updateComplete;
+  }, open);
+}
+
+const inset = (page: import("@playwright/test").Page, id: string) =>
+  page.evaluate((name) => {
+    const item = document.querySelector("#" + name) as HTMLElement & { shadowRoot: ShadowRoot };
+    const button = item.shadowRoot.querySelector("button")!.getBoundingClientRect();
+    const label = item.shadowRoot.querySelector(".label")!.getBoundingClientRect();
+    return Math.round(label.left - button.left);
+  }, id);
+
+test("navigation rows keep the source icon column and depth indent", async ({ page }) => {
+  await mountNav(page, true);
+  await page.waitForTimeout(200);
+  // Parent: 4px presenter margin, a 40px icon column and the content presenter's 4px margin.
+  expect(await inset(page, "parent")).toBe(44);
+  // Child: the same 8px icon column plus Depth(1) * 31px indentation.
+  expect(await inset(page, "child")).toBe(43);
+});
+
+test("compact flyout rows drop the pane indent and size to their content", async ({ page }) => {
+  await mountNav(page, false);
+  await page.evaluate(() => {
+    const parent = document.querySelector("#parent") as HTMLElement & { shadowRoot: ShadowRoot };
+    parent.shadowRoot.querySelector<HTMLButtonElement>("button")!.click();
+  });
+  await page.waitForTimeout(400);
+  const flyout = await page.evaluate(() => {
+    const surface = document.querySelector("[data-nav-flyout]") as HTMLElement;
+    const child = surface.querySelector("winui-navigation-item") as HTMLElement & {
+      shadowRoot: ShadowRoot;
+    };
+    const button = child.shadowRoot.querySelector("button")!.getBoundingClientRect();
+    const label = child.shadowRoot.querySelector(".label")!.getBoundingClientRect();
+    return {
+      width: Math.round(surface.getBoundingClientRect().width),
+      inset: Math.round(label.left - button.left),
+    };
+  });
+  // Depth 0 in the flyout: the 8px icon column and the content presenter margin only.
+  expect(flyout.inset).toBe(12);
+  expect(flyout.width).toBeLessThan(200);
+});

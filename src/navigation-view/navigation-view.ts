@@ -177,7 +177,12 @@ export class WinUINavigationView extends WinUIElement {
     Object.assign(flyout.style, {
       position: "fixed",
       zIndex: "60",
-      minWidth: "240px",
+      display: "flex",
+      flexDirection: "column",
+      /* The flyout is content-sized: ChildrenFlyout has no width of its own and its
+         FlyoutPresenter only adds 0,2 of padding. */
+      width: "max-content",
+      maxWidth: "320px",
       maxHeight: "70vh",
       overflow: "auto",
       padding: "2px 0",
@@ -188,8 +193,12 @@ export class WinUINavigationView extends WinUIElement {
     for (const child of children) {
       const clone = child.cloneNode(true) as HTMLElement;
       clone.removeAttribute("slot");
+      /* NavigationViewItem::ReparentRepeater propagates depth 0 into the flyout, so the pane's
+         child indent and its full-width inline size are dropped there. */
+      clone.removeAttribute("nested");
+      clone.style.width = "";
       clone.setAttribute("pane-open", "");
-      clone.style.width = "100%";
+      clone.setAttribute("flyout-child", "");
       if (clone.getAttribute("value") === this.selected) clone.setAttribute("selected", "");
       flyout.append(clone);
     }
@@ -317,6 +326,9 @@ export class WinUINavigationView extends WinUIElement {
       const nested = item.parentElement?.closest("winui-navigation-item") != null;
       item.toggleAttribute("nested", nested);
       item.style.width = nested ? "100%" : "";
+      /* NavigationViewItemPresenter only reserves the 40px icon box when there is an icon;
+         without one its icon column is 8px (TemplateSettings.SmallerIconWidth). */
+      item.toggleAttribute("has-icon", Boolean(item.icon || item.iconSvg));
       item.toggleAttribute("top", top && !nested);
       item.toggleAttribute("pane-open", top ? nested : open);
     }
@@ -443,8 +455,27 @@ export class WinUINavigationItem extends WinUIElement {
       :host([pane-open]) button {
         width: auto;
         justify-content: flex-start;
-        gap: 16px;
-        padding: 0 12px;
+        gap: 0;
+        padding: 0 14px 0 0;
+      }
+      /* IconColumn = TemplateSettings.SmallerIconWidth; the content presenter sits 4px later. */
+      :host([pane-open]) .icon {
+        display: flex;
+        justify-content: center;
+        width: 8px;
+        flex: none;
+      }
+      :host([pane-open][has-icon]) .icon {
+        width: 40px;
+      }
+      :host([pane-open]) .label {
+        flex: 1;
+        min-width: 0;
+        margin-inline: 4px 8px;
+      }
+      /* NavigationViewItemExpandChevronMargin's -14 pulls the 40px chevron box to the edge. */
+      :host([pane-open]) .chevron {
+        margin-inline-end: -14px;
       }
       .label {
         position: absolute;
@@ -495,10 +526,11 @@ export class WinUINavigationItem extends WinUIElement {
       :host([expanded][pane-open]) .children {
         display: block;
       }
-      /* Child content sits in the icon column, but the row background still spans the pane. */
+      /* Depth * NavigationViewItemBase::c_itemIndentation (31) indents the content grid. */
       :host([pane-open][nested]) button {
-        padding-inline-start: 52px;
+        padding-inline-start: 31px;
       }
+
       /*
        * Top mode: a row of 48px items (NavigationViewTopPaneHeight) with 12px inner margins
        * (TopNavigationViewItemInnerHeaderMargin). The selected item keeps an accent rule along
