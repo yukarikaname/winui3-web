@@ -717,3 +717,38 @@ test("closing the expanded pane gives the content its width back", async ({ page
   const reopened = await state();
   expect(reopened).toMatchObject({ nav: 320, open: true, contentLeft: wide.contentLeft });
 });
+
+test("theme switching cross-fades for BrushTransition's 150ms", async ({ page }) => {
+  await page.goto("/index.html?w=1200&h=800&theme=light");
+  await page.waitForFunction(() => customElements.get("winui-tile") !== undefined);
+  await page.waitForTimeout(500);
+  await page.evaluate(() => {
+    const item = [...document.querySelectorAll("winui-navigation-item")].find(
+      (node) => (node as HTMLElement & { value: string }).value === "all",
+    ) as HTMLElement & { shadowRoot: ShadowRoot };
+    item.shadowRoot.querySelector<HTMLButtonElement>("button")!.click();
+  });
+  await page.waitForSelector(".list .sample");
+  await page.locator(".list .sample").first().click();
+  await page.waitForTimeout(400);
+
+  await page.locator(".item-actions-right winui-button").first().click();
+  const during = await page.evaluate(() => {
+    const window_ = document.querySelector(".window") as HTMLElement;
+    return {
+      theme: document.documentElement.dataset.theme,
+      animating: window_.classList.contains("theme-animating"),
+      transition: getComputedStyle(window_).transitionDuration,
+    };
+  });
+  expect(during.theme).toBe("dark");
+  expect(during.animating).toBe(true);
+  expect(during.transition).toContain("0.15s");
+
+  await page.waitForTimeout(300);
+  expect(
+    await page.evaluate(() =>
+      (document.querySelector(".window") as HTMLElement).classList.contains("theme-animating"),
+    ),
+  ).toBe(false);
+});

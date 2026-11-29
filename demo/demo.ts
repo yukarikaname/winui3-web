@@ -6,6 +6,7 @@ import { animate, entrance } from "../src/motion/motion.js";
 import { iconMarkup } from "../src/internal/icons.js";
 import { assetUrl } from "./base.js";
 import { enableWindowResize } from "./window-resize.js";
+import { setGalleryTheme } from "./theme.js";
 import {
   card,
   favourites,
@@ -46,8 +47,7 @@ function themeValue(): string {
 }
 
 function setTheme(value: string) {
-  if (value === "Default") delete root.dataset.theme;
-  else root.dataset.theme = value.toLowerCase();
+  setGalleryTheme(value as "Default" | "Light" | "Dark");
 }
 
 /* PaneDisplayMode: Left keeps the 48px rail, Top turns it into a 48px strip above the page. */

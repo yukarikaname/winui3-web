@@ -8,6 +8,7 @@
 import { iconMarkup } from "../src/internal/icons.js";
 import { renderSample, type XbfFile } from "./sample.js";
 import { assetUrl } from "./base.js";
+import { setGalleryTheme } from "./theme.js";
 
 export interface DocLink {
   Title: string;
@@ -329,7 +330,8 @@ function copyButton(): HTMLElement {
 function themeButton(): HTMLElement {
   return iconButton("Light", "Toggle theme", () => {
     const root = document.documentElement;
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    const next = root.dataset.theme === "dark" ? "Light" : "Dark";
+    setGalleryTheme(next);
   });
 }
 
