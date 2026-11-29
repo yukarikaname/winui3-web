@@ -52,9 +52,12 @@ export class WinUISelectorBar extends WinUIElement {
   }
 
   private syncSelection() {
-    for (const item of this.querySelectorAll("winui-selector-bar-item")) {
-      item.toggleAttribute("selected", item.value === this.selected);
+    const items = [...this.querySelectorAll<WinUISelectorBarItem>("winui-selector-bar-item")];
+    /* SelectorBar selects its first item when none is asked for; a sample's IsSelected wins. */
+    if (!this.selected && items.length) {
+      this.selected = items.find((item) => item.selected)?.value ?? items[0].value;
     }
+    for (const item of items) item.toggleAttribute("selected", item.value === this.selected);
   }
 }
 

@@ -306,6 +306,15 @@ const TAG: Record<string, string> = {
   NavigationViewItem: "winui-navigation-item",
 };
 
+/* Symbol enum names the samples pass as Icon="Clock"; the port names the Fluent vectors after
+   the same glyph. */
+const SYMBOL: Record<string, string> = {
+  Clock: "clock",
+  Share: "share",
+  Favorite: "star",
+  Find: "search",
+};
+
 const TEXT_CONTROLS = new Set([
   "CheckBox",
   "RadioButton",
@@ -354,6 +363,21 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     el.append(label);
   }
   if (!TEXT_CONTROLS.has(name)) slot(el, childNodes(node));
+  /* SelectorBar keeps its items in the Items collection, not as children; each item is a
+     SelectorBarItem with Text, Icon and IsSelected. */
+  if (name === "SelectorBar" && Array.isArray(node.p.Items)) {
+    for (const item of node.p.Items as XbfNode[]) {
+      const child = item.t ? control(item, item.t) : null;
+      if (child) el.append(child);
+    }
+  }
+  if (name === "SelectorBarItem") {
+    if (typeof node.p.Text === "string") el.textContent = node.p.Text;
+    if (typeof node.p.Icon === "string") {
+      el.setAttribute("icon", SYMBOL[node.p.Icon] ?? node.p.Icon.toLowerCase());
+    }
+    if (node.p.IsSelected === true) el.setAttribute("selected", "");
+  }
   frame(node, el);
   return el;
 }
