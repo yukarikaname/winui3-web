@@ -116,3 +116,30 @@ test("the navigation pane uses the in-app fallback in both themes", async ({ pag
   await page.waitForTimeout(50);
   expect(await pane()).toBe("rgb(44, 44, 44)");
 });
+
+test("a tooltip hint is a padded box, not the text bounds", async ({ page }) => {
+  await mount(page, "winui-tooltip", { text: "Hi" }, "Target");
+  await page.hover("#probe");
+  await page.waitForTimeout(50);
+  const values = await page.evaluate(() => {
+    const host = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
+    const tip = host.shadowRoot.querySelector(".tip") as HTMLElement;
+    const range = document.createRange();
+    range.selectNodeContents(tip);
+    const text = range.getBoundingClientRect();
+    const box = tip.getBoundingClientRect();
+    const style = getComputedStyle(tip);
+    return {
+      text: [text.width, text.height],
+      box: [box.width, box.height],
+      padding: [
+        parseFloat(style.paddingLeft) + parseFloat(style.paddingRight),
+        parseFloat(style.paddingTop) + parseFloat(style.paddingBottom),
+      ],
+      border: parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth),
+    };
+  });
+  expect(values.box[0]).toBeGreaterThanOrEqual(values.text[0] + values.padding[0] - 1);
+  expect(values.box[1]).toBeGreaterThanOrEqual(values.text[1] + values.padding[1] - 1);
+  expect(values.border).toBe(2);
+});
