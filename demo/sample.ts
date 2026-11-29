@@ -306,31 +306,6 @@ const TAG: Record<string, string> = {
   NavigationViewItem: "winui-navigation-item",
 };
 
-/* Symbol enum names the samples pass as Icon="Clock"; the library's icon table is keyed by the
-   Segoe Fluent Icons names, which differ for a few symbols. */
-const SYMBOL: Record<string, string> = {
-  Clock: "Recent",
-  Favorite: "FavoriteStar",
-  Find: "Search",
-  Map: "MapPin",
-  Page2: "Page",
-  Setting: "Settings",
-  Delete: "Delete",
-  Save: "Save",
-  Add: "Add",
-  Remove: "Remove",
-  Edit: "Edit",
-  Refresh: "Refresh",
-  More: "More",
-  Play: "Play",
-  Pause: "Pause",
-  View: "RedEye",
-  Folder: "FolderOpen",
-  Document: "Page",
-  Bullets: "BulletedList",
-  Share: "Share",
-};
-
 const TEXT_CONTROLS = new Set([
   "CheckBox",
   "RadioButton",
@@ -368,7 +343,7 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   if (name === "AppBarButton" || name === "AppBarToggleButton") {
     const iconNode = node.p.Icon;
     if (typeof iconNode === "string" && iconNode) {
-      el.setAttribute("icon", SYMBOL[iconNode] ?? iconNode);
+      el.setAttribute("icon", iconNode);
     } else if (isNode(iconNode)) {
       const type = iconNode.t;
       if (type === "FontIcon") {
@@ -413,7 +388,7 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   if (name === "SelectorBarItem") {
     if (typeof node.p.Text === "string") el.textContent = node.p.Text;
     if (typeof node.p.Icon === "string") {
-      el.setAttribute("icon", SYMBOL[node.p.Icon] ?? node.p.Icon);
+      el.setAttribute("icon", node.p.Icon);
     }
     if (node.p.IsSelected === true) el.setAttribute("selected", "");
   }

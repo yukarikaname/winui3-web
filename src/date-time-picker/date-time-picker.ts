@@ -232,7 +232,7 @@ export class WinUITimePicker extends WinUIElement {
         @click=${() => (this.open = !this.open)}
       >
         <span>${hours[hour]}:${minutes[minute]}</span>
-        <span class="glyph icon" aria-hidden="true">${unsafeSVG(iconMarkup("Recent"))}</span>
+        <span class="glyph icon" aria-hidden="true">${unsafeSVG(iconMarkup("Clock"))}</span>
       </button>
       <div class="flyout" role="dialog" ?hidden=${!this.open}>
         <div class="column">

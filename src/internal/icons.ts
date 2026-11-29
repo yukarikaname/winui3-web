@@ -1,10 +1,12 @@
 /**
  * The icons WinUI uses for the controls this library ships.
  *
- * They are Segoe Fluent Icons, the font WinUI draws its chrome from, so the names are the
- * font's own: "Home", "ChevronDown", "Cancel". `tools/segoe-icons.py` compiles the outlines
- * from the generated `iconset` into one table, and both `iconMarkup` and `<winui-icon>` read
- * it by name. The glyphs are Microsoft's, not MIT; see NOTICE.md.
+ * The names are WinUI's own: every `Symbol` enum member (`Icon="Clock"`, `Symbol="Favorite"`)
+ * maps automatically to its glyph by `tools/segoe-icons.py`, which reads the enum from the
+ * Microsoft.UI.Xaml IDL and the outlines from the generated `iconset`. Glyphs that are only
+ * drawn as FontIcons (`Color`, `ChromeClose`, `CheckMark`) keep the font's name.
+ * Both `iconMarkup` and `<winui-icon>` read the table by name. The outlines are Microsoft's,
+ * not MIT; see NOTICE.md.
  */
 import { iconPaths } from "./icons.generated.js";
 

@@ -30,6 +30,7 @@
     "lint:tokens": "node tools/tokens-lint.mjs",
     "lint:engines": "node tools/engine-lint.mjs",
     "manifest": "node tools/manifest.mjs",
+    "check:icons": "python3 tools/segoe-icons.py && git diff --exit-code src/internal/icons.generated.ts",
     "tokens": "python3 tools/tokens.py",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

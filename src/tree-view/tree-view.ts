@@ -242,7 +242,7 @@ export class WinUITreeViewItem extends WinUIElement {
       <span class="indicator" part="indicator" aria-hidden="true"></span>
       <div class="row" part="row" role="treeitem" tabindex="0" @click=${this.select}>
         <span class="chevron icon flip" aria-hidden="true" @click=${this.toggle}>
-          ${unsafeSVG(iconMarkup(this.expanded ? "chevron-down" : "chevron-right"))}
+          ${unsafeSVG(iconMarkup(this.expanded ? "ChevronDown" : "ChevronRight"))}
         </span>
         <span class="label"><slot></slot></span>
       </div>

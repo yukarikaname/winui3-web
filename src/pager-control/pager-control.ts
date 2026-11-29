@@ -135,7 +135,7 @@ export class WinUIPagerControl extends WinUIElement {
         ${this.items(total).map((item) =>
           item === "ellipsis"
             ? html`<span class="ellipsis" aria-hidden="true"
-                ><span class="icon">${unsafeSVG(iconMarkup("MoreCompact"))}</span></span
+                ><span class="icon">${unsafeSVG(iconMarkup("More"))}</span></span
               >`
             : html`
                 <button

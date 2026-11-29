@@ -1,8 +1,8 @@
 # Segoe Fluent Icons as a web icon set
 
 WinUI draws `FontIcon` and `SymbolIcon` from Segoe Fluent Icons. `tools/iconset.py` turns
-that font into a Material-style set for the web: one SVG per glyph plus a manifest with the
-official name and code point.
+that font into a web icon set: one SVG per glyph plus a manifest with the font's name and
+code point.
 
 ```
 python3 tools/iconset.py path/to/SegoeIcons.ttf iconset
@@ -17,32 +17,37 @@ iconset/svg/uE700.svg   the outline in the font's 2048-unit em box, fill="curren
 ## Licence
 
 Segoe Fluent Icons is Microsoft's font, not an MIT asset, so the outlines are not covered by
-this repository's MIT licence. The full set lives in `iconset` behind
-`NOTICE.md`, which records the origin and the font licence; regenerating it uses the
-generator and the name table (`tools/seg-names.json`). Microsoft publishes the font at
+this repository's MIT licence. The generated set is committed under `iconset` beside
+`NOTICE.md`, which records the origin and the font licence. Microsoft publishes the font at
 <https://aka.ms/SegoeFluentIcons>.
 
-The library's controls draw the same font: `tools/segoe-icons.py` compiles the glyphs they
-use from this set into `src/internal/icons.generated.ts`, keyed by the font's names. The demo uses extracted
-glyphs only where the difference is visible (the navigation pane, in `demo/glyphs`).
+## The library's table
+
+The controls do not ship the set; they ship the glyphs they use.
+`tools/segoe-icons.py` parses the `Symbol` enum from Microsoft.UI.Xaml's IDL
+(`dxaml/xcp/dxaml/idl/winrt/controls/microsoft.ui.xaml.controls.controls2.idl`), so every
+XAML name — `Icon="Clock"`, `Symbol="Favorite"`, `Find`, `Setting`, `Share` — maps to its
+glyph automatically; the enum's codepoints are byte-identical duplicates of the font's named
+ones. FontIcon-only glyphs (`Color`, `CheckMark`, `ChromeClose`, `ChevronDown`) have no
+Symbol member and are listed in the tool's `EXTRA` table with their font codepoints.
+
+```
+python3 tools/segoe-icons.py            # writes src/internal/icons.generated.ts
+```
 
 ## Names
 
 1457 of the 1906 glyphs have a name from Microsoft's documentation; the rest fall back to
-`uE700`-style names. `--names names.json` overrides the table with your own mapping.
+`uE700`-style names. `--names names.json` overrides the table with your own mapping, and a
+`tools/seg-names.json` file is used automatically when it exists.
 
 ## Using it
-
-```
-python3 tools/iconset.py path/to/SegoeIcons.ttf iconset
-```
 
 ```html
 <winui-icon name="GlobalNavButton" set="iconset" size="16"></winui-icon>
 ```
 
 `winui-icon` loads `manifest.json` under `set` once, caches the glyph files, and inlines the
-one whose `name` or `code` matches. It has no second icon set to fall back to: the Fluent
-vectors are a different drawing language, and mixing them would show two styles in one
-control. Without a set, or when a name is missing from it, the element draws nothing.
-`iconset` is gitignored.
+one whose `name` or `code` matches. Without a set it draws the library's compiled table, so
+`<winui-icon name="Clock">` works like `<md-icon>`; a set covers the glyphs the table does
+not carry.

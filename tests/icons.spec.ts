@@ -30,9 +30,7 @@ test("the built-in table is one registry with the same drawing", async ({ page }
       all: names.every((name) => iconMarkup(name).includes("viewBox=")),
       empty: iconMarkup("missing") === "",
       same: iconMarkup("Home") === iconMarkup("Home"),
-      known: ["Home", "ChevronDown", "Shuffle", "Cancel"].every(
-        (name) => iconMarkup(name).length > 0,
-      ),
+      known: ["Home", "Clock", "Find", "Shuffle"].every((name) => iconMarkup(name).length > 0),
     };
   });
   expect(entries.count).toBeGreaterThan(30);

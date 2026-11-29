@@ -91,7 +91,7 @@ const NAV_ICONS: Record<string, string> = {
   DesignItem: "Design",
   AccessibilityItem: "EaseOfAccess",
   all: "ViewAll",
-  settings: "Settings",
+  settings: "Setting",
 };
 
 /**
@@ -280,7 +280,7 @@ function wireSearch() {
   if (!box) return;
   // MainWindow.xaml:51 sets QueryIcon="Find" on controlsSearchBox, which is the only reason the
   // field shows its query button.
-  box.setAttribute("query-icon", "Search");
+  box.setAttribute("query-icon", "Find");
   let matches: CatalogueItem[] = [];
   box.addEventListener("text-change", (event) => {
     const query = (event as CustomEvent<string>).detail.trim();
@@ -365,8 +365,8 @@ function wireScroller(row: HTMLElement) {
     element.innerHTML = iconMarkup(icon);
     return element;
   };
-  const back = button("back", "chevron-left");
-  const forward = button("forward", "chevron-right");
+  const back = button("back", "ChevronLeft");
+  const forward = button("forward", "ChevronRight");
   wrap.append(back, forward);
 
   const sync = () => {

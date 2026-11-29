@@ -232,9 +232,7 @@ test("the query button appears only when QueryIcon is set", async ({ page }) => 
   await expect(page.locator("winui-auto-suggest-box .query")).toHaveCount(1);
   await page.evaluate(() => document.getElementById("search")?.removeAttribute("query-icon"));
   await expect(page.locator("winui-auto-suggest-box .query")).toHaveCount(0);
-  await page.evaluate(() =>
-    document.getElementById("search")?.setAttribute("query-icon", "Search"),
-  );
+  await page.evaluate(() => document.getElementById("search")?.setAttribute("query-icon", "Find"));
   await expect(page.locator("winui-auto-suggest-box .query")).toHaveCount(1);
 });
 

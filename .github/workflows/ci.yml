@@ -32,6 +32,9 @@ jobs:
       # The generated styles must match their generators. They need the microsoft-ui-xaml
       # checkout, which CI does not have, so only the committed output is checked for drift
       # against a fresh generation from the palette if it is present.
+      - name: check generated icons
+        run: npm run check:icons
+
       - name: check generated css
         run: |
           if [ -f ../openwasdk/crates/openxaml/src/theme/palette.txt ]; then
