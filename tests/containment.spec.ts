@@ -1,19 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-
-async function start(page: Page) {
-  await page.setViewportSize({ width: 1400, height: 900 });
-  await page.goto("/index.html?w=1200&h=800&theme=light");
-  await page.waitForFunction(() => customElements.get("winui-tile") !== undefined);
-  await page.waitForTimeout(600);
-  await page.evaluate(() => {
-    const item = [...document.querySelectorAll("winui-navigation-item")].find(
-      (node) => (node as HTMLElement & { value: string }).value === "all",
-    ) as HTMLElement & { shadowRoot: ShadowRoot };
-    item.shadowRoot.querySelector<HTMLButtonElement>("button")!.click();
-  });
-  await page.waitForSelector(".list .sample", { timeout: 15_000 });
-  await page.waitForTimeout(300);
-}
+import { goBack, openCard, startAll as start } from "./demo-nav.js";
 
 const violations = (page: Page) =>
   page.evaluate(() => {
@@ -55,17 +41,10 @@ test("every item page keeps control parts inside their host", async ({ page }) =
   const total = await page.locator(".list .sample").count();
   const failures: Array<Record<string, unknown>> = [];
   for (let index = 0; index < total; index += 1) {
-    await page.locator(".list .sample").nth(index).click({ force: true });
+    await openCard(page, index);
     await page.waitForTimeout(200);
-    const found = await violations(page);
-    failures.push(...found);
-    await page.evaluate(() => {
-      const bar = document.querySelector("winui-title-bar") as HTMLElement & {
-        shadowRoot: ShadowRoot;
-      };
-      bar.shadowRoot.querySelector<HTMLElement>(".back")!.click();
-    });
-    await page.waitForTimeout(200);
+    failures.push(...(await violations(page)));
+    await goBack(page);
   }
   expect(failures, JSON.stringify(failures.slice(0, 10), null, 1)).toEqual([]);
 });

@@ -1,19 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-
-async function start(page: Page) {
-  await page.setViewportSize({ width: 1400, height: 900 });
-  await page.goto("/index.html?w=1200&h=800&theme=light");
-  await page.waitForFunction(() => customElements.get("winui-tile") !== undefined);
-  await page.waitForSelector("winui-navigation-item");
-  await page.evaluate(() => {
-    const item = [...document.querySelectorAll("winui-navigation-item")].find(
-      (node) => (node as HTMLElement & { value: string }).value === "all",
-    ) as HTMLElement & { shadowRoot: ShadowRoot };
-    item.shadowRoot.querySelector<HTMLButtonElement>("button")!.click();
-  });
-  await page.waitForSelector(".list .sample", { timeout: 15_000 });
-  await page.waitForTimeout(300);
-}
+import { goBack, openCard, startAll as start } from "./demo-nav.js";
 
 const measure = (page: Page) =>
   page.evaluate(() => {
@@ -109,7 +95,7 @@ test("every All-page item fits the content column", async ({ page }) => {
   expect(total).toBeGreaterThan(50);
   const failures: Array<Record<string, unknown>> = [];
   for (let index = 0; index < total; index += 1) {
-    await page.locator(".list .sample").nth(index).click({ force: true });
+    await openCard(page, index);
     await page.waitForTimeout(250);
     const value = await measure(page);
     if (
@@ -123,13 +109,7 @@ test("every All-page item fits the content column", async ({ page }) => {
     ) {
       failures.push({ index, ...value });
     }
-    await page.evaluate(() => {
-      const bar = document.querySelector("winui-title-bar") as HTMLElement & {
-        shadowRoot: ShadowRoot;
-      };
-      bar.shadowRoot.querySelector<HTMLElement>(".back")!.click();
-    });
-    await page.waitForTimeout(250);
+    await goBack(page);
   }
   expect(failures, JSON.stringify(failures.slice(0, 8), null, 1)).toEqual([]);
 });
