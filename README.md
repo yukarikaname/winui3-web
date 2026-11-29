@@ -111,17 +111,62 @@ the set from a licensed font.
 npm install winui3-web-components
 ```
 
-```html
-<link rel="stylesheet" href="node_modules/winui3-web-components/tokens.css" />
-<script type="module">
-  import "winui3-web-components";
-</script>
+With a bundler, importing the package registers every element:
 
-<winui-button appearance="accent">Accent</winui-button>
-<winui-checkbox checked>Checked</winui-checkbox>
+```js
+import "winui3-web-components";
+import "winui3-web-components/tokens.css";
+import "winui3-web-components/motion-tokens.css";
+import "winui3-web-components/materials.css";
 ```
 
-`npm run dev` serves the gallery at `/`.
+```html
+<winui-button appearance="accent">Accent</winui-button>
+<winui-checkbox checked>Checked</winui-checkbox>
+<winui-icon name="Clock" size="16"></winui-icon>
+```
+
+Without a bundler, an import map covers Lit (the only dependency) and a CDN serves the
+package:
+
+```html
+<link rel="stylesheet" href="https://esm.sh/winui3-web-components/tokens.css" />
+<link rel="stylesheet" href="https://esm.sh/winui3-web-components/materials.css" />
+<script type="importmap">
+  { "imports": { "lit": "https://esm.sh/lit@3" } }
+</script>
+<script type="module">
+  import "https://esm.sh/winui3-web-components";
+</script>
+```
+
+The compiled table already names every WinUI `Symbol` glyph, so `<winui-icon name="Find">`
+needs no setup. The full 1906-glyph set ships as `iconset`, for outlines the table does not
+carry:
+
+```html
+<winui-icon name="GlobalNavButton" set="/iconset" size="16"></winui-icon>
+```
+
+Materials are opt-in classes (`class="winui-material winui-mica"`) and the tokens CSS must be
+loaded before `materials.css`.
+
+## Publishing
+
+The package is `winui3-web-components` (name free as of 0.1.0). There is no build step for
+consumers; the tarball contains `dist/`, the element manifest, the CSS entries, `iconset/`,
+`LICENSE` and `NOTICE.md`.
+
+```sh
+npm login                 # once, or set NODE_AUTH_TOKEN in CI
+npm version patch         # or minor/major; commits the tag
+npm publish --dry-run     # shows the tarball first
+npm publish               # prepublishOnly runs build, typecheck, manifest and check:icons
+git push --follow-tags
+```
+
+If the icon outlines must not be redistributed in your context, drop `iconset` from
+`files` and ship only the compiled table; `NOTICE.md` explains the split.
 
 ## Development
 

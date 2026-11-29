@@ -14,6 +14,7 @@
       "default": "./dist/winui3-web-components.js"
     },
     "./tokens.css": "./src/tokens.css",
+    "./motion-tokens.css": "./src/motion-tokens.css",
     "./materials.css": "./src/materials.css",
     "./iconset/*": "./iconset/*",
     "./LICENSE": "./LICENSE",
@@ -24,6 +25,7 @@
     "custom-elements.json",
     "iconset",
     "src/tokens.css",
+    "src/motion-tokens.css",
     "src/materials.css",
     "README.md",
     "LICENSE",
