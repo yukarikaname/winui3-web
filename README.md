@@ -93,9 +93,10 @@ Microsoft's own `generic.xaml`.
 ## Icons
 
 The controls draw Segoe Fluent Icons, and the compiled table is keyed by **WinUI's own names**:
-every `Symbol` enum member (`Clock`, `Favorite`, `Find`, `Setting`…) is parsed from
-Microsoft.UI.Xaml's IDL by `tools/segoe-icons.py`, with `tools/symbols.json` holding the parsed
-enum. The full 1906-glyph set is `iconset/`, and `<winui-icon>` can read it directly:
+every `Symbol` member (`Clock`, `Favorite`, `Find`, `Setting`…) is read from the framework's
+Symbol switch in `icon.cpp` by `tools/segoe-icons.py`, with `tools/symbols.json` holding that
+name-to-glyph map. The full 1906-glyph set is `iconset/`, and `<winui-icon>` can read it
+directly:
 
 ```html
 <winui-icon name="GlobalNavButton" set="iconset" size="16"></winui-icon>
@@ -131,6 +132,7 @@ package:
 
 ```html
 <link rel="stylesheet" href="https://esm.sh/winui3-web-components/tokens.css" />
+<link rel="stylesheet" href="https://esm.sh/winui3-web-components/motion-tokens.css" />
 <link rel="stylesheet" href="https://esm.sh/winui3-web-components/materials.css" />
 <script type="importmap">
   { "imports": { "lit": "https://esm.sh/lit@3" } }
@@ -148,8 +150,8 @@ carry:
 <winui-icon name="GlobalNavButton" set="/iconset" size="16"></winui-icon>
 ```
 
-Materials are opt-in classes (`class="winui-material winui-mica"`) and the tokens CSS must be
-loaded before `materials.css`.
+A backdrop material is the `winui-material` element (`kind="mica"`, `mica-alt`, `acrylic`
+or `acrylic-window`); the tokens and motion CSS must be loaded before `materials.css`.
 
 ## Development
 
@@ -164,7 +166,7 @@ npm run manifest     # custom-elements.json, sorted for a stable diff
 
 `docs/generation.md` lists what is generated from the sources and what a component generator can
 still take over. Generators live in `tools/`: `tokens.py`, `metrics.py`, `motion.py`, `controls.py`,
-`samples.py`, `sample-json.mjs`, `sample-assets.mjs`, `symbols.py`, `composition.py`,
+`samples.py`, `sample-json.mjs`, `sample-assets.mjs`, `symbols.py`, `segoe-icons.py`, `composition.py`,
 `glyphs.py`, `iconset.py`, `status.py`, `ledger.py`.
 
 ## Licence
