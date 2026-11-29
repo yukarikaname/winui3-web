@@ -27,8 +27,7 @@ export class WinUIRepeatButton extends WinUIElement {
         min-height: 32px;
         min-width: 40px;
         padding: 5px 11px 6px;
-        border: 1px solid var(--winui-control-stroke-default);
-        border-bottom-color: var(--winui-control-stroke-secondary);
+        border: 1px solid transparent;
         border-radius: 4px;
         background: var(--winui-button-background);
         color: var(--winui-button-foreground);

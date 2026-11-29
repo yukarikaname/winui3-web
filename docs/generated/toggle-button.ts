@@ -7,14 +7,22 @@ export const templateStyles = css`
 /* Normal */
 :host {
   background-color: var(--winui-button-background);
-  border-color: var(--winui-control-stroke-default);
   color: var(--winui-text-primary);
+}
+
+/* Normal ::after */
+:host::after {
+  background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.161) 33%, rgba(0, 0, 0, 0.059) 100%);
+}
+
+/* Normal ::after dark */
+:where(:host([data-theme="dark"])):host::after {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.094) 33%, rgba(255, 255, 255, 0.071) 100%);
 }
 
 /* PointerOver */
 :host(:hover:not([disabled])) {
   background-color: rgba(249, 249, 249, 0.502);
-  border-color: var(--winui-control-stroke-default);
   color: rgba(0, 0, 0, 0.894);
 }
 
@@ -37,35 +45,44 @@ export const templateStyles = css`
 /* Pressed */
 :host(:hover:active:not([disabled])) {
   background-color: rgba(249, 249, 249, 0.302);
-  border-color: rgba(0, 0, 0, 0.059);
   color: rgba(0, 0, 0, 0.620);
+  border-color: rgba(0, 0, 0, 0.059);
 }
 
 /* Pressed dark */
 :where(:host([data-theme="dark"])):host(:hover:active:not([disabled])) {
   background-color: rgba(255, 255, 255, 0.031);
-  border-color: rgba(255, 255, 255, 0.071);
   color: rgba(255, 255, 255, 0.773);
+  border-color: rgba(255, 255, 255, 0.071);
+}
+
+/* Pressed ::after */
+:host(:hover:active:not([disabled]))::after {
+  background-image: none;
 }
 
 /* Disabled */
 :host([disabled]) {
   background-color: rgba(249, 249, 249, 0.302);
-  border-color: rgba(0, 0, 0, 0.059);
   color: rgba(0, 0, 0, 0.361);
+  border-color: rgba(0, 0, 0, 0.059);
 }
 
 /* Disabled dark */
 :where(:host([data-theme="dark"])):host([disabled]) {
   background-color: rgba(255, 255, 255, 0.043);
-  border-color: rgba(255, 255, 255, 0.071);
   color: rgba(255, 255, 255, 0.365);
+  border-color: rgba(255, 255, 255, 0.071);
+}
+
+/* Disabled ::after */
+:host([disabled])::after {
+  background-image: none;
 }
 
 /* Checked */
 :host([checked]) {
   background-color: var(--winui-accent);
-  border-color: var(--winui-control-stroke-default);
   color: rgba(255, 255, 255, 1.000);
   background-origin: border-box;
 }
@@ -88,7 +105,6 @@ export const templateStyles = css`
 /* CheckedPointerOver */
 :host([checked]:not([disabled]):hover) {
   background-color: color-mix(in srgb, var(--winui-accent) 90%, transparent);
-  border-color: var(--winui-control-stroke-default);
   color: rgba(255, 255, 255, 1.000);
   background-origin: border-box;
 }
@@ -111,8 +127,8 @@ export const templateStyles = css`
 /* CheckedPressed */
 :host([checked]:not([disabled]):active) {
   background-color: color-mix(in srgb, var(--winui-accent) 80%, transparent);
-  border-color: rgba(255, 255, 255, 0.000);
   color: rgba(255, 255, 255, 0.702);
+  border-color: rgba(255, 255, 255, 0.000);
   background-origin: border-box;
 }
 
@@ -121,11 +137,16 @@ export const templateStyles = css`
   color: rgba(0, 0, 0, 0.502);
 }
 
+/* CheckedPressed ::after */
+:host([checked]:not([disabled]):active)::after {
+  background-image: none;
+}
+
 /* CheckedDisabled */
 :host([checked][disabled]) {
   background-color: rgba(0, 0, 0, 0.216);
-  border-color: rgba(255, 255, 255, 0.000);
   color: rgba(255, 255, 255, 1.000);
+  border-color: rgba(255, 255, 255, 0.000);
 }
 
 /* CheckedDisabled dark */
@@ -134,10 +155,14 @@ export const templateStyles = css`
   color: rgba(255, 255, 255, 0.529);
 }
 
+/* CheckedDisabled ::after */
+:host([checked][disabled])::after {
+  background-image: none;
+}
+
 /* Indeterminate */
 :host([indeterminate]) {
   background-color: rgba(255, 255, 255, 0.702);
-  border-color: var(--winui-control-stroke-default);
   color: rgba(0, 0, 0, 0.894);
 }
 
@@ -160,7 +185,6 @@ export const templateStyles = css`
 /* IndeterminatePointerOver */
 :host([indeterminate]:not([disabled]):hover) {
   background-color: rgba(249, 249, 249, 0.502);
-  border-color: var(--winui-control-stroke-default);
   color: rgba(0, 0, 0, 0.894);
 }
 
@@ -183,28 +207,38 @@ export const templateStyles = css`
 /* IndeterminatePressed */
 :host([indeterminate]:not([disabled]):active) {
   background-color: rgba(249, 249, 249, 0.302);
-  border-color: rgba(0, 0, 0, 0.059);
   color: rgba(0, 0, 0, 0.620);
+  border-color: rgba(0, 0, 0, 0.059);
 }
 
 /* IndeterminatePressed dark */
 :where(:host([data-theme="dark"])):host([indeterminate]:not([disabled]):active) {
   background-color: rgba(255, 255, 255, 0.031);
-  border-color: rgba(255, 255, 255, 0.071);
   color: rgba(255, 255, 255, 0.773);
+  border-color: rgba(255, 255, 255, 0.071);
+}
+
+/* IndeterminatePressed ::after */
+:host([indeterminate]:not([disabled]):active)::after {
+  background-image: none;
 }
 
 /* IndeterminateDisabled */
 :host([indeterminate][disabled]) {
   background-color: rgba(249, 249, 249, 0.302);
-  border-color: rgba(0, 0, 0, 0.059);
   color: rgba(0, 0, 0, 0.361);
+  border-color: rgba(0, 0, 0, 0.059);
 }
 
 /* IndeterminateDisabled dark */
 :where(:host([data-theme="dark"])):host([indeterminate][disabled]) {
   background-color: rgba(255, 255, 255, 0.043);
-  border-color: rgba(255, 255, 255, 0.071);
   color: rgba(255, 255, 255, 0.365);
+  border-color: rgba(255, 255, 255, 0.071);
+}
+
+/* IndeterminateDisabled ::after */
+:host([indeterminate][disabled])::after {
+  background-image: none;
 }
 `;

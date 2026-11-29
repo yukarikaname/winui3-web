@@ -248,6 +248,9 @@ def declarations(control, changes, resources, theme):
                 found[css] = css_value(prop, colour)
             else:
                 found[css] = css_color(colour)
+                if prop in ('BorderBrush', 'Stroke'):
+                    # A solid state border must clear the base elevation ring.
+                    found['::after background-image'] = 'none'
         else:
             found[css] = css_value(prop, value)
     return found, missed
@@ -358,12 +361,31 @@ def defaults(node, out):
     return out
 
 
+BASE_BORDER = {
+    'Button': 'ButtonBorderBrush',
+    'RepeatButton': 'RepeatButtonBorderBrush',
+    'ToggleButton': 'ToggleButtonBorderBrush',
+}
+
+
 def build_states(control, states, resources, tree=None):
     groups = {}
     for state in states:
         groups.setdefault(state['group'] or 'VisualStates', []).append(state)
-    base_light, base_dark, base_missed = read_setters(
-        control, defaults(tree, []) if tree else [], resources)
+    base = defaults(tree, []) if tree else []
+    # The control's own BorderBrush is a TemplateBinding on the presenter, so the template
+    # defaults cannot see it. The button family defaults to an elevation gradient; put it on
+    # the same ::after ring the states use, otherwise the base edge is a flat stroke.
+    key = BASE_BORDER.get(control)
+    if key:
+        base = [item for item in base
+                if not (item['property'] == 'BorderBrush'
+                        and 'TemplateBinding' in item['value'])]
+        gradient = thm.resolve(resources, 'Light', key)
+        if gradient and gradient.startswith('gradient:'):
+            base.append({'target': 'ContentPresenter', 'property': 'BorderBrush',
+                         'value': '{ThemeResource ' + key + '}'})
+    base_light, base_dark, base_missed = read_setters(control, base, resources)
     read = {}
     for state in states:
         read[state['name']] = read_state(control, state, resources)

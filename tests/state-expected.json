@@ -11,13 +11,19 @@
             "": {
               "light": {
                 "background-color": "rgba(255, 255, 255, 0.702)",
-                "border-color": "rgba(0, 0, 0, 0.059)",
                 "color": "rgba(0, 0, 0, 0.894)"
               },
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.059)",
-                "border-color": "rgba(255, 255, 255, 0.071)",
                 "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "linear-gradient(0deg, rgba(0, 0, 0, 0.161) 33%, rgba(0, 0, 0, 0.059) 100%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.094) 33%, rgba(255, 255, 255, 0.071) 100%)"
               }
             }
           },
@@ -33,13 +39,11 @@
             "": {
               "light": {
                 "background-color": "rgba(249, 249, 249, 0.502)",
-                "border-color": "rgba(0, 0, 0, 0.059)",
                 "color": "rgba(0, 0, 0, 0.894)",
                 "--winui-icon-state": "PointerOver"
               },
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.082)",
-                "border-color": "rgba(255, 255, 255, 0.071)",
                 "color": "rgba(255, 255, 255, 1.000)",
                 "--winui-icon-state": "PointerOver"
               }
@@ -66,15 +70,23 @@
             "": {
               "light": {
                 "background-color": "rgba(249, 249, 249, 0.302)",
-                "border-color": "rgba(0, 0, 0, 0.059)",
                 "color": "rgba(0, 0, 0, 0.620)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
                 "--winui-icon-state": "Pressed"
               },
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.031)",
-                "border-color": "rgba(255, 255, 255, 0.071)",
                 "color": "rgba(255, 255, 255, 0.773)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
                 "--winui-icon-state": "Pressed"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -90,15 +102,23 @@
             "": {
               "light": {
                 "background-color": "rgba(249, 249, 249, 0.302)",
-                "border-color": "rgba(0, 0, 0, 0.059)",
                 "color": "rgba(0, 0, 0, 0.361)",
+                "border-color": "rgba(0, 0, 0, 0.059)",
                 "--winui-icon-state": "Normal"
               },
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.043)",
-                "border-color": "rgba(255, 255, 255, 0.071)",
                 "color": "rgba(255, 255, 255, 0.365)",
+                "border-color": "rgba(255, 255, 255, 0.071)",
                 "--winui-icon-state": "Normal"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -118,13 +138,19 @@
             "": {
               "light": {
                 "background-color": "rgba(255, 255, 255, 0.702)",
-                "border-color": "rgba(0, 0, 0, 0.059)",
                 "color": "rgba(0, 0, 0, 0.894)"
               },
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.059)",
-                "border-color": "rgba(255, 255, 255, 0.071)",
                 "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "linear-gradient(0deg, rgba(0, 0, 0, 0.161) 33%, rgba(0, 0, 0, 0.059) 100%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.094) 33%, rgba(255, 255, 255, 0.071) 100%)"
               }
             }
           },
@@ -140,12 +166,10 @@
             "": {
               "light": {
                 "background-color": "rgba(249, 249, 249, 0.502)",
-                "border-color": "rgba(0, 0, 0, 0.059)",
                 "color": "rgba(0, 0, 0, 0.894)"
               },
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.082)",
-                "border-color": "rgba(255, 255, 255, 0.071)",
                 "color": "rgba(255, 255, 255, 1.000)"
               }
             },
@@ -171,13 +195,21 @@
             "": {
               "light": {
                 "background-color": "rgba(249, 249, 249, 0.302)",
-                "border-color": "rgba(0, 0, 0, 0.059)",
-                "color": "rgba(0, 0, 0, 0.620)"
+                "color": "rgba(0, 0, 0, 0.620)",
+                "border-color": "rgba(0, 0, 0, 0.059)"
               },
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.031)",
-                "border-color": "rgba(255, 255, 255, 0.071)",
-                "color": "rgba(255, 255, 255, 0.773)"
+                "color": "rgba(255, 255, 255, 0.773)",
+                "border-color": "rgba(255, 255, 255, 0.071)"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -193,13 +225,21 @@
             "": {
               "light": {
                 "background-color": "rgba(249, 249, 249, 0.302)",
-                "border-color": "rgba(0, 0, 0, 0.059)",
-                "color": "rgba(0, 0, 0, 0.361)"
+                "color": "rgba(0, 0, 0, 0.361)",
+                "border-color": "rgba(0, 0, 0, 0.059)"
               },
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.043)",
-                "border-color": "rgba(255, 255, 255, 0.071)",
-                "color": "rgba(255, 255, 255, 0.365)"
+                "color": "rgba(255, 255, 255, 0.365)",
+                "border-color": "rgba(255, 255, 255, 0.071)"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -219,13 +259,19 @@
             "": {
               "light": {
                 "background-color": "rgba(255, 255, 255, 0.702)",
-                "border-color": "rgba(0, 0, 0, 0.059)",
                 "color": "rgba(0, 0, 0, 0.894)"
               },
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.059)",
-                "border-color": "rgba(255, 255, 255, 0.071)",
                 "color": "rgba(255, 255, 255, 1.000)"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "linear-gradient(0deg, rgba(0, 0, 0, 0.161) 33%, rgba(0, 0, 0, 0.059) 100%)"
+              },
+              "dark": {
+                "background-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.094) 33%, rgba(255, 255, 255, 0.071) 100%)"
               }
             }
           },
@@ -241,12 +287,10 @@
             "": {
               "light": {
                 "background-color": "rgba(249, 249, 249, 0.502)",
-                "border-color": "rgba(0, 0, 0, 0.059)",
                 "color": "rgba(0, 0, 0, 0.894)"
               },
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.082)",
-                "border-color": "rgba(255, 255, 255, 0.071)",
                 "color": "rgba(255, 255, 255, 1.000)"
               }
             },
@@ -272,13 +316,21 @@
             "": {
               "light": {
                 "background-color": "rgba(249, 249, 249, 0.302)",
-                "border-color": "rgba(0, 0, 0, 0.059)",
-                "color": "rgba(0, 0, 0, 0.620)"
+                "color": "rgba(0, 0, 0, 0.620)",
+                "border-color": "rgba(0, 0, 0, 0.059)"
               },
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.031)",
-                "border-color": "rgba(255, 255, 255, 0.071)",
-                "color": "rgba(255, 255, 255, 0.773)"
+                "color": "rgba(255, 255, 255, 0.773)",
+                "border-color": "rgba(255, 255, 255, 0.071)"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -294,13 +346,21 @@
             "": {
               "light": {
                 "background-color": "rgba(249, 249, 249, 0.302)",
-                "border-color": "rgba(0, 0, 0, 0.059)",
-                "color": "rgba(0, 0, 0, 0.361)"
+                "color": "rgba(0, 0, 0, 0.361)",
+                "border-color": "rgba(0, 0, 0, 0.059)"
               },
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.043)",
-                "border-color": "rgba(255, 255, 255, 0.071)",
-                "color": "rgba(255, 255, 255, 0.365)"
+                "color": "rgba(255, 255, 255, 0.365)",
+                "border-color": "rgba(255, 255, 255, 0.071)"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -316,13 +376,11 @@
             "": {
               "light": {
                 "background-color": "rgba(0, 103, 192, 1.000)",
-                "border-color": "rgba(0, 0, 0, 0.059)",
                 "color": "rgba(255, 255, 255, 1.000)",
                 "background-origin": "border-box"
               },
               "dark": {
                 "background-color": "rgba(76, 194, 255, 1.000)",
-                "border-color": "rgba(255, 255, 255, 0.071)",
                 "color": "rgba(0, 0, 0, 1.000)",
                 "background-origin": "border-box"
               }
@@ -349,13 +407,11 @@
             "": {
               "light": {
                 "background-color": "rgba(0, 103, 192, 0.900)",
-                "border-color": "rgba(0, 0, 0, 0.059)",
                 "color": "rgba(255, 255, 255, 1.000)",
                 "background-origin": "border-box"
               },
               "dark": {
                 "background-color": "rgba(76, 194, 255, 0.900)",
-                "border-color": "rgba(255, 255, 255, 0.071)",
                 "color": "rgba(0, 0, 0, 1.000)",
                 "background-origin": "border-box"
               }
@@ -383,15 +439,23 @@
             "": {
               "light": {
                 "background-color": "rgba(0, 103, 192, 0.800)",
-                "border-color": "rgba(255, 255, 255, 0.000)",
                 "color": "rgba(255, 255, 255, 0.702)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
                 "background-origin": "border-box"
               },
               "dark": {
                 "background-color": "rgba(76, 194, 255, 0.800)",
-                "border-color": "rgba(255, 255, 255, 0.000)",
                 "color": "rgba(0, 0, 0, 0.502)",
+                "border-color": "rgba(255, 255, 255, 0.000)",
                 "background-origin": "border-box"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -408,13 +472,21 @@
             "": {
               "light": {
                 "background-color": "rgba(0, 0, 0, 0.216)",
-                "border-color": "rgba(255, 255, 255, 0.000)",
-                "color": "rgba(255, 255, 255, 1.000)"
+                "color": "rgba(255, 255, 255, 1.000)",
+                "border-color": "rgba(255, 255, 255, 0.000)"
               },
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.157)",
-                "border-color": "rgba(255, 255, 255, 0.000)",
-                "color": "rgba(255, 255, 255, 0.529)"
+                "color": "rgba(255, 255, 255, 0.529)",
+                "border-color": "rgba(255, 255, 255, 0.000)"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -430,12 +502,10 @@
             "": {
               "light": {
                 "background-color": "rgba(255, 255, 255, 0.702)",
-                "border-color": "rgba(0, 0, 0, 0.059)",
                 "color": "rgba(0, 0, 0, 0.894)"
               },
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.059)",
-                "border-color": "rgba(255, 255, 255, 0.071)",
                 "color": "rgba(255, 255, 255, 1.000)"
               }
             },
@@ -461,12 +531,10 @@
             "": {
               "light": {
                 "background-color": "rgba(249, 249, 249, 0.502)",
-                "border-color": "rgba(0, 0, 0, 0.059)",
                 "color": "rgba(0, 0, 0, 0.894)"
               },
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.082)",
-                "border-color": "rgba(255, 255, 255, 0.071)",
                 "color": "rgba(255, 255, 255, 1.000)"
               }
             },
@@ -493,13 +561,21 @@
             "": {
               "light": {
                 "background-color": "rgba(249, 249, 249, 0.302)",
-                "border-color": "rgba(0, 0, 0, 0.059)",
-                "color": "rgba(0, 0, 0, 0.620)"
+                "color": "rgba(0, 0, 0, 0.620)",
+                "border-color": "rgba(0, 0, 0, 0.059)"
               },
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.031)",
-                "border-color": "rgba(255, 255, 255, 0.071)",
-                "color": "rgba(255, 255, 255, 0.773)"
+                "color": "rgba(255, 255, 255, 0.773)",
+                "border-color": "rgba(255, 255, 255, 0.071)"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -516,13 +592,21 @@
             "": {
               "light": {
                 "background-color": "rgba(249, 249, 249, 0.302)",
-                "border-color": "rgba(0, 0, 0, 0.059)",
-                "color": "rgba(0, 0, 0, 0.361)"
+                "color": "rgba(0, 0, 0, 0.361)",
+                "border-color": "rgba(0, 0, 0, 0.059)"
               },
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.043)",
-                "border-color": "rgba(255, 255, 255, 0.071)",
-                "color": "rgba(255, 255, 255, 0.365)"
+                "color": "rgba(255, 255, 255, 0.365)",
+                "border-color": "rgba(255, 255, 255, 0.071)"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -562,6 +646,14 @@
                 "border-color": "rgba(255, 255, 255, 0.545)",
                 "color": "rgba(0, 0, 0, 1.000)"
               }
+            },
+            ".box::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
             }
           },
           "unresolved": []
@@ -597,6 +689,22 @@
                 "border-color": "rgba(255, 255, 255, 0.545)",
                 "color": "rgba(0, 0, 0, 1.000)",
                 "--winui-icon-state": "PointerOverOff"
+              }
+            },
+            ".box::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -635,6 +743,22 @@
                 "color": "rgba(0, 0, 0, 1.000)",
                 "--winui-icon-state": "PressedOff"
               }
+            },
+            ".box::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
             }
           },
           "unresolved": []
@@ -670,6 +794,22 @@
                 "border-color": "rgba(255, 255, 255, 0.157)",
                 "color": "rgba(255, 255, 255, 0.529)",
                 "--winui-icon-state": "NormalOff"
+              }
+            },
+            ".box::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -707,6 +847,22 @@
                 "color": "rgba(0, 0, 0, 1.000)",
                 "--winui-icon-state": "NormalOn"
               }
+            },
+            ".box::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
             }
           },
           "unresolved": []
@@ -743,6 +899,22 @@
                 "border-color": "rgba(76, 194, 255, 0.900)",
                 "color": "rgba(0, 0, 0, 1.000)",
                 "--winui-icon-state": "PointerOverOn"
+              }
+            },
+            ".box::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -782,6 +954,22 @@
                 "color": "rgba(0, 0, 0, 0.502)",
                 "--winui-icon-state": "PressedOn"
               }
+            },
+            ".box::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
             }
           },
           "unresolved": []
@@ -818,6 +1006,22 @@
                 "border-color": "rgba(255, 255, 255, 0.157)",
                 "color": "rgba(255, 255, 255, 0.529)",
                 "--winui-icon-state": "NormalOn"
+              }
+            },
+            ".box::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -858,12 +1062,28 @@
                 "margin": "0px"
               }
             },
+            ".box::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
             ".dash": {
               "light": {
                 "--winui-glyph": "e9ae"
               },
               "dark": {
                 "--winui-glyph": "e9ae"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -905,12 +1125,28 @@
                 "margin": "0px"
               }
             },
+            ".box::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
             ".dash": {
               "light": {
                 "--winui-glyph": "e9ae"
               },
               "dark": {
                 "--winui-glyph": "e9ae"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -953,12 +1189,28 @@
                 "margin": "0px"
               }
             },
+            ".box::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
             ".dash": {
               "light": {
                 "--winui-glyph": "e9ae"
               },
               "dark": {
                 "--winui-glyph": "e9ae"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -1000,12 +1252,28 @@
                 "margin": "0px"
               }
             },
+            ".box::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
             ".dash": {
               "light": {
                 "--winui-glyph": "e9ae"
               },
               "dark": {
                 "--winui-glyph": "e9ae"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -1087,6 +1355,22 @@
                 "background-color": "rgba(76, 194, 255, 1.000)",
                 "border-color": "rgba(76, 194, 255, 1.000)"
               }
+            },
+            ".ring-checked::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            ".ring::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
             }
           },
           "unresolved": []
@@ -1158,6 +1442,22 @@
               "dark": {
                 "background-color": "rgba(76, 194, 255, 1.000)",
                 "border-color": "rgba(76, 194, 255, 1.000)"
+              }
+            },
+            ".ring-checked::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            ".ring::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -1232,6 +1532,22 @@
               "dark": {
                 "background-color": "rgba(76, 194, 255, 1.000)",
                 "border-color": "rgba(76, 194, 255, 1.000)"
+              }
+            },
+            ".ring-checked::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            ".ring::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -1308,6 +1624,30 @@
                 "background-color": "rgba(76, 194, 255, 0.900)",
                 "border-color": "rgba(76, 194, 255, 0.900)"
               }
+            },
+            ".ring-checked::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            ".ring::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
             }
           },
           "unresolved": []
@@ -1381,6 +1721,30 @@
               "dark": {
                 "background-color": "rgba(76, 194, 255, 0.900)",
                 "border-color": "rgba(76, 194, 255, 0.900)"
+              }
+            },
+            ".ring-checked::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            ".ring::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -1456,6 +1820,30 @@
               "dark": {
                 "background-color": "rgba(76, 194, 255, 0.900)",
                 "border-color": "rgba(76, 194, 255, 0.900)"
+              }
+            },
+            ".ring-checked::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            ".ring::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -1533,6 +1921,30 @@
                 "background-color": "rgba(76, 194, 255, 0.800)",
                 "border-color": "rgba(76, 194, 255, 0.800)"
               }
+            },
+            ".ring-checked::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            ".ring::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
             }
           },
           "unresolved": []
@@ -1607,6 +2019,30 @@
               "dark": {
                 "background-color": "rgba(76, 194, 255, 0.800)",
                 "border-color": "rgba(76, 194, 255, 0.800)"
+              }
+            },
+            ".ring-checked::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            ".ring::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -1684,6 +2120,30 @@
                 "background-color": "rgba(76, 194, 255, 0.800)",
                 "border-color": "rgba(76, 194, 255, 0.800)"
               }
+            },
+            ".ring-checked::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            ".ring::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
             }
           },
           "unresolved": []
@@ -1759,6 +2219,30 @@
                 "background-color": "rgba(255, 255, 255, 0.157)",
                 "border-color": "rgba(255, 255, 255, 0.157)"
               }
+            },
+            ".ring-checked::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            ".ring::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
             }
           },
           "unresolved": []
@@ -1832,6 +2316,30 @@
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.157)",
                 "border-color": "rgba(255, 255, 255, 0.157)"
+              }
+            },
+            ".ring-checked::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            ".ring::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -1908,6 +2416,30 @@
                 "background-color": "rgba(255, 255, 255, 0.157)",
                 "border-color": "rgba(255, 255, 255, 0.157)"
               }
+            },
+            ".ring-checked::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            ".ring::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
             }
           },
           "unresolved": []
@@ -1975,6 +2507,14 @@
                 "border-color": "rgba(255, 255, 255, 0.545)"
               }
             },
+            ".track-off::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
             ".track-on": {
               "light": {
                 "background-color": "rgba(0, 103, 192, 1.000)",
@@ -1983,6 +2523,14 @@
               "dark": {
                 "background-color": "rgba(76, 194, 255, 1.000)",
                 "border-color": "rgba(76, 194, 255, 1.000)"
+              }
+            },
+            ".track-on::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -2043,6 +2591,14 @@
                 "border-color": "rgba(255, 255, 255, 0.545)"
               }
             },
+            ".track-off::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
             ".track-on": {
               "light": {
                 "background-color": "rgba(0, 103, 192, 1.000)",
@@ -2051,6 +2607,14 @@
               "dark": {
                 "background-color": "rgba(76, 194, 255, 1.000)",
                 "border-color": "rgba(76, 194, 255, 1.000)"
+              }
+            },
+            ".track-on::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -2113,6 +2677,14 @@
                 "border-color": "rgba(255, 255, 255, 0.545)"
               }
             },
+            ".track-off::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
             ".track-on": {
               "light": {
                 "background-color": "rgba(0, 103, 192, 1.000)",
@@ -2121,6 +2693,14 @@
               "dark": {
                 "background-color": "rgba(76, 194, 255, 1.000)",
                 "border-color": "rgba(76, 194, 255, 1.000)"
+              }
+            },
+            ".track-on::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -2184,6 +2764,14 @@
                 "border-color": "rgba(255, 255, 255, 0.545)"
               }
             },
+            ".track-off::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
             ".track-on": {
               "light": {
                 "background-color": "rgba(0, 103, 192, 0.900)",
@@ -2192,6 +2780,14 @@
               "dark": {
                 "background-color": "rgba(76, 194, 255, 0.900)",
                 "border-color": "rgba(76, 194, 255, 0.900)"
+              }
+            },
+            ".track-on::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -2254,6 +2850,14 @@
                 "border-color": "rgba(255, 255, 255, 0.545)"
               }
             },
+            ".track-off::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
             ".track-on": {
               "light": {
                 "background-color": "rgba(0, 103, 192, 0.900)",
@@ -2262,6 +2866,14 @@
               "dark": {
                 "background-color": "rgba(76, 194, 255, 0.900)",
                 "border-color": "rgba(76, 194, 255, 0.900)"
+              }
+            },
+            ".track-on::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -2325,6 +2937,14 @@
                 "border-color": "rgba(255, 255, 255, 0.545)"
               }
             },
+            ".track-off::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
             ".track-on": {
               "light": {
                 "background-color": "rgba(0, 103, 192, 0.900)",
@@ -2333,6 +2953,14 @@
               "dark": {
                 "background-color": "rgba(76, 194, 255, 0.900)",
                 "border-color": "rgba(76, 194, 255, 0.900)"
+              }
+            },
+            ".track-on::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -2405,6 +3033,14 @@
                 "border-color": "rgba(255, 255, 255, 0.545)"
               }
             },
+            ".track-off::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
             ".track-on": {
               "light": {
                 "background-color": "rgba(0, 103, 192, 0.800)",
@@ -2413,6 +3049,14 @@
               "dark": {
                 "background-color": "rgba(76, 194, 255, 0.800)",
                 "border-color": "rgba(76, 194, 255, 0.800)"
+              }
+            },
+            ".track-on::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -2484,6 +3128,14 @@
                 "border-color": "rgba(255, 255, 255, 0.545)"
               }
             },
+            ".track-off::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
             ".track-on": {
               "light": {
                 "background-color": "rgba(0, 103, 192, 0.800)",
@@ -2492,6 +3144,14 @@
               "dark": {
                 "background-color": "rgba(76, 194, 255, 0.800)",
                 "border-color": "rgba(76, 194, 255, 0.800)"
+              }
+            },
+            ".track-on::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -2564,6 +3224,14 @@
                 "border-color": "rgba(255, 255, 255, 0.545)"
               }
             },
+            ".track-off::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
             ".track-on": {
               "light": {
                 "background-color": "rgba(0, 103, 192, 0.800)",
@@ -2572,6 +3240,14 @@
               "dark": {
                 "background-color": "rgba(76, 194, 255, 0.800)",
                 "border-color": "rgba(76, 194, 255, 0.800)"
+              }
+            },
+            ".track-on::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -2635,6 +3311,14 @@
                 "border-color": "rgba(255, 255, 255, 0.545)"
               }
             },
+            ".track-off::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
             ".track-on": {
               "light": {
                 "background-color": "rgba(0, 0, 0, 0.216)",
@@ -2643,6 +3327,14 @@
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.157)",
                 "border-color": "rgba(255, 255, 255, 0.157)"
+              }
+            },
+            ".track-on::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -2705,6 +3397,14 @@
                 "border-color": "rgba(255, 255, 255, 0.545)"
               }
             },
+            ".track-off::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
             ".track-on": {
               "light": {
                 "background-color": "rgba(0, 0, 0, 0.216)",
@@ -2713,6 +3413,14 @@
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.157)",
                 "border-color": "rgba(255, 255, 255, 0.157)"
+              }
+            },
+            ".track-on::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -2776,6 +3484,14 @@
                 "border-color": "rgba(255, 255, 255, 0.545)"
               }
             },
+            ".track-off::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
+            },
             ".track-on": {
               "light": {
                 "background-color": "rgba(0, 0, 0, 0.216)",
@@ -2784,6 +3500,14 @@
               "dark": {
                 "background-color": "rgba(255, 255, 255, 0.157)",
                 "border-color": "rgba(255, 255, 255, 0.157)"
+              }
+            },
+            ".track-on::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },
@@ -2831,6 +3555,14 @@
                 "border-color": "rgba(255, 255, 255, 0.000)",
                 "color": "rgba(76, 194, 255, 1.000)"
               }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
             }
           },
           "unresolved": []
@@ -2854,6 +3586,14 @@
                 "border-color": "rgba(255, 255, 255, 0.000)",
                 "color": "rgba(76, 194, 255, 1.000)"
               }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
+              }
             }
           },
           "unresolved": []
@@ -2875,6 +3615,14 @@
                 "background-color": "rgba(255, 255, 255, 0.000)",
                 "border-color": "rgba(255, 255, 255, 0.000)",
                 "color": "rgba(255, 255, 255, 0.365)"
+              }
+            },
+            "::after": {
+              "light": {
+                "background-image": "none"
+              },
+              "dark": {
+                "background-image": "none"
               }
             }
           },

@@ -218,3 +218,64 @@ test("top navigation flyout children fill the flyout row", async ({ page }) => {
   expect(value.left).toBe(4);
   expect(value.right).toBe(4);
 });
+
+test("combo box keeps the widest option width when the selection changes", async ({ page }) => {
+  await page.goto("/tests/fixture.html");
+  await page.evaluate(async () => {
+    const combo = document.createElement("winui-combo-box") as HTMLElement & {
+      id: string;
+      updateComplete: Promise<unknown>;
+    };
+    combo.id = "probe";
+    combo.innerHTML =
+      '<winui-combo-box-item value="short">Short</winui-combo-box-item><winui-combo-box-item value="long">A much longer option</winui-combo-box-item>';
+    document.body.append(combo);
+    await combo.updateComplete;
+  });
+  const width = () =>
+    page.evaluate(() =>
+      Math.round(document.querySelector("#probe")!.getBoundingClientRect().width),
+    );
+  const before = await width();
+  await page.locator("#probe button").click();
+  await page.waitForTimeout(250);
+  await page.locator("#probe .option").first().click();
+  await page.waitForTimeout(100);
+  const short = await width();
+  await page.locator("#probe button").click();
+  await page.waitForTimeout(250);
+  await page.locator("#probe .option").nth(1).click();
+  await page.waitForTimeout(100);
+  const long = await width();
+  expect(short).toBe(before);
+  expect(long).toBe(before);
+});
+
+test("toggle button keeps the elevation ring and drops it when pressed", async ({ page }) => {
+  await page.goto("/tests/fixture.html");
+  await page.evaluate(async () => {
+    const button = document.createElement("winui-toggle-button") as HTMLElement & {
+      id: string;
+      updateComplete: Promise<unknown>;
+    };
+    button.id = "probe";
+    button.textContent = "Toggle";
+    document.body.append(button);
+    await button.updateComplete;
+  });
+  const ring = () =>
+    page.evaluate(() => {
+      const host = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
+      return getComputedStyle(host.shadowRoot.querySelector("button")!, "::after").backgroundImage;
+    });
+  expect(await ring()).toContain("linear-gradient");
+  await page.hover("#probe button");
+  await page.waitForTimeout(120);
+  expect(await ring()).toContain("linear-gradient");
+  const box = (await page.locator("#probe button").boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(120);
+  expect(await ring()).toBe("none");
+  await page.mouse.up();
+});
