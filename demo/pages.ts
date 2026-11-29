@@ -249,7 +249,7 @@ function sourceButton(item: CatalogueItem): HTMLElement | null {
   if (!item.samplePage && !item.controlSource) return null;
 
   const button = document.createElement("winui-button") as HTMLElement & { appearance: string };
-  button.append(iconSpan("github"));
+  button.append(iconSpan("GitHub"));
   const label = document.createElement("span");
   label.textContent = "Source";
   button.append(label);
@@ -600,42 +600,111 @@ function aboutSection(): HTMLElement {
   return expander;
 }
 
+/*
+ * SearchResultsPage.xaml:15-23 picks the NoResults picture from the theme dictionaries, so it
+ * follows the app's RequestedTheme; only a missing data-theme falls back to the colour scheme.
+ */
+const themedImages = new Map<HTMLImageElement, () => void>();
+let themeWatcher: MutationObserver | null = null;
+
+function themeImage(lightSrc: string, darkSrc: string): HTMLImageElement {
+  const image = document.createElement("img");
+  const apply = () => {
+    const theme = document.documentElement.dataset.theme;
+    const system = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const dark = theme === "dark" || (theme !== "light" && system);
+    image.src = dark ? darkSrc : lightSrc;
+  };
+  themedImages.set(image, apply);
+  if (!themeWatcher) {
+    themeWatcher = new MutationObserver(() => {
+      for (const [element, refresh] of themedImages) {
+        if (element.isConnected) refresh();
+        else themedImages.delete(element);
+      }
+    });
+    themeWatcher.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+  }
+  apply();
+  return image;
+}
+
+/*
+ * SearchResultsPage.xaml:74-97 is an InfoBar titled "Search tips" with a &#xEA80; Lightbulb
+ * IconSource, IsClosable="False", MaxWidth 500 and an AccentTextFillColorPrimaryBrush foreground
+ * over three bullet paragraphs. InfoBar.xaml supplies the metrics: the informational fill, the
+ * CardStrokeColorDefaultBrush edge at ControlCornerRadius, InfoBarMinHeight 48,
+ * InfoBarContentRootPadding 16,0,0,0, a 16px icon at InfoBarIconMargin 0,16,14,16, the 14px
+ * SemiBold title 14px below the top, and the content area 16px from the right and bottom edges.
+ */
+function searchTips(): HTMLElement {
+  const bar = document.createElement("div");
+  bar.className = "search-tips";
+  bar.setAttribute("role", "status");
+  bar.style.cssText =
+    "display:grid;grid-template-columns:auto 1fr;align-items:start;text-align:left;" +
+    "width:100%;max-width:500px;min-height:48px;padding:0 0 0 16px;" +
+    "border:1px solid var(--winui-card-stroke);border-radius:4px;" +
+    "background:var(--winui-attention-background);";
+
+  const icon = glyph("Lightbulb");
+  icon.style.cssText = "margin:16px 14px 16px 0;color:var(--winui-accent);";
+
+  const body = document.createElement("div");
+  body.style.cssText = "margin:0 16px 16px 0;";
+
+  const title = document.createElement("strong");
+  title.style.cssText =
+    "display:block;margin-top:14px;font-size:14px;font-weight:600;color:var(--winui-accent);";
+  title.textContent = "Search tips";
+
+  const list = document.createElement("div");
+  list.style.cssText = "margin-top:2px;font-size:14px;line-height:20px;";
+  for (const line of [
+    "Search by sample name, for example, Button.",
+    "Search by concept, for example, Data binding.",
+    "Search by keyword, for example, Animation.",
+  ]) {
+    const entry = document.createElement("p");
+    entry.style.margin = "0";
+    entry.textContent = "\u2022 " + line;
+    list.append(entry);
+  }
+
+  body.append(title, list);
+  bar.append(icon, body);
+  return bar;
+}
+
 function noResults(query: string): HTMLElement {
   const panel = document.createElement("div");
   panel.className = "no-results";
 
-  const image = document.createElement("img");
+  const image = themeImage("/assets/NoResults.light.png", "/assets/NoResults.dark.png");
   image.className = "no-results-image";
   image.alt = "";
-  image.src = window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "/assets/NoResults.dark.png"
-    : "/assets/NoResults.light.png";
 
   const title = document.createElement("h2");
   title.textContent = 'No results found for "' + query + '"';
   const hint = document.createElement("p");
   hint.textContent = "Try a different search term or browse the samples below.";
 
-  const tips = document.createElement("div");
-  tips.className = "search-tips";
-  const tipsTitle = document.createElement("strong");
-  tipsTitle.textContent = "Search tips";
-  const list = document.createElement("ul");
-  for (const line of [
-    "Search by sample name, for example, Button.",
-    "Search by concept, for example, Data binding.",
-    "Search by keyword, for example, Animation.",
-  ]) {
-    const entry = document.createElement("li");
-    entry.textContent = line;
-    list.append(entry);
-  }
-  tips.append(tipsTitle, list);
-
-  const all = button("View all samples", () => onNavigate("all"), "accent");
+  // SearchResultsPage.xaml:99-118: an AccentButtonStyle button, Padding 15,9,15,10,
+  // CornerRadius 20, Margin 0,12,0,0, with the F0E2 GridView glyph at 14px and an 8px gap.
+  const all = document.createElement("winui-button") as HTMLElement & { appearance: string };
+  all.appearance = "accent";
   all.classList.add("pill");
+  all.style.marginTop = "12px";
+  const icon = glyph("GridView");
+  icon.setAttribute("size", "14");
+  icon.classList.add("icon");
+  all.append(icon, document.createTextNode("View all samples"));
+  all.addEventListener("click", () => onNavigate("all"));
 
-  panel.append(image, title, hint, tips, all);
+  panel.append(image, title, hint, searchTips(), all);
   return panel;
 }
 
@@ -655,7 +724,11 @@ export function searchPage(query: string, catalogue: CatalogueGroup[]): HTMLElem
     .filter((group) => group.items.length > 0);
 
   if (groups.length === 0) {
-    section.append(noResults(query));
+    // SearchResultsPage.xaml:55-58 centres the panel vertically in the page area.
+    section.style.cssText = "display:flex;flex-direction:column;min-height:100%";
+    const panel = noResults(query);
+    panel.style.margin = "auto 0";
+    section.append(panel);
     return section;
   }
 

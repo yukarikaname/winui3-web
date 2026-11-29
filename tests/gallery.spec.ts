@@ -444,18 +444,32 @@ test("the content sits on the layer WinUI paints behind it", async ({ page }) =>
   expect(alpha).toBeCloseTo(0.502, 2);
 });
 
-/** The demo applies the mode's attributes in the same task it records the mode. */
-const settleNav = (page: Page, mode: "minimal" | "compact" | "expanded") =>
-  page.waitForFunction((mode) => {
+/**
+ * The demo applies the mode's attributes and the shell column in the same task, but both the
+ * pane and the grid column ease in; wait for the mode and for those transitions to finish.
+ */
+const settleNav = async (page: Page, mode: "minimal" | "compact" | "expanded") => {
+  await page.waitForFunction((mode) => {
     const win = document.querySelector(".window") as HTMLElement | null;
     const nav = document.querySelector("winui-navigation-view") as HTMLElement | null;
-    if (!win || !nav) return false;
+    const shell = document.querySelector(".shell") as HTMLElement | null;
+    if (!win || !nav || !shell) return false;
+    const expected = mode === "expanded" ? "320px" : mode === "compact" ? "48px" : "0px";
     return (
       win.dataset.navMode === mode &&
       nav.hasAttribute("overlay") === (mode !== "expanded") &&
-      nav.hasAttribute("open") === (mode === "expanded")
+      nav.hasAttribute("open") === (mode === "expanded") &&
+      getComputedStyle(shell).gridTemplateColumns.split(" ")[0] === expected
     );
   }, mode);
+  await page.evaluate(async () => {
+    const shell = document.querySelector(".shell") as HTMLElement;
+    const animations = shell.getAnimations();
+    if (animations.length) {
+      await Promise.all(animations.map((animation) => animation.finished.catch(() => null)));
+    }
+  });
+};
 
 test("the pane follows NavigationView's display modes", async ({ page }) => {
   await page.goto("/index.html?w=1200&h=800&theme=light");

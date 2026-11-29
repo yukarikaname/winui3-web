@@ -24,14 +24,8 @@ const RECENT_TITLES = ["Button", "CheckBox", "ComboBox", "NavigationView", "Slid
 
 const root = document.documentElement;
 const params = new URLSearchParams(location.search);
-
-// ?w= / ?h= pin the window so a screenshot can be compared against the app at the same size.
-const width = params.get("w");
-const height = params.get("h");
-const theme = params.get("theme");
-if (theme === "light" || theme === "dark") root.dataset.theme = theme;
-if (width) root.style.setProperty("--demo-window-width", width + "px");
-if (height) root.style.setProperty("--demo-window-height", height + "px");
+// ?w= / ?h= / ?theme= are applied by the inline script in index.html so the window is already
+// at its final size and theme when the first frame is painted.
 
 const main = document.querySelector("main.page") as HTMLElement;
 const nav = document.querySelector("winui-navigation-view")!;
@@ -212,9 +206,10 @@ function syncColumn() {
   const shell = document.querySelector(".shell") as HTMLElement;
   // Expanded keeps the pane in flow, so the grid's auto column follows the pane's own width
   // transition; the overlay modes reserve their fixed strip instead.
+  const open = nav.hasAttribute("open");
   const column =
     navMode === "expanded"
-      ? nav.open
+      ? open
         ? "320px"
         : COMPACT_PANE + "px"
       : navMode === "compact"
@@ -282,6 +277,9 @@ function suggest(query: string): CatalogueItem[] {
 function wireSearch() {
   const box = document.getElementById("search") as WinUIAutoSuggestBox | null;
   if (!box) return;
+  // MainWindow.xaml:51 sets QueryIcon="Find" on controlsSearchBox, which is the only reason the
+  // field shows its query button.
+  box.setAttribute("query-icon", "Search");
   let matches: CatalogueItem[] = [];
   box.addEventListener("text-change", (event) => {
     const query = (event as CustomEvent<string>).detail.trim();
@@ -291,18 +289,16 @@ function wireSearch() {
       : "";
   });
   // OnControlsSearchBoxQuerySubmitted: a chosen sample navigates to it; typed text searches.
+  // The chosen suggestion stays in the field: AutoSuggestBox writes it through UpdateTextOnSelect
+  // (AutoSuggestBox_Partial.cpp) and MainWindow never clears controlsSearchBox.
   box.addEventListener("suggestion-select", (event) => {
     const title = (event as CustomEvent<string>).detail;
     const item = matches.find((entry) => entry.title === title);
-    box.value = "";
-    box.suggestions = "";
     if (item) openItem(item);
   });
   box.addEventListener("query-submit", (event) => {
     const query = (event as CustomEvent<string>).detail.trim();
     if (!query) return;
-    box.value = "";
-    box.suggestions = "";
     navigate("search:" + query, () => searchPage(query, catalogue));
   });
 }
@@ -403,6 +399,8 @@ async function start() {
   syncNavMode();
   window.addEventListener("resize", syncNavMode);
   new ResizeObserver(syncNavMode).observe(document.querySelector(".window") as Element);
+  // The pane's open attribute can land a frame after the mode does; the column follows it.
+  new MutationObserver(syncColumn).observe(nav, { attributes: true, attributeFilter: ["open"] });
 
   const every = catalogue.flatMap((group) => group.items);
   const recent = RECENT_TITLES.map((title) => every.find((item) => item.title === title)).filter(
