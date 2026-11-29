@@ -63,6 +63,11 @@ const paneStyles = `
     width: 100%;
     height: 100%;
     padding: 3px 0;
+    /* NavigationView wraps the pane in a ScrollViewer with VerticalScrollBarVisibility=Auto,
+       so a long menu scrolls instead of being clipped by the shell. */
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
     /* NavigationViewDefaultPaneBackground is AcrylicInAppFillColorDefaultBrush. The fallback
        colour sits on the pane element: Safari does not paint a :host background here. */
     background-color: var(--winui-acrylic-inapp-fallback);
@@ -73,8 +78,12 @@ const paneStyles = `
   ::slotted(winui-navigation-header) {
     width: 100%;
   }
+  /* The footer (Settings) is a fixed pane row in the source, not part of the scrolled list. */
   ::slotted(winui-navigation-item[footer]) {
     margin-top: auto;
+    position: sticky;
+    bottom: 0;
+    background: var(--winui-acrylic-inapp-fallback);
   }
   /*
    * Top mode (PaneDisplayMode="Top"): a 48px strip (NavigationViewTopPaneHeight) whose items sit

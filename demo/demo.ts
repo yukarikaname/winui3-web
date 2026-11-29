@@ -112,8 +112,9 @@ function navigationItem(
   const item = document.createElement("winui-navigation-item");
   item.setAttribute("value", value);
   if (icon) {
+    // The pane's glyphs are in the library's built-in Segoe table; only the title bar's
+    // Chrome* icons, which are not, need the generated set (and its manifest fetch).
     item.setAttribute("icon", icon);
-    item.setAttribute("icon-set", assetUrl("iconset"));
   }
   if (children.length) item.setAttribute("expandable", "");
   if (value === "settings") item.setAttribute("footer", "");
