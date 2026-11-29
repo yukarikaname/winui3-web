@@ -151,29 +151,16 @@ carry:
 <winui-navigation-item icon="Library" icon-set="/iconset">Library</winui-navigation-item>
 ```
 
-`iconset` ships inside the package at `node_modules/winui3-web-components/iconset`; copy it to
-your static root (Vite: into `public/iconset`), or point `set` at a CDN copy such as
+After `npm install winui3-web-components`, the set is at
+`node_modules/winui3-web-components/iconset`; copy it into your static root (Vite:
+`public/iconset`), or point `set` at a CDN copy such as
 `https://cdn.jsdelivr.net/npm/winui3-web-components/iconset`. `winui-icon` fetches
 `manifest.json` once, then each glyph on demand and caches it.
 
 A backdrop material is the `winui-material` element (`kind="mica"`, `mica-alt`, `acrylic`
 or `acrylic-window`); the tokens and motion CSS must be loaded before `materials.css`.
 
-## Development
-
-```sh
-npm run dev          # the gallery (Vite, demo config)
-npm run build        # the library
-npm run build:demo   # the published gallery in dist-demo/
-npm test             # Playwright: metrics, behaviour, gallery
-npm run lint:tokens  # every --winui-* used is defined
-npm run manifest     # custom-elements.json, sorted for a stable diff
-```
-
-`docs/generation.md` lists what is generated from the sources and what a component generator can
-still take over. Generators live in `tools/`: `tokens.py`, `metrics.py`, `motion.py`, `controls.py`,
-`samples.py`, `sample-json.mjs`, `sample-assets.mjs`, `symbols.py`, `segoe-icons.py`, `composition.py`,
-`glyphs.py`, `iconset.py`, `status.py`, `ledger.py`.
+Working on the port itself? `docs/development.md` has the build, test and generator commands.
 
 ## Licence
 
