@@ -92,19 +92,24 @@ Microsoft's own `generic.xaml`.
 
 ## Icons
 
-The library's own icons are Segoe Fluent Icons glyphs compiled from the generated icon set
-(see `NOTICE.md`). The gallery draws Segoe Fluent
-Icons, which are a different drawing set, so `iconset/` carries all 1906 glyphs extracted from
-the font, and `<winui-icon>` reads that set:
+The controls draw Segoe Fluent Icons, and the compiled table is keyed by **WinUI's own names**:
+every `Symbol` enum member (`Clock`, `Favorite`, `Find`, `Setting`…) is parsed from
+Microsoft.UI.Xaml's IDL by `tools/segoe-icons.py`, with `tools/symbols.json` holding the parsed
+enum. The full 1906-glyph set is `iconset/`, and `<winui-icon>` can read it directly:
 
 ```html
 <winui-icon name="GlobalNavButton" set="iconset" size="16"></winui-icon>
 ```
 
-The outlines are Microsoft's, not MIT; `NOTICE.md` records that and the font licence.
-`tools/iconset.py` regenerates the set and `tools/seg-names.json` supplies the official names.
+The outlines are Microsoft's, not MIT; `NOTICE.md` records that and the font licence, and every
+built copy of the library starts with a banner that repeats it. `tools/iconset.py` regenerates
+the set from a licensed font.
 
 ## Use
+
+```sh
+npm install winui3-web-components
+```
 
 ```html
 <link rel="stylesheet" href="node_modules/winui3-web-components/tokens.css" />
@@ -136,5 +141,7 @@ still take over. Generators live in `tools/`: `tokens.py`, `metrics.py`, `motion
 
 ## Licence
 
-MIT for this repository's code and generated CSS. The Segoe
-outlines under `iconset/` are Microsoft's and are covered by `NOTICE.md`, not by MIT.
+MIT for this repository's code and generated CSS. The compiled icon table and the Segoe
+outlines under `iconset/` are **Segoe Fluent Icons**, Copyright © Microsoft Corporation, and
+are not MIT: `NOTICE.md` covers them, the npm tarball ships that notice, and
+`dist/winui3-web-components.js` starts with a banner naming it.

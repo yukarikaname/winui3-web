@@ -14,6 +14,12 @@ export default defineConfig({
     },
     rollupOptions: {
       external: ["lit", /^lit\//],
+      output: {
+        // The code is MIT, but the compiled table inside this bundle is Segoe Fluent Icons:
+        // every distributed copy has to say so (see NOTICE.md).
+        banner:
+          "/*! winui3-web-components | code MIT (LICENSE) | Segoe Fluent Icons glyphs © Microsoft Corporation, not MIT (NOTICE.md) */",
+      },
     },
   },
 });
