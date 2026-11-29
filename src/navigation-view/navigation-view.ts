@@ -326,9 +326,6 @@ export class WinUINavigationView extends WinUIElement {
       const nested = item.parentElement?.closest("winui-navigation-item") != null;
       item.toggleAttribute("nested", nested);
       item.style.width = nested ? "100%" : "";
-      /* NavigationViewItemPresenter only reserves the 40px icon box when there is an icon;
-         without one its icon column is 8px (TemplateSettings.SmallerIconWidth). */
-      item.toggleAttribute("has-icon", Boolean(item.icon || item.iconSvg));
       item.toggleAttribute("top", top && !nested);
       item.toggleAttribute("pane-open", top ? nested : open);
     }
@@ -458,15 +455,17 @@ export class WinUINavigationItem extends WinUIElement {
         gap: 0;
         padding: 0 14px 0 0;
       }
-      /* IconColumn = TemplateSettings.SmallerIconWidth; the content presenter sits 4px later. */
+      /* IconColumn = TemplateSettings.SmallerIconWidth (CompactPaneLength 48 - 8); the
+         content presenter then sits 4px later. The column is reserved for leaves too. */
       :host([pane-open]) .icon {
         display: flex;
         justify-content: center;
-        width: 8px;
+        width: 40px;
         flex: none;
       }
-      :host([pane-open][has-icon]) .icon {
-        width: 40px;
+      /* The compact flyout is a menu, not a pane row: it does not reserve the icon column. */
+      :host([pane-open][flyout-child]) .icon {
+        width: 8px;
       }
       :host([pane-open]) .label {
         flex: 1;
@@ -701,7 +700,7 @@ export class WinUINavigationItem extends WinUIElement {
         ${
           this.expandable
             ? html`<span class="chevron icon" aria-hidden="true"
-                >${unsafeSVG(iconMarkup("chevron-down"))}</span
+                >${unsafeSVG(iconMarkup("ChevronDown"))}</span
               >`
             : null
         }

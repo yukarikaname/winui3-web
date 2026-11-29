@@ -33,10 +33,10 @@ const inset = (page: import("@playwright/test").Page, id: string) =>
 test("navigation rows keep the source icon column and depth indent", async ({ page }) => {
   await mountNav(page, true);
   await page.waitForTimeout(200);
-  // Parent: 4px presenter margin, a 40px icon column and the content presenter's 4px margin.
+  // Parent: a 40px icon column (CompactPaneLength - 8) and the content presenter's 4px margin.
   expect(await inset(page, "parent")).toBe(44);
-  // Child: the same 8px icon column plus Depth(1) * 31px indentation.
-  expect(await inset(page, "child")).toBe(43);
+  // Child: the same 40px column plus Depth(1) * 31px indentation.
+  expect(await inset(page, "child")).toBe(75);
 });
 
 test("compact flyout rows drop the pane indent and size to their content", async ({ page }) => {
@@ -58,7 +58,8 @@ test("compact flyout rows drop the pane indent and size to their content", async
       inset: Math.round(label.left - button.left),
     };
   });
-  // Depth 0 in the flyout: the 8px icon column and the content presenter margin only.
+  // The flyout is a menu: it does not reserve the pane's icon column, so the label starts at
+  // the 4px presenter margin plus the content presenter's 4px, like a MenuFlyout row.
   expect(flyout.inset).toBe(12);
   expect(flyout.width).toBeLessThan(200);
 });
