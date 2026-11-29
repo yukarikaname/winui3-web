@@ -54,6 +54,19 @@ export class WinUIAppBarButton extends WinUIElement {
       .icon {
         font-size: 16px;
       }
+      img.icon {
+        width: 16px;
+        height: 16px;
+        object-fit: contain;
+      }
+      .glyph {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+        line-height: 16px;
+      }
       .label {
         font-size: 12px;
         line-height: 16px;
@@ -67,13 +80,25 @@ export class WinUIAppBarButton extends WinUIElement {
   ];
 
   @property() icon = "";
+  /** FontIcon glyph content, used when the sample passes an IconElement rather than a symbol. */
+  @property({ attribute: "icon-glyph" }) iconGlyph = "";
+  /** BitmapIcon source, likewise. */
+  @property({ attribute: "icon-src" }) iconSrc = "";
   @property() label = "";
   @property({ type: Boolean, reflect: true }) disabled = false;
 
   protected override render() {
     return html`
       <button type="button" part="button" ?disabled=${this.disabled} @click=${this.invoke}>
-        <span class="icon" aria-hidden="true">${unsafeSVG(iconMarkup(this.icon))}</span>
+        ${
+          this.iconSrc
+            ? html`<img class="icon" src=${this.iconSrc} alt="" />`
+            : this.iconGlyph
+              ? html`<span class="icon glyph" aria-hidden="true">${this.iconGlyph}</span>`
+              : html`<span class="icon" aria-hidden="true"
+                  >${unsafeSVG(iconMarkup(this.icon))}</span
+                >`
+        }
         <span class="label">${this.label}</span>
       </button>
     `;

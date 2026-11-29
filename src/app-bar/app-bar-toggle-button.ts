@@ -69,6 +69,10 @@ export class WinUIAppBarToggleButton extends WinUIElement {
   ];
 
   @property() icon = "";
+  /** FontIcon glyph content, used when the sample passes an IconElement rather than a symbol. */
+  @property({ attribute: "icon-glyph" }) iconGlyph = "";
+  /** BitmapIcon source, likewise. */
+  @property({ attribute: "icon-src" }) iconSrc = "";
   @property() label = "";
   @property({ type: Boolean, reflect: true }) checked = false;
   @property({ type: Boolean, reflect: true }) compact = false;
@@ -83,7 +87,15 @@ export class WinUIAppBarToggleButton extends WinUIElement {
         ?disabled=${this.disabled}
         @click=${this.toggle}
       >
-        <span class="icon" aria-hidden="true">${unsafeSVG(iconMarkup(this.icon))}</span>
+        ${
+          this.iconSrc
+            ? html`<img class="icon" src=${this.iconSrc} alt="" />`
+            : this.iconGlyph
+              ? html`<span class="icon glyph" aria-hidden="true">${this.iconGlyph}</span>`
+              : html`<span class="icon" aria-hidden="true"
+                  >${unsafeSVG(iconMarkup(this.icon))}</span
+                >`
+        }
         <span class="label">${this.label}</span>
       </button>
     `;

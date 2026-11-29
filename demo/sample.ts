@@ -312,6 +312,8 @@ const SYMBOL: Record<string, string> = {
   Clock: "Recent",
   Favorite: "FavoriteStar",
   Find: "Search",
+  Map: "MapPin",
+  Page2: "Page",
   Setting: "Settings",
   Delete: "Delete",
   Save: "Save",
@@ -363,6 +365,23 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   if (value !== undefined) el.setAttribute("value", String(value));
   const onChange = node.p.IsOn ?? node.p.IsChecked;
   if (onChange === true) el.setAttribute("checked", "");
+  if (name === "AppBarButton" || name === "AppBarToggleButton") {
+    const iconNode = node.p.Icon;
+    if (typeof iconNode === "string" && iconNode) {
+      el.setAttribute("icon", SYMBOL[iconNode] ?? iconNode);
+    } else if (isNode(iconNode)) {
+      const type = iconNode.t;
+      if (type === "FontIcon") {
+        el.setAttribute("icon-glyph", str(iconNode, "Glyph"));
+      } else if (type === "SymbolIcon") {
+        const value = enumValue(iconNode, "Symbol");
+        el.setAttribute("icon-glyph", value === undefined ? "" : (symbols[value] ?? ""));
+      } else if (type === "BitmapIcon") {
+        const source = str(iconNode, "UriSource");
+        if (source) el.setAttribute("icon-src", assetUrl(source.replace(/^ms-appx:\/\/\//, "")));
+      }
+    }
+  }
   if (name === "Slider") {
     const frequency = num(node, "TickFrequency");
     if (frequency !== undefined) el.setAttribute("tick-frequency", String(frequency));
