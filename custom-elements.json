@@ -22,6 +22,26 @@
             },
             {
               "kind": "field",
+              "name": "iconGlyph",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "FontIcon glyph content, used when the sample passes an IconElement rather than a symbol.",
+              "attribute": "icon-glyph"
+            },
+            {
+              "kind": "field",
+              "name": "iconSrc",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "BitmapIcon source, likewise.",
+              "attribute": "icon-src"
+            },
+            {
+              "kind": "field",
               "name": "label",
               "type": {
                 "text": "string"
@@ -69,6 +89,24 @@
               },
               "default": "\"\"",
               "fieldName": "icon"
+            },
+            {
+              "name": "icon-glyph",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "FontIcon glyph content, used when the sample passes an IconElement rather than a symbol.",
+              "fieldName": "iconGlyph"
+            },
+            {
+              "name": "icon-src",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "BitmapIcon source, likewise.",
+              "fieldName": "iconSrc"
             },
             {
               "name": "label",
@@ -179,6 +217,26 @@
             },
             {
               "kind": "field",
+              "name": "iconGlyph",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "FontIcon glyph content, used when the sample passes an IconElement rather than a symbol.",
+              "attribute": "icon-glyph"
+            },
+            {
+              "kind": "field",
+              "name": "iconSrc",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "BitmapIcon source, likewise.",
+              "attribute": "icon-src"
+            },
+            {
+              "kind": "field",
               "name": "label",
               "type": {
                 "text": "string"
@@ -246,6 +304,24 @@
               },
               "default": "\"\"",
               "fieldName": "icon"
+            },
+            {
+              "name": "icon-glyph",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "FontIcon glyph content, used when the sample passes an IconElement rather than a symbol.",
+              "fieldName": "iconGlyph"
+            },
+            {
+              "name": "icon-src",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "BitmapIcon source, likewise.",
+              "fieldName": "iconSrc"
             },
             {
               "name": "label",
@@ -2894,6 +2970,53 @@
             },
             {
               "kind": "method",
+              "name": "toggle",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Flips one item, the way `MakeToggleSelection` does."
+            },
+            {
+              "kind": "method",
+              "name": "range",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "clear",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Selects the items between the anchor and `index`, dropping the rest when `clear` is set.\nIn Multiple mode `MakeRangeSelection` deselects the range while the anchor is unselected."
+            },
+            {
+              "kind": "method",
+              "name": "commit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "apply",
               "privacy": "private",
               "parameters": [
@@ -2911,6 +3034,26 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "navigate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ],
+              "description": "Selection rules for the navigation keys, ListViewBase_Partial_Interaction.cpp:1256:\nShift extends a range in Extended and Multiple, Ctrl only moves the focus, and a plain\narrow in Multiple re-anchors without touching the selection."
             },
             {
               "kind": "method",
@@ -4859,7 +5002,7 @@
         },
         {
           "kind": "class",
-          "description": "`winui-items-view`: the items control built on a repeater, with ItemContainer's chrome.\n\nItemContainer.xaml gives each item the `ControlCornerRadius` 4 and the same selected and\npointer-over treatments as a list row; items here are `winui-list-view-item`, which already\ncarries that treatment and the 40px minimum height, so this element sets out the column.",
+          "description": "`winui-items-view`: the items control built on a repeater, with ItemContainer's chrome.\n\nItemContainer.xaml gives each item the `ControlCornerRadius` 4 and the same selected and\npointer-over treatments as a list row; items here are `winui-list-view-item`, which already\ncarries that treatment and the 40px minimum height, so this element sets out the column.\n\nThe default Layout is a `StackLayout` (ItemsView.xaml:11) whose item spacing is 0\n(StackLayout.h:144), and ItemContainer adds no margin, so the rows sit flush.",
           "name": "WinUIItemsView",
           "members": [
             {
@@ -4983,6 +5126,53 @@
             },
             {
               "kind": "method",
+              "name": "toggle",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Flips one row, the way `MakeToggleSelection` does."
+            },
+            {
+              "kind": "method",
+              "name": "range",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "clear",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Selects the rows between the anchor and `index`, dropping the rest when `clear` is set.\nIn Multiple mode `MakeRangeSelection` deselects the range while the anchor is unselected."
+            },
+            {
+              "kind": "method",
+              "name": "commit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "apply",
               "privacy": "private",
               "parameters": [
@@ -5000,6 +5190,26 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "navigate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ],
+              "description": "Selection rules for the navigation keys, ListViewBase_Partial_Interaction.cpp:1256:\nShift extends a range in Extended and Multiple, Ctrl only moves the focus, and a plain\narrow in Multiple re-anchors without touching the selection."
             },
             {
               "kind": "field",
