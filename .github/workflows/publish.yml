@@ -1,0 +1,44 @@
+name: publish
+
+# A release is a tag. The job rebuilds, reruns the gates and publishes with provenance;
+# NPM_TOKEN is an npm automation token kept in the repository secrets.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run lint:tokens
+      - run: npm run lint:engines
+      - run: npm run manifest
+      - run: git diff --exit-code custom-elements.json
+      - run: npm run check:icons
+      - run: npm run build
+
+      - name: install the browser
+        run: npx playwright install --with-deps chromium
+      - run: npm test -- --project=chromium
+
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
