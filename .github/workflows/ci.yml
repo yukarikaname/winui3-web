@@ -18,6 +18,7 @@ jobs:
       - run: npm run format:check
       - run: npm run typecheck
       - run: npm run lint:tokens
+      - run: npm run lint:engines
       - run: python3 tools/conformance.py --check
       - run: npm run manifest
       - run: git diff --exit-code custom-elements.json

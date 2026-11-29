@@ -28,6 +28,7 @@
     "build:demo": "vite build --config vite.demo.config.ts",
     "typecheck": "tsc --noEmit",
     "lint:tokens": "node tools/tokens-lint.mjs",
+    "lint:engines": "node tools/engine-lint.mjs",
     "manifest": "node tools/manifest.mjs",
     "tokens": "python3 tools/tokens.py",
     "format": "prettier --write .",
