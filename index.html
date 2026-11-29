@@ -16,10 +16,10 @@
     <!-- The window is one Mica backdrop; everything below sits on it, as in MainWindow.xaml. -->
     <winui-material class="window" kind="mica">
       <winui-title-bar heading="WinUI Gallery">
-        <winui-text-box
+        <winui-auto-suggest-box
+          id="search"
           placeholder="Search controls and samples..."
-          leading-icon="search"
-        ></winui-text-box>
+        ></winui-auto-suggest-box>
       </winui-title-bar>
 
       <div class="shell">

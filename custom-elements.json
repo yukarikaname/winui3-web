@@ -313,7 +313,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-auto-suggest-box`: a text field with a list of suggestions under it.\n\nAutoSuggestBox_themeresources.xaml keeps the TextBox surface and adds `QueryIcon`; its\nsuggestions container is the acrylic fill with `AutoSuggestBoxSuggestionsListBorderBrush`, a 1px\n`AutoSuggestListBorderThemeThickness`, `AutoSuggestListMargin` 0,2,0,2 and\n`AutoSuggestListMaxHeight` 374, with `AutoSuggestListPadding` -1,0,-1,0 so the rows line up with\nthe field. Suggestions come from the `suggestions` attribute, one per line.",
+          "description": "`winui-auto-suggest-box`: a text field with a list of suggestions under it.\n\nAutoSuggestBox_themeresources.xaml keeps the TextBox surface and adds `QueryIcon`; its\nsuggestions container is the acrylic fill with `AutoSuggestBoxSuggestionsListBorderBrush`, a 1px\n`AutoSuggestListBorderThemeThickness`, `AutoSuggestListMargin` 0,2,0,2 and\n`AutoSuggestListMaxHeight` 374, with `AutoSuggestListPadding` -1,0,-1,0 so the rows line up with\nthe field. Suggestions come from the `suggestions` attribute, one per line; the page filters\nthem, so it can also supply the \"No results found\" row the Gallery shows.",
           "name": "WinUIAutoSuggestBox",
           "members": [
             {
@@ -355,12 +355,36 @@
             },
             {
               "kind": "field",
+              "name": "highlight",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "shown",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "The list animates when it first becomes visible, not when the page sets suggestions."
+            },
+            {
+              "kind": "field",
               "name": "options",
               "type": {
                 "text": "string[]"
               },
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "onPointerDown",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -390,6 +414,25 @@
             },
             {
               "kind": "method",
+              "name": "emit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "detail",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "choose",
               "privacy": "private",
               "parameters": [
@@ -399,7 +442,8 @@
                     "text": "string"
                   }
                 }
-              ]
+              ],
+              "description": "A chosen suggestion is not a query: the page opens the sample instead of searching again."
             },
             {
               "kind": "method",
@@ -412,13 +456,7 @@
           ],
           "events": [
             {
-              "name": "text-change",
-              "type": {
-                "text": "CustomEvent"
-              }
-            },
-            {
-              "name": "submit",
+              "name": "name",
               "type": {
                 "text": "CustomEvent"
               }
@@ -1475,6 +1513,12 @@
               }
             },
             {
+              "kind": "method",
+              "name": "measure",
+              "privacy": "private",
+              "description": "The trigger keeps the widest item's width; a hidden page measures zero, so keep watching."
+            },
+            {
               "kind": "field",
               "name": "onKeyDown",
               "privacy": "private"
@@ -1491,6 +1535,14 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
             },
             {
               "kind": "field",
@@ -4463,9 +4515,9 @@
           "kind": "variable",
           "name": "icons",
           "type": {
-            "text": "{\n  accessibility,\n  book,\n  \"chevron-down\": chevronDown,\n  \"chevron-left\": chevronLeft,\n  \"chevron-right\": chevronRight,\n  copy,\n  calendar,\n  \"checkmark-circle\": checkmarkCircle,\n  clock,\n  close,\n  color,\n  code,\n  \"error-circle\": errorCircle,\n  eye,\n  github,\n  grid,\n  home,\n  info,\n  menu,\n  open,\n  \"paint-brush\": paintBrush,\n  search,\n  settings,\n  square,\n  star,\n  \"star-filled\": starFilled,\n  subtract,\n  \"checkmark-12\": checkmark12,\n  \"subtract-12\": subtract12,\n  warning,\n}"
+            "text": "{\n  accessibility,\n  book,\n  \"chevron-down\": chevronDown,\n  \"chevron-left\": chevronLeft,\n  \"chevron-right\": chevronRight,\n  copy,\n  calendar,\n  \"checkmark-circle\": checkmarkCircle,\n  clock,\n  close,\n  color,\n  code,\n  \"error-circle\": errorCircle,\n  eye,\n  github,\n  grid,\n  home,\n  info,\n  menu,\n  open,\n  \"paint-brush\": paintBrush,\n  search,\n  settings,\n  share,\n  square,\n  star,\n  \"star-filled\": starFilled,\n  subtract,\n  \"checkmark-12\": checkmark12,\n  \"subtract-12\": subtract12,\n  warning,\n}"
           },
-          "default": "{ accessibility, book, \"chevron-down\": chevronDown, \"chevron-left\": chevronLeft, \"chevron-right\": chevronRight, copy, calendar, \"checkmark-circle\": checkmarkCircle, clock, close, color, code, \"error-circle\": errorCircle, eye, github, grid, home, info, menu, open, \"paint-brush\": paintBrush, search, settings, square, star, \"star-filled\": starFilled, subtract, \"checkmark-12\": checkmark12, \"subtract-12\": subtract12, warning, }"
+          "default": "{ accessibility, book, \"chevron-down\": chevronDown, \"chevron-left\": chevronLeft, \"chevron-right\": chevronRight, copy, calendar, \"checkmark-circle\": checkmarkCircle, clock, close, color, code, \"error-circle\": errorCircle, eye, github, grid, home, info, menu, open, \"paint-brush\": paintBrush, search, settings, share, square, star, \"star-filled\": starFilled, subtract, \"checkmark-12\": checkmark12, \"subtract-12\": subtract12, warning, }"
         }
       ],
       "exports": [

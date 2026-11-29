@@ -18,6 +18,7 @@ import {
   type CatalogueGroup,
   type CatalogueItem,
 } from "./pages.js";
+import type { WinUIAutoSuggestBox } from "../src/auto-suggest-box/auto-suggest-box.js";
 
 const RECENT_TITLES = ["Button", "CheckBox", "ComboBox", "NavigationView", "Slider", "TeachingTip"];
 
@@ -256,15 +257,55 @@ document.querySelector("winui-title-bar")?.addEventListener("pane-toggle", () =>
 
 // A group asked for the pane: open it, then expand the group.
 
-// AutoSuggestBox: Enter searches the catalogue, which is what the Gallery does with its box.
-document.querySelector("winui-text-box")?.addEventListener("keydown", (event) => {
-  const keyboard = event as KeyboardEvent;
-  if (keyboard.key !== "Enter") return;
-  const box = event.currentTarget as HTMLElement & { value: string };
-  const query = box.value.trim();
-  if (!query) return;
-  navigate("search:" + query, () => searchPage(query, catalogue));
-});
+/**
+ * MainWindow's AutoSuggestBox: every word must appear in the title or a tag, then the exact
+ * prefix matches sort first. The results page also matches subtitles, as SearchResultsPage does.
+ */
+function suggest(query: string): CatalogueItem[] {
+  const tokens = query.toLowerCase().split(" ").filter(Boolean);
+  const every = catalogue.flatMap((group) => group.items);
+  return every
+    .filter((item) =>
+      tokens.every(
+        (token) =>
+          item.title.toLowerCase().includes(token) ||
+          item.tags.some((tag) => tag.toLowerCase().includes(token)),
+      ),
+    )
+    .sort((left, right) => {
+      const start = (item: CatalogueItem) =>
+        item.title.toLowerCase().startsWith(query.toLowerCase()) ? 0 : 1;
+      return start(left) - start(right) || left.title.localeCompare(right.title);
+    });
+}
+
+function wireSearch() {
+  const box = document.getElementById("search") as WinUIAutoSuggestBox | null;
+  if (!box) return;
+  let matches: CatalogueItem[] = [];
+  box.addEventListener("text-change", (event) => {
+    const query = (event as CustomEvent<string>).detail.trim();
+    matches = query ? suggest(query) : [];
+    box.suggestions = query
+      ? matches.map((item) => item.title).join("\n") || "No results found"
+      : "";
+  });
+  // OnControlsSearchBoxQuerySubmitted: a chosen sample navigates to it; typed text searches.
+  box.addEventListener("suggestion-select", (event) => {
+    const title = (event as CustomEvent<string>).detail;
+    const item = matches.find((entry) => entry.title === title);
+    box.value = "";
+    box.suggestions = "";
+    if (item) openItem(item);
+  });
+  box.addEventListener("query-submit", (event) => {
+    const query = (event as CustomEvent<string>).detail.trim();
+    if (!query) return;
+    box.value = "";
+    box.suggestions = "";
+    navigate("search:" + query, () => searchPage(query, catalogue));
+  });
+}
 
 /** The Favorites switch lists what PageHeader's star has stored; empty shows the panel. */
 function renderFavourites() {
@@ -285,7 +326,7 @@ document.addEventListener("favorites-change", renderFavourites);
 document.addEventListener("keydown", (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "f") {
     event.preventDefault();
-    const box = document.querySelector("winui-text-box") as
+    const box = document.getElementById("search") as
       (HTMLElement & { shadowRoot: ShadowRoot }) | null;
     (box?.shadowRoot.querySelector("input") as HTMLInputElement | null)?.focus();
   }
@@ -356,6 +397,7 @@ async function start() {
   catalogue = (await response.json()).groups;
   setPane(paneValue());
   buildNavigation();
+  wireSearch();
   nav.selected = "home";
   enableWindowResize();
   syncNavMode();
@@ -380,6 +422,10 @@ async function start() {
   // does. The tiles and cards do not animate separately -- HomePageHeader declares no implicit
   // animation and the GridView's own EntranceThemeTransition only runs for items added later.
   entrance(home, { distance: 24, duration: 400, fade: 200 });
+
+  // ?page=<catalogue id, group, settings, all or search:query> opens that page directly.
+  const page = params.get("page");
+  if (page && page !== "home") navigate(page);
 }
 
 start();

@@ -360,7 +360,7 @@ test("the teaching tip and suggestion list share that entrance", async ({ page }
   });
   expect(tip).toBe(250);
 
-  await mount(page, "winui-auto-suggest-box");
+  await mount(page, "winui-auto-suggest-box", { suggestions: "Alpha\nBeta" });
   const list = await page.evaluate(async () => {
     const el = document.querySelector("#probe") as HTMLElement & {
       shadowRoot: ShadowRoot;

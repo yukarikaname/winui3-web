@@ -12,7 +12,8 @@ import { unsafeSVG } from "lit/directives/unsafe-svg.js";
  * suggestions container is the acrylic fill with `AutoSuggestBoxSuggestionsListBorderBrush`, a 1px
  * `AutoSuggestListBorderThemeThickness`, `AutoSuggestListMargin` 0,2,0,2 and
  * `AutoSuggestListMaxHeight` 374, with `AutoSuggestListPadding` -1,0,-1,0 so the rows line up with
- * the field. Suggestions come from the `suggestions` attribute, one per line.
+ * the field. Suggestions come from the `suggestions` attribute, one per line; the page filters
+ * them, so it can also supply the "No results found" row the Gallery shows.
  */
 @customElement("winui-auto-suggest-box")
 export class WinUIAutoSuggestBox extends WinUIElement {
@@ -65,7 +66,15 @@ export class WinUIAutoSuggestBox extends WinUIElement {
         padding: 0 -1px;
         border: 1px solid var(--winui-surface-stroke-flyout);
         border-radius: 8px;
-        background: var(--winui-card-fill);
+        /* AutoSuggestBoxSuggestionsListBackground is AcrylicBackgroundFillColorDefaultBrush,
+           the same acrylic as a flyout. */
+        background: color-mix(
+          in srgb,
+          var(--winui-acrylic-inapp-tint) calc(var(--winui-acrylic-inapp-luminosity) * 100%),
+          transparent
+        );
+        -webkit-backdrop-filter: blur(var(--winui-acrylic-blur)) saturate(1.1);
+        backdrop-filter: blur(var(--winui-acrylic-blur)) saturate(1.1);
         box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
         box-sizing: border-box;
       }
@@ -85,10 +94,10 @@ export class WinUIAutoSuggestBox extends WinUIElement {
         color: var(--winui-text-primary);
         font: inherit;
         text-align: start;
-        width: 100%;
         cursor: default;
       }
-      .option:hover {
+      .option:hover,
+      .option.highlight {
         background: var(--winui-subtle-fill-secondary);
       }
     `,
@@ -99,21 +108,37 @@ export class WinUIAutoSuggestBox extends WinUIElement {
   /** One suggestion per line. */
   @property() suggestions = "";
   @state() private open = false;
+  @state() private highlight = -1;
+  /** The list animates when it first becomes visible, not when the page sets suggestions. */
+  private shown = false;
 
   private get options(): string[] {
-    const query = this.value.trim().toLowerCase();
     return this.suggestions
       .split("\n")
       .map((line) => line.trim())
-      .filter((line) => line.length > 0 && (!query || line.toLowerCase().includes(query)));
+      .filter((line) => line.length > 0);
   }
 
   /** The suggestion list is a popup, so it opens with PopupThemeTransition. */
-  protected override updated(changed: Map<string, unknown>) {
-    if (!changed.has("open") || !this.open) return;
+  protected override updated() {
     const list = this.renderRoot.querySelector(".list");
-    if (list) popupEnter(list, "popup");
+    const visible = this.open && this.options.length > 0;
+    if (visible && !this.shown && list) popupEnter(list, "popup");
+    this.shown = visible;
   }
+
+  protected override firstUpdated() {
+    document.addEventListener("pointerdown", this.onPointerDown);
+  }
+
+  override disconnectedCallback() {
+    document.removeEventListener("pointerdown", this.onPointerDown);
+    super.disconnectedCallback();
+  }
+
+  private onPointerDown = (event: PointerEvent) => {
+    if (this.open && !event.composedPath().includes(this)) this.open = false;
+  };
 
   protected override render() {
     const options = this.options;
@@ -122,6 +147,9 @@ export class WinUIAutoSuggestBox extends WinUIElement {
         <input
           .value=${this.value}
           placeholder=${this.placeholder}
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded=${this.open}
           @input=${this.onInput}
           @keydown=${this.onKey}
         />
@@ -129,8 +157,15 @@ export class WinUIAutoSuggestBox extends WinUIElement {
       </div>
       <div class="list" role="listbox" ?hidden=${!this.open || options.length === 0}>
         ${options.map(
-          (option) =>
-            html`<button class="option" @click=${() => this.choose(option)}>${option}</button>`,
+          (option, index) =>
+            html`<button
+              class="option ${index === this.highlight ? "highlight" : ""}"
+              role="option"
+              aria-selected=${index === this.highlight}
+              @click=${() => this.choose(option)}
+            >
+              ${option}
+            </button>`,
         )}
       </div>
     `;
@@ -139,27 +174,42 @@ export class WinUIAutoSuggestBox extends WinUIElement {
   private onInput(event: Event) {
     this.value = (event.target as HTMLInputElement).value;
     this.open = true;
-    this.dispatchEvent(
-      new CustomEvent("text-change", { detail: this.value, bubbles: true, composed: true }),
-    );
+    this.highlight = -1;
+    this.emit("text-change", this.value);
   }
 
   private onKey(event: KeyboardEvent) {
-    if (event.key === "Escape") this.open = false;
-    if (event.key === "Enter") {
+    const options = this.options;
+    if (event.key === "Escape") {
       this.open = false;
-      this.dispatchEvent(
-        new CustomEvent("submit", { detail: this.value, bubbles: true, composed: true }),
-      );
+    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (!options.length) return;
+      event.preventDefault();
+      if (!this.open) {
+        this.open = true;
+        this.highlight = 0;
+        return;
+      }
+      const delta = event.key === "ArrowDown" ? 1 : -1;
+      this.highlight = (this.highlight + delta + options.length) % options.length;
+    } else if (event.key === "Enter") {
+      this.open = false;
+      if (this.highlight >= 0 && this.highlight < options.length)
+        this.choose(options[this.highlight]);
+      else this.emit("query-submit", this.value);
     }
   }
 
+  private emit(name: string, detail: string) {
+    this.dispatchEvent(new CustomEvent(name, { detail, bubbles: true, composed: true }));
+  }
+
+  /** A chosen suggestion is not a query: the page opens the sample instead of searching again. */
   private choose(option: string) {
     this.value = option;
     this.open = false;
-    this.dispatchEvent(
-      new CustomEvent("submit", { detail: option, bubbles: true, composed: true }),
-    );
+    this.highlight = -1;
+    this.emit("suggestion-select", option);
   }
 }
 

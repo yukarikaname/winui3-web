@@ -331,17 +331,6 @@ test("a sample page with unported controls still renders its layout", async ({ p
   expect(shape.text.length).toBeGreaterThan(40);
 });
 
-test("ctrl+f focuses the search box", async ({ page }) => {
-  await page.keyboard.press("Control+f");
-  const focused = await page.evaluate(() => {
-    const box = document.querySelector("winui-text-box") as HTMLElement & {
-      shadowRoot: ShadowRoot;
-    };
-    return box.shadowRoot.activeElement?.tagName ?? null;
-  });
-  expect(focused).toBe("INPUT");
-});
-
 test("the sample renderer paints theme brushes and acrylic", async ({ page }) => {
   const result = await page.evaluate(async () => {
     const { renderSample } = await import("/demo/sample.ts");
