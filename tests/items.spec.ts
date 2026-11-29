@@ -31,6 +31,51 @@ const measure = (page: Page) =>
       mainOverflowX: getComputedStyle(main).overflowX,
       pageOverflow: active ? active.scrollWidth - active.clientWidth : 0,
       pageOverflowX: active ? getComputedStyle(active).overflowX : "visible",
+      badImages: (() => {
+        const out: Array<Record<string, unknown>> = [];
+        for (const image of active.querySelectorAll("img")) {
+          const parent = image.parentElement;
+          if (!parent) continue;
+          const rect = image.getBoundingClientRect();
+          const bounds = parent.getBoundingClientRect();
+          if (rect.width > 0 && (rect.right > bounds.right + 1 || rect.left < bounds.left - 1)) {
+            out.push({ src: image.getAttribute("src"), parent: parent.className });
+          }
+        }
+        return out.slice(0, 5);
+      })(),
+      badFields: (() => {
+        const out: Array<Record<string, unknown>> = [];
+        const tags =
+          /^(WINUI-TEXT-BOX|WINUI-PASSWORD-BOX|WINUI-AUTO-SUGGEST-BOX|WINUI-NUMBER-BOX)$/;
+        const walk = (root: ParentNode) => {
+          for (const element of root.querySelectorAll<HTMLElement>("*")) {
+            if (element.shadowRoot) walk(element.shadowRoot);
+            if (!tags.test(element.tagName)) continue;
+            const frame = element.shadowRoot?.querySelector(".root, .field") as HTMLElement | null;
+            if (!frame) continue;
+            const bounds = frame.getBoundingClientRect();
+            for (const part of element.shadowRoot!.querySelectorAll<HTMLElement>(
+              "input, .leading, .query, .reveal",
+            )) {
+              const rect = part.getBoundingClientRect();
+              if (
+                rect.width > 0 &&
+                (rect.right > bounds.right + 1 || rect.left < bounds.left - 1)
+              ) {
+                out.push({
+                  tag: element.tagName,
+                  part: part.tagName + "." + part.className,
+                  field: [Math.round(bounds.left), Math.round(bounds.right)],
+                  child: [Math.round(rect.left), Math.round(rect.right)],
+                });
+              }
+            }
+          }
+        };
+        walk(active);
+        return out.slice(0, 5);
+      })(),
     };
   });
 
@@ -48,7 +93,9 @@ test("every All-page item fits the content column", async ({ page }) => {
       value.mainRight > value.winRight + 1 ||
       value.documentScroll > value.viewport ||
       (value.mainOverflow > 1 && !["hidden", "clip"].includes(String(value.mainOverflowX))) ||
-      (value.pageOverflow > 1 && !["hidden", "clip"].includes(String(value.pageOverflowX)))
+      (value.pageOverflow > 1 && !["hidden", "clip"].includes(String(value.pageOverflowX))) ||
+      (Array.isArray(value.badFields) && value.badFields.length > 0) ||
+      (Array.isArray(value.badImages) && value.badImages.length > 0)
     ) {
       failures.push({ index, ...value });
     }
