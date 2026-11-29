@@ -107,6 +107,7 @@ export class WinUIComboBox extends WinUIFormElement {
        * clipped rather than grown into a second line.
        */
       .option {
+        position: relative;
         display: flex;
         align-items: center;
         width: calc(100% - 10px);
@@ -116,19 +117,49 @@ export class WinUIComboBox extends WinUIFormElement {
         white-space: nowrap;
         overflow: hidden;
         border: 0;
-        border-radius: 4px;
+        border-radius: 3px;
         background: transparent;
         color: inherit;
         font: inherit;
         text-align: start;
         cursor: default;
       }
+      /* ComboBoxItemPill: 3x16 accent bar, 1px in from the item's edge, radius 1.5. */
+      .option::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 1px;
+        top: calc(50% - 8px);
+        width: 3px;
+        height: 16px;
+        border-radius: 1.5px;
+        background: var(--winui-accent);
+        opacity: 0;
+        /* SelectedPressed shrinks the pill to ComboBoxItemPillMinScale over 167ms. */
+        transition: transform 167ms cubic-bezier(0, 0, 0, 1);
+      }
       .option:hover {
         background: var(--winui-subtle-fill-secondary);
+      }
+      .option:active {
+        background: var(--winui-subtle-fill-tertiary);
+        color: var(--winui-text-secondary);
       }
       .option[aria-selected="true"],
       .option.highlight {
         background: var(--winui-subtle-fill-secondary);
+      }
+      .option[aria-selected="true"]::before {
+        opacity: 1;
+      }
+      .option[aria-selected="true"]:hover {
+        background: var(--winui-subtle-fill-tertiary);
+      }
+      .option[aria-selected="true"]:active {
+        background: var(--winui-subtle-fill-secondary);
+      }
+      .option[aria-selected="true"]:active::before {
+        transform: scaleY(0.625);
       }
       .option:disabled {
         color: var(--winui-text-disabled);

@@ -309,3 +309,39 @@ test("a combo box measured while hidden fixes its width once shown", async ({ pa
   // The Settings page builds its combos hidden; opening them should not be what sizes them.
   expect(await width()).toBeGreaterThan(150);
 });
+
+test("the selected combo box item shows the 3x16 pill and a 3px corner", async ({ page }) => {
+  await page.goto("/tests/fixture.html");
+  await page.evaluate(async () => {
+    const combo = document.createElement("winui-combo-box") as HTMLElement & {
+      id: string;
+      selected: string;
+      updateComplete: Promise<unknown>;
+    };
+    combo.id = "probe";
+    combo.selected = "second";
+    combo.innerHTML =
+      '<winui-combo-box-item value="first">First</winui-combo-box-item><winui-combo-box-item value="second">Second</winui-combo-box-item>';
+    document.body.append(combo);
+    await combo.updateComplete;
+  });
+  await page.locator("#probe button").click();
+  await page.waitForTimeout(300);
+  const value = await page.evaluate(() => {
+    const option = document.querySelector("#probe")!.shadowRoot!.querySelectorAll(".option")[1];
+    const before = getComputedStyle(option, "::before");
+    return {
+      radius: getComputedStyle(option).borderRadius,
+      pill: [before.width, before.height, before.borderRadius, before.backgroundColor],
+      opacity: before.opacity,
+      left: before.left,
+    };
+  });
+  expect(value.radius).toBe("3px");
+  expect(value.pill[0]).toBe("3px");
+  expect(value.pill[1]).toBe("16px");
+  expect(value.pill[2]).toBe("1.5px");
+  expect(value.pill[3]).toBe("rgb(0, 103, 192)");
+  expect(value.opacity).toBe("1");
+  expect(value.left).toBe("1px");
+});
