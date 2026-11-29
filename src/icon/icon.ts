@@ -2,6 +2,7 @@ import { css, html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
+import { iconMarkup } from "../internal/icons.js";
 
 interface Entry {
   code: string;
@@ -35,10 +36,10 @@ function loadFile(url: string): Promise<string> {
 /**
  * `winui-icon`: one glyph at the size the control asks for.
  *
- * It draws only from a generated set: `set` names the folder whose `manifest.json` maps the
- * glyph, and the SVG is inlined at the requested size. There is no Fluent substitution --
- * the Fluent vectors are a different drawing set, so mixing them would show two design
- * languages in one control. Without a set (or when the name is not in it) nothing is drawn.
+ * Without a `set` it draws the library's own Fluent table, so <winui-icon name="home"> works
+ * like <md-icon>. A `set` names a generated folder whose `manifest.json` maps a glyph from a
+ * licensed font — the Gallery's Segoe extraction, for instance — and that drawing is used
+ * instead, because mixing two icon languages in one control would show.
  *
  *     python3 tools/iconset.py SegoeIcons.ttf demo/public/iconset
  *     <winui-icon name="GlobalNavButton" set="iconset" size="16"></winui-icon>
@@ -80,7 +81,11 @@ export class WinUIIcon extends WinUIElement {
 
   private async load() {
     this.markup = "";
-    if (!this.set || !this.name) return;
+    if (!this.name) return;
+    if (!this.set) {
+      this.markup = iconMarkup(this.name);
+      return;
+    }
     try {
       const entries = await loadManifest(this.set);
       const entry = entries.find((item) => item.name === this.name || item.code === this.name);
