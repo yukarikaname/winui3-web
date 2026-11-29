@@ -631,8 +631,15 @@ export class WinUINavigationItem extends WinUIElement {
    * Visibility, but a tree that appears in one frame reads as broken; the chevron already has
    * its own 167ms rotation.
    */
+  private initialized = false;
+
   protected override updated(changed: Map<PropertyKey, unknown>) {
-    if (!changed.has("expanded") || !this.hasAttribute("pane-open") || !this.expandable) return;
+    if (!changed.has("expanded")) return;
+    if (!this.initialized) {
+      this.initialized = true;
+      return;
+    }
+    if (!this.hasAttribute("pane-open") || !this.expandable) return;
     const children = this.renderRoot.querySelector<HTMLElement>(".children");
     if (children) expand(children, this.expanded);
   }

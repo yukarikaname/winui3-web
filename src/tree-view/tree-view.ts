@@ -116,7 +116,12 @@ export class WinUITreeView extends WinUIElement {
       if (current.expandable && !current.expanded) current.expanded = true;
       else next = shown[index + 1];
       this.sync();
-      next?.focus();
+      this.sync();
+      if (next) {
+        next.tabIndex = 0;
+        next.focus();
+        this.sync();
+      }
       return;
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
@@ -124,6 +129,7 @@ export class WinUITreeView extends WinUIElement {
       else
         next =
           current.parentElement?.closest<WinUITreeViewItem>("winui-tree-view-item") ?? undefined;
+      this.sync();
       this.sync();
       next?.focus();
       return;
@@ -137,8 +143,12 @@ export class WinUITreeView extends WinUIElement {
       return;
     }
     event.preventDefault();
-    next?.focus();
     this.sync();
+    if (next) {
+      next.tabIndex = 0;
+      next.focus();
+      this.sync();
+    }
   };
 }
 
@@ -189,9 +199,16 @@ export class WinUITreeViewItem extends WinUIElement {
   @property({ type: Boolean, reflect: true }) expandable = false;
   @property({ type: Boolean, reflect: true }) selected = false;
 
+  private initialized = false;
+
   /** TreeViewItem expands its repeater; animate the height like Expander rather than pop. */
   protected override updated(changed: Map<PropertyKey, unknown>) {
-    if (!changed.has("expanded") || !this.expandable) return;
+    if (!changed.has("expanded")) return;
+    if (!this.initialized) {
+      this.initialized = true;
+      return;
+    }
+    if (!this.expandable) return;
     const children = this.renderRoot.querySelector<HTMLElement>(".children");
     if (children) expand(children, this.expanded);
   }
