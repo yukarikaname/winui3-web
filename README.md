@@ -148,7 +148,13 @@ carry:
 
 ```html
 <winui-icon name="GlobalNavButton" set="/iconset" size="16"></winui-icon>
+<winui-navigation-item icon="Library" icon-set="/iconset">Library</winui-navigation-item>
 ```
+
+`iconset` ships inside the package at `node_modules/winui3-web-components/iconset`; copy it to
+your static root (Vite: into `public/iconset`), or point `set` at a CDN copy such as
+`https://cdn.jsdelivr.net/npm/winui3-web-components/iconset`. `winui-icon` fetches
+`manifest.json` once, then each glyph on demand and caches it.
 
 A backdrop material is the `winui-material` element (`kind="mica"`, `mica-alt`, `acrylic`
 or `acrylic-window`); the tokens and motion CSS must be loaded before `materials.css`.
