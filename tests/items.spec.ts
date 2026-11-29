@@ -31,6 +31,28 @@ const measure = (page: Page) =>
       mainOverflowX: getComputedStyle(main).overflowX,
       pageOverflow: active ? active.scrollWidth - active.clientWidth : 0,
       pageOverflowX: active ? getComputedStyle(active).overflowX : "visible",
+      badHosts: (() => {
+        const out: Array<Record<string, unknown>> = [];
+        const tags =
+          /^(WINUI-TEXT-BOX|WINUI-PASSWORD-BOX|WINUI-AUTO-SUGGEST-BOX|WINUI-NUMBER-BOX)$/;
+        const walk = (root: ParentNode) => {
+          for (const element of root.querySelectorAll<HTMLElement>("*")) {
+            if (element.shadowRoot) walk(element.shadowRoot);
+            if (!tags.test(element.tagName) || !element.shadowRoot) continue;
+            const host = element.getBoundingClientRect();
+            for (const part of element.shadowRoot.querySelectorAll<HTMLElement>(
+              "input, .root, .field, .buttons",
+            )) {
+              const rect = part.getBoundingClientRect();
+              if (rect.width > 0 && (rect.right > host.right + 1 || rect.left < host.left - 1)) {
+                out.push({ tag: element.tagName, part: part.className || part.tagName });
+              }
+            }
+          }
+        };
+        walk(active);
+        return out.slice(0, 5);
+      })(),
       badImages: (() => {
         const out: Array<Record<string, unknown>> = [];
         for (const image of active.querySelectorAll("img")) {
@@ -95,7 +117,8 @@ test("every All-page item fits the content column", async ({ page }) => {
       (value.mainOverflow > 1 && !["hidden", "clip"].includes(String(value.mainOverflowX))) ||
       (value.pageOverflow > 1 && !["hidden", "clip"].includes(String(value.pageOverflowX))) ||
       (Array.isArray(value.badFields) && value.badFields.length > 0) ||
-      (Array.isArray(value.badImages) && value.badImages.length > 0)
+      (Array.isArray(value.badImages) && value.badImages.length > 0) ||
+      (Array.isArray(value.badHosts) && value.badHosts.length > 0)
     ) {
       failures.push({ index, ...value });
     }
