@@ -661,25 +661,28 @@ export function searchPage(query: string, catalogue: CatalogueGroup[]): HTMLElem
 
   const filters = [{ title: "All", items: groups.flatMap((group) => group.items) }].concat(groups);
 
-  const bar = document.createElement("div");
-  bar.className = "search-filters";
+  // SearchResultsPage.xaml: a NavigationView in Top mode over a GridView. Filter.ToString()
+  // is "Name (count)".
+  const nav = document.createElement("winui-navigation-view");
+  nav.className = "search-filters";
+  nav.setAttribute("pane-display-mode", "top");
+  nav.setAttribute("aria-label", "Search results");
   const list = document.createElement("div");
   list.className = "search-results";
 
   filters.forEach((filter, index) => {
-    const tab = document.createElement("button");
-    tab.className = "search-filter";
-    tab.textContent = filter.title;
-    tab.setAttribute("aria-selected", String(index === 0));
-    tab.addEventListener("click", () => {
-      for (const other of bar.children) other.setAttribute("aria-selected", "false");
-      tab.setAttribute("aria-selected", "true");
-      list.replaceChildren(grid(filter.items));
-    });
-    bar.append(tab);
+    const tab = document.createElement("winui-navigation-item");
+    tab.setAttribute("value", String(index));
+    tab.textContent = filter.title + " (" + filter.items.length + ")";
+    nav.append(tab);
+  });
+  nav.selected = "0";
+  nav.addEventListener("selection-change", (event) => {
+    const chosen = filters[Number((event as CustomEvent<string>).detail)];
+    if (chosen) list.replaceChildren(grid(chosen.items));
   });
 
   list.append(grid(filters[0].items));
-  section.append(bar, list);
+  section.append(nav, list);
   return section;
 }

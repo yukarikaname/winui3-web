@@ -398,26 +398,8 @@ winui-button.wide {
 /* SearchResultsPage.xaml: a top navigation bar of filters, the results GridView padded
    36,24,36,36, and the informational panel shown when nothing matches. */
 .search-filters {
-  display: flex;
-  gap: 4px;
-  padding: 8px 36px 0;
-  border-bottom: 1px solid var(--winui-card-stroke);
-}
-
-.search-filter {
-  padding: 0 12px;
-  min-height: 40px;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  background: transparent;
-  color: var(--winui-text-primary);
-  font: inherit;
-  cursor: default;
-}
-
-.search-filter[aria-selected="true"] {
-  border-bottom-color: var(--winui-accent);
-  color: var(--winui-accent);
+  /* SearchResultsPage.xaml puts the filter strip at the top of the GridView's page. */
+  margin-bottom: 0;
 }
 
 .search-results {

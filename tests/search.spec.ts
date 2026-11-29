@@ -55,7 +55,17 @@ test("enter on typed text opens the search results page", async ({ page }) => {
   await box(page).fill("data binding");
   await box(page).press("Enter");
   await expect(page.locator(".page-view:not([hidden]) .search-results")).toBeVisible();
-  await expect(page.locator(".page-view:not([hidden]) .search-filter")).toHaveCount(2);
+  // SearchResultsPage shows "All (n)" plus one filter per matching group.
+  const filters = page.locator(
+    ".page-view:not([hidden]) winui-selector-bar, .page-view:not([hidden]) .search-filters",
+  );
+  await expect(filters.first()).toBeVisible();
+  await expect(
+    page.locator(".page-view:not([hidden]) .search-filters winui-navigation-item"),
+  ).toHaveCount(2);
+  await expect(
+    page.locator(".page-view:not([hidden]) .search-filters winui-navigation-item").first(),
+  ).toHaveText(/All \(\d+\)/);
 });
 
 test("ctrl+f focuses the title bar search", async ({ page }) => {
