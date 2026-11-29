@@ -86,11 +86,12 @@ test("toggle switch knob travels between the source insets", async ({ page }) =>
   expect(track.right - on.cx).toBeCloseTo(10.5, 0);
 });
 
-test("slider thumb centre matches the value fraction", async ({ page }) => {
+test("slider thumb centre runs inside the track by half its width", async ({ page }) => {
+  // Slider's template keeps the 18px thumb inside the track: its centre runs 9..width-9.
   await mount(page, "winui-slider", { value: "0", min: "0", max: "10" });
   let [track] = await boxes(page, ".track");
   let [thumb] = await boxes(page, ".thumb");
-  expect(thumb.cx).toBeCloseTo(track.left, 0);
+  expect(thumb.cx).toBeCloseTo(track.left + 9, 0);
 
   await mount(page, "winui-slider", { value: "5", min: "0", max: "10" });
   [track] = await boxes(page, ".track");
@@ -100,7 +101,7 @@ test("slider thumb centre matches the value fraction", async ({ page }) => {
   await mount(page, "winui-slider", { value: "10", min: "0", max: "10" });
   [track] = await boxes(page, ".track");
   [thumb] = await boxes(page, ".thumb");
-  expect(thumb.cx).toBeCloseTo(track.right, 0);
+  expect(thumb.cx).toBeCloseTo(track.right - 9, 0);
 });
 
 test("combo box list is anchored to the trigger", async ({ page }) => {

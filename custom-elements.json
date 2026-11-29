@@ -8952,6 +8952,41 @@
               "reflects": true
             },
             {
+              "kind": "field",
+              "name": "tickFrequency",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "TickFrequency 0 hides the ticks, as TickBar does when the frequency is not positive.",
+              "attribute": "tick-frequency"
+            },
+            {
+              "kind": "field",
+              "name": "tickPlacement",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"none\"",
+              "description": "TickPlacement: none, top-left, bottom-right, outside or inline (WinUI's 0-4).",
+              "attribute": "tick-placement"
+            },
+            {
+              "kind": "method",
+              "name": "placement",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderTicks",
+              "privacy": "private"
+            },
+            {
               "kind": "method",
               "name": "fraction",
               "privacy": "private",
@@ -9282,6 +9317,24 @@
               },
               "default": "false",
               "fieldName": "disabled"
+            },
+            {
+              "name": "tick-frequency",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "TickFrequency 0 hides the ticks, as TickBar does when the frequency is not positive.",
+              "fieldName": "tickFrequency"
+            },
+            {
+              "name": "tick-placement",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"none\"",
+              "description": "TickPlacement: none, top-left, bottom-right, outside or inline (WinUI's 0-4).",
+              "fieldName": "tickPlacement"
             },
             {
               "name": "name",

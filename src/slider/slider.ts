@@ -41,13 +41,14 @@ export class WinUISlider extends WinUIFormElement {
       }
       .value {
         inset-inline-start: 0;
-        width: var(--slider-value, 0%);
+        /* The thumb travels the track minus its own width, so the fill ends on its centre. */
+        width: calc((100% - 18px) * var(--slider-fraction, 0) + 9px);
         background: var(--winui-accent);
       }
       .thumb {
         position: absolute;
         top: 7px;
-        left: var(--slider-value, 0%);
+        left: calc((100% - 18px) * var(--slider-fraction, 0) + 9px);
         width: 18px;
         height: 18px;
         margin-inline-start: -9px;
@@ -64,6 +65,34 @@ export class WinUISlider extends WinUIFormElement {
        * over 1.167 and pressed 0.71 over ControlNormalAnimationDuration (250ms),
        * all on ControlFastOutSlowInKeySpline.
        */
+      /*
+       * TickBar: 1px marks across track - thumb width, starting at the thumb centre offset,
+       * 4px tall (SliderOutsideTickBarThemeHeight) and held 4px off the 4px track.
+       */
+      .ticks {
+        position: absolute;
+        inset-inline: 0;
+        height: 4px;
+        background-image: linear-gradient(to right, currentColor 0 1px, transparent 1px);
+        background-size: calc((100% - 18px) / var(--slider-intervals, 1)) 100%;
+        background-position: 9px 0;
+        background-repeat: repeat-x;
+        color: var(--winui-control-strong-fill, var(--winui-control-strong-stroke-default));
+        pointer-events: none;
+      }
+      .ticks.top {
+        top: 6px;
+      }
+      .ticks.bottom {
+        top: 22px;
+      }
+      .ticks.inline {
+        top: 14px;
+        color: var(--winui-control-fill-input-active, var(--winui-control-fill-default));
+      }
+      :host([disabled]) .ticks {
+        color: var(--winui-control-strong-fill-disabled, var(--winui-text-disabled));
+      }
       .dot {
         width: 12px;
         height: 12px;
@@ -100,6 +129,10 @@ export class WinUISlider extends WinUIFormElement {
   @property({ type: Number }) max = 1;
   @property({ type: Number }) step = 1;
   @property({ type: Boolean, reflect: true }) disabled = false;
+  /** TickFrequency 0 hides the ticks, as TickBar does when the frequency is not positive. */
+  @property({ type: Number, attribute: "tick-frequency" }) tickFrequency = 0;
+  /** TickPlacement: none, top-left, bottom-right, outside or inline (WinUI's 0-4). */
+  @property({ attribute: "tick-placement" }) tickPlacement = "none";
 
   protected override render() {
     return html`
@@ -117,10 +150,36 @@ export class WinUISlider extends WinUIFormElement {
         @keydown=${this.onKeyDown}
       >
         <div class="track"></div>
+        ${this.renderTicks()}
         <div class="value"></div>
         <div class="thumb"><span class="dot"></span></div>
       </div>
     `;
+  }
+
+  private placement(): number {
+    const value = String(this.tickPlacement)
+      .toLowerCase()
+      .replace(/[\s_-]/g, "");
+    const byName: Record<string, number> = {
+      none: 0,
+      topleft: 1,
+      bottomright: 2,
+      outside: 3,
+      inline: 4,
+    };
+    return byName[value] ?? (Number(this.tickPlacement) || 0);
+  }
+
+  private renderTicks() {
+    if (this.tickFrequency <= 0) return null;
+    const intervals = Math.max(1, (this.max - this.min) / this.tickFrequency);
+    const style = "--slider-intervals:" + intervals;
+    const placement = this.placement();
+    const bar = (where: string) => html`<div class="ticks ${where}" style=${style}></div>`;
+    return html`${placement === 1 || placement === 3 ? bar("top") : null}
+    ${placement === 2 || placement === 3 ? bar("bottom") : null}
+    ${placement === 4 ? bar("inline") : null}`;
   }
 
   private fraction(): number {
@@ -136,7 +195,7 @@ export class WinUISlider extends WinUIFormElement {
   protected override updated(changed: Map<PropertyKey, unknown>) {
     super.updated(changed);
     for (const node of this.renderRoot.querySelectorAll<HTMLElement>(".value, .thumb")) {
-      node.style.setProperty("--slider-value", this.fraction() * 100 + "%");
+      node.style.setProperty("--slider-fraction", String(this.fraction()));
     }
   }
 
@@ -182,7 +241,9 @@ export class WinUISlider extends WinUIFormElement {
 
   private track(event: PointerEvent, root: HTMLElement) {
     const box = root.getBoundingClientRect();
-    const fraction = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
+    // The thumb is 18px wide and stays inside the track, so its centre runs 9..width-9.
+    const travel = box.width - 18;
+    const fraction = Math.min(1, Math.max(0, (event.clientX - box.left - 9) / travel));
     this.value = this.min + fraction * (this.max - this.min);
     this.dispatchEvent(
       new CustomEvent("input", { detail: this.value, bubbles: true, composed: true }),

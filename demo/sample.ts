@@ -363,6 +363,12 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   if (value !== undefined) el.setAttribute("value", String(value));
   const onChange = node.p.IsOn ?? node.p.IsChecked;
   if (onChange === true) el.setAttribute("checked", "");
+  if (name === "Slider") {
+    const frequency = num(node, "TickFrequency");
+    if (frequency !== undefined) el.setAttribute("tick-frequency", String(frequency));
+    const placement = enumValue(node, "TickPlacement");
+    if (placement !== undefined) el.setAttribute("tick-placement", String(placement));
+  }
   const minimum = num(node, "Minimum");
   const maximum = num(node, "Maximum");
   if (minimum !== undefined) el.setAttribute("min", String(minimum));
