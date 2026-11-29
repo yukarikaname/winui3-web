@@ -313,7 +313,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-auto-suggest-box`: a text field with a list of suggestions under it.\n\nAutoSuggestBox_themeresources.xaml keeps the TextBox surface and adds `QueryIcon`; its\nsuggestions container is the acrylic fill with `AutoSuggestBoxSuggestionsListBorderBrush`, a 1px\n`AutoSuggestListBorderThemeThickness`, `AutoSuggestListMargin` 0,2,0,2 and\n`AutoSuggestListMaxHeight` 374, with `AutoSuggestListPadding` -1,0,-1,0 so the rows line up with\nthe field. Suggestions come from the `suggestions` attribute, one per line; the page filters\nthem, so it can also supply the \"No results found\" row the Gallery shows.",
+          "description": "`winui-auto-suggest-box`: a text field with a list of suggestions under it.\n\nAutoSuggestBox_themeresources.xaml keeps the TextBox surface and adds `QueryIcon`; its\nsuggestions container is the acrylic fill with `AutoSuggestBoxSuggestionsListBorderBrush`, a 1px\n`AutoSuggestListBorderThemeThickness`, `AutoSuggestListMargin` 0,2,0,2 as padding and\n`AutoSuggestListMaxHeight` 374. The rows are default ListViewItems, so they carry\n`ListViewItemMinHeight` 40 and the 16,0,12,0 ListViewItem padding. `QueryIcon` fills a query\nbutton that is collapsed while the icon is unset (AutoSuggestBox_Partial.cpp). Suggestions come\nfrom the `suggestions` attribute, one per line; the page filters them, so it can also supply\nthe \"No results found\" row the Gallery shows.",
           "name": "WinUIAutoSuggestBox",
           "members": [
             {
@@ -343,6 +343,16 @@
               "default": "\"\"",
               "description": "One suggestion per line.",
               "attribute": "suggestions"
+            },
+            {
+              "kind": "field",
+              "name": "queryIcon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Icon name for the query button; the button is hidden while this is empty.",
+              "attribute": "query-icon"
             },
             {
               "kind": "field",
@@ -487,6 +497,15 @@
               "default": "\"\"",
               "description": "One suggestion per line.",
               "fieldName": "suggestions"
+            },
+            {
+              "name": "query-icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Icon name for the query button; the button is hidden while this is empty.",
+              "fieldName": "queryIcon"
             }
           ],
           "superclass": {
@@ -2451,6 +2470,16 @@
               "reflects": true
             },
             {
+              "kind": "field",
+              "name": "expandDirection",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Down\"",
+              "description": "ExpandDirection: Down (content below) or Up (content above).",
+              "attribute": "expand-direction"
+            },
+            {
               "kind": "method",
               "name": "toggle",
               "privacy": "private"
@@ -2488,6 +2517,15 @@
               },
               "default": "false",
               "fieldName": "expanded"
+            },
+            {
+              "name": "expand-direction",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Down\"",
+              "description": "ExpandDirection: Down (content below) or Up (content above).",
+              "fieldName": "expandDirection"
             }
           ],
           "superclass": {
@@ -2523,7 +2561,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-flip-view`: one page at a time with previous and next buttons.\n\nFlipView_themeresources.xaml: the horizontal buttons are 16x38 with a 1px margin at the left\nand right edges, their arrows are `FlipViewButtonFontSize` 8 (EDD9 back, EDDA forward) and a\npress scales them by `FlipViewButtonScalePressed` 0.875 over the button's own fills.",
+          "description": "`winui-flip-view`: one page at a time with previous and next buttons.\n\nFlipView_themeresources.xaml:300-301 lays the horizontal buttons out 16x38 with a 1px\nmargin flush against the left and right edges, and :74-75 set the arrow at\n`FlipViewButtonFontSize` 8 with the pressed state scaling it by 0.875. The pressed\nstate only touches the arrow (FlipView_themeresources.xaml:133-140), and the button\nkeeps the same acrylic fill while the arrow changes colour (:7-12).\n\nFlipView_Partial.cpp:1251-1278 collapses the previous button on the first page and the\nnext button on the last page, so the control never wraps. FlipViewItem_Partial.cpp:153-232\nroutes the navigation keys to a clamped selection change: Left/Right step, Home/End jump\nto the ends and PageUp/PageDown move one page.",
           "name": "WinUIFlipView",
           "members": [
             {
@@ -2551,16 +2589,39 @@
             },
             {
               "kind": "method",
+              "name": "syncPages",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
               "name": "step",
               "privacy": "private",
               "parameters": [
                 {
-                  "name": "direction",
+                  "name": "delta",
                   "type": {
                     "text": "number"
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "onKeyDown",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -3064,7 +3125,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-icon`: one glyph at the size the control asks for.\n\nIt draws only from a generated set: `set` names the folder whose `manifest.json` maps the\nglyph, and the SVG is inlined at the requested size. There is no Fluent substitution --\nthe Fluent vectors are a different drawing set, so mixing them would show two design\nlanguages in one control. Without a set (or when the name is not in it) nothing is drawn.\n\n    python3 tools/iconset.py SegoeIcons.ttf demo/public/iconset\n    <winui-icon name=\"GlobalNavButton\" set=\"iconset\" size=\"16\"></winui-icon>",
+          "description": "`winui-icon`: one glyph at the size the control asks for.\n\nWithout a `set` it draws the library's own Fluent table, so <winui-icon name=\"home\"> works\nlike <md-icon>. A `set` names a generated folder whose `manifest.json` maps a glyph from a\nlicensed font — the Gallery's Segoe extraction, for instance — and that drawing is used\ninstead, because mixing two icon languages in one control would show.\n\n    python3 tools/iconset.py SegoeIcons.ttf demo/public/iconset\n    <winui-icon name=\"GlobalNavButton\" set=\"iconset\" size=\"16\"></winui-icon>",
           "name": "WinUIIcon",
           "members": [
             {
@@ -4514,10 +4575,8 @@
         {
           "kind": "variable",
           "name": "icons",
-          "type": {
-            "text": "{\n  accessibility,\n  book,\n  \"chevron-down\": chevronDown,\n  \"chevron-left\": chevronLeft,\n  \"chevron-right\": chevronRight,\n  copy,\n  calendar,\n  \"checkmark-circle\": checkmarkCircle,\n  clock,\n  close,\n  color,\n  code,\n  \"error-circle\": errorCircle,\n  eye,\n  github,\n  grid,\n  home,\n  info,\n  menu,\n  open,\n  \"paint-brush\": paintBrush,\n  search,\n  settings,\n  share,\n  square,\n  star,\n  \"star-filled\": starFilled,\n  subtract,\n  \"checkmark-12\": checkmark12,\n  \"subtract-12\": subtract12,\n  warning,\n}"
-          },
-          "default": "{ accessibility, book, \"chevron-down\": chevronDown, \"chevron-left\": chevronLeft, \"chevron-right\": chevronRight, copy, calendar, \"checkmark-circle\": checkmarkCircle, clock, close, color, code, \"error-circle\": errorCircle, eye, github, grid, home, info, menu, open, \"paint-brush\": paintBrush, search, settings, share, square, star, \"star-filled\": starFilled, subtract, \"checkmark-12\": checkmark12, \"subtract-12\": subtract12, warning, }"
+          "default": "Object.fromEntries( (Object.keys(iconPaths) as IconName[]).map((name) => [name, iconMarkup(name)]), )",
+          "description": "The whole table as inline SVG, keyed by name."
         }
       ],
       "exports": [
@@ -4526,6 +4585,14 @@
           "name": "iconMarkup",
           "declaration": {
             "name": "iconMarkup",
+            "module": "src/internal/icons.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "iconPaths",
+          "declaration": {
+            "name": "iconPaths",
             "module": "src/internal/icons.ts"
           }
         },
@@ -5103,7 +5170,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-menu-bar`: a strip of top-level menus.\n\nMenuBar.xaml is a horizontal stack at least `MenuBarHeight` 40 tall; MenuBarItem.xaml gives an\nitem `MenuBarItemMargin` 4,4,4,4 and no border, and opens a MenuFlyout. The item's own padding\nis not published, so 8,5,8,6 is this library's and said so here.\n\nMenuBar.cpp walks the bar with Left/Right, opens the focused menu with Down/Enter/Space, and\nEscape closes it and returns focus to the item.",
+          "description": "`winui-menu-bar`: a strip of top-level menus.\n\nMenuBar.xaml is a horizontal stack at least `MenuBarHeight` 40 tall; MenuBarItem.xaml gives an\nitem `MenuBarItemMargin` 4,4,4,4 and no border, and opens a MenuFlyout. The item's own padding\nis not published, so 8,5,8,6 is this library's and said so here.\n\nMenuBarItem.cpp walks the bar with Left/Right, opens the focused menu with Down/Enter/Space,\nand hands Escape to the flyout's popup. While one flyout is open, Left/Right closes it and\nopens the neighbour, and hovering another item opens that item's flyout instead.",
           "name": "WinUIMenuBar",
           "members": [
             {
@@ -5190,8 +5257,15 @@
             },
             {
               "kind": "field",
+              "name": "onPointerEnter",
+              "privacy": "private",
+              "description": "With a flyout open in the bar, another item's flyout opens on hover\n(MenuBarItem::OnMenuBarItemPointerEntered, MenuBarItem.cpp:130-141)."
+            },
+            {
+              "kind": "field",
               "name": "onKeyDown",
-              "privacy": "private"
+              "privacy": "private",
+              "description": "Escape belongs to the popup, which closes the flyout and returns the focus\n(KeyPress::MenuFlyoutPresenter leaves Escape to the popup, MenuFlyoutKeyPressProcess.h:34-46)."
             },
             {
               "kind": "method",
@@ -5261,7 +5335,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-menu-flyout`: the surface a WinUI 3 MenuFlyout presents.\n\nMenuFlyoutPresenterThemePadding is 0,2,0,2, the edge is 1px of\n`MenuFlyoutPresenterBorderBrush`, and the corner is the overlay radius, 8. The fill is the\nacrylic the presenter asks for (`MenuFlyoutPresenterBackground`), which materials.css reaches\nas the card fill this library measured.",
+          "description": "`winui-menu-flyout`: the surface a WinUI 3 MenuFlyout presents.\n\nMenuFlyoutPresenterThemePadding is 0,2,0,2, the edge is 1px of\n`MenuFlyoutPresenterBorderBrush`, and the corner is the overlay radius, 8. It is at least\n`MenuFlyoutThemeMinHeight` 32 tall and `FlyoutThemeMinWidth` 96 wide -- 240 when the flyout\nwas opened by touch (`FlyoutThemeTouchMinWidth`). The fill is the acrylic the presenter asks\nfor (`MenuFlyoutPresenterBackground`), which materials.css reaches as the card fill this\nlibrary measured.",
           "name": "WinUIMenuFlyout",
           "members": [
             {
@@ -5273,6 +5347,36 @@
               "default": "true",
               "attribute": "hidden",
               "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "commands",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLButtonElement[]"
+                }
+              },
+              "description": "The commands the presenter can focus, in order. Separators carry no button and disabled\nitems are not focusable, so both are skipped (MenuFlyoutPresenter_Partial.cpp:158-200)."
+            },
+            {
+              "kind": "method",
+              "name": "cycle",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "down",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Move the focus one command down or up, wrapping at either end\n(MenuFlyoutPresenter_Partial.cpp:111-156)."
+            },
+            {
+              "kind": "field",
+              "name": "onKeyDown",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -5302,7 +5406,7 @@
         },
         {
           "kind": "class",
-          "description": "`winui-menu-flyout-item`: one command.\n\nThe item keeps a 4,2 margin and 11,8,11,9 of padding (`MenuFlyoutItemMargin`,\n`MenuFlyoutItemThemePadding`) inside a 4px corner, with the keyboard accelerator on the\ntrailing edge. Commands do not animate: the template swaps the fill per state.",
+          "description": "`winui-menu-flyout-item`: one command.\n\nThe item keeps a 4,2 margin and 11,8,11,9 of padding (`MenuFlyoutItemMargin`,\n`MenuFlyoutItemThemePadding`) inside a 4px corner, with the keyboard accelerator on the\ntrailing edge. An icon takes a 16x16 box and the text follows it at 28 (`IconPlaceholder`),\nand the accelerator keeps 24,0,0,0 of clearance in the caption ramp\n(MenuFlyout_themeresources.xaml:393). Commands do not animate: the template swaps the fill\nper state.",
           "name": "WinUIMenuFlyoutItem",
           "members": [
             {
@@ -5390,7 +5494,7 @@
         },
         {
           "kind": "class",
-          "description": "`winui-menu-flyout-separator`: 1px rule with a 12,4,12,4 margin.",
+          "description": "`winui-menu-flyout-separator`: the 1px rule a menu draws between groups.\n\n`MenuFlyoutSeparatorThemePadding` is -4,1,-4,1 around `MenuFlyoutSeparatorHeight` 1, so the\nrule bleeds over the item's 4px margin to the presenter edge and the separator occupies 3px.\nThis host already spans the presenter width, so only the vertical half of that padding is\napplied (MenuFlyout_themeresources.xaml:254,258,733).",
           "name": "WinUIMenuFlyoutSeparator",
           "members": [
             {
@@ -6341,7 +6445,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-pager-control`: first/previous, page numbers, next/last.\n\nPagerControl_themeresources.xaml sizes the number buttons at\n`PagerControlNumberPanelButtonWidth` 32; the chevrons are the same box, the current page takes\nthe accent, and the ends disable at the bounds.",
+          "description": "`winui-pager-control`: first/previous, the page panel, next/last.\n\nPagerControl_themeresources.xaml:32-40 gives the four navigation buttons a 40x40 box and\nthe page buttons `MinWidth` 32 with `MinHeight` 20 (:87-88). The page panel is a\nhorizontal StackLayout with 5px spacing (PagerControl.xaml:158-161) and the current page\nis marked by an accent 2px line with a 1px radius under the panel, not by a filled button\n(PagerControl.xaml:163, PagerControl_themeresources.xaml:5). The glyphs are the Segoe\nMDL2 arrows PagerControl.xaml:146-147 and :171-172 use: E892, E76B, E76C and E893; the\ngap between two page runs is the SymbolIcon More that PagerControl.cpp:734-739 appends.\n\nPagerControl.cpp:440-466 disables first/previous on page 0 and next/last on the last page;\n:524-561 picks the page panel window — all pages below 8, the first five, the last five or\nthe three around the selection, with the first and last page always shown (:600-690).",
           "name": "WinUIPagerControl",
           "members": [
             {
@@ -6361,6 +6465,33 @@
               },
               "default": "0",
               "attribute": "selected"
+            },
+            {
+              "kind": "field",
+              "name": "indicator",
+              "type": {
+                "text": "object"
+              },
+              "privacy": "private",
+              "default": "{ left: 0, width: 0 }"
+            },
+            {
+              "kind": "method",
+              "name": "items",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "PanelItem[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "total",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
             },
             {
               "kind": "method",
@@ -6946,7 +7077,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-pips-pager`: the row of dots that pages a small set of views.\n\nPipsPager_themeresources.xaml gives the brushes: `PipsPagerSelectionIndicatorForeground` and\n`...ForegroundSelected` are both ControlStrongFillColorDefault, and pointer over is\nTextFillColorSecondary, so selection is carried by the shape rather than the colour. The\ngeometry is computed in TemplateSettings, so dot size, the selected pill's width and the gap\nare attributes here and the values below are this library's.",
+          "description": "`winui-pips-pager`: the row of dots that pages a small set of views.\n\nPipsPager_themeresources.xaml:94-95 sizes a horizontal pip at 12x24, and :100-101 draw\nthe normal and the selected pip with the same `CircleFill` glyph: selection is the dot\ngrowing from `PipsPagerNormalGlyphFontSize` 4 (:108) to `PipsPagerSelectedGlyphFontSize`\n6 (:107), not a wider pill. The 12px pitch is the button box itself, because the pips\nsit in a StackLayout without spacing (PipsPager.xaml:83-87). Pointer over grows the dot\nto the selected size and dims it to TextFillColorSecondary (:45, :227-231).\n\nDefaults come from PipsPager.idl: NumberOfPages -1 (:47), SelectedPageIndex 0 (:50),\nMaxVisiblePips 5 (:53) and both navigation buttons Collapsed (:55-58); a button is 24x24\nwith an 8px arrow (:104-106) and rests at opacity 0 on its edge unless WrapMode is Wrap\n(PipsPager.cpp:200-201). The circle is drawn as a 0.9375em disc, matching the glyph's\n1920/2048 em footprint in iconset/svg/uEA3B.svg.",
           "name": "WinUIPipsPager",
           "members": [
             {
@@ -6955,7 +7086,7 @@
               "type": {
                 "text": "number"
               },
-              "default": "5",
+              "default": "-1",
               "attribute": "pages"
             },
             {
@@ -6969,21 +7100,54 @@
             },
             {
               "kind": "field",
-              "name": "pipSize",
+              "name": "maxVisiblePips",
               "type": {
                 "text": "number"
               },
-              "default": "8",
-              "attribute": "pip-size"
+              "default": "5",
+              "attribute": "max-visible-pips"
             },
             {
               "kind": "field",
-              "name": "pipGap",
+              "name": "previousButtonVisibility",
               "type": {
-                "text": "number"
+                "text": "string"
               },
-              "default": "12",
-              "attribute": "pip-gap"
+              "default": "\"collapsed\"",
+              "attribute": "previous-button-visibility"
+            },
+            {
+              "kind": "field",
+              "name": "nextButtonVisibility",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"collapsed\"",
+              "attribute": "next-button-visibility"
+            },
+            {
+              "kind": "method",
+              "name": "navigation",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "kind",
+                  "type": {
+                    "text": "\"previous\" | \"next\""
+                  }
+                },
+                {
+                  "name": "hasMore",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "window",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -7021,7 +7185,7 @@
               "type": {
                 "text": "number"
               },
-              "default": "5",
+              "default": "-1",
               "fieldName": "pages"
             },
             {
@@ -7033,20 +7197,28 @@
               "fieldName": "selected"
             },
             {
-              "name": "pip-size",
+              "name": "max-visible-pips",
               "type": {
                 "text": "number"
               },
-              "default": "8",
-              "fieldName": "pipSize"
+              "default": "5",
+              "fieldName": "maxVisiblePips"
             },
             {
-              "name": "pip-gap",
+              "name": "previous-button-visibility",
               "type": {
-                "text": "number"
+                "text": "string"
               },
-              "default": "12",
-              "fieldName": "pipGap"
+              "default": "\"collapsed\"",
+              "fieldName": "previousButtonVisibility"
+            },
+            {
+              "name": "next-button-visibility",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"collapsed\"",
+              "fieldName": "nextButtonVisibility"
             }
           ],
           "superclass": {
@@ -7082,7 +7254,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-pivot`: the tabbed pages control WinUI inherits from UWP.\n\nPivot_themeresources.xaml: a 48px header row (the header item style sets Height 48), headers at\n`PivotHeaderItemFontSize` 24 with `PivotItemMargin` 12,0,12,0, and a 3px\n`PivotHeaderItemSelectedPipeFill` (the accent) along the bottom, inset by 2.",
+          "description": "`winui-pivot`: the tabbed pages control WinUI inherits from UWP.\n\nPivot_themeresources.xaml: a 48px header row (the header item style sets Height 48), headers at\n`PivotHeaderItemFontSize` 24 with `PivotItemMargin` 12,0,12,0, and a 3px\n`PivotHeaderItemSelectedPipeFill` (the accent) along the bottom, inset by 2. The pipe is a\nchild of the padded header grid, so it is also inset by the 12px side margins; its\n`PivotHeaderItemSelectedPipeCornerRadius` is 1.5.\n\nPivot_Partial.cpp: the header moves on Left/Right (wrapping, `ShouldWrap`) and on Home/End\n(no wrap), so the headers keep a roving tab stop here.",
           "name": "WinUIPivot",
           "members": [
             {
@@ -7120,6 +7292,11 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "field",
+              "name": "onKeyDown",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -9348,7 +9525,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-tab-view`: a strip of tabs over a content area.\n\nTabView_themeresources.xaml: an item is at least `TabViewItemMinHeight` 32 tall and between\n`TabViewItemMinWidth` 100 and `TabViewItemMaxWidth` 240 wide, with\n`TabViewItemHeaderPaddingWithoutCloseButton` 8,3,8,3 around its label. The close button is\nnot ported: a page that needs one drops a button into the item's header slot.",
+          "description": "`winui-tab-view`: a strip of tabs over a content area.\n\nTabView_themeresources.xaml: an item is at least `TabViewItemMinHeight` 32 tall and between\n`TabViewItemMinWidth` 100 and `TabViewItemMaxWidth` 240 wide, with a 12px header and\n`TabViewItemHeaderPaddingWithoutCloseButton` 8,3,8,3 (8,3,4,3 once the\n`TabViewItemHeaderCloseButtonWidth` 32 close button shows). The strip itself carries\n`TabViewHeaderPadding` 0,8,0,0.\n\nA close click only raises `tab-close-requested`; the page removes the item, as in\nTabViewPage.xaml.cs, and TabView.cpp:764 then selects the tab that took its index. The add\nbutton raises `add-tab-button-click` for the same reason.",
           "name": "WinUITabView",
           "members": [
             {
@@ -9362,6 +9539,25 @@
             },
             {
               "kind": "field",
+              "name": "isAddTabButtonVisible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "is-add-tab-button-visible"
+            },
+            {
+              "kind": "field",
+              "name": "closeButtonOverlayMode",
+              "type": {
+                "text": "\"auto\" | \"on-pointer-over\" | \"always\""
+              },
+              "default": "\"auto\"",
+              "attribute": "close-button-overlay-mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "entries",
               "type": {
                 "text": "TabEntry[]"
@@ -9370,13 +9566,62 @@
               "default": "[]"
             },
             {
-              "kind": "method",
-              "name": "readItems",
-              "privacy": "private"
+              "kind": "field",
+              "name": "scrollable",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
             },
             {
               "kind": "field",
-              "name": "onKeyDown",
+              "name": "canScrollBack",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "canScrollForward",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "resizeObserver",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderTab",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "entry",
+                  "type": {
+                    "text": "TabEntry"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "readItems",
               "privacy": "private"
             },
             {
@@ -9394,6 +9639,58 @@
             },
             {
               "kind": "method",
+              "name": "requestClose",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "onAddTab",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "scrollStrip",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "delta",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "onScroll",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "measureOverflow",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onKeyDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
               "name": "syncAppearance",
               "inheritedFrom": {
                 "name": "WinUIElement",
@@ -9407,6 +9704,12 @@
               "type": {
                 "text": "CustomEvent"
               }
+            },
+            {
+              "name": "tab-close-requested",
+              "type": {
+                "text": "CustomEvent"
+              }
             }
           ],
           "attributes": [
@@ -9417,6 +9720,22 @@
               },
               "default": "0",
               "fieldName": "selected"
+            },
+            {
+              "name": "is-add-tab-button-visible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "isAddTabButtonVisible"
+            },
+            {
+              "name": "close-button-overlay-mode",
+              "type": {
+                "text": "\"auto\" | \"on-pointer-over\" | \"always\""
+              },
+              "default": "\"auto\"",
+              "fieldName": "closeButtonOverlayMode"
             }
           ],
           "superclass": {
@@ -9432,12 +9751,31 @@
           "name": "WinUITabViewItem",
           "members": [
             {
+              "kind": "field",
+              "name": "isClosable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "is-closable"
+            },
+            {
               "kind": "method",
               "name": "syncAppearance",
               "inheritedFrom": {
                 "name": "WinUIElement",
                 "module": "src/internal/base.ts"
               }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "is-closable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "isClosable"
             }
           ],
           "superclass": {

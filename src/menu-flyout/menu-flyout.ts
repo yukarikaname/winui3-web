@@ -46,13 +46,13 @@ export class WinUIMenuFlyout extends WinUIElement {
            MenuFlyoutItemThemePaddingNarrow 11,4,11,5 instead (MenuFlyoutItemBase_Partial.cpp:
            56-59, MenuFlyout_themeresources.xaml:260-261). A coarse pointer stands in for a
            touch-opened flyout, which also takes the 240px width. */
-        --winui-menu-item-padding: 8px 11px 9px;
+        --item-padding: 8px 11px 9px;
       }
       /* WinUI picks between the two paddings from the device that opened the flyout; the CSS
          pointer media feature is the closest stand-in for that. */
       @media (pointer: fine) {
         :host {
-          --winui-menu-item-padding: 4px 11px 5px;
+          --item-padding: 4px 11px 5px;
         }
       }
       @media (pointer: coarse) {
@@ -153,7 +153,7 @@ export class WinUIMenuFlyoutItem extends WinUIElement {
            the full width and bleed the fill past the presenter border. */
         width: calc(100% - 8px);
         margin: 2px 4px;
-        padding: var(--winui-menu-item-padding, 8px 11px 9px);
+        padding: var(--item-padding, 8px 11px 9px);
         border: 0;
         border-radius: 4px;
         background: transparent;
