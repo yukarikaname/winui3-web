@@ -279,3 +279,33 @@ test("toggle button keeps the elevation ring and drops it when pressed", async (
   expect(await ring()).toBe("none");
   await page.mouse.up();
 });
+
+test("a combo box measured while hidden fixes its width once shown", async ({ page }) => {
+  await page.goto("/tests/fixture.html");
+  await page.evaluate(async () => {
+    const wrap = document.createElement("div");
+    wrap.id = "wrap";
+    wrap.style.display = "none";
+    const combo = document.createElement("winui-combo-box") as HTMLElement & {
+      id: string;
+      updateComplete: Promise<unknown>;
+    };
+    combo.id = "probe";
+    combo.innerHTML =
+      '<winui-combo-box-item value="long">A much longer option</winui-combo-box-item>';
+    wrap.append(combo);
+    document.body.append(wrap);
+    await combo.updateComplete;
+  });
+  const width = () =>
+    page.evaluate(() =>
+      Math.round(document.querySelector("#probe")!.getBoundingClientRect().width),
+    );
+  expect(await width()).toBe(0);
+  await page.evaluate(() => {
+    (document.querySelector("#wrap") as HTMLElement).style.display = "";
+  });
+  await page.waitForTimeout(200);
+  // The Settings page builds its combos hidden; opening them should not be what sizes them.
+  expect(await width()).toBeGreaterThan(150);
+});

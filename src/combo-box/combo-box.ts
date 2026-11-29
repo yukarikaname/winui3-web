@@ -36,9 +36,13 @@ export class WinUIComboBox extends WinUIFormElement {
         align-items: center;
         justify-content: space-between;
         gap: 12px;
+        box-sizing: border-box;
         width: 100%;
         min-height: 32px;
-        padding: 5px 0 7px 12px;
+        /* ComboBoxPadding is 12,5,0,7 on the content presenter; the 1px border is painted by
+           the background behind it, so the border box is 32 tall and the text starts at 5. */
+        padding: 4px 0 6px 11px;
+        line-height: 20px;
         border: 1px solid var(--winui-control-stroke-default);
         border-bottom-color: var(--winui-control-strong-stroke-default);
         border-radius: 4px;
@@ -62,7 +66,7 @@ export class WinUIComboBox extends WinUIFormElement {
       .chevron {
         width: 12px;
         height: 12px;
-        margin-inline-end: 14px;
+        margin-inline-end: 13px;
         flex: none;
         transition: transform var(--winui-duration-fast) var(--winui-ease-standard);
       }
@@ -195,14 +199,19 @@ export class WinUIComboBox extends WinUIFormElement {
     return this.selected || null;
   }
 
+  /** The trigger keeps the widest item's width; a hidden page measures zero, so keep watching. */
+  private measure() {
+    const labels = [...this.renderRoot.querySelectorAll<HTMLElement>(".measure span")];
+    if (!labels.length) return;
+    const widest = Math.max(...labels.map((label) => label.getBoundingClientRect().width));
+    if (!widest) return;
+    const width = Math.max(64, Math.ceil(widest) + 52);
+    if (this.style.minWidth !== width + "px") this.style.minWidth = width + "px";
+  }
+
   protected override updated(changed: Map<string, unknown>) {
     super.updated(changed);
-    const labels = [...this.renderRoot.querySelectorAll<HTMLElement>(".measure span")];
-    if (labels.length) {
-      const widest = Math.max(...labels.map((label) => label.getBoundingClientRect().width));
-      const width = Math.max(64, Math.ceil(widest) + 52);
-      if (this.style.minWidth !== width + "px") this.style.minWidth = width + "px";
-    }
+    this.measure();
     if (changed.has("open") && this.open) {
       if (this.highlight < 0) {
         this.highlight = this.options.findIndex((option) => option.value === this.selected);
@@ -248,13 +257,18 @@ export class WinUIComboBox extends WinUIFormElement {
   protected override firstUpdated() {
     this.readOptions();
     onChildrenChange(this, () => this.readOptions());
+    this.observer = new ResizeObserver(() => this.measure());
+    this.observer.observe(this);
     document.addEventListener("pointerdown", this.onPointerDown);
   }
 
   override disconnectedCallback() {
+    this.observer?.disconnect();
     document.removeEventListener("pointerdown", this.onPointerDown);
     super.disconnectedCallback();
   }
+
+  private observer?: ResizeObserver;
 
   private onPointerDown = (event: PointerEvent) => {
     if (this.open && !event.composedPath().includes(this)) this.open = false;
