@@ -102,6 +102,11 @@ const paneStyles = `
     gap: 0;
     padding: 0 4px;
   }
+  /* Top items are sized by their label; the open pane's width: 100% would stretch them and
+     leave the selected fill wider than the tab. */
+  :host([pane-display-mode="top"]) ::slotted(winui-navigation-item) {
+    width: auto;
+  }
   :host([pane-display-mode="top"]) ::slotted(winui-navigation-header) {
     display: none;
   }

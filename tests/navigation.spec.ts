@@ -71,3 +71,42 @@ test("compact flyout rows drop the pane indent and size to their content", async
   expect(flyout.align).toBe("start");
   expect(flyout.width).toBeLessThan(200);
 });
+
+test("top-mode tabs are content-sized and the selected hint matches the tab", async ({ page }) => {
+  await page.goto("/tests/fixture.html");
+  await page.evaluate(async () => {
+    const nav = document.createElement("winui-navigation-view") as HTMLElement & {
+      id: string;
+      selected: string;
+      updateComplete: Promise<unknown>;
+    };
+    nav.id = "probe";
+    nav.setAttribute("pane-display-mode", "top");
+    nav.style.width = "600px";
+    nav.innerHTML =
+      '<winui-navigation-item value="home">Home</winui-navigation-item>' +
+      '<winui-navigation-item value="wide">A much longer title</winui-navigation-item>';
+    document.body.append(nav);
+    nav.selected = "home";
+    await nav.updateComplete;
+  });
+  const read = () =>
+    page.evaluate(() => {
+      const nav = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
+      return [...nav.querySelectorAll("winui-navigation-item")].map((item) => {
+        const host = item.getBoundingClientRect();
+        const button = item.shadowRoot!.querySelector("button")!.getBoundingClientRect();
+        return {
+          value: item.getAttribute("value"),
+          host: Math.round(host.width),
+          tab: Math.round(button.width),
+        };
+      });
+    });
+  const tabs = await read();
+  // Each tab is as wide as its label plus TopNavigationViewItemInnerHeaderMargin; the
+  // selected one's fill is the tab, not the whole strip.
+  expect(tabs[0].tab).toBe(tabs[0].host);
+  expect(tabs[1].tab).toBe(tabs[1].host);
+  expect(tabs[1].tab).toBeGreaterThan(tabs[0].tab);
+});
