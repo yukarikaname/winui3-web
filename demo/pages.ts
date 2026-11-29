@@ -85,6 +85,9 @@ export function card(item: CatalogueItem): HTMLElement {
     const image = document.createElement("img");
     image.src = assetUrl(item.image);
     image.alt = "";
+    // Sample cards are below the fold and numerous; the browser should fetch them as needed.
+    image.loading = "lazy";
+    image.decoding = "async";
     article.append(image);
   } else {
     const blank = document.createElement("span");

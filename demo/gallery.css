@@ -836,3 +836,17 @@ winui-button .icon {
   max-width: 100%;
   overflow: hidden;
 }
+
+/* The theme swap is a compositor cross-fade, like the one Windows applies to the window when
+   the system theme changes; the duration is theme.ts's DURATION. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+  animation-timing-function: linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

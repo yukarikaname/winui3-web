@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- The catalogue is the first thing the module fetches; start it with the document. -->
+    <link rel="preload" href="controls.json" as="fetch" crossorigin="anonymous" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="supported-color-schemes" content="light dark" />
     <title>WinUI Gallery</title>
@@ -44,7 +46,12 @@
             <header class="hero">
               <div class="hero-media">
                 <div class="wash"></div>
-                <img src="/assets/GalleryHeaderImage.png" alt="" />
+                <img
+                  src="/assets/GalleryHeaderImage.png"
+                  alt=""
+                  decoding="async"
+                  fetchpriority="high"
+                />
               </div>
 
               <div class="hero-copy">
@@ -60,13 +67,23 @@
                   heading="Getting started"
                   description="Get started with WinUI and explore detailed documentation."
                   href="https://aka.ms/winui-getstarted"
-                  ><img slot="media" src="/assets/HomeHeaderTiles/Header-WinUI.png" alt=""
+                  ><img
+                    slot="media"
+                    loading="lazy"
+                    decoding="async"
+                    src="/assets/HomeHeaderTiles/Header-WinUI.png"
+                    alt=""
                 /></winui-tile>
                 <winui-tile
                   heading="Design"
                   description="Guidelines and toolkits for creating stunning WinUI experiences."
                   href="https://learn.microsoft.com/windows/apps/design/"
-                  ><img slot="media" src="/assets/HomeHeaderTiles/Header-WindowsDesign.png" alt=""
+                  ><img
+                    slot="media"
+                    loading="lazy"
+                    decoding="async"
+                    src="/assets/HomeHeaderTiles/Header-WindowsDesign.png"
+                    alt=""
                 /></winui-tile>
                 <winui-tile
                   heading="WinUI on GitHub"
@@ -81,7 +98,12 @@
                   heading="Community Toolkit"
                   description="A collection of helper functions, controls, and app services."
                   href="https://apps.microsoft.com/store/detail/windows-community-toolkit-sample-app/9NBLGGH4TLCQ"
-                  ><img slot="media" src="/assets/HomeHeaderTiles/Header-Toolkit.png" alt=""
+                  ><img
+                    slot="media"
+                    loading="lazy"
+                    decoding="async"
+                    src="/assets/HomeHeaderTiles/Header-Toolkit.png"
+                    alt=""
                 /></winui-tile>
                 <winui-tile
                   heading="Code samples"
@@ -97,7 +119,12 @@
                   heading="Partner Center"
                   description="Upload your app to the Store."
                   href="https://developer.microsoft.com/windows/"
-                  ><img slot="media" src="/assets/HomeHeaderTiles/Header-Store.light.png" alt=""
+                  ><img
+                    slot="media"
+                    loading="lazy"
+                    decoding="async"
+                    src="/assets/HomeHeaderTiles/Header-Store.light.png"
+                    alt=""
                 /></winui-tile>
               </div>
             </header>
@@ -123,7 +150,12 @@
             <section class="samples" id="favorites" hidden>
               <div class="grid"></div>
               <div class="empty">
-                <img src="/assets/controls/ratingcontrol.png" alt="" />
+                <img
+                  src="/assets/controls/ratingcontrol.png"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
                 <strong>No favorites yet</strong>
                 <span>Favorite samples by clicking the star icon on the sample page.</span>
               </div>
