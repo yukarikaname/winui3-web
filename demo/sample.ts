@@ -340,6 +340,17 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   if (value !== undefined) el.setAttribute("value", String(value));
   const onChange = node.p.IsOn ?? node.p.IsChecked;
   if (onChange === true) el.setAttribute("checked", "");
+  if (name === "CalendarDatePicker") {
+    if (typeof node.p.PlaceholderText === "string")
+      el.setAttribute("placeholder-text", node.p.PlaceholderText);
+  }
+  if (name === "RatingControl") {
+    if (typeof node.p.Caption === "string") el.setAttribute("caption", node.p.Caption);
+  }
+  if (name === "PipsPager") {
+    const count = num(node, "NumberOfPages");
+    if (count !== undefined) el.setAttribute("number-of-pages", String(count));
+  }
   if (name === "AppBarButton" || name === "AppBarToggleButton") {
     if (typeof node.p.Label === "string") el.setAttribute("label", node.p.Label);
     const iconNode = node.p.Icon;

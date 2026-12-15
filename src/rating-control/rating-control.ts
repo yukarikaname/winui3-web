@@ -48,9 +48,17 @@ export class WinUIRatingControl extends WinUIElement {
         color: var(--winui-text-disabled);
         pointer-events: none;
       }
+      .caption {
+        margin: 0 20px 0 4px;
+        color: var(--winui-text-secondary);
+        font-size: 12px;
+        line-height: 16px;
+      }
     `,
   ];
 
+  /** CaptionTextBlockStyle beside the stars (12px, secondary foreground). */
+  @property() caption = "";
   @property({ type: Number }) value = 0;
   @property({ type: Number }) max = 5;
   @property({ type: Number, attribute: "star-size" }) starSize = 32;
@@ -73,6 +81,7 @@ export class WinUIRatingControl extends WinUIElement {
           </button>
         `;
       })}
+      ${this.caption ? html`<span class="caption" part="caption">${this.caption}</span>` : null}
     `;
   }
 

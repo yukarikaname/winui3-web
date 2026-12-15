@@ -119,7 +119,8 @@ export class WinUICalendarView extends WinUIElement {
   }
 
   private shown(): { year: number; month: number } {
-    const base = this.month || this.value.slice(0, 7);
+    // A null Date leaves the grid on the current month while PlaceholderText is shown.
+    const base = this.month || this.value.slice(0, 7) || iso(new Date()).slice(0, 7);
     const [year, month] = base.split("-").map((part) => Number.parseInt(part, 10));
     const date = new Date(year, month - 1 + this.offset, 1);
     return { year: date.getFullYear(), month: date.getMonth() };
@@ -259,7 +260,9 @@ export class WinUICalendarDatePicker extends WinUIElement {
     `,
   ];
 
-  @property() value = iso(new Date());
+  /** PlaceholderText, shown while Date is null. */
+  @property({ attribute: "placeholder-text" }) placeholderText = "Pick a date";
+  @property() value = "";
   @state() private open = false;
 
   /** The calendar hangs in a flyout, so it opens with PopupThemeTransition. */
@@ -270,11 +273,14 @@ export class WinUICalendarDatePicker extends WinUIElement {
   }
 
   protected override render() {
-    const label = new Intl.DateTimeFormat(undefined, {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    }).format(new Date(this.value));
+    // CalendarDatePicker shows PlaceholderText until CalendarView supplies a Date.
+    const label = this.value
+      ? new Intl.DateTimeFormat(undefined, {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        }).format(new Date(this.value))
+      : this.placeholderText;
     return html`
       <button
         class="field"

@@ -858,7 +858,21 @@
           "members": [
             {
               "kind": "field",
+              "name": "placeholderText",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Pick a date\"",
+              "description": "PlaceholderText, shown while Date is null.",
+              "attribute": "placeholder-text"
+            },
+            {
+              "kind": "field",
               "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
               "attribute": "value"
             },
             {
@@ -889,7 +903,20 @@
           ],
           "attributes": [
             {
+              "name": "placeholder-text",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Pick a date\"",
+              "description": "PlaceholderText, shown while Date is null.",
+              "fieldName": "placeholderText"
+            },
+            {
               "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
               "fieldName": "value"
             }
           ],
@@ -8390,6 +8417,16 @@
           "members": [
             {
               "kind": "field",
+              "name": "caption",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "CaptionTextBlockStyle beside the stars (12px, secondary foreground).",
+              "attribute": "caption"
+            },
+            {
+              "kind": "field",
               "name": "value",
               "type": {
                 "text": "number"
@@ -8456,6 +8493,15 @@
             }
           ],
           "attributes": [
+            {
+              "name": "caption",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "CaptionTextBlockStyle beside the stars (12px, secondary foreground).",
+              "fieldName": "caption"
+            },
             {
               "name": "value",
               "type": {
