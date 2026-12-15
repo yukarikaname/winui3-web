@@ -308,7 +308,19 @@ export class WinUINavigationView extends WinUIElement {
     const from = this.indicatorHost(previousItem);
     const to = this.indicatorHost(selectedItem);
     if (from === to) return;
-    const offset = to.getBoundingClientRect().top - from.getBoundingClientRect().top;
+    // NavigationView::AnimateSelectionChanged aborts the old batch before measuring a new one.
+    // Otherwise an outgoing item from that batch remains lit beside the new outgoing/incoming pair.
+    for (const item of items) {
+      const indicator = item.renderRoot.querySelector<HTMLElement>(".indicator");
+      for (const animation of indicator?.getAnimations() ?? []) animation.cancel();
+    }
+    const fromIndicator = from.renderRoot.querySelector<HTMLElement>(".indicator");
+    const toIndicator = to.renderRoot.querySelector<HTMLElement>(".indicator");
+    if (!fromIndicator || !toIndicator) return;
+    // TransformToVisual(paneContentGrid) measures the indicators, not item hosts: an expanded
+    // group's host also contains its children and therefore has a different vertical centre.
+    const offset =
+      toIndicator.getBoundingClientRect().top - fromIndicator.getBoundingClientRect().top;
     from.slideIndicator(0, offset, true);
     to.slideIndicator(-offset, 0, false);
   }
@@ -450,7 +462,9 @@ export class WinUINavigationItem extends WinUIElement {
       .indicator {
         position: absolute;
         inset-inline-start: 4px;
-        top: calc(50% - 8px);
+        /* NavigationViewItemOnLeftMinHeight 36 + two 2px margins: centre in the 40px row,
+           not in the host's expanded row-and-children height. */
+        top: 12px;
         width: 3px;
         height: 16px;
         border-radius: 2px;

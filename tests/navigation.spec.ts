@@ -226,3 +226,70 @@ test("rapid navigation selections leave a single indicator on the new target", a
   // finishes, the outgoing one is gone and only the selected target remains.
   expect(visible).toEqual(["three"]);
 });
+
+test("an expanded group's indicator stays centred on its own 40px row", async ({ page }) => {
+  await mountNav(page, true);
+  await page.waitForTimeout(400);
+  const geometry = await page.evaluate(() => {
+    const parent = document.querySelector("#parent") as HTMLElement & { shadowRoot: ShadowRoot };
+    const row = parent.shadowRoot.querySelector("button")!.getBoundingClientRect();
+    const indicator = parent.shadowRoot.querySelector(".indicator")!.getBoundingClientRect();
+    return {
+      hostHeight: parent.getBoundingClientRect().height,
+      rowCentre: row.top + row.height / 2,
+      indicatorCentre: indicator.top + indicator.height / 2,
+    };
+  });
+  expect(geometry.hostHeight).toBe(80);
+  expect(geometry.indicatorCentre).toBe(geometry.rowCentre);
+});
+
+test("retargeting a selection aborts the previous indicator batch", async ({ page }) => {
+  await page.goto("/tests/fixture.html");
+  await page.evaluate(async () => {
+    const nav = document.createElement("winui-navigation-view") as HTMLElement & {
+      selected: string;
+      open: boolean;
+      updateComplete: Promise<unknown>;
+    };
+    nav.id = "probe";
+    nav.open = true;
+    nav.innerHTML = ["home", "one", "two"]
+      .map(
+        (value) =>
+          '<winui-navigation-item value="' + value + '">' + value + "</winui-navigation-item>",
+      )
+      .join("");
+    document.body.append(nav);
+    nav.selected = "home";
+    await nav.updateComplete;
+    const click = (value: string) => {
+      const item = document.querySelector('[value="' + value + '"]') as HTMLElement & {
+        shadowRoot: ShadowRoot;
+      };
+      item.shadowRoot.querySelector<HTMLButtonElement>("button")!.click();
+    };
+    click("one");
+    await nav.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    click("two");
+    await nav.updateComplete;
+  });
+  const state = await page.evaluate(() =>
+    [...document.querySelectorAll("#probe winui-navigation-item")].map((item) => {
+      const indicator = (item as HTMLElement & { shadowRoot: ShadowRoot }).shadowRoot.querySelector(
+        ".indicator",
+      ) as HTMLElement;
+      return {
+        value: item.getAttribute("value"),
+        opacity: Number(getComputedStyle(indicator).opacity),
+        animations: indicator.getAnimations().length,
+      };
+    }),
+  );
+  expect(state).toEqual([
+    { value: "home", opacity: 0, animations: 0 },
+    { value: "one", opacity: 1, animations: 4 },
+    { value: "two", opacity: 1, animations: 3 },
+  ]);
+});
