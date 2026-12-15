@@ -222,21 +222,21 @@ test("the type ramp", async ({ page }) => {
 
 test("app bar, command bar and their flyout", async ({ page }) => {
   await mount(page, "winui-app-bar-button", { icon: "Home", label: "Home" });
-  expect(await style(page, "button", "min-height")).toBe("56px");
+  expect(await style(page, "button", "min-height")).toBe("64px");
   expect(await style(page, ".icon", "font-size")).toBe("16px");
   expect(await style(page, ".label", "font-size")).toBe("12px");
 
   await mount(page, "winui-app-bar-button", { icon: "Home", label: "Home", compact: "" });
-  expect(await style(page, "button", "min-height")).toBe("40px");
+  expect(await style(page, "button", "min-height")).toBe("48px");
 
   await mount(page, "winui-app-bar-separator");
   expect(await style(page, null, "width")).toBe("1px");
 
   await mount(page, "winui-command-bar");
-  expect(await style(page, null, "min-height")).toBe("40px");
+  expect(await style(page, null, "min-height")).toBe("48px");
 
   await mount(page, "winui-command-bar-flyout", { hidden: "false" });
-  expect(await paddingOf(page, null)).toEqual(padding(expected.flyoutPadding));
+  expect(await paddingOf(page, null)).toEqual([0, 0, 0, 0]);
 });
 
 test("settings card, tile and selector bar", async ({ page }) => {

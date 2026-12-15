@@ -19,10 +19,22 @@ export class WinUIAppBarButton extends WinUIElement {
       :host {
         display: inline-flex;
       }
+      :host([label-position="right"]) button {
+        flex-direction: row;
+        gap: 8px;
+        min-height: 48px;
+        padding: 4px 12px;
+      }
+      :host([label-position="right"]) .icon {
+        margin: 16px 0 10px 12px;
+      }
+      :host([label-position="right"]) .label {
+        margin: 16px 12px 10px 8px;
+      }
       :host([compact]) button {
         flex-direction: row;
         gap: 0;
-        min-height: 40px;
+        min-height: 48px;
         padding: 4px 8px;
       }
       :host([compact]) .label {
@@ -34,7 +46,7 @@ export class WinUIAppBarButton extends WinUIElement {
         align-items: center;
         justify-content: center;
         gap: 4px;
-        min-height: 56px;
+        min-height: 64px;
         padding: 4px 12px;
         border: 0;
         border-radius: 4px;
@@ -84,6 +96,8 @@ export class WinUIAppBarButton extends WinUIElement {
   @property({ attribute: "icon-glyph" }) iconGlyph = "";
   /** BitmapIcon source, likewise. */
   @property({ attribute: "icon-src" }) iconSrc = "";
+  /** CommandBarDefaultLabelPosition: Right puts the label beside the icon. */
+  @property({ attribute: "label-position" }) labelPosition = "";
   @property() label = "";
   @property({ type: Boolean, reflect: true }) disabled = false;
 

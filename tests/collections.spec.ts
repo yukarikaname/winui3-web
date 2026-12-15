@@ -131,7 +131,7 @@ test("list rows are 40px, fill on hover/selection and keep the 3x16 bar", async 
   expect(selected.left).toBe("0px");
 });
 
-test("command bar keeps its 40px transparent row", async ({ page }) => {
+test("command bar keeps its 48px transparent row", async ({ page }) => {
   await mount(page, "winui-command-bar", "<winui-button>Run</winui-button>");
   const state = await page.evaluate(() => {
     const host = document.querySelector("#probe") as HTMLElement;
@@ -142,9 +142,9 @@ test("command bar keeps its 40px transparent row", async ({ page }) => {
       gap: style.gap,
     };
   });
-  expect(state.height).toBe(40);
+  expect(state.height).toBe(48);
   expect(state.background).toBe("rgba(0, 0, 0, 0)");
-  expect(state.gap).toBe("4px");
+  expect(state.gap).toBe("normal");
 });
 
 test("nested navigation hover fills the whole row, not just the label", async ({ page }) => {

@@ -6,8 +6,8 @@ import "./../command-bar/command-bar.js";
 /**
  * `winui-command-bar-flyout`: the small command surface a right-click opens.
  *
- * A CommandBarFlyout is a FlyoutPresenter holding a CommandBar, so it takes the presenter's
- * padding (12,11,12,12), the overlay radius and the acrylic fill, and hosts the bar's 40px row.
+ * A CommandBarFlyout is a FlyoutPresenter holding a CommandBar. Its presenter has no padding
+ * (CommandBarOverflowPresenterBorderPadding 0) and the in-app acrylic background.
  * Its commands are `winui-app-bar-button` elements in compact form.
  */
 @customElement("winui-command-bar-flyout")
@@ -19,10 +19,17 @@ export class WinUICommandBarFlyout extends WinUIElement {
         position: absolute;
         z-index: 35;
         display: block;
-        padding: 11px 12px 12px;
+        /* CommandBarOverflowPresenterBorderPadding is 0 and its background is acrylic. */
+        padding: 0;
         border: 1px solid var(--winui-surface-stroke-flyout);
         border-radius: 8px;
-        background: var(--winui-card-fill);
+        background: color-mix(
+          in srgb,
+          var(--winui-acrylic-inapp-tint) calc(var(--winui-acrylic-inapp-luminosity) * 100%),
+          transparent
+        );
+        -webkit-backdrop-filter: blur(var(--winui-acrylic-blur)) saturate(1.1);
+        backdrop-filter: blur(var(--winui-acrylic-blur)) saturate(1.1);
         box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
         box-sizing: border-box;
       }

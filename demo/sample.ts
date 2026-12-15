@@ -341,6 +341,7 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   const onChange = node.p.IsOn ?? node.p.IsChecked;
   if (onChange === true) el.setAttribute("checked", "");
   if (name === "AppBarButton" || name === "AppBarToggleButton") {
+    if (typeof node.p.Label === "string") el.setAttribute("label", node.p.Label);
     const iconNode = node.p.Icon;
     if (typeof iconNode === "string" && iconNode) {
       el.setAttribute("icon", iconNode);
@@ -379,6 +380,26 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   if (!TEXT_CONTROLS.has(name)) slot(el, childNodes(node));
   /* SelectorBar keeps its items in the Items collection, not as children; each item is a
      SelectorBarItem with Text, Icon and IsSelected. */
+  if (name === "CommandBar") {
+    const position = enumValue(node, "DefaultLabelPosition");
+    if (position !== undefined)
+      el.setAttribute("default-label-position", position === 1 ? "right" : "bottom");
+    if (flag(node, "IsOpen") === true) el.setAttribute("is-open", "");
+    for (const [property, slot] of [
+      ["PrimaryCommands", ""],
+      ["SecondaryCommands", "secondary"],
+    ] as const) {
+      const commands = node.p[property];
+      const list = Array.isArray(commands) ? commands : isNode(commands) ? [commands] : [];
+      for (const command of list) {
+        const child = command.t ? control(command, command.t) : null;
+        if (child) {
+          if (slot) child.setAttribute("slot", slot);
+          el.append(child);
+        }
+      }
+    }
+  }
   if (name === "SelectorBar" && Array.isArray(node.p.Items)) {
     for (const item of node.p.Items as XbfNode[]) {
       const child = item.t ? control(item, item.t) : null;

@@ -42,6 +42,16 @@
             },
             {
               "kind": "field",
+              "name": "labelPosition",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "CommandBarDefaultLabelPosition: Right puts the label beside the icon.",
+              "attribute": "label-position"
+            },
+            {
+              "kind": "field",
               "name": "label",
               "type": {
                 "text": "string"
@@ -107,6 +117,15 @@
               "default": "\"\"",
               "description": "BitmapIcon source, likewise.",
               "fieldName": "iconSrc"
+            },
+            {
+              "name": "label-position",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "CommandBarDefaultLabelPosition: Right puts the label beside the icon.",
+              "fieldName": "labelPosition"
             },
             {
               "name": "label",
@@ -237,6 +256,16 @@
             },
             {
               "kind": "field",
+              "name": "labelPosition",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "CommandBarDefaultLabelPosition: Right puts the label beside the icon.",
+              "attribute": "label-position"
+            },
+            {
+              "kind": "field",
               "name": "label",
               "type": {
                 "text": "string"
@@ -322,6 +351,15 @@
               "default": "\"\"",
               "description": "BitmapIcon source, likewise.",
               "fieldName": "iconSrc"
+            },
+            {
+              "name": "label-position",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "CommandBarDefaultLabelPosition: Right puts the label beside the icon.",
+              "fieldName": "labelPosition"
             },
             {
               "name": "label",
@@ -2010,7 +2048,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-command-bar-flyout`: the small command surface a right-click opens.\n\nA CommandBarFlyout is a FlyoutPresenter holding a CommandBar, so it takes the presenter's\npadding (12,11,12,12), the overlay radius and the acrylic fill, and hosts the bar's 40px row.\nIts commands are `winui-app-bar-button` elements in compact form.",
+          "description": "`winui-command-bar-flyout`: the small command surface a right-click opens.\n\nA CommandBarFlyout is a FlyoutPresenter holding a CommandBar. Its presenter has no padding\n(CommandBarOverflowPresenterBorderPadding 0) and the in-app acrylic background.\nIts commands are `winui-app-bar-button` elements in compact form.",
           "name": "WinUICommandBarFlyout",
           "members": [
             {
@@ -2075,9 +2113,68 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-command-bar`: the row of commands above a surface.\n\nCommandBar_themeresources.xaml: the content root is `AppBarThemeCompactHeight` (40) tall on a\ntransparent background (`CommandBarBackground` is ControlFillColorTransparentBrush) with the\nitems in a horizontal row. The overflow ellipsis is E712 at 20px; overflow itself is left to\nthe page.",
+          "description": "`winui-command-bar`: primary commands, with secondary commands behind the ellipsis.\n\nCommandBar_themeresources.xaml: AppBarThemeCompactHeight 48, AppBarThemeMinHeight 64,\nMoreButton's E712 at 20px, and CommandBarOverflowPresenterBackground acrylic. IsOpen puts\nSecondaryCommands inline; otherwise the MoreButton opens the overflow presenter.\nDefaultLabelPosition=Right uses AppBarButton's LabelOnRight style instead of icon above label.",
           "name": "WinUICommandBar",
           "members": [
+            {
+              "kind": "field",
+              "name": "defaultLabelPosition",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"bottom\"",
+              "description": "CommandBarDefaultLabelPosition: Bottom (icon above label) or Right (label beside icon).",
+              "attribute": "default-label-position"
+            },
+            {
+              "kind": "field",
+              "name": "isOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "IsOpen: secondary commands are inline instead of behind the overflow button.",
+              "attribute": "is-open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "moreOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasSecondary",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "renderOverflow",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "syncCommands",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "toggleMore",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "dismiss",
+              "privacy": "private"
+            },
             {
               "kind": "method",
               "name": "syncAppearance",
@@ -2085,6 +2182,26 @@
                 "name": "WinUIElement",
                 "module": "src/internal/base.ts"
               }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "default-label-position",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"bottom\"",
+              "description": "CommandBarDefaultLabelPosition: Bottom (icon above label) or Right (label beside icon).",
+              "fieldName": "defaultLabelPosition"
+            },
+            {
+              "name": "is-open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "IsOpen: secondary commands are inline instead of behind the overflow button.",
+              "fieldName": "isOpen"
             }
           ],
           "superclass": {
