@@ -14,12 +14,7 @@ body {
 
 body {
   margin: 0;
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(circle at 18% 12%, #7ac7ff 0, transparent 42%),
-    radial-gradient(circle at 84% 16%, #b39dff 0, transparent 38%),
-    linear-gradient(160deg, #10233f, #1b3a63 55%, #0d1b2e);
+  background: var(--winui-solid-base);
   font-family: var(
     --winui-font-family,
     "Segoe UI Variable Text",
@@ -32,18 +27,32 @@ body {
 
 /* --window chrome ---------------------------------------------------------- */
 
+/* The browser is the window: no second frame, caption buttons or drop shadow. ?w= / ?h= only
+   pins the app for geometry tests; without them the Gallery fills the viewport. */
 .window {
+  position: relative;
   display: grid;
   grid-template-rows: 48px 1fr;
   grid-template-columns: minmax(0, 1fr);
-  /* ?w= / ?h= size the window to match a screenshot; the defaults are the demo's own. */
-  width: min(var(--demo-window-width, 1080px), 94vw);
-  height: min(var(--demo-window-height, 720px), 90vh);
-  border-radius: 8px;
+  width: min(var(--demo-window-width, 100vw), 100vw);
+  height: min(var(--demo-window-height, 100dvh), 100dvh);
   overflow: hidden;
-  box-shadow:
-    0 32px 64px rgba(0, 0, 0, 0.45),
-    0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.window .shell {
+  transition: grid-template-columns 200ms var(--winui-ease-standard);
+}
+
+.window .list .sample,
+.window .samples .sample,
+.window .list,
+.window .samples,
+.window .page-header {
+  transition:
+    width 200ms var(--winui-ease-standard),
+    height 200ms var(--winui-ease-standard),
+    margin 200ms var(--winui-ease-standard),
+    padding 200ms var(--winui-ease-standard);
 }
 
 .shell {

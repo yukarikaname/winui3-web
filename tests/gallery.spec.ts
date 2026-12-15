@@ -575,53 +575,6 @@ test("narrow window uses the Gallery's small card layout", async ({ page }) => {
   expect(wide).toMatchObject({ width: 300, height: 96, marginBottom: "12px", paddingLeft: "24px" });
 });
 
-test("the demo window resizes across the pane thresholds", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/index.html?w=900&h=700&theme=light");
-  await settleNav(page, "compact");
-
-  const state = () =>
-    page.evaluate(() => {
-      const win = document.querySelector(".window") as HTMLElement;
-      const nav = document.querySelector("winui-navigation-view") as HTMLElement & {
-        open: boolean;
-      };
-      return {
-        width: Math.round(win.getBoundingClientRect().width),
-        mode: win.dataset.navMode,
-        open: nav.open,
-        rail: Math.round(nav.getBoundingClientRect().width),
-      };
-    });
-
-  const drag = async (dx: number, dy: number) => {
-    const handle = page.locator(".window .edge-se");
-    const box = (await handle.boundingBox())!;
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width / 2 + dx, box.y + box.height / 2 + dy, { steps: 8 });
-    await page.mouse.up();
-    await page.waitForTimeout(400);
-  };
-
-  const compact = await page.evaluate(
-    () => document.querySelector(".window")!.getBoundingClientRect().height,
-  );
-  expect((await state()).mode).toBe("compact");
-  await drag(300, 100);
-  let now = await state();
-  expect(now.width).toBeGreaterThan(1008);
-  expect(now).toMatchObject({ mode: "expanded", open: true, rail: 320 });
-  expect(
-    await page.evaluate(() => document.querySelector(".window")!.getBoundingClientRect().height),
-  ).toBeGreaterThan(compact);
-
-  await drag(-500, -100);
-  now = await state();
-  expect(now.width).toBeLessThan(1008);
-  expect(now).toMatchObject({ mode: "compact", open: false, rail: 48 });
-});
-
 test("the compact group flyout uses the in-app acrylic layers", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/index.html?w=800&h=720&theme=light");

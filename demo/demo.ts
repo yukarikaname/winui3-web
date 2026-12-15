@@ -5,7 +5,6 @@
 import { animate, entrance } from "../src/motion/motion.js";
 import { iconMarkup } from "../src/internal/icons.js";
 import { assetUrl } from "./base.js";
-import { enableWindowResize } from "./window-resize.js";
 import { setGalleryTheme } from "./theme.js";
 import {
   card,
@@ -395,7 +394,6 @@ async function start() {
   buildNavigation();
   wireSearch();
   nav.selected = "home";
-  enableWindowResize();
   syncNavMode();
   window.addEventListener("resize", syncNavMode);
   new ResizeObserver(syncNavMode).observe(document.querySelector(".window") as Element);

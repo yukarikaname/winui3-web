@@ -138,6 +138,8 @@ export class WinUITitleBar extends WinUIElement {
   @property({ type: Boolean, attribute: "pane-toggle" }) paneToggle = true;
   /** TitleBar.BackRequested: shown while the frame can go back. */
   @property({ type: Boolean, attribute: "has-back" }) hasBack = false;
+  /** Native caption buttons, only when a host explicitly simulates an OS window. */
+  @property({ type: Boolean, attribute: "caption-buttons" }) captionButtons = false;
 
   private onBack() {
     this.dispatchEvent(new CustomEvent("back", { bubbles: true, composed: true }));
@@ -184,11 +186,17 @@ export class WinUITitleBar extends WinUIElement {
         <span class="title">${this.heading}</span>
         <div class="content"><slot></slot></div>
         <div class="drag" aria-hidden="true"></div>
-        <div class="caption">
-          <button aria-label="Minimize">${this.icon("ChromeMinimize", "Remove")}</button>
-          <button aria-label="Maximize">${this.icon("ChromeMaximize", "Stop")}</button>
-          <button class="close" aria-label="Close">${this.icon("ChromeClose", "Cancel")}</button>
-        </div>
+        ${
+          this.captionButtons
+            ? html`<div class="caption">
+                <button aria-label="Minimize">${this.icon("ChromeMinimize", "Remove")}</button>
+                <button aria-label="Maximize">${this.icon("ChromeMaximize", "Stop")}</button>
+                <button class="close" aria-label="Close">
+                  ${this.icon("ChromeClose", "Cancel")}
+                </button>
+              </div>`
+            : null
+        }
       </header>
     `;
   }

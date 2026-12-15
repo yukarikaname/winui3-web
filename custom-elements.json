@@ -11220,6 +11220,16 @@
               "attribute": "has-back"
             },
             {
+              "kind": "field",
+              "name": "captionButtons",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Native caption buttons, only when a host explicitly simulates an OS window.",
+              "attribute": "caption-buttons"
+            },
+            {
               "kind": "method",
               "name": "onBack",
               "privacy": "private"
@@ -11314,6 +11324,15 @@
               "default": "false",
               "description": "TitleBar.BackRequested: shown while the frame can go back.",
               "fieldName": "hasBack"
+            },
+            {
+              "name": "caption-buttons",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Native caption buttons, only when a host explicitly simulates an OS window.",
+              "fieldName": "captionButtons"
             }
           ],
           "superclass": {
