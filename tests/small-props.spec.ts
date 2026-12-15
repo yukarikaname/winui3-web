@@ -49,7 +49,9 @@ test("PipsPager accepts NumberOfPages from the sample", async ({ page }) => {
 test("the samples carry PlaceholderText and Caption", async ({ page }) => {
   await page.setViewportSize({ width: 1400, height: 900 });
   await page.goto("/index.html?w=1200&h=800&theme=light&page=CalendarDatePicker");
-  await expect(page.locator(".sample-frame winui-calendar-date-picker .field").first()).toContainText("Pick a date");
+  await expect(
+    page.locator(".sample-frame winui-calendar-date-picker .field").first(),
+  ).toContainText("Pick a date");
 
   await page.goto("/index.html?w=1200&h=800&theme=light&page=RatingControl");
   await expect(page.locator(".sample-frame winui-rating-control .caption").first()).toBeVisible();
