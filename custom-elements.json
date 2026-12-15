@@ -13314,6 +13314,24 @@
             },
             {
               "kind": "field",
+              "name": "iconSource",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Image URL or a built-in Segoe icon name; overrides app-icon.",
+              "attribute": "icon-source"
+            },
+            {
+              "kind": "field",
+              "name": "rightHeader",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
               "name": "iconSet",
               "type": {
                 "text": "string"
@@ -13420,6 +13438,15 @@
               },
               "default": "\"\"",
               "fieldName": "appIcon"
+            },
+            {
+              "name": "icon-source",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Image URL or a built-in Segoe icon name; overrides app-icon.",
+              "fieldName": "iconSource"
             },
             {
               "name": "icon-set",

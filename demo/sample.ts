@@ -619,6 +619,18 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   }
   /* SelectorBar keeps its items in the Items collection, not as children; each item is a
      SelectorBarItem with Text, Icon and IsSelected. */
+  if (name === "TitleBar") {
+    const source = node.p.IconSource;
+    if (isNode(source) && source.t === "ImageIconSource") {
+      const image = str(source, "ImageSource");
+      if (image) el.setAttribute("icon-source", assetUrl(image));
+    }
+    const right = node.p.RightHeader;
+    if (isNode(right)) {
+      const content = render(right);
+      if (content) (el as HTMLElement & { rightHeader: HTMLElement | null }).rightHeader = content;
+    }
+  }
   if (name === "ToolTip") {
     el.setAttribute("text", str(node, "Content"));
     el.setAttribute("full-description", str(node, "FullDescription"));

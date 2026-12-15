@@ -99,6 +99,15 @@ export class WinUITitleBar extends WinUIElement {
         max-width: 580px;
         flex: 1;
       }
+      .right-header {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: flex-end;
+      }
+      .right-header:empty {
+        display: none;
+      }
       .drag {
         /* TitleBarMinDragRegionWidth. */
         width: 48px;
@@ -133,6 +142,9 @@ export class WinUITitleBar extends WinUIElement {
   /** The window title. Named heading because HTMLElement already owns `title`. */
   @property() heading = "";
   @property({ attribute: "app-icon" }) appIcon = "";
+  /** Image URL or a built-in Segoe icon name; overrides app-icon. */
+  @property({ attribute: "icon-source" }) iconSource = "";
+  @property({ attribute: false }) rightHeader: HTMLElement | null = null;
   /** Base URL of a generated Segoe set; when set, the chrome glyphs come from there. */
   @property({ attribute: "icon-set" }) iconSet = "";
   @property({ type: Boolean, attribute: "pane-toggle" }) paneToggle = true;
@@ -182,9 +194,22 @@ export class WinUITitleBar extends WinUIElement {
               </button>`
             : null
         }
-        ${this.appIcon ? html`<img class="app-icon" src=${this.appIcon} alt="" />` : null}
+        ${
+          this.iconSource
+            ? /[./]/.test(this.iconSource)
+              ? html`<img class="app-icon" src=${this.iconSource} alt="" />`
+              : html`<span class="app-icon icon" aria-hidden="true">
+                  ${unsafeSVG(iconMarkup(this.iconSource))}
+                </span>`
+            : this.appIcon
+              ? html`<img class="app-icon" src=${this.appIcon} alt="" />`
+              : null
+        }
         <span class="title">${this.heading}</span>
         <div class="content"><slot></slot></div>
+        <div class="right-header" part="right-header">
+          ${this.rightHeader}<slot name="right-header"></slot>
+        </div>
         <div class="drag" aria-hidden="true"></div>
         ${
           this.captionButtons
