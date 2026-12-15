@@ -10,6 +10,10 @@
 html,
 body {
   height: 100%;
+  /* The Gallery is an app, not a document: never chain its pane/content scrolling into a
+     native browser scroll or rubber-band. The .page and the pane own their scrollports. */
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 body {

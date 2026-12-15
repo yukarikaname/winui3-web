@@ -13,6 +13,8 @@ test("the gallery uses the browser as its window, with no inner frame", async ({
       handles: win.querySelectorAll(".resize-handle").length,
       caption: win.querySelector("winui-title-bar")!.shadowRoot!.querySelector(".caption"),
       bodyBackground: getComputedStyle(document.body).backgroundImage,
+      bodyOverflow: getComputedStyle(document.body).overflow,
+      bodyOverscroll: getComputedStyle(document.body).overscrollBehavior,
     };
   });
   expect(chrome).toEqual({
@@ -22,6 +24,8 @@ test("the gallery uses the browser as its window, with no inner frame", async ({
     handles: 0,
     caption: null,
     bodyBackground: "none",
+    bodyOverflow: "hidden",
+    bodyOverscroll: "none",
   });
 });
 
