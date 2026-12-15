@@ -381,6 +381,28 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const increment = num(node, "MinuteIncrement");
     if (increment !== undefined) el.setAttribute("minute-increment", String(increment));
   }
+  if (name === "TextBox") {
+    if (flag(node, "AcceptsReturn")) el.setAttribute("accepts-return", "");
+    if (flag(node, "IsReadOnly")) el.setAttribute("is-read-only", "");
+    if (flag(node, "IsSpellCheckEnabled")) el.setAttribute("is-spell-check-enabled", "");
+    for (const [property, attribute] of [
+      ["CharacterSpacing", "character-spacing"],
+      ["FontFamily", "font-family"],
+      ["FontSize", "font-size"],
+      ["SelectionHighlightColor", "selection-highlight-color"],
+    ] as const) {
+      const value = node.p[property];
+      if (typeof value === "string" || typeof value === "number")
+        el.setAttribute(attribute, String(value));
+    }
+    const style = enumValue(node, "FontStyle");
+    if (style !== undefined) el.setAttribute("font-style", ["normal", "oblique", "italic"][style]);
+    const wrapping = enumValue(node, "TextWrapping");
+    if (wrapping !== undefined)
+      el.setAttribute("text-wrapping", ["nowrap", "nowrap", "wrap", "wrapwholewords"][wrapping]);
+    const template = resourceKey(node, "Template");
+    if (template) el.setAttribute("template", template);
+  }
   if (name === "NumberBox") {
     if (flag(node, "AcceptsExpression")) el.setAttribute("accepts-expression", "");
     const small = num(node, "SmallChange");

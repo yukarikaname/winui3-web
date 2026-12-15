@@ -11714,9 +11714,18 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-text-box`: a WinUI 3 text field.\n\nThe shape is TextBox's: `ControlFillColorDefault` behind, a `ControlStrokeColorDefault`\noutline with the heavier `ControlStrongStrokeColorDefault` along the bottom, 4px corners and\n32px height. Focus thickens the bottom edge to 2px in the accent, which is what WinUI draws\ninstead of a focus rectangle.",
+          "description": "`winui-text-box`: a WinUI 3 single- or multi-line text field.",
           "name": "WinUITextBox",
           "members": [
+            {
+              "kind": "field",
+              "name": "header",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "header"
+            },
             {
               "kind": "field",
               "name": "placeholder",
@@ -11746,6 +11755,99 @@
             },
             {
               "kind": "field",
+              "name": "acceptsReturn",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "accepts-return"
+            },
+            {
+              "kind": "field",
+              "name": "characterSpacing",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "character-spacing"
+            },
+            {
+              "kind": "field",
+              "name": "fontFamily",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "font-family"
+            },
+            {
+              "kind": "field",
+              "name": "fontSize",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "font-size"
+            },
+            {
+              "kind": "field",
+              "name": "fontStyle",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "font-style"
+            },
+            {
+              "kind": "field",
+              "name": "isReadOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "is-read-only"
+            },
+            {
+              "kind": "field",
+              "name": "isSpellCheckEnabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "is-spell-check-enabled"
+            },
+            {
+              "kind": "field",
+              "name": "selectionHighlightColor",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "selection-highlight-color"
+            },
+            {
+              "kind": "field",
+              "name": "textWrapping",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"NoWrap\"",
+              "attribute": "text-wrapping",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "template",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The Gallery's named CustomTextBoxTemplate, not a general XAML template parser.",
+              "attribute": "template",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "disabled",
               "type": {
                 "text": "boolean"
@@ -11768,6 +11870,16 @@
                 "name": "WinUIFormElement",
                 "module": "src/internal/form.ts"
               }
+            },
+            {
+              "kind": "method",
+              "name": "input",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "grow",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -12020,6 +12132,14 @@
           ],
           "attributes": [
             {
+              "name": "header",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "header"
+            },
+            {
               "name": "placeholder",
               "type": {
                 "text": "string"
@@ -12042,6 +12162,87 @@
               },
               "default": "\"\"",
               "fieldName": "leadingIcon"
+            },
+            {
+              "name": "accepts-return",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "acceptsReturn"
+            },
+            {
+              "name": "character-spacing",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "characterSpacing"
+            },
+            {
+              "name": "font-family",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "fontFamily"
+            },
+            {
+              "name": "font-size",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "fontSize"
+            },
+            {
+              "name": "font-style",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "fontStyle"
+            },
+            {
+              "name": "is-read-only",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isReadOnly"
+            },
+            {
+              "name": "is-spell-check-enabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isSpellCheckEnabled"
+            },
+            {
+              "name": "selection-highlight-color",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "selectionHighlightColor"
+            },
+            {
+              "name": "text-wrapping",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"NoWrap\"",
+              "fieldName": "textWrapping"
+            },
+            {
+              "name": "template",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The Gallery's named CustomTextBoxTemplate, not a general XAML template parser.",
+              "fieldName": "template"
             },
             {
               "name": "disabled",

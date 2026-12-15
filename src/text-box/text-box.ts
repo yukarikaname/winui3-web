@@ -4,23 +4,25 @@ import { customElement, property } from "lit/decorators.js";
 import { resetStyles } from "../internal/base.js";
 import { WinUIFormElement } from "../internal/form.js";
 import { iconMarkup } from "../internal/icons.js";
+import { characterSpacing, fontSize, fontStyle } from "../internal/text.js";
 
-/**
- * `winui-text-box`: a WinUI 3 text field.
- *
- * The shape is TextBox's: `ControlFillColorDefault` behind, a `ControlStrokeColorDefault`
- * outline with the heavier `ControlStrongStrokeColorDefault` along the bottom, 4px corners and
- * 32px height. Focus thickens the bottom edge to 2px in the accent, which is what WinUI draws
- * instead of a focus rectangle.
- */
+/** `winui-text-box`: a WinUI 3 single- or multi-line text field. */
 @customElement("winui-text-box")
 export class WinUITextBox extends WinUIFormElement {
   static override styles = [
     resetStyles,
     css`
       :host {
+        display: inline-flex;
+        flex-direction: column;
         min-width: 64px;
         min-height: 32px;
+      }
+      .header {
+        margin-bottom: 4px;
+      }
+      .header:empty {
+        display: none;
       }
       .root {
         display: flex;
@@ -35,6 +37,7 @@ export class WinUITextBox extends WinUIFormElement {
         border-radius: 4px;
         background: var(--winui-control-fill-default);
         color: var(--winui-text-primary);
+        box-sizing: border-box;
       }
       .root:hover {
         background: var(--winui-control-fill-secondary);
@@ -49,22 +52,58 @@ export class WinUITextBox extends WinUIFormElement {
         font-size: 14px;
         color: var(--winui-text-secondary);
       }
-      input {
+      input,
+      textarea {
         flex: 1;
         min-width: 0;
         border: 0;
         padding: 0;
         background: transparent;
         font: inherit;
+        letter-spacing: inherit;
         color: inherit;
         outline: none;
+        resize: none;
       }
-      input::placeholder {
+      textarea {
+        white-space: pre-wrap;
+      }
+      :host([text-wrapping="nowrap" i]) textarea {
+        white-space: pre;
+      }
+      input::placeholder,
+      textarea::placeholder {
         color: var(--winui-text-secondary);
+      }
+      input::selection,
+      textarea::selection {
+        background: var(--winui-selection, var(--winui-accent));
       }
       :host([disabled]) .root {
         background: var(--winui-control-fill-disabled);
         color: var(--winui-text-disabled);
+      }
+      /* TemplatesPage.xaml's CustomTextBoxTemplate. Arbitrary XAML ControlTemplates are not
+         a supported input format; this named template is ported from the published sample. */
+      :host([template="CustomTextBoxTemplate"]) {
+        gap: 8px;
+        min-width: 200px;
+      }
+      :host([template="CustomTextBoxTemplate"]) .header {
+        margin-bottom: 0;
+      }
+      :host([template="CustomTextBoxTemplate"]) .root {
+        gap: 4px;
+        min-width: 200px;
+        padding: 4px;
+        border-width: 2px;
+        border-style: solid;
+        border-color: inherit;
+        background: var(--winui-card-fill);
+      }
+      :host([template="CustomTextBoxTemplate"]) input,
+      :host([template="CustomTextBoxTemplate"]) textarea {
+        padding: 8px;
       }
       @media (forced-colors: active) {
         .root {
@@ -73,45 +112,100 @@ export class WinUITextBox extends WinUIFormElement {
         :host(:focus-within) .root {
           border-bottom-color: Highlight;
         }
-        input::placeholder {
+        input::placeholder,
+        textarea::placeholder {
           color: GrayText;
         }
       }
     `,
   ];
 
+  @property() header = "";
   @property() placeholder = "";
   @property() value = "";
   @property({ attribute: "leading-icon" }) leadingIcon = "";
+  @property({ type: Boolean, attribute: "accepts-return" }) acceptsReturn = false;
+  @property({ attribute: "character-spacing" }) characterSpacing = "";
+  @property({ attribute: "font-family" }) fontFamily = "";
+  @property({ attribute: "font-size" }) fontSize = "";
+  @property({ attribute: "font-style" }) fontStyle = "";
+  @property({ type: Boolean, attribute: "is-read-only" }) isReadOnly = false;
+  @property({ type: Boolean, attribute: "is-spell-check-enabled" }) isSpellCheckEnabled = false;
+  @property({ attribute: "selection-highlight-color" }) selectionHighlightColor = "";
+  @property({ attribute: "text-wrapping", reflect: true }) textWrapping = "NoWrap";
+  /** The Gallery's named CustomTextBoxTemplate, not a general XAML template parser. */
+  @property({ reflect: true }) template = "";
   @property({ type: Boolean, reflect: true }) disabled = false;
 
   protected override formValue() {
     return this.value || null;
   }
 
-  protected override render() {
-    return html`
-      <div class="root" part="root">
-        ${
-          this.leadingIcon
-            ? html`<span class="leading icon" aria-hidden="true">
-                ${unsafeSVG(iconMarkup(this.leadingIcon))}
-              </span>`
-            : null
-        }
-        <input
-          type="text"
+  private input() {
+    const value = html`<input
+      type="text"
+      .value=${this.value}
+      placeholder=${this.placeholder}
+      ?disabled=${this.disabled}
+      ?readonly=${this.isReadOnly}
+      spellcheck=${this.isSpellCheckEnabled}
+      @input=${this.onInput}
+    />`;
+    return this.acceptsReturn
+      ? html`<textarea
+          rows="1"
           .value=${this.value}
           placeholder=${this.placeholder}
           ?disabled=${this.disabled}
+          ?readonly=${this.isReadOnly}
+          spellcheck=${this.isSpellCheckEnabled}
           @input=${this.onInput}
-        />
+        ></textarea>`
+      : value;
+  }
+
+  protected override render() {
+    const custom = this.template === "CustomTextBoxTemplate";
+    const leading = custom ? "Edit" : this.leadingIcon;
+    return html`
+      <div class="header" part="header">${this.header}</div>
+      <div class="root" part="root">
+        ${
+          leading
+            ? html`<span class="leading icon" aria-hidden="true">
+                ${unsafeSVG(iconMarkup(leading))}
+              </span>`
+            : null
+        }
+        ${this.input()}
       </div>
     `;
   }
 
+  protected override updated(changed: Map<PropertyKey, unknown>) {
+    super.updated(changed);
+    this.style.letterSpacing = this.characterSpacing ? characterSpacing(this.characterSpacing) : "";
+    this.style.fontFamily = this.fontFamily;
+    this.style.fontSize = this.fontSize ? fontSize(this.fontSize) : "";
+    this.style.fontStyle = this.fontStyle ? fontStyle(this.fontStyle) : "";
+    if (this.selectionHighlightColor) {
+      this.style.setProperty("--winui-selection", this.selectionHighlightColor);
+    } else {
+      this.style.removeProperty("--winui-selection");
+    }
+    if (this.acceptsReturn) this.grow();
+  }
+
+  private grow() {
+    const field = this.renderRoot.querySelector("textarea");
+    if (!field) return;
+    field.style.height = "auto";
+    field.style.height = field.scrollHeight + "px";
+  }
+
   private onInput(event: Event) {
-    this.value = (event.target as HTMLInputElement).value;
+    this.value = (event.target as HTMLInputElement | HTMLTextAreaElement).value;
+    if (this.acceptsReturn) this.grow();
     this.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
   }
 }
