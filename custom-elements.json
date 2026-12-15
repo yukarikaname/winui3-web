@@ -12209,6 +12209,33 @@
           "members": [
             {
               "kind": "field",
+              "name": "header",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "header"
+            },
+            {
+              "kind": "field",
+              "name": "onContent",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"On\"",
+              "attribute": "on-content"
+            },
+            {
+              "kind": "field",
+              "name": "offContent",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Off\"",
+              "attribute": "off-content"
+            },
+            {
+              "kind": "field",
               "name": "checked",
               "type": {
                 "text": "boolean"
@@ -12484,6 +12511,30 @@
             }
           ],
           "attributes": [
+            {
+              "name": "header",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "header"
+            },
+            {
+              "name": "on-content",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"On\"",
+              "fieldName": "onContent"
+            },
+            {
+              "name": "off-content",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Off\"",
+              "fieldName": "offContent"
+            },
             {
               "name": "checked",
               "type": {
