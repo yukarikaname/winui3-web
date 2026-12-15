@@ -530,6 +530,18 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     }
   }
   if (name === "Slider") {
+    const orientation = enumValue(node, "Orientation");
+    if (orientation !== undefined)
+      el.setAttribute("orientation", ["vertical", "horizontal"][orientation]);
+    if (flag(node, "IsDirectionReversed")) el.setAttribute("is-direction-reversed", "");
+    const small = num(node, "SmallChange");
+    const large = num(node, "LargeChange");
+    const step = num(node, "StepFrequency");
+    if (small !== undefined) el.setAttribute("small-change", String(small));
+    if (large !== undefined) el.setAttribute("large-change", String(large));
+    if (step !== undefined) el.setAttribute("step-frequency", String(step));
+    const snaps = enumValue(node, "SnapsTo");
+    if (snaps !== undefined) el.setAttribute("snaps-to", ["stepvalues", "ticks"][snaps]);
     const frequency = num(node, "TickFrequency");
     if (frequency !== undefined) el.setAttribute("tick-frequency", String(frequency));
     const placement = enumValue(node, "TickPlacement");

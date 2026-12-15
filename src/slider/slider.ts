@@ -113,6 +113,53 @@ export class WinUISlider extends WinUIFormElement {
         opacity: 0.5;
         pointer-events: none;
       }
+      /* SliderVerticalWidth is 32. The unflipped vertical template grows downward;
+         normal vertical sliders flip it so values grow upward. */
+      :host([orientation="vertical" i]) {
+        width: 32px;
+        min-width: 32px;
+        height: auto;
+        min-height: 32px;
+      }
+      :host([orientation="vertical" i]) .track,
+      :host([orientation="vertical" i]) .value {
+        top: 0;
+        left: 14px;
+        width: 4px;
+      }
+      :host([orientation="vertical" i]) .track {
+        bottom: 0;
+      }
+      :host([orientation="vertical" i]) .value {
+        height: calc((100% - 18px) * var(--slider-fraction, 0) + 9px);
+      }
+      :host([orientation="vertical" i]) .thumb {
+        top: calc((100% - 18px) * var(--slider-fraction, 0) + 9px);
+        left: 7px;
+        margin-top: -9px;
+        margin-inline-start: 0;
+      }
+      :host([orientation="vertical" i]) .ticks {
+        inset: 0 auto 0 0;
+        width: 4px;
+        height: auto;
+        background-image: linear-gradient(to bottom, currentColor 0 1px, transparent 1px);
+        background-size: 100% calc((100% - 18px) / var(--slider-intervals, 1));
+        background-position: 0 9px;
+        background-repeat: repeat-y;
+      }
+      :host([orientation="vertical" i]) .ticks.top {
+        top: 0;
+        left: 6px;
+      }
+      :host([orientation="vertical" i]) .ticks.bottom {
+        top: 0;
+        left: 22px;
+      }
+      :host([orientation="vertical" i]) .ticks.inline {
+        top: 0;
+        left: 14px;
+      }
       @media (forced-colors: active) {
         .track,
         .value {
@@ -123,11 +170,25 @@ export class WinUISlider extends WinUIFormElement {
     `,
   ];
 
-  /** Position between 0 and 1, or between min and max when they are set. */
   @property({ type: Number }) value = 0;
   @property({ type: Number }) min = 0;
-  @property({ type: Number }) max = 1;
+  @property({ type: Number }) max = 100;
+  @property({ type: Number, attribute: "small-change" })
+  get smallChange() {
+    return this.step;
+  }
+  set smallChange(value: number) {
+    this.step = value;
+  }
+  /** @deprecated Use small-change. */
   @property({ type: Number }) step = 1;
+  @property({ type: Number, attribute: "large-change" }) largeChange = 10;
+  @property({ type: Number, attribute: "step-frequency" }) stepFrequency = 1;
+  /** SliderSnapsTo: StepValues or Ticks. */
+  @property({ attribute: "snaps-to" }) snapsTo = "stepvalues";
+  @property({ attribute: "orientation", reflect: true }) orientation = "horizontal";
+  @property({ type: Boolean, attribute: "is-direction-reversed", reflect: true })
+  isDirectionReversed = false;
   @property({ type: Boolean, reflect: true }) disabled = false;
   /** TickFrequency 0 hides the ticks, as TickBar does when the frequency is not positive. */
   @property({ type: Number, attribute: "tick-frequency" }) tickFrequency = 0;
@@ -140,7 +201,7 @@ export class WinUISlider extends WinUIFormElement {
         class="root"
         part="root"
         role="slider"
-        aria-orientation="horizontal"
+        aria-orientation=${this.orientation.toLowerCase()}
         tabindex=${this.disabled ? "-1" : "0"}
         aria-valuemin=${this.min}
         aria-valuemax=${this.max}
@@ -197,30 +258,77 @@ export class WinUISlider extends WinUIFormElement {
     for (const node of this.renderRoot.querySelectorAll<HTMLElement>(".value, .thumb")) {
       node.style.setProperty("--slider-fraction", String(this.fraction()));
     }
+    const root = this.renderRoot.querySelector<HTMLElement>(".root");
+    if (root) {
+      const vertical = this.orientation.toLowerCase() === "vertical";
+      root.style.transform = this.isDirectionReversed
+        ? vertical
+          ? "none"
+          : "scaleX(-1)"
+        : vertical
+          ? "scaleY(-1)"
+          : "none";
+    }
+  }
+
+  private closestStep(value: number, frequency: number) {
+    if (frequency <= 0) return Math.min(this.max, Math.max(this.min, value));
+    // Slider::GetClosestStep uses absolute multiples, not Minimum-relative offsets.
+    const next = Math.min(this.max, Math.ceil(value / frequency) * frequency);
+    const previous = Math.max(this.min, Math.floor(value / frequency) * frequency);
+    return next - value < value - previous ? next : previous;
+  }
+
+  private frequency() {
+    return this.snapsTo.toLowerCase() === "ticks" ? this.tickFrequency : this.stepFrequency;
+  }
+
+  private input(next: number) {
+    next = Math.min(this.max, Math.max(this.min, next));
+    if (next === this.value) return;
+    this.value = next;
+    this.dispatchEvent(new CustomEvent("input", { detail: next, bubbles: true, composed: true }));
+  }
+
+  private stepBy(direction: number, large = false) {
+    const ticks = this.snapsTo.toLowerCase() === "ticks";
+    const change = large
+      ? ticks
+        ? Math.round(this.largeChange / this.tickFrequency) * this.tickFrequency
+        : this.largeChange
+      : ticks
+        ? this.tickFrequency
+        : this.smallChange;
+    this.input(this.closestStep(this.value + direction * change, this.frequency()));
+    this.dispatchEvent(
+      new CustomEvent("change", { detail: this.value, bubbles: true, composed: true }),
+    );
   }
 
   private onKeyDown = (event: KeyboardEvent) => {
     if (this.disabled) return;
-    const span = this.max - this.min;
-    const step = this.step || (span ? span / 100 : 1);
-    let next = this.value;
-    if (event.key === "ArrowRight" || event.key === "ArrowUp") next += step;
-    else if (event.key === "ArrowLeft" || event.key === "ArrowDown") next -= step;
-    else if (event.key === "PageUp") next += step * 10;
-    else if (event.key === "PageDown") next -= step * 10;
-    else if (event.key === "Home") next = this.min;
-    else if (event.key === "End") next = this.max;
-    else return;
-    event.preventDefault();
-    next = Math.min(this.max, Math.max(this.min, next));
-    if (next === this.value) return;
-    this.value = next;
-    this.dispatchEvent(
-      new CustomEvent("input", { detail: this.value, bubbles: true, composed: true }),
-    );
-    this.dispatchEvent(
-      new CustomEvent("change", { detail: this.value, bubbles: true, composed: true }),
-    );
+    const vertical = this.orientation.toLowerCase() === "vertical";
+    let direction = 0;
+    if (vertical && event.key === "ArrowUp") direction = 1;
+    else if (vertical && event.key === "ArrowDown") direction = -1;
+    else if (!vertical && event.key === "ArrowRight") direction = 1;
+    else if (!vertical && event.key === "ArrowLeft") direction = -1;
+    if (this.isDirectionReversed) direction *= -1;
+    if (direction) {
+      event.preventDefault();
+      this.stepBy(direction);
+      return;
+    }
+    if (event.key === "PageUp" || event.key === "PageDown") {
+      event.preventDefault();
+      this.stepBy(event.key === "PageUp" ? 1 : -1, true);
+    } else if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      this.input(event.key === "Home" ? this.min : this.max);
+      this.dispatchEvent(
+        new CustomEvent("change", { detail: this.value, bubbles: true, composed: true }),
+      );
+    }
   };
 
   private onPointerDown = (event: PointerEvent) => {
@@ -241,13 +349,16 @@ export class WinUISlider extends WinUIFormElement {
 
   private track(event: PointerEvent, root: HTMLElement) {
     const box = root.getBoundingClientRect();
-    // The thumb is 18px wide and stays inside the track, so its centre runs 9..width-9.
-    const travel = box.width - 18;
-    const fraction = Math.min(1, Math.max(0, (event.clientX - box.left - 9) / travel));
-    this.value = this.min + fraction * (this.max - this.min);
-    this.dispatchEvent(
-      new CustomEvent("input", { detail: this.value, bubbles: true, composed: true }),
-    );
+    const vertical = this.orientation.toLowerCase() === "vertical";
+    const travel = (vertical ? box.height : box.width) - 18;
+    let fraction = vertical
+      ? (event.clientY - box.top - 9) / travel
+      : (event.clientX - box.left - 9) / travel;
+    // Undo the template flip before converting the physical point into a value.
+    if (this.isDirectionReversed !== vertical) fraction = 1 - fraction;
+    fraction = Math.min(1, Math.max(0, fraction));
+    const raw = this.min + fraction * (this.max - this.min);
+    this.input(this.closestStep(raw, this.frequency()));
   }
 }
 

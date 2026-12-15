@@ -10269,7 +10269,6 @@
                 "text": "number"
               },
               "default": "0",
-              "description": "Position between 0 and 1, or between min and max when they are set.",
               "attribute": "value"
             },
             {
@@ -10287,8 +10286,13 @@
               "type": {
                 "text": "number"
               },
-              "default": "1",
+              "default": "100",
               "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "smallChange",
+              "attribute": "small-change"
             },
             {
               "kind": "field",
@@ -10297,7 +10301,56 @@
                 "text": "number"
               },
               "default": "1",
+              "deprecated": "Use small-change.",
               "attribute": "step"
+            },
+            {
+              "kind": "field",
+              "name": "largeChange",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "attribute": "large-change"
+            },
+            {
+              "kind": "field",
+              "name": "stepFrequency",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "attribute": "step-frequency"
+            },
+            {
+              "kind": "field",
+              "name": "snapsTo",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"stepvalues\"",
+              "description": "SliderSnapsTo: StepValues or Ticks.",
+              "attribute": "snaps-to"
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"horizontal\"",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "isDirectionReversed",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "is-direction-reversed",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -10368,6 +10421,60 @@
                 "name": "WinUIFormElement",
                 "module": "src/internal/form.ts"
               }
+            },
+            {
+              "kind": "method",
+              "name": "closestStep",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "frequency",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "frequency",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "input",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "stepBy",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "large",
+                  "default": "false"
+                }
+              ]
             },
             {
               "kind": "field",
@@ -10632,6 +10739,12 @@
               "type": {
                 "text": "CustomEvent"
               }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent"
+              }
             }
           ],
           "attributes": [
@@ -10641,7 +10754,6 @@
                 "text": "number"
               },
               "default": "0",
-              "description": "Position between 0 and 1, or between min and max when they are set.",
               "fieldName": "value"
             },
             {
@@ -10657,8 +10769,12 @@
               "type": {
                 "text": "number"
               },
-              "default": "1",
+              "default": "100",
               "fieldName": "max"
+            },
+            {
+              "name": "small-change",
+              "fieldName": "smallChange"
             },
             {
               "name": "step",
@@ -10666,7 +10782,49 @@
                 "text": "number"
               },
               "default": "1",
+              "deprecated": "Use small-change.",
               "fieldName": "step"
+            },
+            {
+              "name": "large-change",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "fieldName": "largeChange"
+            },
+            {
+              "name": "step-frequency",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "fieldName": "stepFrequency"
+            },
+            {
+              "name": "snaps-to",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"stepvalues\"",
+              "description": "SliderSnapsTo: StepValues or Ticks.",
+              "fieldName": "snapsTo"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"horizontal\"",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "is-direction-reversed",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isDirectionReversed"
             },
             {
               "name": "disabled",
