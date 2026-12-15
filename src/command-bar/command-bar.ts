@@ -65,6 +65,35 @@ export class WinUICommandBar extends WinUIElement {
     `,
   ];
 
+  @property({ attribute: false })
+  get primaryCommands(): HTMLElement[] {
+    return [...this.children].filter((item): item is HTMLElement => !item.getAttribute("slot"));
+  }
+  set primaryCommands(items: HTMLElement[]) {
+    this.replaceCommands(items, false);
+  }
+
+  @property({ attribute: false })
+  get secondaryCommands(): HTMLElement[] {
+    return [...this.querySelectorAll<HTMLElement>(':scope > [slot="secondary"]')];
+  }
+  set secondaryCommands(items: HTMLElement[]) {
+    this.replaceCommands(items, true);
+  }
+
+  private replaceCommands(items: HTMLElement[], secondary: boolean) {
+    if (secondary) this.moreOpen = false;
+    const existing = secondary ? this.secondaryCommands : this.primaryCommands;
+    for (const item of existing) item.remove();
+    for (const item of items) {
+      if (secondary) item.setAttribute("slot", "secondary");
+      else item.removeAttribute("slot");
+      this.append(item);
+    }
+    this.syncCommands();
+    this.requestUpdate();
+  }
+
   /** CommandBarDefaultLabelPosition: Bottom (icon above label) or Right (label beside icon). */
   @property({ attribute: "default-label-position" }) defaultLabelPosition = "bottom";
   /** IsOpen: secondary commands are inline instead of behind the overflow button. */
@@ -96,13 +125,17 @@ export class WinUICommandBar extends WinUIElement {
   }
 
   private renderOverflow() {
-    const secondary = [...this.querySelectorAll<HTMLElement>('[slot="secondary"]')].map((item) => {
-      const clone = item.cloneNode(true) as HTMLElement;
-      clone.removeAttribute("slot");
-      clone.removeAttribute("id");
-      clone.setAttribute("label-position", "right");
-      return clone;
-    });
+    const secondary = [...this.querySelectorAll<HTMLElement>('[slot="secondary"]')]
+      .flatMap((item) =>
+        item instanceof HTMLSlotElement ? item.assignedElements({ flatten: true }) : [item],
+      )
+      .map((item) => {
+        const clone = item.cloneNode(true) as HTMLElement;
+        clone.removeAttribute("slot");
+        clone.removeAttribute("id");
+        clone.setAttribute("label-position", "right");
+        return clone;
+      });
     return html`<winui-command-bar-flyout class="overflow" .hidden=${false}
       >${secondary}</winui-command-bar-flyout
     >`;

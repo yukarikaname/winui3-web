@@ -1,6 +1,7 @@
 import { css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
+import { onChildrenChange } from "../internal/children.js";
 import "./../command-bar/command-bar.js";
 
 /**
@@ -39,6 +40,35 @@ export class WinUICommandBarFlyout extends WinUIElement {
     `,
   ];
 
+  @property() key = "";
+
+  @property({ attribute: false })
+  get primaryCommands(): HTMLElement[] {
+    return [...this.children].filter((item): item is HTMLElement => !item.getAttribute("slot"));
+  }
+  set primaryCommands(items: HTMLElement[]) {
+    this.replaceCommands(items, false);
+  }
+
+  @property({ attribute: false })
+  get secondaryCommands(): HTMLElement[] {
+    return [...this.querySelectorAll<HTMLElement>(':scope > [slot="secondary"]')];
+  }
+  set secondaryCommands(items: HTMLElement[]) {
+    this.replaceCommands(items, true);
+  }
+
+  private replaceCommands(items: HTMLElement[], secondary: boolean) {
+    for (const item of secondary ? this.secondaryCommands : this.primaryCommands) item.remove();
+    for (const item of items) {
+      if (secondary) item.setAttribute("slot", "secondary");
+      else item.removeAttribute("slot");
+      this.append(item);
+    }
+    this.syncCommands();
+    this.requestUpdate();
+  }
+
   /** FlyoutPlacementMode: Auto, Bottom, Top, Left, Right or Full. */
   @property() placement = "auto";
 
@@ -75,8 +105,24 @@ export class WinUICommandBarFlyout extends WinUIElement {
     this.hidden = true;
   }
 
+  protected override firstUpdated() {
+    this.syncCommands();
+    onChildrenChange(this, () => this.syncCommands());
+  }
+
+  private syncCommands() {
+    for (const item of this.querySelectorAll<HTMLElement>(
+      "winui-app-bar-button, winui-app-bar-toggle-button",
+    )) {
+      item.setAttribute("compact", "");
+    }
+  }
+
   protected override render() {
-    return html`<div role="toolbar"><slot></slot></div>`;
+    return html`<winui-command-bar>
+      <slot></slot>
+      <slot name="secondary" slot="secondary"></slot>
+    </winui-command-bar>`;
   }
 }
 

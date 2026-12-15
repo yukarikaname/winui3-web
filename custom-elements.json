@@ -2183,6 +2183,48 @@
           "members": [
             {
               "kind": "field",
+              "name": "key",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "key"
+            },
+            {
+              "kind": "field",
+              "name": "primaryCommands",
+              "type": {
+                "text": "HTMLElement[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "secondaryCommands",
+              "type": {
+                "text": "HTMLElement[]"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "replaceCommands",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "HTMLElement[]"
+                  }
+                },
+                {
+                  "name": "secondary",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
               "name": "placement",
               "type": {
                 "text": "string"
@@ -2220,6 +2262,11 @@
             },
             {
               "kind": "method",
+              "name": "syncCommands",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
               "name": "syncAppearance",
               "inheritedFrom": {
                 "name": "WinUIElement",
@@ -2228,6 +2275,14 @@
             }
           ],
           "attributes": [
+            {
+              "name": "key",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "key"
+            },
             {
               "name": "placement",
               "type": {
@@ -2282,6 +2337,39 @@
           "description": "`winui-command-bar`: primary commands, with secondary commands behind the ellipsis.\n\nCommandBar_themeresources.xaml: AppBarThemeCompactHeight 48, AppBarThemeMinHeight 64,\nMoreButton's E712 at 20px, and CommandBarOverflowPresenterBackground acrylic. IsOpen puts\nSecondaryCommands inline; otherwise the MoreButton opens the overflow presenter.\nDefaultLabelPosition=Right uses AppBarButton's LabelOnRight style instead of icon above label.",
           "name": "WinUICommandBar",
           "members": [
+            {
+              "kind": "field",
+              "name": "primaryCommands",
+              "type": {
+                "text": "HTMLElement[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "secondaryCommands",
+              "type": {
+                "text": "HTMLElement[]"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "replaceCommands",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "HTMLElement[]"
+                  }
+                },
+                {
+                  "name": "secondary",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
             {
               "kind": "field",
               "name": "defaultLabelPosition",

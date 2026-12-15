@@ -576,6 +576,8 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   /* SelectorBar keeps its items in the Items collection, not as children; each item is a
      SelectorBarItem with Text, Icon and IsSelected. */
   if (name === "CommandBarFlyout") {
+    const key = str(node, "Key");
+    if (key) el.setAttribute("key", key);
     const placement = enumValue(node, "Placement");
     if (placement !== undefined) {
       el.setAttribute(

@@ -80,7 +80,7 @@ def component_text(tag):
 
 
 def implemented(text):
-    names = set(re.findall(r'@property(?:\([^)]*\))?\s+(\w+)', text))
+    names = set(re.findall(r'@property(?:\([^)]*\))?\s+(?:get\s+|set\s+)?(\w+)', text))
     for raw in re.findall(r'\(\s*([a-z-]+)\s*=', text):
         names.add(raw)
     for raw in re.findall(r'attribute:\s*"([a-z-]+)"', text):
