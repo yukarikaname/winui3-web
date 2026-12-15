@@ -2,6 +2,7 @@ import { css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
 import { generatedStyles } from "./button.generated.js";
+import { showFlyout } from "../internal/flyout.js";
 
 export type ButtonAppearance = "standard" | "accent" | "subtle";
 
@@ -35,6 +36,24 @@ export class WinUIButton extends WinUIElement {
           background var(--winui-duration-faster) var(--winui-ease-standard),
           border-color var(--winui-duration-faster) var(--winui-ease-standard),
           color var(--winui-duration-faster) var(--winui-ease-standard);
+      }
+      :host([horizontal-content-alignment="left" i]) {
+        justify-content: flex-start;
+      }
+      :host([horizontal-content-alignment="right" i]) {
+        justify-content: flex-end;
+      }
+      :host([horizontal-content-alignment="stretch" i]) ::slotted(*) {
+        flex: 1;
+      }
+      :host([vertical-content-alignment="top" i]) {
+        align-items: flex-start;
+      }
+      :host([vertical-content-alignment="bottom" i]) {
+        align-items: flex-end;
+      }
+      :host([vertical-content-alignment="stretch" i]) {
+        align-items: stretch;
       }
       :host(:hover) {
         background: var(--winui-button-background-hover);
@@ -130,7 +149,53 @@ export class WinUIButton extends WinUIElement {
   ];
 
   @property({ reflect: true }) appearance: ButtonAppearance = "standard";
+  @property({ attribute: false }) flyout:
+    (HTMLElement & { show?: (anchor: Element) => void }) | null = null;
+  @property({ attribute: "horizontal-content-alignment", reflect: true })
+  horizontalContentAlignment = "Center";
+  @property({ attribute: "vertical-content-alignment", reflect: true })
+  verticalContentAlignment = "Center";
+  @property({ type: Number, attribute: "position-in-set" }) positionInSet = 0;
+  @property({ type: Number, attribute: "size-of-set" }) sizeOfSet = 0;
   @property({ type: Boolean, reflect: true }) disabled = false;
+  private ownsFlyout = false;
+
+  protected override firstUpdated() {
+    this.setAttribute("role", "button");
+    this.addEventListener("click", this.openFlyout);
+    this.addEventListener("keydown", this.onKeydown);
+    if (this.flyout && !this.flyout.isConnected) {
+      document.body.append(this.flyout);
+      this.ownsFlyout = true;
+    }
+  }
+
+  protected override updated() {
+    this.tabIndex = this.disabled ? -1 : 0;
+    this.setAttribute("aria-disabled", String(this.disabled));
+    if (this.positionInSet > 0) this.setAttribute("aria-posinset", String(this.positionInSet));
+    else this.removeAttribute("aria-posinset");
+    if (this.sizeOfSet > 0) this.setAttribute("aria-setsize", String(this.sizeOfSet));
+    else this.removeAttribute("aria-setsize");
+  }
+
+  override disconnectedCallback() {
+    if (this.ownsFlyout) this.flyout?.remove();
+    this.ownsFlyout = false;
+    super.disconnectedCallback();
+  }
+
+  private onKeydown = (event: KeyboardEvent) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      this.openFlyout();
+    }
+  };
+
+  private openFlyout = () => {
+    if (this.disabled || !this.flyout) return;
+    void showFlyout(this.flyout, this);
+  };
 
   protected override render() {
     return html`<slot></slot>`;

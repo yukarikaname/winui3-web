@@ -3,6 +3,7 @@ import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 import { customElement, property } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
 import { iconMarkup } from "../internal/icons.js";
+import { showFlyout } from "../internal/flyout.js";
 
 /**
  * `winui-app-bar-button`: an icon with a label underneath, as a CommandBar lays it out.
@@ -156,8 +157,7 @@ export class WinUIAppBarButton extends WinUIElement {
 
   private invoke() {
     if (this.flyout) {
-      if (this.flyout.show) this.flyout.show(this);
-      else this.flyout.hidden = false;
+      void showFlyout(this.flyout, this);
     }
     this.command?.execute(this.commandParameter);
     this.dispatchEvent(new CustomEvent("invoke", { bubbles: true, composed: true }));

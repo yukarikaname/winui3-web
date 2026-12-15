@@ -381,6 +381,23 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const increment = num(node, "MinuteIncrement");
     if (increment !== undefined) el.setAttribute("minute-increment", String(increment));
   }
+  if (name === "Button") {
+    const flyout = node.p.Flyout;
+    if (isNode(flyout))
+      (el as HTMLElement & { flyout: HTMLElement | null }).flyout = render(flyout);
+    for (const [property, attribute] of [
+      ["HorizontalContentAlignment", "horizontal-content-alignment"],
+      ["VerticalContentAlignment", "vertical-content-alignment"],
+    ] as const) {
+      const value = enumValue(node, property);
+      if (value !== undefined)
+        el.setAttribute(attribute, ["left", "center", "right", "stretch"][value]);
+    }
+    const position = num(node, "PositionInSet");
+    const size = num(node, "SizeOfSet");
+    if (position !== undefined) el.setAttribute("position-in-set", String(position));
+    if (size !== undefined) el.setAttribute("size-of-set", String(size));
+  }
   if (name === "RichEditBox") {
     if (flag(node, "AcceptsReturn")) el.setAttribute("accepts-return", "");
     const spellcheck = flag(node, "IsSpellCheckEnabled");
@@ -576,6 +593,17 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   if (!TEXT_CONTROLS.has(name)) slot(el, childNodes(node));
   /* SelectorBar keeps its items in the Items collection, not as children; each item is a
      SelectorBarItem with Text, Icon and IsSelected. */
+  if (name === "MenuFlyout") {
+    for (const item of nodeList(node.p.Items)) {
+      const child = render(item);
+      if (child) el.append(child);
+    }
+  }
+  if (name === "MenuFlyoutItem") {
+    el.textContent = str(node, "Text");
+    const icon = str(node, "Icon");
+    if (icon) el.setAttribute("icon", icon);
+  }
   if (name === "CommandBarFlyout") {
     const key = str(node, "Key");
     if (key) el.setAttribute("key", key);
@@ -731,8 +759,6 @@ function renderNode(node: XbfNode): HTMLElement | null {
     case "ItemsPanelTemplate":
     case "UniformGridLayout":
     case "StackLayout":
-    case "Flyout":
-    case "MenuFlyout":
     case "TransitionCollection":
     case "NavigationThemeTransition":
     case "SolidColorBrush":

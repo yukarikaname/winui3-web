@@ -886,6 +886,52 @@
             },
             {
               "kind": "field",
+              "name": "flyout",
+              "type": {
+                "text": "(HTMLElement & { show?: (anchor: Element) => void }) | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "horizontalContentAlignment",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Center\"",
+              "attribute": "horizontal-content-alignment",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "verticalContentAlignment",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Center\"",
+              "attribute": "vertical-content-alignment",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "positionInSet",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "position-in-set"
+            },
+            {
+              "kind": "field",
+              "name": "sizeOfSet",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "size-of-set"
+            },
+            {
+              "kind": "field",
               "name": "disabled",
               "type": {
                 "text": "boolean"
@@ -893,6 +939,25 @@
               "default": "false",
               "attribute": "disabled",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ownsFlyout",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "openFlyout",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -911,6 +976,38 @@
               },
               "default": "\"standard\"",
               "fieldName": "appearance"
+            },
+            {
+              "name": "horizontal-content-alignment",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Center\"",
+              "fieldName": "horizontalContentAlignment"
+            },
+            {
+              "name": "vertical-content-alignment",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Center\"",
+              "fieldName": "verticalContentAlignment"
+            },
+            {
+              "name": "position-in-set",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "positionInSet"
+            },
+            {
+              "name": "size-of-set",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "sizeOfSet"
             },
             {
               "name": "disabled",
@@ -5123,6 +5220,41 @@
           "declaration": {
             "name": "onChildrenChange",
             "module": "src/internal/children.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/internal/flyout.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "showFlyout",
+          "parameters": [
+            {
+              "name": "flyout",
+              "type": {
+                "text": "FlyoutAnchorElement"
+              }
+            },
+            {
+              "name": "anchor",
+              "type": {
+                "text": "Element"
+              }
+            }
+          ],
+          "description": "Open a popup at its owner without requiring every Flyout subclass to implement show()."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "showFlyout",
+          "declaration": {
+            "name": "showFlyout",
+            "module": "src/internal/flyout.ts"
           }
         }
       ]
