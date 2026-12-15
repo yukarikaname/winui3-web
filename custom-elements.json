@@ -12013,6 +12013,22 @@
           "members": [
             {
               "kind": "field",
+              "name": "leftItems",
+              "type": {
+                "text": "HTMLElement[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "rightItems",
+              "type": {
+                "text": "HTMLElement[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
               "name": "side",
               "type": {
                 "text": "\"left\" | \"right\""
@@ -12039,6 +12055,24 @@
               },
               "privacy": "private",
               "default": "0"
+            },
+            {
+              "kind": "method",
+              "name": "hasItems",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "side",
+                  "type": {
+                    "text": "\"left\" | \"right\""
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "onAction",
+              "privacy": "private"
             },
             {
               "kind": "field",

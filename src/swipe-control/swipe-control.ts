@@ -43,16 +43,38 @@ export class WinUISwipeControl extends WinUIElement {
     `,
   ];
 
+  @property({ attribute: false }) leftItems: HTMLElement[] = [];
+  @property({ attribute: false }) rightItems: HTMLElement[] = [];
   /** Which edge the actions come from. */
   @property({ reflect: true }) side: "left" | "right" = "right";
   @property({ type: Number, attribute: "action-width" }) actionWidth = 72;
   @state() private offset = 0;
 
+  private hasItems(side: "left" | "right") {
+    return side === "left"
+      ? this.leftItems.length > 0 || this.querySelector('[slot="left"], [slot="actions"]') !== null
+      : this.rightItems.length > 0 ||
+          this.querySelector('[slot="right"], [slot="actions"]') !== null;
+  }
+
   protected override render() {
     const open = this.offset !== 0;
     return html`
-      <div class="actions ${this.side}" part="actions" ?hidden=${!open}>
-        <slot name="actions"></slot>
+      <div
+        class="actions left"
+        part="left-actions"
+        ?hidden=${!open || this.side !== "left"}
+        @click=${this.onAction}
+      >
+        ${this.leftItems}<slot name="left"></slot><slot name="actions"></slot>
+      </div>
+      <div
+        class="actions right"
+        part="right-actions"
+        ?hidden=${!open || this.side !== "right"}
+        @click=${this.onAction}
+      >
+        ${this.rightItems}<slot name="right"></slot><slot name="actions"></slot>
       </div>
       <div class="content" part="content" @pointerdown=${this.start}>
         <slot></slot>
@@ -67,7 +89,23 @@ export class WinUISwipeControl extends WinUIElement {
     if (actions) actions.style.width = this.actionWidth + "px";
   }
 
+  private onAction = (event: Event) => {
+    const item = (event.target as HTMLElement).closest(
+      "winui-button, button, winui-app-bar-button",
+    );
+    if (!item) return;
+    this.offset = 0;
+    this.dispatchEvent(
+      new CustomEvent("swipe-item-invoked", {
+        detail: { item, side: this.side },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  };
+
   private start = (event: PointerEvent) => {
+    if (!this.hasItems(this.side)) return;
     const content = event.currentTarget as HTMLElement;
     const originX = event.clientX;
     const startOffset = this.offset;
