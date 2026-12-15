@@ -104,11 +104,47 @@ function iso(date: Date): string {
 export class WinUICalendarView extends WinUIElement {
   static override styles = [resetStyles, grid];
 
-  /** ISO date of the selected day. */
+  /** ISO date of the selected day in Single mode. */
   @property() value = iso(new Date());
+  /** CalendarView.SelectedDates, used in Multiple mode. */
+  @property({ type: Array }) selectedDates: string[] = [];
+  /** CalendarViewSelectionMode: None, Single or Multiple. */
+  @property({ attribute: "selection-mode" }) selectionMode = "single";
   /** ISO month to show, e.g. 2026-11. Defaults to the value's month. */
   @property() month = "";
   @state() private offset = 0;
+  private displayMonth = "";
+
+  private mode() {
+    return this.selectionMode.toLowerCase();
+  }
+
+  private dates() {
+    if (this.mode() === "multiple") return this.selectedDates;
+    return this.mode() === "single" && this.value ? [this.value] : [];
+  }
+
+  protected override willUpdate(changed: Map<PropertyKey, unknown>) {
+    if (changed.has("month") || (changed.has("value") && this.value)) {
+      // Selection changes must not reset DisplayDate when the last selected date is removed.
+      this.displayMonth = this.month || this.value.slice(0, 7) || this.displayMonth;
+    }
+    if (changed.has("value") && this.mode() === "single") {
+      this.selectedDates = this.value ? [this.value] : [];
+    }
+    if (!changed.has("selectionMode")) return;
+    // CalendarView::OnSelectionModeChanged clears None and keeps only the first Single date.
+    if (this.mode() === "none") {
+      this.value = "";
+      this.selectedDates = [];
+    } else if (this.mode() === "single") {
+      const first = this.selectedDates[0] ?? this.value;
+      this.value = first ?? "";
+      this.selectedDates = first ? [first] : [];
+    } else if (!this.selectedDates.length && this.value) {
+      this.selectedDates = [this.value];
+    }
+  }
 
   private firstDayOfWeek(): number {
     const locale = new Intl.Locale(navigator.language) as Intl.Locale & {
@@ -120,7 +156,8 @@ export class WinUICalendarView extends WinUIElement {
 
   private shown(): { year: number; month: number } {
     // A null Date leaves the grid on the current month while PlaceholderText is shown.
-    const base = this.month || this.value.slice(0, 7) || iso(new Date()).slice(0, 7);
+    const base =
+      this.month || this.displayMonth || this.value.slice(0, 7) || iso(new Date()).slice(0, 7);
     const [year, month] = base.split("-").map((part) => Number.parseInt(part, 10));
     const date = new Date(year, month - 1 + this.offset, 1);
     return { year: date.getFullYear(), month: date.getMonth() };
@@ -131,6 +168,7 @@ export class WinUICalendarView extends WinUIElement {
     const first = new Date(year, month, 1);
     const start = (first.getDay() - this.firstDayOfWeek() + 7) % 7;
     const today = iso(new Date());
+    const selected = this.dates();
     return Array.from({ length: 42 }, (_, index) => {
       const date = new Date(year, month, index - start + 1);
       return {
@@ -138,7 +176,7 @@ export class WinUICalendarView extends WinUIElement {
         label: date.getDate(),
         outside: date.getMonth() !== month,
         today: iso(date) === today,
-        selected: iso(date) === this.value,
+        selected: selected.includes(iso(date)),
       };
     });
   }
@@ -175,6 +213,7 @@ export class WinUICalendarView extends WinUIElement {
           (cell) => html`
             <button
               class="day"
+              data-date=${cell.iso}
               data-outside=${String(cell.outside)}
               data-today=${String(cell.today)}
               data-selected=${String(cell.selected)}
@@ -203,8 +242,32 @@ export class WinUICalendarView extends WinUIElement {
   }
 
   private pick(day: string) {
-    this.value = day;
-    this.dispatchEvent(new CustomEvent("change", { detail: day, bubbles: true, composed: true }));
+    if (this.mode() === "none") return;
+    const before = this.dates();
+    const removing = before.includes(day);
+    if (this.mode() === "single") {
+      this.value = removing ? "" : day;
+      this.selectedDates = this.value ? [this.value] : [];
+    } else {
+      this.selectedDates = removing ? before.filter((date) => date !== day) : [...before, day];
+      this.value = this.selectedDates[0] ?? "";
+    }
+    const detail = {
+      addedDates: removing ? [] : [day],
+      removedDates: removing
+        ? [day]
+        : before.filter((date) => this.mode() === "single" && date !== day),
+    };
+    this.dispatchEvent(
+      new CustomEvent("selected-dates-change", { detail, bubbles: true, composed: true }),
+    );
+    this.dispatchEvent(
+      new CustomEvent("change", {
+        detail: this.mode() === "multiple" ? [...this.selectedDates] : this.value,
+        bubbles: true,
+        composed: true,
+      }),
+    );
   }
 }
 
@@ -294,8 +357,11 @@ export class WinUICalendarDatePicker extends WinUIElement {
       </button>
       <div class="flyout" role="dialog" ?hidden=${!this.open}>
         <winui-calendar-view
+          selection-mode="single"
           .value=${this.value}
           @change=${(event: CustomEvent<string>) => {
+            // CalendarDatePicker::OnSelectedDatesChanged closes only for an added date.
+            if (!event.detail) return;
             this.value = event.detail;
             this.open = false;
             this.dispatchEvent(

@@ -381,6 +381,12 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const increment = num(node, "MinuteIncrement");
     if (increment !== undefined) el.setAttribute("minute-increment", String(increment));
   }
+  if (name === "CalendarView") {
+    const selection = enumValue(node, "SelectionMode");
+    if (selection !== undefined) {
+      el.setAttribute("selection-mode", ["none", "single", "multiple"][selection] ?? "single");
+    }
+  }
   if (name === "ToggleSwitch") {
     const onContent = str(node, "OnContent");
     const offContent = str(node, "OffContent");

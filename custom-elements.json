@@ -935,8 +935,28 @@
             {
               "kind": "field",
               "name": "value",
-              "description": "ISO date of the selected day.",
+              "description": "ISO date of the selected day in Single mode.",
               "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "selectedDates",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]",
+              "description": "CalendarView.SelectedDates, used in Multiple mode.",
+              "attribute": "selectedDates"
+            },
+            {
+              "kind": "field",
+              "name": "selectionMode",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"single\"",
+              "description": "CalendarViewSelectionMode: None, Single or Multiple.",
+              "attribute": "selection-mode"
             },
             {
               "kind": "field",
@@ -956,6 +976,25 @@
               },
               "privacy": "private",
               "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "displayMonth",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "\"\""
+            },
+            {
+              "kind": "method",
+              "name": "mode",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "dates",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -1025,6 +1064,12 @@
           ],
           "events": [
             {
+              "name": "selected-dates-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
               "name": "change",
               "type": {
                 "text": "CustomEvent"
@@ -1034,8 +1079,26 @@
           "attributes": [
             {
               "name": "value",
-              "description": "ISO date of the selected day.",
+              "description": "ISO date of the selected day in Single mode.",
               "fieldName": "value"
+            },
+            {
+              "name": "selectedDates",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]",
+              "description": "CalendarView.SelectedDates, used in Multiple mode.",
+              "fieldName": "selectedDates"
+            },
+            {
+              "name": "selection-mode",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"single\"",
+              "description": "CalendarViewSelectionMode: None, Single or Multiple.",
+              "fieldName": "selectionMode"
             },
             {
               "name": "month",
