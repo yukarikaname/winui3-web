@@ -364,7 +364,10 @@ function control(node: XbfNode, name: string): HTMLElement | null {
       const value = node.p[property];
       if (typeof value === "string") el.setAttribute(attribute, value);
       else if (isNode(value))
-        el.setAttribute(attribute, ["visible", "hiddenonedge", "hidden"][enumValue(value) ?? 0]);
+        el.setAttribute(
+          attribute,
+          ["visible", "hiddenonedge", "hidden"][enumValue(node, property) ?? 0],
+        );
     }
   }
   if (name === "CalendarDatePicker") {
