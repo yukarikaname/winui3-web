@@ -14195,6 +14195,44 @@
             },
             {
               "kind": "field",
+              "name": "fullDescription",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "full-description"
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"bottom\"",
+              "description": "PlacementMode: Bottom=2, Right=4, Mouse=7, Left=9, Top=10.",
+              "attribute": "placement"
+            },
+            {
+              "kind": "field",
+              "name": "placementRect",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "x,y,width,height relative to the slotted placement target.",
+              "attribute": "placement-rect"
+            },
+            {
+              "kind": "field",
+              "name": "verticalOffset",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "vertical-offset"
+            },
+            {
+              "kind": "field",
               "name": "delay",
               "type": {
                 "text": "number"
@@ -14211,6 +14249,24 @@
               },
               "privacy": "private",
               "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "timer",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "pointer",
+              "type": {
+                "text": "object"
+              },
+              "privacy": "private",
+              "default": "{ x: 0, y: 0 }"
             },
             {
               "kind": "field",
@@ -14244,6 +14300,40 @@
               },
               "default": "\"\"",
               "fieldName": "text"
+            },
+            {
+              "name": "full-description",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "fullDescription"
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"bottom\"",
+              "description": "PlacementMode: Bottom=2, Right=4, Mouse=7, Left=9, Top=10.",
+              "fieldName": "placement"
+            },
+            {
+              "name": "placement-rect",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "x,y,width,height relative to the slotted placement target.",
+              "fieldName": "placementRect"
+            },
+            {
+              "name": "vertical-offset",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "verticalOffset"
             },
             {
               "name": "delay",

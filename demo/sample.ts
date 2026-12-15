@@ -619,6 +619,23 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   }
   /* SelectorBar keeps its items in the Items collection, not as children; each item is a
      SelectorBarItem with Text, Icon and IsSelected. */
+  if (name === "ToolTip") {
+    el.setAttribute("text", str(node, "Content"));
+    el.setAttribute("full-description", str(node, "FullDescription"));
+    const placement = enumValue(node, "Placement");
+    const names: Record<number, string> = {
+      2: "bottom",
+      4: "right",
+      7: "mouse",
+      9: "left",
+      10: "top",
+    };
+    if (placement !== undefined) el.setAttribute("placement", names[placement] ?? "bottom");
+    const rect = node.p.PlacementRect as { m?: number[] } | undefined;
+    if (rect?.m) el.setAttribute("placement-rect", rect.m.join(","));
+    const offset = num(node, "VerticalOffset");
+    if (offset !== undefined) el.setAttribute("vertical-offset", String(offset));
+  }
   if (name === "Popup") {
     const transitions = node.p.ChildTransitions;
     if (isNode(transitions)) {

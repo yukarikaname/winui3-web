@@ -23,9 +23,9 @@ export class WinUITooltip extends WinUIElement {
         position: relative;
       }
       .tip {
-        position: absolute;
-        top: calc(100% + 4px);
-        inset-inline-start: 0;
+        position: fixed;
+        top: 0;
+        left: 0;
         z-index: 60;
         max-width: 320px;
         padding: 6px 9px 8px;
@@ -52,6 +52,12 @@ export class WinUITooltip extends WinUIElement {
   ];
 
   @property() text = "";
+  @property({ attribute: "full-description" }) fullDescription = "";
+  /** PlacementMode: Bottom=2, Right=4, Mouse=7, Left=9, Top=10. */
+  @property() placement = "bottom";
+  /** x,y,width,height relative to the slotted placement target. */
+  @property({ attribute: "placement-rect" }) placementRect = "";
+  @property({ type: Number, attribute: "vertical-offset" }) verticalOffset = 0;
   /** Show delay in ms; 0 shows at once. */
   @property({ type: Number }) delay = 0;
   @state() private open = false;
@@ -59,7 +65,15 @@ export class WinUITooltip extends WinUIElement {
   protected override render() {
     return html`
       <slot></slot>
-      <div class="tip" part="tip" role="tooltip" ?hidden=${!this.open}>${this.text}</div>
+      <div
+        class="tip"
+        part="tip"
+        role="tooltip"
+        aria-description=${this.fullDescription || null}
+        ?hidden=${!this.open}
+      >
+        ${this.text}
+      </div>
     `;
   }
 
@@ -70,20 +84,58 @@ export class WinUITooltip extends WinUIElement {
     this.addEventListener("focusout", this.hide);
   }
 
-  private showLater = () => {
-    if (this.delay <= 0) this.show();
-    else setTimeout(() => this.show(), this.delay);
+  private timer = 0;
+  private pointer = { x: 0, y: 0 };
+
+  private showLater = (event?: Event) => {
+    if (event instanceof PointerEvent) this.pointer = { x: event.clientX, y: event.clientY };
+    clearTimeout(this.timer);
+    if (this.delay <= 0) void this.show();
+    else this.timer = setTimeout(() => void this.show(), this.delay);
   };
 
-  private show() {
+  private async show() {
     if (this.open) return;
     this.open = true;
+    await this.updateComplete;
     const tip = this.renderRoot.querySelector<HTMLElement>(".tip");
     if (!tip) return;
+    const target = this.getBoundingClientRect();
+    const values = this.placementRect
+      .split(/[\s,]+/)
+      .map(Number)
+      .filter(Number.isFinite);
+    const rect =
+      values.length === 4
+        ? {
+            left: target.left + values[0],
+            top: target.top + values[1],
+            right: target.left + values[0] + values[2],
+            bottom: target.top + values[1] + values[3],
+          }
+        : { left: target.left, top: target.top, right: target.right, bottom: target.bottom };
+    const size = tip.getBoundingClientRect();
+    const placement = this.placement.toLowerCase();
+    let left = rect.left;
+    let top = rect.bottom + 4 + this.verticalOffset;
+    if (placement === "top") top = rect.top - size.height - 4 + this.verticalOffset;
+    else if (placement === "right") {
+      left = rect.right + 4;
+      top = rect.top + this.verticalOffset;
+    } else if (placement === "left") {
+      left = rect.left - size.width - 4;
+      top = rect.top + this.verticalOffset;
+    } else if (placement === "mouse") {
+      left = this.pointer.x;
+      top = this.pointer.y + 4 + this.verticalOffset;
+    }
+    tip.style.left = Math.max(4, Math.min(left, window.innerWidth - size.width - 4)) + "px";
+    tip.style.top = Math.max(4, Math.min(top, window.innerHeight - size.height - 4)) + "px";
     popupEnter(tip, "tip");
   }
 
   private hide = () => {
+    clearTimeout(this.timer);
     this.open = false;
   };
 }
