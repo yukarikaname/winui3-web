@@ -370,6 +370,17 @@ function control(node: XbfNode, name: string): HTMLElement | null {
         );
     }
   }
+  if (name === "DatePicker") {
+    el.setAttribute("day-format", str(node, "DayFormat") || "{day.integer}");
+    const yearVisible = flag(node, "YearVisible");
+    if (yearVisible !== undefined) el.setAttribute("year-visible", String(yearVisible));
+  }
+  if (name === "TimePicker") {
+    const clock = str(node, "ClockIdentifier");
+    if (clock) el.setAttribute("clock-identifier", clock);
+    const increment = num(node, "MinuteIncrement");
+    if (increment !== undefined) el.setAttribute("minute-increment", String(increment));
+  }
   if (name === "CalendarDatePicker") {
     if (typeof node.p.PlaceholderText === "string")
       el.setAttribute("placeholder-text", node.p.PlaceholderText);

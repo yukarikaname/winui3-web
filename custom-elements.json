@@ -2393,12 +2393,56 @@
             },
             {
               "kind": "field",
+              "name": "dayFormat",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"{day.integer}\"",
+              "description": "DatePicker.DayFormat; the gallery uses day.integer and dayofweek.abbreviated.",
+              "attribute": "day-format"
+            },
+            {
+              "kind": "field",
+              "name": "yearVisible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "year-visible"
+            },
+            {
+              "kind": "field",
               "name": "open",
               "type": {
                 "text": "boolean"
               },
               "privacy": "private",
               "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "dayLabel",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "year",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "month",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "day",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
             },
             {
               "kind": "method",
@@ -2467,6 +2511,23 @@
               "name": "value",
               "description": "ISO date, e.g. 2026-11-29.",
               "fieldName": "value"
+            },
+            {
+              "name": "day-format",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"{day.integer}\"",
+              "description": "DatePicker.DayFormat; the gallery uses day.integer and dayofweek.abbreviated.",
+              "fieldName": "dayFormat"
+            },
+            {
+              "name": "year-visible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "yearVisible"
             }
           ],
           "superclass": {
@@ -2493,12 +2554,40 @@
             },
             {
               "kind": "field",
+              "name": "clockIdentifier",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "clock-identifier"
+            },
+            {
+              "kind": "field",
+              "name": "minuteIncrement",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "attribute": "minute-increment"
+            },
+            {
+              "kind": "field",
               "name": "open",
               "type": {
                 "text": "boolean"
               },
               "privacy": "private",
               "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "twelveHour",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "increment",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -2518,7 +2607,7 @@
                 {
                   "name": "part",
                   "type": {
-                    "text": "\"hour\" | \"minute\""
+                    "text": "\"hour\" | \"minute\" | \"period\""
                   }
                 },
                 {
@@ -2555,6 +2644,22 @@
               "default": "\"12:00\"",
               "description": "24h time, e.g. 14:30.",
               "fieldName": "value"
+            },
+            {
+              "name": "clock-identifier",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "clockIdentifier"
+            },
+            {
+              "name": "minute-increment",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "fieldName": "minuteIncrement"
             }
           ],
           "superclass": {
