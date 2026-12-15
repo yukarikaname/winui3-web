@@ -15277,6 +15277,56 @@
               "reflects": true
             },
             {
+              "kind": "field",
+              "name": "allowDrop",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "allow-drop"
+            },
+            {
+              "kind": "field",
+              "name": "canDragItems",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "can-drag-items"
+            },
+            {
+              "kind": "field",
+              "name": "itemTemplate",
+              "type": {
+                "text": "string | ((data: unknown) => unknown)"
+              },
+              "default": "\"\"",
+              "attribute": "item-template"
+            },
+            {
+              "kind": "field",
+              "name": "itemTemplateSelector",
+              "type": {
+                "text": "((data: unknown) => (data: unknown) => unknown) | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "dragged",
+              "type": {
+                "text": "WinUITreeViewItem | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "templates",
+              "privacy": "private",
+              "default": "new WeakMap<HTMLElement, (data: unknown) => unknown>()"
+            },
+            {
               "kind": "method",
               "name": "items",
               "privacy": "private",
@@ -15328,6 +15378,34 @@
               "privacy": "private"
             },
             {
+              "kind": "method",
+              "name": "applyTemplate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "WinUITreeViewItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "onDragStart",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onDragOver",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onDrop",
+              "privacy": "private"
+            },
+            {
               "kind": "field",
               "name": "onItemSelect",
               "privacy": "private"
@@ -15367,6 +15445,30 @@
               },
               "default": "\"single\"",
               "fieldName": "selectionMode"
+            },
+            {
+              "name": "allow-drop",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "allowDrop"
+            },
+            {
+              "name": "can-drag-items",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "canDragItems"
+            },
+            {
+              "name": "item-template",
+              "type": {
+                "text": "string | ((data: unknown) => unknown)"
+              },
+              "default": "\"\"",
+              "fieldName": "itemTemplate"
             }
           ],
           "superclass": {

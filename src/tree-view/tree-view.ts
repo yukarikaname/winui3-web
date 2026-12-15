@@ -4,6 +4,7 @@ import { customElement, property } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
 import { iconMarkup } from "../internal/icons.js";
 import { expand } from "../motion/motion.js";
+import { onChildrenChange } from "../internal/children.js";
 
 /**
  * `winui-tree-view`: the item container.
@@ -28,16 +29,30 @@ export class WinUITreeView extends WinUIElement {
 
   @property({ type: Number }) indent = 16;
   @property({ attribute: "selection-mode", reflect: true }) selectionMode = "single";
+  @property({ type: Boolean, attribute: "allow-drop" }) allowDrop = false;
+  @property({ type: Boolean, attribute: "can-drag-items" }) canDragItems = false;
+  @property({ attribute: "item-template" }) itemTemplate: string | ((data: unknown) => unknown) =
+    "";
+  @property({ attribute: false }) itemTemplateSelector:
+    ((data: unknown) => (data: unknown) => unknown) | null = null;
+  private dragged: WinUITreeViewItem | null = null;
+  private templates = new WeakMap<HTMLElement, (data: unknown) => unknown>();
 
   protected override render() {
     return html`<div role="tree"><slot></slot></div>`;
   }
 
-  protected override firstUpdated() {
+  protected override async firstUpdated() {
     this.addEventListener("item-select", this.onItemSelect as EventListener);
     this.addEventListener("keydown", this.onKeyDown);
     this.addEventListener("click", this.onClick);
+    await Promise.all(this.items().map((item) => item.updateComplete));
+    this.addEventListener("dragstart", this.onDragStart);
+    this.addEventListener("dragover", this.onDragOver);
+    this.addEventListener("drop", this.onDrop);
+    this.addEventListener("dragend", () => (this.dragged = null));
     this.sync();
+    onChildrenChange(this, () => this.sync());
   }
 
   private items(): WinUITreeViewItem[] {
@@ -68,6 +83,9 @@ export class WinUITreeView extends WinUIElement {
     const shown = all.filter((item) => this.visible(item));
     const active = shown.find((item) => item.matches(":focus")) ?? shown[0];
     all.forEach((item) => {
+      const row = item.shadowRoot?.querySelector<HTMLElement>(".row");
+      if (row) row.draggable = this.canDragItems;
+      this.applyTemplate(item);
       item.setAttribute("role", "treeitem");
       item.setAttribute("aria-level", String(this.depth(item) + 1));
       // TreeViewItem::UpdateIndentation: depth * 16, applied as padding so the row fill still
@@ -79,6 +97,99 @@ export class WinUITreeView extends WinUIElement {
     });
     this.setAttribute("aria-multiselectable", String(this.selectionMode === "multiple"));
   }
+
+  private applyTemplate(item: WinUITreeViewItem) {
+    const template =
+      this.itemTemplateSelector ??
+      (typeof this.itemTemplate === "function" ? this.itemTemplate : null);
+    if (!template) return;
+    const label = item.shadowRoot?.querySelector<HTMLElement>(".label");
+    if (!label || this.templates.get(label) === template) return;
+    const data =
+      (item as any).data ??
+      item.getAttribute("value") ??
+      [...item.childNodes]
+        .filter((node) => node.nodeType === Node.TEXT_NODE)
+        .map((node) => node.textContent)
+        .join("")
+        .trim();
+    const content = this.itemTemplateSelector
+      ? this.itemTemplateSelector(data)(data)
+      : (template as (data: unknown) => unknown)(data);
+    label.textContent = "";
+    this.templates.set(label, template);
+    if (content instanceof Node) label.append(content);
+    else label.textContent = String(content ?? "");
+  }
+
+  private onDragStart = (event: DragEvent) => {
+    const item = (event.target as HTMLElement).closest("winui-tree-view-item") as WinUITreeViewItem;
+    if (!this.canDragItems || !item) {
+      event.preventDefault();
+      return;
+    }
+    const starting = new CustomEvent("drag-items-starting", {
+      detail: { items: [item] },
+      bubbles: true,
+      composed: true,
+      cancelable: true,
+    });
+    if (!this.dispatchEvent(starting)) {
+      event.preventDefault();
+      return;
+    }
+    this.dragged = item;
+    event.dataTransfer?.setData("text/plain", item.getAttribute("value") ?? item.textContent ?? "");
+    if (event.dataTransfer) event.dataTransfer.effectAllowed = "move";
+  };
+
+  private onDragOver = (event: DragEvent) => {
+    const target = (event.target as HTMLElement).closest(
+      "winui-tree-view-item",
+    ) as WinUITreeViewItem;
+    if (
+      !this.allowDrop ||
+      !this.dragged ||
+      !target ||
+      target === this.dragged ||
+      this.dragged.contains(target)
+    )
+      return;
+    event.preventDefault();
+    if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
+  };
+
+  private onDrop = (event: DragEvent) => {
+    const target = (event.target as HTMLElement).closest(
+      "winui-tree-view-item",
+    ) as WinUITreeViewItem;
+    const dragged = this.dragged;
+    if (!this.allowDrop || !dragged || !target || target === dragged || dragged.contains(target))
+      return;
+    event.preventDefault();
+    dragged.remove();
+    let newParent: WinUITreeViewItem | null = null;
+    if (target.expandable) {
+      target.setAttribute("expanded", "");
+      target.expanded = true;
+      dragged.setAttribute("slot", "children");
+      target.append(dragged);
+      newParent = target;
+    } else {
+      dragged.setAttribute("slot", target.getAttribute("slot") ?? "");
+      target.parentElement?.insertBefore(dragged, target);
+      newParent = target.parentElement?.closest("winui-tree-view-item") ?? null;
+    }
+    this.dragged = null;
+    this.sync();
+    this.dispatchEvent(
+      new CustomEvent("drag-items-completed", {
+        detail: { items: [dragged], newParentItem: newParent },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  };
 
   private onItemSelect = (event: Event) => {
     const item = (event as CustomEvent).detail as WinUITreeViewItem;

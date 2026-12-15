@@ -468,6 +468,12 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const validation = str(node, "ValidationMode");
     if (validation) el.setAttribute("validation-mode", validation);
   }
+  if (name === "TreeView") {
+    if (flag(node, "AllowDrop")) el.setAttribute("allow-drop", "");
+    if (flag(node, "CanDragItems")) el.setAttribute("can-drag-items", "");
+    const template = resourceKey(node, "ItemTemplate");
+    if (template) el.setAttribute("item-template", template);
+  }
   if (name === "FlipView") {
     el.setAttribute(
       "automation-control-type",
