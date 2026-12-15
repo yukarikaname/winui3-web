@@ -4,6 +4,7 @@ import { customElement, property } from "lit/decorators.js";
 import { popupEnter } from "../motion/motion.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
 import { iconMarkup } from "../internal/icons.js";
+import { placeFlyout } from "../internal/flyout.js";
 
 /**
  * `winui-menu-flyout`: the surface a WinUI 3 MenuFlyout presents.
@@ -63,7 +64,19 @@ export class WinUIMenuFlyout extends WinUIElement {
     `,
   ];
 
+  @property() key = "";
+  @property() placement = "auto";
   @property({ type: Boolean, reflect: true }) override hidden = true;
+
+  async show(anchor: Element) {
+    this.hidden = false;
+    await this.updateComplete;
+    placeFlyout(this, anchor);
+  }
+
+  hide() {
+    this.hidden = true;
+  }
 
   protected override render() {
     return html`<slot></slot>`;

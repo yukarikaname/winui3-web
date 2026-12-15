@@ -619,6 +619,32 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   }
   /* SelectorBar keeps its items in the Items collection, not as children; each item is a
      SelectorBarItem with Text, Icon and IsSelected. */
+  if (name === "Flyout" || name === "MenuFlyout") {
+    const key = str(node, "Key");
+    if (key) el.setAttribute("key", key);
+    const placement = enumValue(node, "Placement");
+    if (placement !== undefined) {
+      el.setAttribute(
+        "placement",
+        [
+          "top",
+          "bottom",
+          "left",
+          "right",
+          "full",
+          "top",
+          "top",
+          "bottom",
+          "bottom",
+          "left",
+          "left",
+          "right",
+          "right",
+          "auto",
+        ][placement] ?? "auto",
+      );
+    }
+  }
   if (name === "MenuFlyout") {
     for (const item of nodeList(node.p.Items)) {
       const child = render(item);

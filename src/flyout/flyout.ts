@@ -1,6 +1,7 @@
 import { css, html } from "lit";
-import { customElement } from "lit/decorators.js";
+import { customElement, property } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
+import { placeFlyout } from "../internal/flyout.js";
 
 /**
  * `winui-flyout`: the surface a WinUI 3 Flyout presents.
@@ -35,6 +36,20 @@ export class WinUIFlyout extends WinUIElement {
       }
     `,
   ];
+
+  @property() key = "";
+  @property() placement = "auto";
+  @property({ type: Boolean, reflect: true }) override hidden = true;
+
+  async show(anchor: Element) {
+    this.hidden = false;
+    await this.updateComplete;
+    placeFlyout(this, anchor);
+  }
+
+  hide() {
+    this.hidden = true;
+  }
 
   protected override render() {
     return html`<slot></slot>`;
