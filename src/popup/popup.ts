@@ -27,6 +27,13 @@ export class WinUIPopup extends WinUIElement {
     `,
   ];
 
+  @property({
+    attribute: "child-transitions",
+    converter: {
+      fromAttribute: (value) => (value ? value.split(/[\s,]+/).filter(Boolean) : []),
+    },
+  })
+  childTransitions: string[] = [];
   @property({ type: Boolean, reflect: true }) override hidden = true;
   /** Light dismiss: a click outside closes the popup. */
   @property({ type: Boolean, attribute: "light-dismiss" }) lightDismiss = true;
@@ -37,7 +44,7 @@ export class WinUIPopup extends WinUIElement {
 
   protected override updated(changed: Map<string, unknown>) {
     if (!changed.has("hidden")) return;
-    if (this.hidden) return;
+    if (this.hidden || !this.childTransitions.includes("PopupThemeTransition")) return;
 
     animate(
       this,

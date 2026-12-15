@@ -9143,6 +9143,15 @@
           "members": [
             {
               "kind": "field",
+              "name": "childTransitions",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]",
+              "attribute": "child-transitions"
+            },
+            {
+              "kind": "field",
               "name": "hidden",
               "type": {
                 "text": "boolean"
@@ -9189,6 +9198,14 @@
             }
           ],
           "attributes": [
+            {
+              "name": "child-transitions",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]",
+              "fieldName": "childTransitions"
+            },
             {
               "name": "hidden",
               "type": {
