@@ -9597,6 +9597,67 @@
               "attribute": "value"
             },
             {
+              "kind": "field",
+              "name": "acceptsReturn",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "accepts-return"
+            },
+            {
+              "kind": "field",
+              "name": "fontFamily",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "font-family"
+            },
+            {
+              "kind": "field",
+              "name": "fontSize",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "font-size"
+            },
+            {
+              "kind": "field",
+              "name": "isSpellCheckEnabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "is-spell-check-enabled"
+            },
+            {
+              "kind": "field",
+              "name": "horizontalScrollBarVisibility",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"auto\"",
+              "attribute": "horizontal-scroll-bar-visibility",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "verticalScrollBarVisibility",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"auto\"",
+              "attribute": "vertical-scroll-bar-visibility",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "onKeydown",
+              "privacy": "private"
+            },
+            {
               "kind": "method",
               "name": "onInput",
               "privacy": "private",
@@ -9642,6 +9703,54 @@
               },
               "default": "\"\"",
               "fieldName": "value"
+            },
+            {
+              "name": "accepts-return",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "acceptsReturn"
+            },
+            {
+              "name": "font-family",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "fontFamily"
+            },
+            {
+              "name": "font-size",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "fontSize"
+            },
+            {
+              "name": "is-spell-check-enabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "isSpellCheckEnabled"
+            },
+            {
+              "name": "horizontal-scroll-bar-visibility",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"auto\"",
+              "fieldName": "horizontalScrollBarVisibility"
+            },
+            {
+              "name": "vertical-scroll-bar-visibility",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"auto\"",
+              "fieldName": "verticalScrollBarVisibility"
             }
           ],
           "superclass": {

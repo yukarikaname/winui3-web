@@ -1,6 +1,7 @@
 import { css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
+import { fontSize } from "../internal/text.js";
 
 /**
  * `winui-rich-edit-box`: the formatted text field.
@@ -40,11 +41,27 @@ export class WinUIRichEditBox extends WinUIElement {
         content: attr(data-placeholder);
         color: var(--winui-text-secondary);
       }
+      :host([data-scrollbars="hidden-hidden"]) .root {
+        scrollbar-width: none;
+      }
     `,
   ];
 
   @property() placeholder = "";
   @property() value = "";
+  @property({ type: Boolean, attribute: "accepts-return" }) acceptsReturn = false;
+  @property({ attribute: "font-family" }) fontFamily = "";
+  @property({ attribute: "font-size" }) fontSize = "";
+  @property({
+    type: Boolean,
+    attribute: "is-spell-check-enabled",
+    converter: { fromAttribute: (value) => value !== null && value !== "false" },
+  })
+  isSpellCheckEnabled = true;
+  @property({ attribute: "horizontal-scroll-bar-visibility", reflect: true })
+  horizontalScrollBarVisibility = "auto";
+  @property({ attribute: "vertical-scroll-bar-visibility", reflect: true })
+  verticalScrollBarVisibility = "auto";
 
   protected override render() {
     return html`
@@ -53,6 +70,8 @@ export class WinUIRichEditBox extends WinUIElement {
         part="root"
         contenteditable="true"
         data-placeholder=${this.placeholder}
+        spellcheck=${this.isSpellCheckEnabled}
+        @keydown=${this.onKeydown}
         @input=${this.onInput}
       ></div>
     `;
@@ -62,6 +81,31 @@ export class WinUIRichEditBox extends WinUIElement {
     const root = this.renderRoot.querySelector<HTMLElement>(".root");
     if (root) root.innerHTML = this.value;
   }
+
+  protected override updated(changed: Map<PropertyKey, unknown>) {
+    const root = this.renderRoot.querySelector<HTMLElement>(".root");
+    if (!root) return;
+    this.style.fontFamily = this.fontFamily;
+    this.style.fontSize = this.fontSize ? fontSize(this.fontSize) : "";
+    if (changed.has("value") && root.innerHTML !== this.value) root.innerHTML = this.value;
+    const overflow = (value: string) =>
+      value.toLowerCase() === "disabled"
+        ? "hidden"
+        : value.toLowerCase() === "visible"
+          ? "scroll"
+          : "auto";
+    root.style.overflowX = overflow(this.horizontalScrollBarVisibility);
+    root.style.overflowY = overflow(this.verticalScrollBarVisibility);
+    this.dataset.scrollbars =
+      this.horizontalScrollBarVisibility.toLowerCase() +
+      "-" +
+      this.verticalScrollBarVisibility.toLowerCase();
+  }
+
+  private onKeydown = (event: KeyboardEvent) => {
+    // RichEditBox AcceptsReturn=false does not insert a new block for Enter.
+    if (event.key === "Enter" && !this.acceptsReturn) event.preventDefault();
+  };
 
   private onInput(event: Event) {
     this.value = (event.target as HTMLElement).innerHTML;

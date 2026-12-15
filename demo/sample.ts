@@ -381,6 +381,23 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const increment = num(node, "MinuteIncrement");
     if (increment !== undefined) el.setAttribute("minute-increment", String(increment));
   }
+  if (name === "RichEditBox") {
+    if (flag(node, "AcceptsReturn")) el.setAttribute("accepts-return", "");
+    const spellcheck = flag(node, "IsSpellCheckEnabled");
+    if (spellcheck !== undefined) el.setAttribute("is-spell-check-enabled", String(spellcheck));
+    const family = str(node, "FontFamily");
+    const size = num(node, "FontSize");
+    if (family) el.setAttribute("font-family", family);
+    if (size !== undefined) el.setAttribute("font-size", String(size));
+    for (const [property, attribute] of [
+      ["HorizontalScrollBarVisibility", "horizontal-scroll-bar-visibility"],
+      ["VerticalScrollBarVisibility", "vertical-scroll-bar-visibility"],
+    ] as const) {
+      const value = enumValue(node, property);
+      if (value !== undefined)
+        el.setAttribute(attribute, ["disabled", "auto", "hidden", "visible"][value]);
+    }
+  }
   if (name === "TextBox") {
     if (flag(node, "AcceptsReturn")) el.setAttribute("accepts-return", "");
     if (flag(node, "IsReadOnly")) el.setAttribute("is-read-only", "");
