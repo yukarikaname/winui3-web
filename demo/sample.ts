@@ -619,6 +619,36 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   }
   /* SelectorBar keeps its items in the Items collection, not as children; each item is a
      SelectorBarItem with Text, Icon and IsSelected. */
+  if (name === "TeachingTip") {
+    // TeachingTipPage.xaml.cs opens all three samples from OnLoaded.
+    el.setAttribute("is-open", "");
+    el.setAttribute("heading", str(node, "Title"));
+    for (const [property, attribute] of [
+      ["Subtitle", "subtitle"],
+      ["ActionButtonContent", "action-button-content"],
+      ["CloseButtonContent", "close-button-content"],
+      ["PreferredPlacement", "preferred-placement"],
+    ] as const) {
+      const value = str(node, property);
+      if (value) el.setAttribute(attribute, value);
+    }
+    if (flag(node, "IsLightDismissEnabled")) el.setAttribute("is-light-dismiss-enabled", "");
+    const margin = node.p.PlacementMargin as { m?: number[] } | undefined;
+    if (margin?.m) el.setAttribute("placement-margin", margin.m.join(","));
+    const source = node.p.IconSource;
+    if (isNode(source)) {
+      if (source.t === "FontIconSource") el.setAttribute("icon-source", str(source, "Glyph"));
+      if (source.t === "SymbolIconSource") {
+        const symbol = enumValue(source, "Symbol");
+        if (symbol !== undefined) el.setAttribute("icon-source", symbols[symbol] ?? "");
+      }
+    }
+    const hero = node.p.HeroContent;
+    if (isNode(hero)) {
+      const content = render(hero);
+      if (content) (el as HTMLElement & { heroContent: HTMLElement | null }).heroContent = content;
+    }
+  }
   if (name === "TitleBar") {
     const source = node.p.IconSource;
     if (isNode(source) && source.t === "ImageIconSource") {

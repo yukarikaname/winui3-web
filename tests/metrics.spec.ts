@@ -242,7 +242,7 @@ test("expander, info bar, dialog, tip, pickers, slider, pips and person keep the
   expect(await paddingOf(page, ".surface")).toEqual(padding(expected.dialogPadding));
   expect(await style(page, ".actions", "gap")).toBe(expected.dialogButtonSpacing + "px");
 
-  await mount(page, "winui-teaching-tip", { heading: "T" });
+  await mount(page, "winui-teaching-tip", { "is-open": "", heading: "T" });
   expect(await style(page, null, "min-width")).toBe(expected.tipMinWidth + "px");
   expect(await style(page, null, "max-width")).toBe(expected.tipMaxWidth + "px");
   expect(await style(page, null, "min-height")).toBe(expected.tipMinHeight + "px");

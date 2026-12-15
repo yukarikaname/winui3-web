@@ -12203,6 +12203,68 @@
             },
             {
               "kind": "field",
+              "name": "actionButtonContent",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "action-button-content"
+            },
+            {
+              "kind": "field",
+              "name": "closeButtonContent",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "close-button-content"
+            },
+            {
+              "kind": "field",
+              "name": "heroContent",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "iconSource",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "icon-source"
+            },
+            {
+              "kind": "field",
+              "name": "isLightDismissEnabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "is-light-dismiss-enabled"
+            },
+            {
+              "kind": "field",
+              "name": "placementMargin",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"0\"",
+              "attribute": "placement-margin"
+            },
+            {
+              "kind": "field",
+              "name": "preferredPlacement",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"auto\"",
+              "attribute": "preferred-placement"
+            },
+            {
+              "kind": "field",
               "name": "isOpen",
               "type": {
                 "text": "boolean"
@@ -12212,8 +12274,39 @@
               "reflects": true
             },
             {
+              "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "Element | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
               "kind": "method",
+              "name": "show",
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "type": {
+                    "text": "Element"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "action",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
               "name": "close",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "dismiss",
               "privacy": "private"
             },
             {
@@ -12222,14 +12315,6 @@
               "inheritedFrom": {
                 "name": "WinUIElement",
                 "module": "src/internal/base.ts"
-              }
-            }
-          ],
-          "events": [
-            {
-              "name": "closed",
-              "type": {
-                "text": "CustomEvent"
               }
             }
           ],
@@ -12249,6 +12334,54 @@
               },
               "default": "\"\"",
               "fieldName": "subtitle"
+            },
+            {
+              "name": "action-button-content",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "actionButtonContent"
+            },
+            {
+              "name": "close-button-content",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "closeButtonContent"
+            },
+            {
+              "name": "icon-source",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "iconSource"
+            },
+            {
+              "name": "is-light-dismiss-enabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isLightDismissEnabled"
+            },
+            {
+              "name": "placement-margin",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"0\"",
+              "fieldName": "placementMargin"
+            },
+            {
+              "name": "preferred-placement",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"auto\"",
+              "fieldName": "preferredPlacement"
             },
             {
               "name": "is-open",
