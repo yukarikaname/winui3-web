@@ -3,7 +3,7 @@ import { customElement, property, state } from "lit/decorators.js";
 import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
 import { onChildrenChange } from "../internal/children.js";
-import { iconMarkup } from "../internal/icons.js";
+import { iconMarkup, iconNameForGlyph } from "../internal/icons.js";
 
 /* Fluent System Icons add_20_regular (MIT): the library's substitute for Segoe's E710. */
 const addGlyph =
@@ -11,6 +11,8 @@ const addGlyph =
 
 interface TabEntry {
   heading: string;
+  icon: string;
+  iconSrc: string;
   element: HTMLElement;
 }
 
@@ -79,6 +81,36 @@ export class WinUITabView extends WinUIElement {
           background var(--winui-duration-faster) var(--winui-ease-standard),
           border-color var(--winui-duration-faster) var(--winui-ease-standard),
           color var(--winui-duration-faster) var(--winui-ease-standard);
+      }
+      :host([tab-width-mode="equal" i]) .tab {
+        flex: 1 1 0;
+      }
+      :host([tab-width-mode="compact" i]) .tab:not([aria-selected="true"]) {
+        flex: 0 0 32px;
+        min-width: 32px;
+        max-width: 32px;
+      }
+      :host([tab-width-mode="compact" i]) .tab:not([aria-selected="true"]) .label {
+        display: none;
+      }
+      .tab-icon {
+        flex: none;
+        font-size: 16px;
+      }
+      .tab-icon img {
+        display: block;
+        width: 16px;
+        height: 16px;
+      }
+      .strip-header,
+      .strip-footer {
+        display: flex;
+        flex: none;
+        align-items: center;
+      }
+      .strip-header:empty,
+      .strip-footer:empty {
+        display: none;
       }
       .tab:not([aria-selected="true"]):hover {
         background: var(--winui-subtle-fill-secondary);
@@ -186,6 +218,20 @@ export class WinUITabView extends WinUIElement {
   ];
 
   @property({ type: Number }) selected = 0;
+  @property({ attribute: false })
+  get tabItems(): HTMLElement[] {
+    return [...this.querySelectorAll<HTMLElement>("winui-tab-view-item")];
+  }
+  set tabItems(items: HTMLElement[]) {
+    for (const item of this.tabItems) item.remove();
+    this.append(...items);
+    this.readItems();
+  }
+  @property({ attribute: "tab-item-template" }) itemTemplate:
+    string | ((data: unknown) => unknown) = "";
+  @property({ attribute: false }) tabStripHeader: HTMLElement | null = null;
+  @property({ attribute: false }) tabStripFooter: HTMLElement | null = null;
+  @property({ attribute: "tab-width-mode", reflect: true }) tabWidthMode = "SizeToContent";
   @property({
     type: Boolean,
     attribute: "is-add-tab-button-visible",
@@ -206,6 +252,9 @@ export class WinUITabView extends WinUIElement {
   protected override render() {
     return html`
       <div class="strip" part="strip">
+        <div class="strip-header" part="strip-header">
+          ${this.tabStripHeader}<slot name="tab-strip-header"></slot>
+        </div>
         <div class="scroll-container previous" ?hidden=${!this.scrollable}>
           <button
             class="scroll-button"
@@ -234,6 +283,9 @@ export class WinUITabView extends WinUIElement {
             <span class="icon">${unsafeSVG(addGlyph)}</span>
           </button>
         </div>
+        <div class="strip-footer" part="strip-footer">
+          ${this.tabStripFooter}<slot name="tab-strip-footer"></slot>
+        </div>
       </div>
       <div class="content" part="content"><slot></slot></div>
     `;
@@ -249,7 +301,22 @@ export class WinUITabView extends WinUIElement {
         tabindex=${index === this.selected ? "0" : "-1"}
         @click=${() => this.select(index)}
       >
-        <span class="label">${entry.heading}</span>
+        ${
+          entry.iconSrc
+            ? html`<img class="tab-icon" src=${entry.iconSrc} alt="" />`
+            : entry.icon
+              ? html`<span class="tab-icon icon" aria-hidden="true"
+                  >${unsafeSVG(iconMarkup(iconNameForGlyph(entry.icon)))}</span
+                >`
+              : null
+        }
+        <span class="label"
+          >${
+            typeof this.itemTemplate === "function"
+              ? this.itemTemplate(entry.element)
+              : entry.heading
+          }</span
+        >
         ${
           closable
             ? html`<button
@@ -295,6 +362,8 @@ export class WinUITabView extends WinUIElement {
     const closedIndex = this.selected;
     this.entries = items.map((element) => ({
       heading: element.getAttribute("heading") ?? "",
+      icon: element.getAttribute("icon") ?? "",
+      iconSrc: element.getAttribute("icon-src") ?? "",
       element,
     }));
     if (previous && items.includes(previous)) {

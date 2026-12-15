@@ -12004,6 +12004,48 @@
             },
             {
               "kind": "field",
+              "name": "tabItems",
+              "type": {
+                "text": "HTMLElement[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "itemTemplate",
+              "type": {
+                "text": "string | ((data: unknown) => unknown)"
+              },
+              "default": "\"\"",
+              "attribute": "tab-item-template"
+            },
+            {
+              "kind": "field",
+              "name": "tabStripHeader",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "tabStripFooter",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "tabWidthMode",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"SizeToContent\"",
+              "attribute": "tab-width-mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "isAddTabButtonVisible",
               "type": {
                 "text": "boolean"
@@ -12185,6 +12227,22 @@
               },
               "default": "0",
               "fieldName": "selected"
+            },
+            {
+              "name": "tab-item-template",
+              "type": {
+                "text": "string | ((data: unknown) => unknown)"
+              },
+              "default": "\"\"",
+              "fieldName": "itemTemplate"
+            },
+            {
+              "name": "tab-width-mode",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"SizeToContent\"",
+              "fieldName": "tabWidthMode"
             },
             {
               "name": "is-add-tab-button-visible",

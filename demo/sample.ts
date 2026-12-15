@@ -468,6 +468,47 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const validation = str(node, "ValidationMode");
     if (validation) el.setAttribute("validation-mode", validation);
   }
+  if (name === "TabView") {
+    const selected = num(node, "SelectedIndex");
+    if (selected !== undefined) el.setAttribute("selected", String(selected));
+    const width = str(node, "TabWidthMode");
+    if (width) el.setAttribute("tab-width-mode", width);
+    const add = flag(node, "IsAddTabButtonVisible");
+    if (add !== undefined) el.setAttribute("is-add-tab-button-visible", String(add));
+    const template = resourceKey(node, "TabItemTemplate");
+    if (template) el.setAttribute("tab-item-template", template);
+    for (const item of nodeList(node.p.TabItems)) {
+      const child = render(item);
+      if (child) el.append(child);
+    }
+    for (const [property, target] of [
+      ["TabStripHeader", "tabStripHeader"],
+      ["TabStripFooter", "tabStripFooter"],
+    ] as const) {
+      const value = node.p[property];
+      if (isNode(value)) {
+        const content = render(value);
+        if (content) (el as any)[target] = content;
+      }
+    }
+  }
+  if (name === "TabViewItem") {
+    el.setAttribute("heading", str(node, "Header"));
+    const closable = flag(node, "IsClosable");
+    if (closable !== undefined) el.setAttribute("is-closable", String(closable));
+    const source = node.p.IconSource;
+    if (isNode(source)) {
+      if (source.t === "SymbolIconSource") {
+        const symbol = enumValue(source, "Symbol");
+        if (symbol !== undefined) el.setAttribute("icon", symbols[symbol] ?? "");
+      } else if (source.t === "BitmapIconSource") {
+        const uri = str(source, "UriSource");
+        if (uri) el.setAttribute("icon-src", assetUrl(uri.replace(/^ms-appx:\/\/\//, "")));
+      } else if (source.t === "FontIconSource") {
+        el.setAttribute("icon", str(source, "Glyph"));
+      }
+    }
+  }
   if (name === "ItemsView") {
     if (flag(node, "IsItemInvokedEnabled")) el.setAttribute("is-item-invoked-enabled", "");
     const template = resourceKey(node, "ItemTemplate");
