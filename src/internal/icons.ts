@@ -31,3 +31,11 @@ export function iconMarkup(name: string): string {
     "</svg>"
   );
 }
+
+/** Resolve a FontIcon glyph to the generated icon's name, or accept an existing name. */
+export function iconNameForGlyph(glyph: string): string {
+  if (!glyph) return "";
+  const code = glyph.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0");
+  const entry = Object.entries(iconPaths).find(([, icon]) => icon.code === code);
+  return entry?.[0] ?? glyph;
+}

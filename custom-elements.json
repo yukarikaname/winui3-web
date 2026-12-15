@@ -4598,6 +4598,15 @@
             },
             {
               "kind": "field",
+              "name": "iconSource",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "icon-source"
+            },
+            {
+              "kind": "field",
               "name": "severity",
               "type": {
                 "text": "InfoBadgeSeverity"
@@ -4623,6 +4632,14 @@
               },
               "default": "\"\"",
               "fieldName": "value"
+            },
+            {
+              "name": "icon-source",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "iconSource"
             },
             {
               "name": "severity",
@@ -5198,6 +5215,24 @@
           ]
         },
         {
+          "kind": "function",
+          "name": "iconNameForGlyph",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "glyph",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Resolve a FontIcon glyph to the generated icon's name, or accept an existing name."
+        },
+        {
           "kind": "variable",
           "name": "icons",
           "default": "Object.fromEntries( (Object.keys(iconPaths) as IconName[]).map((name) => [name, iconMarkup(name)]), )",
@@ -5210,6 +5245,14 @@
           "name": "iconMarkup",
           "declaration": {
             "name": "iconMarkup",
+            "module": "src/internal/icons.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "iconNameForGlyph",
+          "declaration": {
+            "name": "iconNameForGlyph",
             "module": "src/internal/icons.ts"
           }
         },

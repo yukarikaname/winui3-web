@@ -511,6 +511,16 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const count = num(node, "NumberOfPages");
     if (count !== undefined) el.setAttribute("number-of-pages", String(count));
   }
+  if (name === "InfoBadge") {
+    const source = node.p.IconSource;
+    if (isNode(source)) {
+      if (source.t === "FontIconSource") el.setAttribute("icon-source", str(source, "Glyph"));
+      if (source.t === "SymbolIconSource") {
+        const symbol = enumValue(source, "Symbol");
+        if (symbol !== undefined) el.setAttribute("icon-source", symbols[symbol] ?? "");
+      }
+    }
+  }
   if (name === "AppBarButton" || name === "AppBarToggleButton") {
     if (name === "AppBarToggleButton" && flag(node, "IsThreeState"))
       el.setAttribute("is-three-state", "");

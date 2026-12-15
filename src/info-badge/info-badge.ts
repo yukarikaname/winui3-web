@@ -1,6 +1,8 @@
 import { css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
+import { unsafeSVG } from "lit/directives/unsafe-svg.js";
+import { iconMarkup, iconNameForGlyph } from "../internal/icons.js";
 
 export type InfoBadgeSeverity = "attention" | "informational" | "success" | "caution" | "critical";
 
@@ -19,6 +21,7 @@ export class WinUIInfoBadge extends WinUIElement {
     css`
       :host {
         display: inline-flex;
+        background: var(--winui-accent);
       }
       .badge {
         display: inline-flex;
@@ -27,37 +30,53 @@ export class WinUIInfoBadge extends WinUIElement {
         min-width: 4px;
         min-height: 4px;
         border-radius: 2px;
-        background: var(--winui-accent);
+        background: inherit;
         color: var(--winui-accent-button-foreground);
       }
-      :host([value]:not([value=""])) .badge {
+      .badge[data-value="true"] {
         min-height: 16px;
         padding: 0 4px;
         border-radius: 8px;
         font-size: 11px;
         line-height: 16px;
       }
-      :host([severity="informational"]) .badge {
+      .badge[data-icon="true"] {
+        min-height: 16px;
+        padding: 0 4px 2px;
+        border-radius: 8px;
+        font-size: 11px;
+      }
+      .badge[data-icon="true"] svg {
+        width: 12px;
+        height: 9px;
+      }
+      :host([severity="informational"]) {
         background: var(--winui-attention-background);
         color: var(--winui-text-primary);
       }
-      :host([severity="success"]) .badge {
+      :host([severity="success"]) {
         background: var(--winui-success);
       }
-      :host([severity="caution"]) .badge {
+      :host([severity="caution"]) {
         background: var(--winui-caution);
       }
-      :host([severity="critical"]) .badge {
+      :host([severity="critical"]) {
         background: var(--winui-critical);
       }
     `,
   ];
 
   @property({ reflect: true }) value = "";
+  @property({ attribute: "icon-source" }) iconSource = "";
   @property({ reflect: true }) severity: InfoBadgeSeverity = "attention";
 
   protected override render() {
-    return html`<span class="badge" part="badge">${this.value}</span>`;
+    // InfoBadge::OnDisplayKindPropertiesChanged gives a nonnegative Value priority over icons.
+    const hasValue = this.value !== "" && Number(this.value) >= 0;
+    const hasIcon = !hasValue && this.iconSource !== "";
+    return html`<span class="badge" part="badge" data-value=${hasValue} data-icon=${hasIcon}>
+      ${hasValue ? this.value : hasIcon ? unsafeSVG(iconMarkup(iconNameForGlyph(this.iconSource))) : null}
+    </span>`;
   }
 }
 
