@@ -468,6 +468,25 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const validation = str(node, "ValidationMode");
     if (validation) el.setAttribute("validation-mode", validation);
   }
+  if (name === "FlipView") {
+    el.setAttribute(
+      "automation-control-type",
+      enumValue(node, "AutomationControlType") === 8 ? "list" : "group",
+    );
+    el.setAttribute("localized-control-type", str(node, "LocalizedControlType"));
+    const template = resourceKey(node, "ItemTemplate");
+    if (template) el.setAttribute("item-template", template);
+    const panel = resourceKey(node, "ItemsPanel");
+    if (panel) el.setAttribute("items-panel", panel);
+    for (const item of nodeList(node.p.Items)) {
+      const content = render(item);
+      if (content) {
+        const page = document.createElement("winui-flip-view-item");
+        page.append(content);
+        el.append(page);
+      }
+    }
+  }
   if (name === "BreadcrumbBar") {
     const template = resourceKey(node, "ItemTemplate");
     if (template) el.setAttribute("item-template", template);

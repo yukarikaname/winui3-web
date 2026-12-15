@@ -3500,12 +3500,62 @@
             },
             {
               "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "unknown[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "itemTemplate",
+              "type": {
+                "text": "string | ((data: unknown) => unknown)"
+              },
+              "default": "\"\"",
+              "attribute": "item-template"
+            },
+            {
+              "kind": "field",
+              "name": "itemsPanel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"horizontal\"",
+              "attribute": "items-panel",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "automationControlType",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "automation-control-type"
+            },
+            {
+              "kind": "field",
+              "name": "localizedControlType",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "localized-control-type"
+            },
+            {
+              "kind": "field",
               "name": "pages",
               "type": {
                 "text": "HTMLElement[]"
               },
               "privacy": "private",
               "default": "[]"
+            },
+            {
+              "kind": "method",
+              "name": "syncAutomation",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -3573,6 +3623,38 @@
               },
               "default": "0",
               "fieldName": "selected"
+            },
+            {
+              "name": "item-template",
+              "type": {
+                "text": "string | ((data: unknown) => unknown)"
+              },
+              "default": "\"\"",
+              "fieldName": "itemTemplate"
+            },
+            {
+              "name": "items-panel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"horizontal\"",
+              "fieldName": "itemsPanel"
+            },
+            {
+              "name": "automation-control-type",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "automationControlType"
+            },
+            {
+              "name": "localized-control-type",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "localizedControlType"
             }
           ],
           "superclass": {

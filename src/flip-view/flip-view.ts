@@ -58,6 +58,12 @@ export class WinUIFlipView extends WinUIElement {
       .nav[hidden] {
         display: none;
       }
+      .panel {
+        display: flex;
+      }
+      :host([items-panel="vertical" i]) .panel {
+        flex-direction: column;
+      }
       .previous {
         inset-inline-start: 0;
       }
@@ -71,6 +77,12 @@ export class WinUIFlipView extends WinUIElement {
   ];
 
   @property({ type: Number }) selected = 0;
+  @property({ attribute: false }) items: unknown[] = [];
+  @property({ attribute: "item-template" }) itemTemplate: string | ((data: unknown) => unknown) =
+    "";
+  @property({ attribute: "items-panel", reflect: true }) itemsPanel = "horizontal";
+  @property({ attribute: "automation-control-type" }) automationControlType = "";
+  @property({ attribute: "localized-control-type" }) localizedControlType = "";
   @state() private pages: HTMLElement[] = [];
 
   protected override render() {
@@ -88,7 +100,15 @@ export class WinUIFlipView extends WinUIElement {
       >
         <span class="icon">${unsafeSVG(iconMarkup("ChevronLeft"))}</span>
       </button>
-      <slot></slot>
+      <div class="panel">
+        <slot></slot>
+        ${this.items.map(
+          (data) =>
+            html`<winui-flip-view-item>
+              ${typeof this.itemTemplate === "function" ? this.itemTemplate(data) : String(data)}
+            </winui-flip-view-item>`,
+        )}
+      </div>
       <button
         class="nav next flip"
         part="next"
@@ -103,6 +123,7 @@ export class WinUIFlipView extends WinUIElement {
 
   protected override firstUpdated() {
     this.readPages();
+    this.syncAutomation();
     onChildrenChange(this, () => this.readPages());
     /* FlipViewItem is the tab stop in WinUI; the page elements carry no focusable part. */
     if (!this.hasAttribute("tabindex")) this.tabIndex = 0;
@@ -110,11 +131,27 @@ export class WinUIFlipView extends WinUIElement {
   }
 
   protected override updated(changed: PropertyValues) {
-    if (changed.has("selected")) this.syncPages();
+    if (changed.has("selected") || changed.has("items")) this.readPages();
+    this.syncAutomation();
+  }
+
+  private syncAutomation() {
+    this.setAttribute(
+      "role",
+      this.automationControlType.toLowerCase() === "list" ? "list" : "group",
+    );
+    if (this.localizedControlType) {
+      this.setAttribute("aria-roledescription", this.localizedControlType);
+    } else {
+      this.removeAttribute("aria-roledescription");
+    }
   }
 
   private readPages() {
-    this.pages = [...this.querySelectorAll<HTMLElement>("winui-flip-view-item")];
+    this.pages = [
+      ...this.querySelectorAll<HTMLElement>("winui-flip-view-item"),
+      ...this.renderRoot.querySelectorAll<HTMLElement>("winui-flip-view-item"),
+    ];
     this.syncPages();
   }
 
@@ -180,6 +217,10 @@ export class WinUIFlipViewItem extends WinUIElement {
       }
     `,
   ];
+
+  protected override render() {
+    return html`<slot></slot>`;
+  }
 }
 
 declare global {
