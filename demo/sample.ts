@@ -340,6 +340,33 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   if (value !== undefined) el.setAttribute("value", String(value));
   const onChange = node.p.IsOn ?? node.p.IsChecked;
   if (onChange === true) el.setAttribute("checked", "");
+  if (name === "PagerControl") {
+    const display = enumValue(node, "DisplayMode");
+    const displayName =
+      typeof node.p.DisplayMode === "string"
+        ? node.p.DisplayMode.toLowerCase()
+        : display !== undefined
+          ? ["auto", "combobox", "numberbox", "buttonpanel"][display]
+          : undefined;
+    if (displayName) el.setAttribute("display-mode", displayName);
+    const count = num(node, "NumberOfPages");
+    if (count !== undefined) el.setAttribute("number-of-pages", String(count));
+    const selected = num(node, "SelectedPageIndex");
+    if (selected !== undefined) el.setAttribute("selected-page-index", String(selected));
+    for (const [property, attribute] of [
+      ["PrefixText", "prefix-text"],
+      ["SuffixText", "suffix-text"],
+      ["FirstButtonVisibility", "first-button-visibility"],
+      ["PreviousButtonVisibility", "previous-button-visibility"],
+      ["NextButtonVisibility", "next-button-visibility"],
+      ["LastButtonVisibility", "last-button-visibility"],
+    ] as const) {
+      const value = node.p[property];
+      if (typeof value === "string") el.setAttribute(attribute, value);
+      else if (isNode(value))
+        el.setAttribute(attribute, ["visible", "hiddenonedge", "hidden"][enumValue(value) ?? 0]);
+    }
+  }
   if (name === "CalendarDatePicker") {
     if (typeof node.p.PlaceholderText === "string")
       el.setAttribute("placeholder-text", node.p.PlaceholderText);

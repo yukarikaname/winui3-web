@@ -87,13 +87,38 @@ export class WinUIPagerControl extends WinUIElement {
   ];
 
   @property({ type: Number, attribute: "page-count" }) pageCount = 5;
+  /** NumberOfPages, the XAML name for page-count. */
+  @property({ type: Number, attribute: "number-of-pages" })
+  get numberOfPages() {
+    return this.pageCount;
+  }
+  set numberOfPages(value: number) {
+    this.pageCount = value;
+  }
+  /** Auto chooses ComboBox below ten pages, NumberBox above it; ButtonPanel is explicit. */
+  @property({ attribute: "display-mode" }) displayMode:
+    "auto" | "combobox" | "numberbox" | "buttonpanel" = "auto";
+  @property({ type: Number, attribute: "selected-page-index" })
+  get selectedPageIndex() {
+    return this.selected;
+  }
+  set selectedPageIndex(value: number) {
+    this.selected = value;
+  }
   @property({ type: Number }) selected = 0;
+  @property() prefixText = "Page";
+  @property() suffixText = "of";
+  @property({ attribute: "first-button-visibility" }) firstButtonVisibility = "visible";
+  @property({ attribute: "previous-button-visibility" }) previousButtonVisibility = "visible";
+  @property({ attribute: "next-button-visibility" }) nextButtonVisibility = "visible";
+  @property({ attribute: "last-button-visibility" }) lastButtonVisibility = "visible";
   @state() private indicator = { left: 0, width: 0 };
 
   protected override willUpdate(changed: PropertyValues) {
     if (!changed.has("selected") && !changed.has("pageCount")) return;
-    /* PagerControl.cpp:313-327 keeps the index inside the page range. */
-    const last = Math.max(0, Math.max(0, this.pageCount) - 1);
+    // Infinite pages have no upper bound to clamp to (PagerControl.cpp:313-327).
+    if (this.pageCount < 0) return;
+    const last = Math.max(0, this.pageCount - 1);
     const clamped = Math.min(Math.max(0, this.selected), last);
     if (clamped !== this.selected) this.selected = clamped;
   }
@@ -110,27 +135,66 @@ export class WinUIPagerControl extends WinUIElement {
 
   protected override render() {
     const total = Math.max(0, this.pageCount);
+    const mode =
+      this.displayMode === "auto"
+        ? total < 10
+          ? "combobox"
+          : "numberbox"
+        : this.displayMode.toLowerCase();
+    return html`
+      ${this.navButton("first", 0)} ${this.navButton("previous", this.selected - 1)}
+      ${mode === "buttonpanel" ? this.renderPanel(total) : mode === "combobox" ? this.renderComboBox(total) : this.renderNumberBox(total)}
+      ${this.navButton("next", this.selected + 1)} ${this.navButton("last", total - 1)}
+    `;
+  }
+
+  private navButton(kind: "first" | "previous" | "next" | "last", page: number) {
+    const total = Math.max(0, this.pageCount);
     const atStart = this.selected <= 0;
     const atEnd = total === 0 || this.selected >= total - 1;
+    const visibility = this.visibility(kind);
+    if (visibility === "hidden") return null;
+    if (
+      visibility === "hiddenonedge" &&
+      (kind === "first" || kind === "previous" ? atStart : atEnd) &&
+      this.pageCount >= 0
+    )
+      return null;
+    // InfiniteItemsDisplayMode collapses the last-page button.
+    if (kind === "last" && this.pageCount < 0) return null;
+    const content = {
+      first: ["First page", "Previous", atStart],
+      previous: ["Previous page", "ChevronLeft", atStart],
+      next: ["Next page", "ChevronRight", atEnd],
+      last: ["Last page", "Next", atEnd],
+    }[kind] as [string, string, boolean];
     return html`
       <button
         class="nav flip"
-        part="first"
-        aria-label="First page"
-        ?disabled=${atStart}
-        @click=${() => this.go(0)}
+        part=${kind}
+        aria-label=${content[0]}
+        ?disabled=${content[2]}
+        @click=${() => this.go(page)}
       >
-        <span class="icon">${unsafeSVG(iconMarkup("Previous"))}</span>
+        <span class="icon">${unsafeSVG(iconMarkup(content[1]))}</span>
       </button>
-      <button
-        class="nav flip"
-        part="previous"
-        aria-label="Previous page"
-        ?disabled=${atStart}
-        @click=${() => this.go(this.selected - 1)}
-      >
-        <span class="icon">${unsafeSVG(iconMarkup("ChevronLeft"))}</span>
-      </button>
+    `;
+  }
+
+  private visibility(kind: "first" | "previous" | "next" | "last") {
+    const value = {
+      first: this.firstButtonVisibility,
+      previous: this.previousButtonVisibility,
+      next: this.nextButtonVisibility,
+      last: this.lastButtonVisibility,
+    }[kind];
+    return String(value)
+      .toLowerCase()
+      .replace(/[\s_-]/g, "");
+  }
+
+  private renderPanel(total: number) {
+    return html`
       <div class="panel" part="panel">
         ${this.items(total).map((item) =>
           item === "ellipsis"
@@ -154,27 +218,41 @@ export class WinUIPagerControl extends WinUIElement {
           style="left: ${this.indicator.left}px; width: ${this.indicator.width}px"
         ></span>
       </div>
-      <button
-        class="nav flip"
-        part="next"
-        aria-label="Next page"
-        ?disabled=${atEnd}
-        @click=${() => this.go(this.selected + 1)}
-      >
-        <span class="icon">${unsafeSVG(iconMarkup("ChevronRight"))}</span>
-      </button>
-      <button
-        class="nav flip"
-        part="last"
-        aria-label="Last page"
-        ?disabled=${atEnd}
-        @click=${() => this.go(total - 1)}
-      >
-        <span class="icon">${unsafeSVG(iconMarkup("Next"))}</span>
-      </button>
     `;
   }
 
+  private renderComboBox(total: number) {
+    return html`
+      ${this.prefixText ? html`<span class="prefix">${this.prefixText}</span>` : null}
+      <winui-combo-box
+        selected=${String(this.selected + 1)}
+        @selection-change=${(event: CustomEvent<string>) => this.go(Number(event.detail) - 1)}
+      >
+        ${Array.from(
+          { length: total },
+          (_, index) =>
+            html`<winui-combo-box-item value=${index + 1}>${index + 1}</winui-combo-box-item>`,
+        )}
+      </winui-combo-box>
+      ${this.suffixText ? html`<span class="suffix">${this.suffixText}</span>` : null}
+      ${this.pageCount >= 0 ? html`<span class="total">${total}</span>` : null}
+    `;
+  }
+
+  private renderNumberBox(total: number) {
+    return html`
+      ${this.prefixText ? html`<span class="prefix">${this.prefixText}</span>` : null}
+      <winui-number-box
+        .value=${this.selected + 1}
+        .min=${1}
+        .max=${this.pageCount < 0 ? Number.POSITIVE_INFINITY : total}
+        .step=${1}
+        @change=${(event: CustomEvent<number>) => this.go(Number(event.detail) - 1)}
+      ></winui-number-box>
+      ${this.suffixText ? html`<span class="suffix">${this.suffixText}</span>` : null}
+      ${this.pageCount >= 0 ? html`<span class="total">${total}</span>` : null}
+    `;
+  }
   private items(total: number): PanelItem[] {
     if (total <= 0) return [];
     if (total < 8) return Array.from({ length: total }, (_, index) => index);

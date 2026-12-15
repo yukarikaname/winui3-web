@@ -6813,6 +6813,27 @@
             },
             {
               "kind": "field",
+              "name": "numberOfPages",
+              "description": "NumberOfPages, the XAML name for page-count.",
+              "attribute": "number-of-pages"
+            },
+            {
+              "kind": "field",
+              "name": "displayMode",
+              "type": {
+                "text": "\"auto\" | \"combobox\" | \"numberbox\" | \"buttonpanel\""
+              },
+              "default": "\"auto\"",
+              "description": "Auto chooses ComboBox below ten pages, NumberBox above it; ButtonPanel is explicit.",
+              "attribute": "display-mode"
+            },
+            {
+              "kind": "field",
+              "name": "selectedPageIndex",
+              "attribute": "selected-page-index"
+            },
+            {
+              "kind": "field",
               "name": "selected",
               "type": {
                 "text": "number"
@@ -6822,12 +6843,137 @@
             },
             {
               "kind": "field",
+              "name": "prefixText",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Page\"",
+              "attribute": "prefixText"
+            },
+            {
+              "kind": "field",
+              "name": "suffixText",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"of\"",
+              "attribute": "suffixText"
+            },
+            {
+              "kind": "field",
+              "name": "firstButtonVisibility",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"visible\"",
+              "attribute": "first-button-visibility"
+            },
+            {
+              "kind": "field",
+              "name": "previousButtonVisibility",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"visible\"",
+              "attribute": "previous-button-visibility"
+            },
+            {
+              "kind": "field",
+              "name": "nextButtonVisibility",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"visible\"",
+              "attribute": "next-button-visibility"
+            },
+            {
+              "kind": "field",
+              "name": "lastButtonVisibility",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"visible\"",
+              "attribute": "last-button-visibility"
+            },
+            {
+              "kind": "field",
               "name": "indicator",
               "type": {
                 "text": "object"
               },
               "privacy": "private",
               "default": "{ left: 0, width: 0 }"
+            },
+            {
+              "kind": "method",
+              "name": "navButton",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "kind",
+                  "type": {
+                    "text": "\"first\" | \"previous\" | \"next\" | \"last\""
+                  }
+                },
+                {
+                  "name": "page",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "visibility",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "kind",
+                  "type": {
+                    "text": "\"first\" | \"previous\" | \"next\" | \"last\""
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderPanel",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "total",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderComboBox",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "total",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderNumberBox",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "total",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
             },
             {
               "kind": "method",
@@ -6887,12 +7033,78 @@
               "fieldName": "pageCount"
             },
             {
+              "name": "number-of-pages",
+              "description": "NumberOfPages, the XAML name for page-count.",
+              "fieldName": "numberOfPages"
+            },
+            {
+              "name": "display-mode",
+              "type": {
+                "text": "\"auto\" | \"combobox\" | \"numberbox\" | \"buttonpanel\""
+              },
+              "default": "\"auto\"",
+              "description": "Auto chooses ComboBox below ten pages, NumberBox above it; ButtonPanel is explicit.",
+              "fieldName": "displayMode"
+            },
+            {
+              "name": "selected-page-index",
+              "fieldName": "selectedPageIndex"
+            },
+            {
               "name": "selected",
               "type": {
                 "text": "number"
               },
               "default": "0",
               "fieldName": "selected"
+            },
+            {
+              "name": "prefixText",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Page\"",
+              "fieldName": "prefixText"
+            },
+            {
+              "name": "suffixText",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"of\"",
+              "fieldName": "suffixText"
+            },
+            {
+              "name": "first-button-visibility",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"visible\"",
+              "fieldName": "firstButtonVisibility"
+            },
+            {
+              "name": "previous-button-visibility",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"visible\"",
+              "fieldName": "previousButtonVisibility"
+            },
+            {
+              "name": "next-button-visibility",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"visible\"",
+              "fieldName": "nextButtonVisibility"
+            },
+            {
+              "name": "last-button-visibility",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"visible\"",
+              "fieldName": "lastButtonVisibility"
             }
           ],
           "superclass": {
