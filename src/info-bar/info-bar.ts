@@ -66,6 +66,9 @@ export class WinUIInfoBar extends WinUIElement {
       .message {
         margin: 0;
       }
+      .action:empty {
+        display: none;
+      }
       .close {
         display: grid;
         place-items: center;
@@ -93,6 +96,7 @@ export class WinUIInfoBar extends WinUIElement {
         --info-background: var(--winui-critical-background);
         --info-foreground: var(--winui-critical);
       }
+      :host(:not([is-open])),
       :host([closed]) {
         display: none;
       }
@@ -102,16 +106,45 @@ export class WinUIInfoBar extends WinUIElement {
   @property({ reflect: true }) severity: InfoBarSeverity = "informational";
   @property() heading = "";
   @property() message = "";
-  @property({ type: Boolean, attribute: "is-closable" }) isClosable = true;
-  @property({ type: Boolean, reflect: true }) closed = false;
+  @property({ attribute: "icon-source" }) iconSource = "";
+  @property({
+    type: Boolean,
+    attribute: "is-icon-visible",
+    converter: { fromAttribute: (value) => value !== null && value !== "false" },
+  })
+  isIconVisible = true;
+  /** InfoBar.IsOpen defaults to false; the Gallery sets it explicitly. */
+  @property({ type: Boolean, reflect: true, attribute: "is-open" }) isOpen = false;
+  @property({
+    type: Boolean,
+    attribute: "is-closable",
+    converter: { fromAttribute: (value) => value !== null && value !== "false" },
+  })
+  isClosable = true;
+  /** A ButtonBase or HyperlinkButton displayed by InfoBarPanel. */
+  @property({ attribute: false }) actionButton: HTMLElement | null = null;
+  /** @deprecated Use is-open. */
+  @property({ type: Boolean, reflect: true }) closed = true;
+
+  protected override willUpdate(changed: Map<PropertyKey, unknown>) {
+    if (changed.has("isOpen")) this.closed = !this.isOpen;
+    else if (changed.has("closed")) this.isOpen = !this.closed;
+  }
 
   protected override render() {
     return html`
       <div class="root" part="root" role="status">
-        <span class="icon" aria-hidden="true">${unsafeSVG(iconMarkup(GLYPHS[this.severity]))}</span>
+        ${
+          this.isIconVisible
+            ? html`<span class="icon" aria-hidden="true">
+                ${unsafeSVG(iconMarkup(this.iconSource || GLYPHS[this.severity]))}
+              </span>`
+            : null
+        }
         <div class="text">
           ${this.heading ? html`<div class="title">${this.heading}</div>` : null}
           ${this.message ? html`<p class="message">${this.message}</p>` : null}
+          <div class="action" part="action">${this.actionButton}<slot name="action"></slot></div>
           <slot></slot>
         </div>
         ${
@@ -131,6 +164,7 @@ export class WinUIInfoBar extends WinUIElement {
   }
 
   private dismiss() {
+    this.isOpen = false;
     this.closed = true;
     this.dispatchEvent(new CustomEvent("closed", { bubbles: true, composed: true }));
   }

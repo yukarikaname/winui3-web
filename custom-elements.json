@@ -4630,6 +4630,35 @@
             },
             {
               "kind": "field",
+              "name": "iconSource",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "icon-source"
+            },
+            {
+              "kind": "field",
+              "name": "isIconVisible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "is-icon-visible"
+            },
+            {
+              "kind": "field",
+              "name": "isOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "InfoBar.IsOpen defaults to false; the Gallery sets it explicitly.",
+              "attribute": "is-open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "isClosable",
               "type": {
                 "text": "boolean"
@@ -4639,11 +4668,21 @@
             },
             {
               "kind": "field",
+              "name": "actionButton",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null",
+              "description": "A ButtonBase or HyperlinkButton displayed by InfoBarPanel."
+            },
+            {
+              "kind": "field",
               "name": "closed",
               "type": {
                 "text": "boolean"
               },
-              "default": "false",
+              "default": "true",
+              "deprecated": "Use is-open.",
               "attribute": "closed",
               "reflects": true
             },
@@ -4695,6 +4734,31 @@
               "fieldName": "message"
             },
             {
+              "name": "icon-source",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "iconSource"
+            },
+            {
+              "name": "is-icon-visible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "isIconVisible"
+            },
+            {
+              "name": "is-open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "InfoBar.IsOpen defaults to false; the Gallery sets it explicitly.",
+              "fieldName": "isOpen"
+            },
+            {
               "name": "is-closable",
               "type": {
                 "text": "boolean"
@@ -4707,7 +4771,8 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false",
+              "default": "true",
+              "deprecated": "Use is-open.",
               "fieldName": "closed"
             }
           ],

@@ -381,6 +381,22 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const increment = num(node, "MinuteIncrement");
     if (increment !== undefined) el.setAttribute("minute-increment", String(increment));
   }
+  if (name === "InfoBar") {
+    el.setAttribute("heading", str(node, "Title"));
+    el.setAttribute("message", str(node, "Message"));
+    el.setAttribute("severity", str(node, "Severity").toLowerCase() || "informational");
+    const open = flag(node, "IsOpen");
+    if (open) el.setAttribute("is-open", "");
+    const iconVisible = flag(node, "IsIconVisible");
+    if (iconVisible !== undefined) el.setAttribute("is-icon-visible", String(iconVisible));
+    const closable = flag(node, "IsClosable");
+    if (closable !== undefined) el.setAttribute("is-closable", String(closable));
+    const iconSource = str(node, "IconSource");
+    if (iconSource) el.setAttribute("icon-source", iconSource);
+    const action = node.p.ActionButton;
+    if (isNode(action))
+      (el as HTMLElement & { actionButton: HTMLElement | null }).actionButton = render(action);
+  }
   if (name === "RadioButton") {
     const group = str(node, "GroupName");
     const weight = str(node, "FontWeight");

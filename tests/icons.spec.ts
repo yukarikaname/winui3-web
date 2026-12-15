@@ -56,7 +56,7 @@ test("glyphs follow the control font size where WinUI sizes the FontIcon", async
   });
   expect(calendar).toEqual({ font: "12px", width: 12 });
 
-  await mount(page, "winui-info-bar", { heading: "H" });
+  await mount(page, "winui-info-bar", { "is-open": "", heading: "H" });
   const info = await page.evaluate(() => {
     const host = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
     return (host.shadowRoot.querySelector(".close svg") as SVGSVGElement).getBoundingClientRect()

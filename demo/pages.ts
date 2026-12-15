@@ -346,6 +346,7 @@ export function itemPage(item: CatalogueItem): HTMLElement {
   if (item.isExperimental) {
     const bar = document.createElement("winui-info-bar");
     bar.setAttribute("severity", "warning");
+    bar.setAttribute("is-open", "");
     bar.setAttribute("heading", "Experimental");
     bar.setAttribute(
       "message",

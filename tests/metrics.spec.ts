@@ -230,7 +230,7 @@ test("expander, info bar, dialog, tip, pickers, slider, pips and person keep the
   expect(await paddingOf(page, ".header")).toEqual([0, 0, 0, 16]);
   expect(await paddingOf(page, ".content")).toEqual(padding(expected.expanderContentPadding));
 
-  await mount(page, "winui-info-bar", { heading: "H", message: "M" });
+  await mount(page, "winui-info-bar", { "is-open": "", heading: "H", message: "M" });
   expect(await style(page, ".root", "min-height")).toBe(expected.infoBarMinHeight + "px");
   expect(await paddingOf(page, ".root")).toEqual([0, 0, 0, 16]);
   expect(await style(page, ".icon", "margin")).toBe("16px 14px 16px 0px");
