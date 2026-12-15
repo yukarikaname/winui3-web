@@ -95,5 +95,7 @@ test("the PagerControl samples select NumberBox and ButtonPanel", async ({ page 
   expect(totals).toContain("50");
 
   await expect(page.locator(".sample-frame winui-pager-control .panel").first()).toBeVisible();
-  await expect(page.locator(".sample-frame winui-pager-control winui-number-box").first()).toBeVisible();
+  await expect(
+    page.locator(".sample-frame winui-pager-control winui-number-box").first(),
+  ).toBeVisible();
 });
