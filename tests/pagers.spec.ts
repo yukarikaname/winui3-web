@@ -278,7 +278,7 @@ test("pips pager navigation arrows are collapsed until asked for", async ({ page
 });
 
 test("pager control sizes the navigation and page buttons", async ({ page }) => {
-  await mount(page, "winui-pager-control", { "page-count": "3" });
+  await mount(page, "winui-pager-control", { "display-mode": "buttonpanel", "page-count": "3" });
 
   /* PagerControl_themeresources.xaml:35-36 - 40x40 for the four arrows. */
   const nav = await boxes(page, ".nav");
@@ -311,7 +311,7 @@ test("pager control sizes the navigation and page buttons", async ({ page }) => 
 });
 
 test("pager control disables the buttons at the ends and reports the page", async ({ page }) => {
-  await mount(page, "winui-pager-control", { "page-count": "3" });
+  await mount(page, "winui-pager-control", { "display-mode": "buttonpanel", "page-count": "3" });
   await page.evaluate(() => {
     (window as unknown as { changes: number[] }).changes = [];
     document.querySelector("#probe")!.addEventListener("page-change", (event) => {
@@ -364,7 +364,7 @@ test("pager control disables the buttons at the ends and reports the page", asyn
 
 test("pager control windows a long page list", async ({ page }) => {
   /* PagerControl.cpp:524-561 - below 8 pages every page is a button. */
-  await mount(page, "winui-pager-control", { "page-count": "7" });
+  await mount(page, "winui-pager-control", { "display-mode": "buttonpanel", "page-count": "7" });
   expect((await boxes(page, ".page")).map((item) => item.current)).toEqual([
     "true",
     "false",
@@ -376,7 +376,11 @@ test("pager control windows a long page list", async ({ page }) => {
   ]);
 
   /* PagerControl.cpp:600-618 - the first five pages plus the last one. */
-  await mount(page, "winui-pager-control", { "page-count": "20", selected: "2" });
+  await mount(page, "winui-pager-control", {
+    "display-mode": "buttonpanel",
+    "page-count": "20",
+    selected: "2",
+  });
   expect((await boxes(page, ".page")).length).toBe(6);
   expect((await boxes(page, ".ellipsis")).length).toBe(1);
   expect((await boxes(page, ".page")).map((item) => item.current)).toEqual([
@@ -389,7 +393,11 @@ test("pager control windows a long page list", async ({ page }) => {
   ]);
 
   /* PagerControl.cpp:656-690 - the three pages around the selection. */
-  await mount(page, "winui-pager-control", { "page-count": "20", selected: "10" });
+  await mount(page, "winui-pager-control", {
+    "display-mode": "buttonpanel",
+    "page-count": "20",
+    selected: "10",
+  });
   expect((await boxes(page, ".ellipsis")).length).toBe(2);
   expect((await boxes(page, ".page")).map((item) => item.current)).toEqual([
     "false",
@@ -400,7 +408,11 @@ test("pager control windows a long page list", async ({ page }) => {
   ]);
 
   /* PagerControl.cpp:621-653 - the last five pages. */
-  await mount(page, "winui-pager-control", { "page-count": "20", selected: "19" });
+  await mount(page, "winui-pager-control", {
+    "display-mode": "buttonpanel",
+    "page-count": "20",
+    selected: "19",
+  });
   expect((await boxes(page, ".ellipsis")).length).toBe(1);
   expect((await boxes(page, ".page")).map((item) => item.current)).toEqual([
     "false",
