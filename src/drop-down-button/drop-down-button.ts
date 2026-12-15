@@ -3,6 +3,7 @@ import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 import { customElement, property } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
 import { iconMarkup } from "../internal/icons.js";
+import { showFlyout, hideFlyout } from "../internal/flyout.js";
 
 /**
  * `winui-drop-down-button`: a button whose chevron opens a menu.
@@ -57,8 +58,31 @@ export class WinUIDropDownButton extends WinUIElement {
     `,
   ];
 
-  @property({ type: Boolean, reflect: true }) disabled = false;
+  @property({ attribute: false }) flyout:
+    (HTMLElement & { show?: (anchor: Element) => void }) | null = null;
   @property({ type: Boolean, reflect: true }) expanded = false;
+  @property({ type: Boolean, reflect: true }) disabled = false;
+  private ownsFlyout = false;
+
+  protected override firstUpdated() {
+    if (this.flyout && (!this.flyout.isConnected || this.flyout.parentElement === this)) {
+      document.body.append(this.flyout);
+      this.ownsFlyout = true;
+    }
+  }
+
+  override disconnectedCallback() {
+    if (this.ownsFlyout) this.flyout?.remove();
+    this.ownsFlyout = false;
+    super.disconnectedCallback();
+  }
+
+  private toggleFlyout() {
+    this.expanded = !this.expanded;
+    if (!this.flyout) return;
+    if (this.expanded) void showFlyout(this.flyout, this);
+    else hideFlyout(this.flyout);
+  }
 
   protected override render() {
     return html`
@@ -77,8 +101,7 @@ export class WinUIDropDownButton extends WinUIElement {
   }
 
   private invoke() {
-    // The chevron flips while the menu is open, so the button owns that state.
-    this.expanded = !this.expanded;
+    this.toggleFlyout();
     this.dispatchEvent(new CustomEvent("invoke", { bubbles: true, composed: true }));
   }
 }

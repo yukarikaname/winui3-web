@@ -3,6 +3,7 @@ import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 import { customElement, property } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
 import { iconMarkup } from "../internal/icons.js";
+import { showFlyout, hideFlyout } from "../internal/flyout.js";
 
 /**
  * `winui-split-button`: a primary action with a secondary chevron that opens a menu.
@@ -70,7 +71,31 @@ export class WinUISplitButton extends WinUIElement {
     `,
   ];
 
+  @property({ attribute: false }) flyout:
+    (HTMLElement & { show?: (anchor: Element) => void }) | null = null;
+  @property({ type: Boolean, reflect: true }) expanded = false;
   @property({ type: Boolean, reflect: true }) disabled = false;
+  private ownsFlyout = false;
+
+  protected override firstUpdated() {
+    if (this.flyout && (!this.flyout.isConnected || this.flyout.parentElement === this)) {
+      document.body.append(this.flyout);
+      this.ownsFlyout = true;
+    }
+  }
+
+  override disconnectedCallback() {
+    if (this.ownsFlyout) this.flyout?.remove();
+    this.ownsFlyout = false;
+    super.disconnectedCallback();
+  }
+
+  private toggleFlyout() {
+    this.expanded = !this.expanded;
+    if (!this.flyout) return;
+    if (this.expanded) void showFlyout(this.flyout, this);
+    else hideFlyout(this.flyout);
+  }
 
   protected override render() {
     return html`
@@ -87,14 +112,20 @@ export class WinUISplitButton extends WinUIElement {
           class="secondary"
           part="secondary"
           aria-haspopup="menu"
+          aria-expanded=${this.expanded}
           ?disabled=${this.disabled}
-          @click=${() => this.emit("expand")}
+          @click=${this.onExpand}
         >
           <span class="icon" aria-hidden="true">${unsafeSVG(iconMarkup("ChevronDown"))}</span>
         </button>
       </div>
     `;
   }
+
+  private onExpand = () => {
+    this.toggleFlyout();
+    this.emit("expand");
+  };
 
   private emit(name: string) {
     this.dispatchEvent(new CustomEvent(name, { bubbles: true, composed: true }));

@@ -3065,13 +3065,11 @@
           "members": [
             {
               "kind": "field",
-              "name": "disabled",
+              "name": "flyout",
               "type": {
-                "text": "boolean"
+                "text": "(HTMLElement & { show?: (anchor: Element) => void }) | null"
               },
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
+              "default": "null"
             },
             {
               "kind": "field",
@@ -3082,6 +3080,30 @@
               "default": "false",
               "attribute": "expanded",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ownsFlyout",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "toggleFlyout",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -3107,20 +3129,20 @@
           ],
           "attributes": [
             {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
               "name": "expanded",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
               "fieldName": "expanded"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
             }
           ],
           "superclass": {
@@ -5230,6 +5252,18 @@
       "declarations": [
         {
           "kind": "function",
+          "name": "hideFlyout",
+          "parameters": [
+            {
+              "name": "flyout",
+              "type": {
+                "text": "FlyoutAnchorElement"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
           "name": "showFlyout",
           "parameters": [
             {
@@ -5249,6 +5283,14 @@
         }
       ],
       "exports": [
+        {
+          "kind": "js",
+          "name": "hideFlyout",
+          "declaration": {
+            "name": "hideFlyout",
+            "module": "src/internal/flyout.ts"
+          }
+        },
         {
           "kind": "js",
           "name": "showFlyout",
@@ -11279,6 +11321,24 @@
           "members": [
             {
               "kind": "field",
+              "name": "flyout",
+              "type": {
+                "text": "(HTMLElement & { show?: (anchor: Element) => void }) | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "expanded",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "disabled",
               "type": {
                 "text": "boolean"
@@ -11286,6 +11346,25 @@
               "default": "false",
               "attribute": "disabled",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ownsFlyout",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "toggleFlyout",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onExpand",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -11318,6 +11397,14 @@
             }
           ],
           "attributes": [
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "expanded"
+            },
             {
               "name": "disabled",
               "type": {
@@ -13386,6 +13473,24 @@
             },
             {
               "kind": "field",
+              "name": "flyout",
+              "type": {
+                "text": "(HTMLElement & { show?: (anchor: Element) => void }) | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "expanded",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "disabled",
               "type": {
                 "text": "boolean"
@@ -13393,6 +13498,25 @@
               "default": "false",
               "attribute": "disabled",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ownsFlyout",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "toggleFlyout",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onExpand",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -13437,6 +13561,14 @@
               },
               "default": "false",
               "fieldName": "checked"
+            },
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "expanded"
             },
             {
               "name": "disabled",

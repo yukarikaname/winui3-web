@@ -381,10 +381,30 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const increment = num(node, "MinuteIncrement");
     if (increment !== undefined) el.setAttribute("minute-increment", String(increment));
   }
+  if (["DropDownButton", "SplitButton", "ToggleSplitButton"].includes(name)) {
+    const flyout = node.p.Flyout;
+    if (isNode(flyout)) {
+      const popup = render(flyout);
+      if (popup) {
+        popup.hidden = true;
+        for (const child of [...el.children]) {
+          if (child !== popup && ["WINUI-FLYOUT", "WINUI-MENU-FLYOUT"].includes(child.tagName)) {
+            child.remove();
+          }
+        }
+        (el as HTMLElement & { flyout: HTMLElement | null }).flyout = popup;
+      }
+    }
+  }
   if (name === "Button") {
     const flyout = node.p.Flyout;
-    if (isNode(flyout))
-      (el as HTMLElement & { flyout: HTMLElement | null }).flyout = render(flyout);
+    if (isNode(flyout)) {
+      const popup = render(flyout);
+      if (popup) {
+        popup.hidden = true;
+        (el as HTMLElement & { flyout: HTMLElement | null }).flyout = popup;
+      }
+    }
     for (const [property, attribute] of [
       ["HorizontalContentAlignment", "horizontal-content-alignment"],
       ["VerticalContentAlignment", "vertical-content-alignment"],
@@ -590,7 +610,13 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     label.textContent = content;
     el.append(label);
   }
-  if (!TEXT_CONTROLS.has(name)) slot(el, childNodes(node));
+  const flyoutType = isNode(node.p.Flyout) ? node.p.Flyout.t : "";
+  if (!TEXT_CONTROLS.has(name)) {
+    slot(
+      el,
+      childNodes(node).filter((child) => child.t !== flyoutType),
+    );
+  }
   /* SelectorBar keeps its items in the Items collection, not as children; each item is a
      SelectorBarItem with Text, Icon and IsSelected. */
   if (name === "MenuFlyout") {

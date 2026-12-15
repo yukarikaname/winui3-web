@@ -18,3 +18,9 @@ export async function showFlyout(flyout: FlyoutAnchorElement, anchor: Element) {
     Math.max(4, Math.min(rect.bottom + 4, window.innerHeight - size.height - 4)) + "px";
   flyout.style.left = Math.max(4, Math.min(rect.left, window.innerWidth - size.width - 4)) + "px";
 }
+
+export function hideFlyout(flyout: FlyoutAnchorElement) {
+  const close = (flyout as HTMLElement & { hide?: () => void }).hide;
+  if (close) close.call(flyout);
+  else flyout.hidden = true;
+}

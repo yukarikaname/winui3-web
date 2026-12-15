@@ -164,7 +164,7 @@ export class WinUIButton extends WinUIElement {
     this.setAttribute("role", "button");
     this.addEventListener("click", this.openFlyout);
     this.addEventListener("keydown", this.onKeydown);
-    if (this.flyout && !this.flyout.isConnected) {
+    if (this.flyout && (!this.flyout.isConnected || this.flyout.parentElement === this)) {
       document.body.append(this.flyout);
       this.ownsFlyout = true;
     }
