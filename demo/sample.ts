@@ -468,6 +468,14 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const validation = str(node, "ValidationMode");
     if (validation) el.setAttribute("validation-mode", validation);
   }
+  if (name === "ItemsRepeater") {
+    const horizontal = num(node, "HorizontalCacheLength");
+    const vertical = num(node, "VerticalCacheLength");
+    if (horizontal !== undefined) el.setAttribute("horizontal-cache-length", String(horizontal));
+    if (vertical !== undefined) el.setAttribute("vertical-cache-length", String(vertical));
+    const template = resourceKey(node, "ItemTemplate");
+    if (template) el.setAttribute("item-template", template);
+  }
   if (name === "TreeView") {
     if (flag(node, "AllowDrop")) el.setAttribute("allow-drop", "");
     if (flag(node, "CanDragItems")) el.setAttribute("can-drag-items", "");
@@ -977,7 +985,6 @@ function renderNode(node: XbfNode): HTMLElement | null {
     case "SemanticZoom":
     case "Viewbox":
     case "RelativePanel":
-    case "ItemsRepeater":
     case "ItemsControl": {
       const el = div("x-page");
       frame(node, el);

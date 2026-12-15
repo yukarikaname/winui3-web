@@ -6118,7 +6118,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-items-repeater`: a layout container with no chrome of its own.\n\nItemsRepeater draws nothing; the `StackLayout` it normally carries is a column with\n`Spacing` 0 by default, which is what `layout=\"stack\"` and `spacing` reproduce. `wrap` and\n`uniform-grid` map to the flex and grid layouts the control also accepts.",
+          "description": "`winui-items-repeater`: a layout container with measured virtualization and item templates.",
           "name": "WinUIItemsRepeater",
           "members": [
             {
@@ -6148,6 +6148,73 @@
               },
               "default": "3",
               "attribute": "columns"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "unknown[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "itemTemplate",
+              "type": {
+                "text": "string | ((data: unknown) => unknown)"
+              },
+              "default": "\"\"",
+              "attribute": "item-template"
+            },
+            {
+              "kind": "field",
+              "name": "horizontalCacheLength",
+              "type": {
+                "text": "number"
+              },
+              "default": "2",
+              "description": "ViewportManager defaults: two viewport lengths, one on each side.",
+              "attribute": "horizontal-cache-length"
+            },
+            {
+              "kind": "field",
+              "name": "verticalCacheLength",
+              "type": {
+                "text": "number"
+              },
+              "default": "2",
+              "attribute": "vertical-cache-length"
+            },
+            {
+              "kind": "field",
+              "name": "range",
+              "type": {
+                "text": "object"
+              },
+              "privacy": "private",
+              "default": "{ start: 0, end: 1 }"
+            },
+            {
+              "kind": "field",
+              "name": "itemSize",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "resizeObserver",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "realize",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -6182,6 +6249,31 @@
               },
               "default": "3",
               "fieldName": "columns"
+            },
+            {
+              "name": "item-template",
+              "type": {
+                "text": "string | ((data: unknown) => unknown)"
+              },
+              "default": "\"\"",
+              "fieldName": "itemTemplate"
+            },
+            {
+              "name": "horizontal-cache-length",
+              "type": {
+                "text": "number"
+              },
+              "default": "2",
+              "description": "ViewportManager defaults: two viewport lengths, one on each side.",
+              "fieldName": "horizontalCacheLength"
+            },
+            {
+              "name": "vertical-cache-length",
+              "type": {
+                "text": "number"
+              },
+              "default": "2",
+              "fieldName": "verticalCacheLength"
             }
           ],
           "superclass": {

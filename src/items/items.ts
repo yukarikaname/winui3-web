@@ -1,14 +1,10 @@
 import { css, html } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement, property, state } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
 import { onChildrenChange } from "../internal/children.js";
 
 /**
- * `winui-items-repeater`: a layout container with no chrome of its own.
- *
- * ItemsRepeater draws nothing; the `StackLayout` it normally carries is a column with
- * `Spacing` 0 by default, which is what `layout="stack"` and `spacing` reproduce. `wrap` and
- * `uniform-grid` map to the flex and grid layouts the control also accepts.
+ * `winui-items-repeater`: a layout container with measured virtualization and item templates.
  */
 @customElement("winui-items-repeater")
 export class WinUIItemsRepeater extends WinUIElement {
@@ -17,6 +13,7 @@ export class WinUIItemsRepeater extends WinUIElement {
     css`
       :host {
         display: block;
+        overflow: auto;
       }
       .items {
         display: flex;
@@ -27,9 +24,16 @@ export class WinUIItemsRepeater extends WinUIElement {
         flex-direction: row;
         flex-wrap: wrap;
       }
+      :host([layout="horizontal"]) .items {
+        flex-direction: row;
+      }
       :host([layout="uniform-grid"]) .items {
         display: grid;
         grid-template-columns: repeat(var(--repeater-columns, 3), minmax(0, 1fr));
+      }
+      .spacer {
+        flex: none;
+        pointer-events: none;
       }
     `,
   ];
@@ -37,14 +41,83 @@ export class WinUIItemsRepeater extends WinUIElement {
   @property({ reflect: true }) layout = "stack";
   @property({ type: Number }) spacing = 0;
   @property({ type: Number }) columns = 3;
+  @property({ attribute: false }) items: unknown[] = [];
+  @property({ attribute: "item-template" }) itemTemplate: string | ((data: unknown) => unknown) =
+    "";
+  /** ViewportManager defaults: two viewport lengths, one on each side. */
+  @property({ type: Number, attribute: "horizontal-cache-length" }) horizontalCacheLength = 2;
+  @property({ type: Number, attribute: "vertical-cache-length" }) verticalCacheLength = 2;
+  @state() private range = { start: 0, end: 1 };
+  private itemSize = 0;
+  private resizeObserver?: ResizeObserver;
 
-  protected override render() {
-    return html`<div class="items" role="list"><slot></slot></div>`;
+  protected override firstUpdated() {
+    this.addEventListener("scroll", () => this.realize());
+    this.resizeObserver = new ResizeObserver(() => this.realize());
+    this.resizeObserver.observe(this);
+    this.realize();
   }
 
-  protected override updated() {
+  override disconnectedCallback() {
+    this.resizeObserver?.disconnect();
+    super.disconnectedCallback();
+  }
+
+  protected override updated(changed: Map<PropertyKey, unknown>) {
     this.style.setProperty("--repeater-spacing", this.spacing + "px");
     this.style.setProperty("--repeater-columns", String(this.columns));
+    if (
+      changed.has("items") ||
+      changed.has("layout") ||
+      changed.has("horizontalCacheLength") ||
+      changed.has("verticalCacheLength")
+    ) {
+      this.realize();
+    }
+  }
+
+  private realize() {
+    if (!this.items.length) {
+      if (this.range.start !== 0 || this.range.end !== 0) this.range = { start: 0, end: 0 };
+      return;
+    }
+    const first = this.renderRoot.querySelector<HTMLElement>(".repeater-item");
+    if (first) {
+      const rect = first.getBoundingClientRect();
+      const measured = this.layout === "horizontal" ? rect.width : rect.height;
+      if (measured > 0) this.itemSize = measured + this.spacing;
+    }
+    // The first item is only an initial estimate until its real box can be measured.
+    const size = this.itemSize || 40;
+    const horizontal = this.layout === "horizontal";
+    const viewport = horizontal ? this.clientWidth : this.clientHeight;
+    const scroll = horizontal ? this.scrollLeft : this.scrollTop;
+    const visibleCount = Math.max(1, Math.ceil(viewport / size));
+    const visibleStart = Math.max(0, Math.floor(scroll / size));
+    const cacheLength = horizontal ? this.horizontalCacheLength : this.verticalCacheLength;
+    const cacheCount = Math.ceil((cacheLength * visibleCount) / 2);
+    const start = Math.max(0, visibleStart - cacheCount);
+    const end = Math.min(this.items.length, visibleStart + visibleCount + cacheCount);
+    if (start !== this.range.start || end !== this.range.end) this.range = { start, end };
+  }
+
+  protected override render() {
+    const size = this.itemSize || 40;
+    const before = this.range.start * size;
+    const after = Math.max(0, this.items.length - this.range.end) * size;
+    return html`<div class="items" role="list">
+      <div class="spacer" style="height:${before}px" aria-hidden="true"></div>
+      <slot></slot>
+      ${this.items
+        .slice(this.range.start, this.range.end)
+        .map(
+          (data) =>
+            html`<div class="repeater-item" role="listitem">
+              ${typeof this.itemTemplate === "function" ? this.itemTemplate(data) : String(data)}
+            </div>`,
+        )}
+      <div class="spacer" style="height:${after}px" aria-hidden="true"></div>
+    </div>`;
   }
 }
 
