@@ -19,15 +19,37 @@ export class WinUIToggleSwitch extends WinUIFormElement {
     css`
       :host {
         display: inline-flex;
-        align-items: center;
-        gap: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
         min-width: 154px;
         min-height: 40px;
         margin: 10px 0;
         cursor: default;
       }
-      .label {
-        flex: 1;
+      /* ToggleSwitchTopHeaderMargin is 0,0,0,4. */
+      .header {
+        margin-bottom: 4px;
+      }
+      .header:empty,
+      .label:empty {
+        display: none;
+      }
+      .state-content {
+        display: grid;
+        pointer-events: none;
+      }
+      .state-content > span {
+        grid-area: 1 / 1;
+        opacity: 0;
+      }
+      /* The OnContent/OffContent visual states use Duration=0, not a content fade. */
+      .state-content > .state-off,
+      :host([checked]) .state-content > .state-on {
+        opacity: 1;
+      }
+      :host([checked]) .state-content > .state-off {
+        opacity: 0;
       }
       .track {
         position: relative;
@@ -120,6 +142,7 @@ export class WinUIToggleSwitch extends WinUIFormElement {
       }
       button {
         display: inline-flex;
+        flex: 1;
         align-items: center;
         gap: 12px;
         width: 100%;
@@ -152,11 +175,15 @@ export class WinUIToggleSwitch extends WinUIFormElement {
     `,
   ];
 
+  @property() header = "";
+  @property({ attribute: "on-content" }) onContent = "On";
+  @property({ attribute: "off-content" }) offContent = "Off";
   @property({ type: Boolean, reflect: true }) checked = false;
   @property({ type: Boolean, reflect: true }) disabled = false;
 
   protected override render() {
     return html`
+      <div class="header" part="header">${this.header}</div>
       <button
         type="button"
         role="switch"
@@ -173,6 +200,10 @@ export class WinUIToggleSwitch extends WinUIFormElement {
             <span class="knob knob-off"></span>
             <span class="knob knob-on"></span>
           </span>
+        </span>
+        <span class="state-content" part="state-content">
+          <span class="state-off" aria-hidden=${this.checked}>${this.offContent}</span>
+          <span class="state-on" aria-hidden=${!this.checked}>${this.onContent}</span>
         </span>
       </button>
     `;

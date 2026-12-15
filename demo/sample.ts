@@ -381,6 +381,12 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const increment = num(node, "MinuteIncrement");
     if (increment !== undefined) el.setAttribute("minute-increment", String(increment));
   }
+  if (name === "ToggleSwitch") {
+    const onContent = str(node, "OnContent");
+    const offContent = str(node, "OffContent");
+    if (onContent) el.setAttribute("on-content", onContent);
+    if (offContent) el.setAttribute("off-content", offContent);
+  }
   if (name === "PasswordBox") {
     const passwordChar = str(node, "PasswordChar");
     if (passwordChar) el.setAttribute("password-char", passwordChar);
