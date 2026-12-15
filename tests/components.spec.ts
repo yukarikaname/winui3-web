@@ -280,7 +280,7 @@ test("small status controls", async ({ page }) => {
 });
 
 test("number box, suggest box, tree, items and flip view", async ({ page }) => {
-  await mount(page, "winui-number-box");
+  await mount(page, "winui-number-box", { "spin-button-placement-mode": "Inline" });
   expect(await style(page, null, "min-width")).toBe("120px");
   expect(await style(page, ".spin", "min-width")).toBe("32px");
 

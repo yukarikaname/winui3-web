@@ -1,15 +1,11 @@
 import { css, html } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { unsafeSVG } from "lit/directives/unsafe-svg.js";
+import { customElement, property, state } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
+import { iconMarkup } from "../internal/icons.js";
+import { computeExpression } from "./number-box-parser.js";
 
-/**
- * `winui-number-box`: a text field with spin buttons.
- *
- * NumberBox.xaml: `NumberBoxMinWidth` 120, the field keeps `TextControlThemePadding` 10,3,6,6, and
- * each spin button is a RepeatButton of MinWidth 32 with `NumberBoxSpinButtonBorderThickness`
- * 0,1,1,1, a 12px chevron (E70E up, E70D down) and a 4px margin. Small change steps the value by
- * `step`, clamped to `min` and `max`.
- */
+/** `winui-number-box`: NumberBox's text field, spin buttons and expression validation. */
 @customElement("winui-number-box")
 export class WinUINumberBox extends WinUIElement {
   static override styles = [
@@ -17,7 +13,14 @@ export class WinUINumberBox extends WinUIElement {
     css`
       :host {
         display: inline-flex;
+        flex-direction: column;
         min-width: 120px;
+      }
+      .header {
+        margin-bottom: 4px;
+      }
+      .header:empty {
+        display: none;
       }
       .root {
         display: flex;
@@ -41,7 +44,8 @@ export class WinUINumberBox extends WinUIElement {
         color: inherit;
         outline: none;
       }
-      .spin {
+      .spin,
+      .compact-toggle {
         display: grid;
         place-items: center;
         min-width: 32px;
@@ -53,11 +57,12 @@ export class WinUINumberBox extends WinUIElement {
         font-size: 12px;
         cursor: default;
       }
-      .spin:first-of-type {
-        border-bottom: 1px solid var(--winui-control-stroke-default);
-      }
-      .spin:hover {
+      .spin:hover,
+      .compact-toggle:hover {
         background: var(--winui-subtle-fill-secondary);
+      }
+      .spin:disabled {
+        color: var(--winui-text-disabled);
       }
       .buttons {
         display: flex;
@@ -66,66 +71,179 @@ export class WinUINumberBox extends WinUIElement {
         border-radius: 4px;
         overflow: hidden;
       }
+      .buttons[hidden] {
+        display: none;
+      }
+      .buttons.compact .spin:first-of-type {
+        border-bottom: 1px solid var(--winui-control-stroke-default);
+      }
+      /* SpinButtonsVisible gives the two inline buttons a 72px column. */
+      .buttons.inline {
+        flex-direction: row;
+        width: 72px;
+        margin: 4px;
+      }
+      .compact-toggle {
+        margin: 4px 4px 4px 0;
+        border-radius: 4px;
+      }
     `,
   ];
 
-  @property({ type: Number }) value = 0;
-  @property({ type: Number }) min = Number.NEGATIVE_INFINITY;
-  @property({ type: Number }) max = Number.POSITIVE_INFINITY;
+  @property() header = "";
+  @property() placeholder = "";
+  @property({ type: Number }) value = Number.NaN;
+  @property({ type: Number }) min = -Number.MAX_VALUE;
+  @property({ type: Number }) max = Number.MAX_VALUE;
+  @property({ type: Number, attribute: "small-change" })
+  get smallChange() {
+    return this.step;
+  }
+  set smallChange(value: number) {
+    this.step = value;
+  }
+  /** @deprecated Use small-change. */
   @property({ type: Number }) step = 1;
+  @property({ type: Number, attribute: "large-change" }) largeChange = 10;
+  @property({ type: Boolean, attribute: "accepts-expression" }) acceptsExpression = false;
+  @property({ attribute: "validation-mode" }) validationMode = "invalidinputoverwritten";
+  @property({ attribute: "spin-button-placement-mode" }) spinButtonPlacementMode = "hidden";
+  @state() private compactOpen = false;
+
+  private text() {
+    return Number.isNaN(this.value) ? "" : String(this.value);
+  }
+
+  private spinDisabled(direction: number) {
+    if (Number.isNaN(this.value)) return true;
+    if (this.validationMode.toLowerCase() === "disabled") return false;
+    return direction > 0 ? this.value >= this.max : this.value <= this.min;
+  }
+
+  private spinButtons(kind: "inline" | "compact") {
+    return html`<div class="buttons ${kind}" ?hidden=${kind === "compact" && !this.compactOpen}>
+      <button
+        class="spin"
+        part="up"
+        aria-label="Increase"
+        ?disabled=${this.spinDisabled(1)}
+        @click=${() => this.nudge(1, this.smallChange)}
+      >
+        ${unsafeSVG(iconMarkup("ChevronUp"))}
+      </button>
+      <button
+        class="spin"
+        part="down"
+        aria-label="Decrease"
+        ?disabled=${this.spinDisabled(-1)}
+        @click=${() => this.nudge(-1, this.smallChange)}
+      >
+        ${unsafeSVG(iconMarkup("ChevronDown"))}
+      </button>
+    </div>`;
+  }
 
   protected override render() {
+    const placement = this.spinButtonPlacementMode.toLowerCase();
     return html`
+      <div class="header" part="header">${this.header}</div>
       <div class="root" part="root">
         <input
           type="text"
           inputmode="decimal"
-          .value=${String(this.value)}
+          .value=${this.text()}
+          placeholder=${this.placeholder}
           @change=${this.onInput}
           @keydown=${this.onKey}
+          @keyup=${this.onKeyUp}
+          @wheel=${this.onWheel}
         />
-        <div class="buttons">
-          <button class="spin" part="up" aria-label="Increase" @click=${() => this.nudge(1)}>
-            ▲
-          </button>
-          <button class="spin" part="down" aria-label="Decrease" @click=${() => this.nudge(-1)}>
-            ▼
-          </button>
-        </div>
+        ${placement === "inline" ? this.spinButtons("inline") : null}
+        ${
+          placement === "compact"
+            ? html`<button
+                  class="compact-toggle"
+                  part="spin-toggle"
+                  aria-label="Spin buttons"
+                  aria-expanded=${this.compactOpen}
+                  @click=${() => (this.compactOpen = !this.compactOpen)}
+                >
+                  ${unsafeSVG(iconMarkup("ChevronDown"))}
+                </button>
+                ${this.spinButtons("compact")}`
+            : null
+        }
       </div>
     `;
   }
 
   private onInput = (event: Event) => {
-    const parsed = Number.parseFloat((event.target as HTMLInputElement).value);
-    if (Number.isFinite(parsed)) {
-      this.value = this.clamp(parsed);
-      this.dispatchEvent(
-        new CustomEvent("change", { detail: this.value, bubbles: true, composed: true }),
-      );
-    }
+    this.validate(event.target as HTMLInputElement);
   };
 
   private onKey = (event: KeyboardEvent) => {
-    if (event.key === "ArrowUp") {
+    const change = event.key.startsWith("Page") ? this.largeChange : this.smallChange;
+    if (["ArrowUp", "PageUp", "ArrowDown", "PageDown"].includes(event.key)) {
       event.preventDefault();
-      this.nudge(1);
-    }
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      this.nudge(-1);
+      this.nudge(event.key === "ArrowUp" || event.key === "PageUp" ? 1 : -1, change);
     }
   };
 
-  private clamp(next: number): number {
+  private onKeyUp = (event: KeyboardEvent) => {
+    const input = event.target as HTMLInputElement;
+    if (event.key === "Enter") this.validate(input);
+    if (event.key === "Escape") input.value = this.text();
+  };
+
+  private onWheel = (event: WheelEvent) => {
+    if ((this.renderRoot as ShadowRoot).activeElement !== event.target || event.deltaY === 0)
+      return;
+    event.preventDefault();
+    this.nudge(event.deltaY < 0 ? 1 : -1, this.smallChange);
+  };
+
+  private validate(input: HTMLInputElement) {
+    const text = input.value.trim();
+    if (!text) {
+      this.setValue(Number.NaN);
+      input.value = "";
+      return;
+    }
+    const parsed = this.acceptsExpression ? computeExpression(text) : Number(text);
+    const invalid = this.acceptsExpression
+      ? parsed === null
+      : Number.isNaN(parsed) && text.toLowerCase() !== "nan";
+    if (invalid) {
+      // NumberBoxValidationMode.Disabled leaves the invalid edit in place.
+      if (this.validationMode.toLowerCase() !== "disabled") input.value = this.text();
+      return;
+    }
+    this.setValue(this.coerce(parsed as number));
+    // Valid expressions are replaced by their value even when that value did not change.
+    input.value = this.text();
+  }
+
+  private coerce(next: number): number {
+    if (this.validationMode.toLowerCase() === "disabled" || Number.isNaN(next)) return next;
     return Math.min(this.max, Math.max(this.min, next));
   }
 
-  private nudge(direction: number) {
-    this.value = this.clamp(this.value + direction * this.step);
-    this.dispatchEvent(
-      new CustomEvent("change", { detail: this.value, bubbles: true, composed: true }),
-    );
+  private setValue(next: number) {
+    if (Object.is(this.value, next)) return;
+    this.value = next;
+    this.dispatchEvent(new CustomEvent("change", { detail: next, bubbles: true, composed: true }));
+  }
+
+  private nudge(direction: number, change: number) {
+    const input = this.renderRoot.querySelector("input");
+    // StepValue validates the pending edit before adjusting Value.
+    if (input) this.validate(input);
+    if (Number.isNaN(this.value)) return;
+    this.setValue(this.coerce(this.value + direction * change));
+    if (input) {
+      input.value = this.text();
+      input.setSelectionRange(input.value.length, input.value.length);
+    }
   }
 }
 

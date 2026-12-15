@@ -381,6 +381,17 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const increment = num(node, "MinuteIncrement");
     if (increment !== undefined) el.setAttribute("minute-increment", String(increment));
   }
+  if (name === "NumberBox") {
+    if (flag(node, "AcceptsExpression")) el.setAttribute("accepts-expression", "");
+    const small = num(node, "SmallChange");
+    const large = num(node, "LargeChange");
+    if (small !== undefined) el.setAttribute("small-change", String(small));
+    if (large !== undefined) el.setAttribute("large-change", String(large));
+    const placement = str(node, "SpinButtonPlacementMode");
+    if (placement) el.setAttribute("spin-button-placement-mode", placement);
+    const validation = str(node, "ValidationMode");
+    if (validation) el.setAttribute("validation-mode", validation);
+  }
   if (name === "Expander") {
     const header = node.p.Header;
     if (typeof header === "string") el.setAttribute("heading", header);

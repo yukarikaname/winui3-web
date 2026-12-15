@@ -6945,25 +6945,77 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/number-box/number-box-parser.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "computeExpression",
+          "return": {
+            "type": {
+              "text": "number | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "input",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Return null for invalid syntax. NaN is a valid result, notably for division by zero."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "computeExpression",
+          "declaration": {
+            "name": "computeExpression",
+            "module": "src/number-box/number-box-parser.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/number-box/number-box.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-number-box`: a text field with spin buttons.\n\nNumberBox.xaml: `NumberBoxMinWidth` 120, the field keeps `TextControlThemePadding` 10,3,6,6, and\neach spin button is a RepeatButton of MinWidth 32 with `NumberBoxSpinButtonBorderThickness`\n0,1,1,1, a 12px chevron (E70E up, E70D down) and a 4px margin. Small change steps the value by\n`step`, clamped to `min` and `max`.",
+          "description": "`winui-number-box`: NumberBox's text field, spin buttons and expression validation.",
           "name": "WinUINumberBox",
           "members": [
             {
               "kind": "field",
-              "name": "value",
+              "name": "header",
               "type": {
-                "text": "number"
+                "text": "string"
               },
-              "default": "0",
+              "default": "\"\"",
+              "attribute": "header"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "value",
               "attribute": "value"
             },
             {
               "kind": "field",
               "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "default": "-Number.MAX_VALUE",
               "attribute": "min"
             },
             {
@@ -6973,12 +7025,94 @@
             },
             {
               "kind": "field",
+              "name": "smallChange",
+              "attribute": "small-change"
+            },
+            {
+              "kind": "field",
               "name": "step",
               "type": {
                 "text": "number"
               },
               "default": "1",
+              "deprecated": "Use small-change.",
               "attribute": "step"
+            },
+            {
+              "kind": "field",
+              "name": "largeChange",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "attribute": "large-change"
+            },
+            {
+              "kind": "field",
+              "name": "acceptsExpression",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "accepts-expression"
+            },
+            {
+              "kind": "field",
+              "name": "validationMode",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"invalidinputoverwritten\"",
+              "attribute": "validation-mode"
+            },
+            {
+              "kind": "field",
+              "name": "spinButtonPlacementMode",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"hidden\"",
+              "attribute": "spin-button-placement-mode"
+            },
+            {
+              "kind": "field",
+              "name": "compactOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "text",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "spinDisabled",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "spinButtons",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "kind",
+                  "type": {
+                    "text": "\"inline\" | \"compact\""
+                  }
+                }
+              ]
             },
             {
               "kind": "field",
@@ -6991,8 +7125,31 @@
               "privacy": "private"
             },
             {
+              "kind": "field",
+              "name": "onKeyUp",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onWheel",
+              "privacy": "private"
+            },
+            {
               "kind": "method",
-              "name": "clamp",
+              "name": "validate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "input",
+                  "type": {
+                    "text": "HTMLInputElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "coerce",
               "privacy": "private",
               "return": {
                 "type": {
@@ -7010,11 +7167,30 @@
             },
             {
               "kind": "method",
+              "name": "setValue",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "nudge",
               "privacy": "private",
               "parameters": [
                 {
                   "name": "direction",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "change",
                   "type": {
                     "text": "number"
                   }
@@ -7040,15 +7216,31 @@
           ],
           "attributes": [
             {
-              "name": "value",
+              "name": "header",
               "type": {
-                "text": "number"
+                "text": "string"
               },
-              "default": "0",
+              "default": "\"\"",
+              "fieldName": "header"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "value",
               "fieldName": "value"
             },
             {
               "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "default": "-Number.MAX_VALUE",
               "fieldName": "min"
             },
             {
@@ -7056,12 +7248,49 @@
               "fieldName": "max"
             },
             {
+              "name": "small-change",
+              "fieldName": "smallChange"
+            },
+            {
               "name": "step",
               "type": {
                 "text": "number"
               },
               "default": "1",
+              "deprecated": "Use small-change.",
               "fieldName": "step"
+            },
+            {
+              "name": "large-change",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "fieldName": "largeChange"
+            },
+            {
+              "name": "accepts-expression",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "acceptsExpression"
+            },
+            {
+              "name": "validation-mode",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"invalidinputoverwritten\"",
+              "fieldName": "validationMode"
+            },
+            {
+              "name": "spin-button-placement-mode",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"hidden\"",
+              "fieldName": "spinButtonPlacementMode"
             }
           ],
           "superclass": {
