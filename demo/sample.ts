@@ -468,6 +468,16 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const validation = str(node, "ValidationMode");
     if (validation) el.setAttribute("validation-mode", validation);
   }
+  if (name === "ItemsView") {
+    if (flag(node, "IsItemInvokedEnabled")) el.setAttribute("is-item-invoked-enabled", "");
+    const template = resourceKey(node, "ItemTemplate");
+    if (template) el.setAttribute("item-template", template);
+    const selection = str(node, "SelectionMode");
+    if (selection) el.setAttribute("selection-mode", selection);
+    const navigation = enumValue(node, "TabFocusNavigation");
+    if (navigation !== undefined)
+      el.setAttribute("tab-focus-navigation", ["local", "cycle", "once"][navigation]);
+  }
   if (name === "ComboBox") {
     const selectedIndex = num(node, "SelectedIndex");
     if (selectedIndex !== undefined) el.setAttribute("selected-index", String(selectedIndex));

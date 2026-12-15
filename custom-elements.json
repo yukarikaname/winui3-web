@@ -6077,9 +6077,125 @@
         },
         {
           "kind": "class",
-          "description": "`winui-items-view`: the items control built on a repeater, with ItemContainer's chrome.\n\nItemContainer.xaml gives each item the `ControlCornerRadius` 4 and the same selected and\npointer-over treatments as a list row; items here are `winui-list-view-item`, which already\ncarries that treatment and the 40px minimum height, so this element sets out the column.\n\nThe default Layout is a `StackLayout` (ItemsView.xaml:11) whose item spacing is 0\n(StackLayout.h:144), and ItemContainer adds no margin, so the rows sit flush.",
+          "description": "`winui-items-view`: ItemsView selection, invocation and keyboard navigation over its items.",
           "name": "WinUIItemsView",
           "members": [
+            {
+              "kind": "field",
+              "name": "isItemInvokedEnabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "is-item-invoked-enabled"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "unknown[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "itemTemplate",
+              "type": {
+                "text": "string | ((data: unknown) => unknown)"
+              },
+              "default": "\"\"",
+              "attribute": "item-template"
+            },
+            {
+              "kind": "field",
+              "name": "selectionMode",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Single\"",
+              "attribute": "selection-mode"
+            },
+            {
+              "kind": "field",
+              "name": "tabFocusNavigation",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"local\"",
+              "description": "KeyboardNavigationMode: Local=0, Cycle=1, Once=2.",
+              "attribute": "tab-focus-navigation"
+            },
+            {
+              "kind": "field",
+              "name": "anchor",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "method",
+              "name": "elements",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncItems",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "setSelected",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "index",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onDoubleClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onKeyDown",
+              "privacy": "private"
+            },
             {
               "kind": "method",
               "name": "syncAppearance",
@@ -6087,6 +6203,41 @@
                 "name": "WinUIElement",
                 "module": "src/internal/base.ts"
               }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "is-item-invoked-enabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isItemInvokedEnabled"
+            },
+            {
+              "name": "item-template",
+              "type": {
+                "text": "string | ((data: unknown) => unknown)"
+              },
+              "default": "\"\"",
+              "fieldName": "itemTemplate"
+            },
+            {
+              "name": "selection-mode",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Single\"",
+              "fieldName": "selectionMode"
+            },
+            {
+              "name": "tab-focus-navigation",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"local\"",
+              "description": "KeyboardNavigationMode: Local=0, Cycle=1, Once=2.",
+              "fieldName": "tabFocusNavigation"
             }
           ],
           "superclass": {
