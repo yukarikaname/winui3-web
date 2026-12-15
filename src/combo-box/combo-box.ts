@@ -11,6 +11,15 @@ interface Option {
   value: string;
   label: string;
   disabled: boolean;
+  data: unknown;
+}
+
+function member(data: unknown, path: string): unknown {
+  if (!path) return data;
+  return path.split(".").reduce<unknown>((value, key) => {
+    if (value && typeof value === "object") return (value as Record<string, unknown>)[key];
+    return undefined;
+  }, data);
 }
 
 /**
@@ -72,6 +81,34 @@ export class WinUIComboBox extends WinUIFormElement {
       }
       .chevron.open {
         transform: rotate(180deg);
+      }
+      button.chevron {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+      }
+      input.value {
+        flex: 1;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        outline: none;
+      }
+      .template-dot,
+      .swatch {
+        display: inline-block;
+        flex: none;
+        width: 8px;
+        height: 8px;
+        margin-inline-end: 8px;
+        border-radius: 50%;
+        background: var(--winui-accent);
+      }
+      .swatch {
+        border-radius: 2px;
+        background: var(--swatch-color, transparent);
       }
       .placeholder {
         color: var(--winui-text-secondary);
@@ -176,12 +213,74 @@ export class WinUIComboBox extends WinUIFormElement {
 
   @property() placeholder = "";
   @property({ reflect: true }) selected = "";
+  @property({ type: Number, attribute: "selected-index" })
+  get selectedIndex() {
+    const index = this.options.findIndex((option) => option.value === this.selected);
+    return index < 0 ? (this.pendingIndex ?? -1) : index;
+  }
+  set selectedIndex(index: number) {
+    const option = this.options[index];
+    this.pendingIndex = option ? null : index;
+    if (option && !option.disabled) this.selected = option.value;
+  }
+  private pendingIndex: number | null = null;
+  @property({ attribute: false })
+  get selectedValue(): unknown {
+    const option = this.options.find((item) => item.value === this.selected);
+    return member(option?.data ?? this.customText ?? this.selected, this.selectedValuePath);
+  }
+  set selectedValue(value: unknown) {
+    const option = this.options.find((item) => member(item.data, this.selectedValuePath) === value);
+    if (option) this.selected = option.value;
+    else {
+      this.selected = value == null ? "" : String(value);
+      this.customText = value == null ? "" : String(value);
+    }
+  }
+  @property({ attribute: "selected-value-path" }) selectedValuePath = "";
+  @property({ attribute: false }) items: unknown[] = [];
+  @property({ attribute: "display-member-path" }) displayMemberPath = "";
+  @property({ type: Boolean, attribute: "is-editable" }) isEditable = false;
+  /** A template function, or the Gallery's CustomComboBoxItemTemplate/ColorTemplate. */
+  @property({ attribute: "item-template" }) itemTemplate: string | ((data: unknown) => unknown) =
+    "";
+  @state() private customText = "";
   @state() private open = false;
   @state() private options: Option[] = [];
   @state() private highlight = -1;
 
   protected override render() {
     const current = this.options.find((option) => option.value === this.selected);
+    if (this.isEditable) {
+      return html`
+        <div
+          class="root"
+          part="button"
+          role="combobox"
+          aria-haspopup="listbox"
+          aria-expanded=${this.open}
+        >
+          <input
+            class="value"
+            .value=${this.customText || current?.label || this.selected}
+            placeholder=${this.placeholder}
+            @input=${this.onEdit}
+            @keydown=${this.onKeyDown}
+          />
+          <button
+            class="chevron icon ${this.open ? "open" : ""}"
+            aria-label="Open options"
+            @click=${() => (this.open = !this.open)}
+          >
+            ${unsafeSVG(iconMarkup("ChevronDown"))}
+          </button>
+        </div>
+        ${this.open ? this.renderList() : null}
+        <div class="measure" aria-hidden="true">
+          ${this.options.map((option) => html`<span>${option.label}</span>`)}
+        </div>
+      `;
+    }
     return html`
       <button
         class="root"
@@ -193,7 +292,7 @@ export class WinUIComboBox extends WinUIFormElement {
         @keydown=${this.onKeyDown}
       >
         <span class="value ${current ? "" : "placeholder"}">
-          ${current ? current.label : this.placeholder}
+          ${current ? this.content(current) : this.placeholder}
         </span>
         <span class="chevron icon ${this.open ? "open" : ""}" aria-hidden="true"
           >${unsafeSVG(iconMarkup("ChevronDown"))}</span
@@ -218,13 +317,32 @@ export class WinUIComboBox extends WinUIFormElement {
               ?disabled=${option.disabled}
               @click=${() => this.choose(option)}
             >
-              ${option.label}
+              ${this.content(option)}
             </button>
           `,
         )}
       </div>
     `;
   }
+
+  private content(option: Option) {
+    if (typeof this.itemTemplate === "function") return this.itemTemplate(option.data);
+    if (this.itemTemplate === "CustomComboBoxItemTemplate") {
+      return html`<span class="template-dot"></span>${option.label}`;
+    }
+    if (this.itemTemplate === "ColorTemplate") {
+      return html`<span class="swatch" style="--swatch-color:${option.value}"></span
+        >${option.label}`;
+    }
+    return option.label;
+  }
+
+  private onEdit = (event: Event) => {
+    const text = (event.target as HTMLInputElement).value;
+    this.customText = text;
+    const match = this.options.find((option) => option.label === text && !option.disabled);
+    this.selected = match?.value ?? text;
+  };
 
   protected override formValue() {
     return this.selected || null;
@@ -242,6 +360,7 @@ export class WinUIComboBox extends WinUIFormElement {
 
   protected override updated(changed: Map<string, unknown>) {
     super.updated(changed);
+    if (changed.has("items") || changed.has("displayMemberPath")) this.readOptions();
     this.measure();
     if (changed.has("open") && this.open) {
       if (this.highlight < 0) {
@@ -306,16 +425,31 @@ export class WinUIComboBox extends WinUIFormElement {
   };
 
   private readOptions() {
-    this.options = [...this.querySelectorAll("winui-combo-box-item")].map((item) => ({
-      value: item.getAttribute("value") ?? (item.textContent ?? "").trim(),
-      label: (item.textContent ?? "").trim(),
-      disabled: item.hasAttribute("disabled"),
-    }));
+    const slotted = [...this.querySelectorAll("winui-combo-box-item")].map((item) => {
+      const data = item.getAttribute("value") ?? (item.textContent ?? "").trim();
+      return {
+        value: item.getAttribute("value") ?? (item.textContent ?? "").trim(),
+        label: (item.textContent ?? "").trim(),
+        disabled: item.hasAttribute("disabled"),
+        data,
+      };
+    });
+    const owned = this.items.map((data) => {
+      const label = String(member(data, this.displayMemberPath) ?? "");
+      return { value: label, label, disabled: false, data };
+    });
+    this.options = [...owned, ...slotted];
+    if (this.pendingIndex !== null) {
+      const index = this.pendingIndex;
+      this.pendingIndex = null;
+      this.selectedIndex = index;
+    }
   }
 
   private choose(option: Option) {
     if (option.disabled) return;
     this.selected = option.value;
+    this.customText = "";
     this.open = false;
     this.dispatchEvent(
       new CustomEvent("selection-change", { detail: option.value, bubbles: true, composed: true }),

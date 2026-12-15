@@ -468,6 +468,34 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const validation = str(node, "ValidationMode");
     if (validation) el.setAttribute("validation-mode", validation);
   }
+  if (name === "ComboBox") {
+    const selectedIndex = num(node, "SelectedIndex");
+    if (selectedIndex !== undefined) el.setAttribute("selected-index", String(selectedIndex));
+    const selectedValue = str(node, "SelectedValue");
+    if (selectedValue) el.setAttribute("selected", selectedValue);
+    const path = str(node, "DisplayMemberPath");
+    if (path) el.setAttribute("display-member-path", path);
+    if (flag(node, "IsEditable")) el.setAttribute("is-editable", "");
+    const template = resourceKey(node, "ItemTemplate");
+    if (template) el.setAttribute("item-template", template);
+    for (const item of nodeList(node.p.Items)) {
+      if (item.t === "String") {
+        const option = document.createElement("winui-combo-box-item");
+        option.setAttribute("value", str(item, "Value"));
+        option.textContent = str(item, "Value");
+        el.append(option);
+      } else if (item.t === "SolidColorBrush") {
+        const option = document.createElement("winui-combo-box-item");
+        const brush = color(str(item, "Color"));
+        option.setAttribute("value", brush);
+        option.textContent = brush;
+        el.append(option);
+      } else {
+        const child = render(item);
+        if (child) el.append(child);
+      }
+    }
+  }
   if (name === "TableView") {
     const columns = node.p.Columns;
     if (Array.isArray(columns)) {
