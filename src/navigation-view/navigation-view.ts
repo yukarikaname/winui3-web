@@ -642,6 +642,9 @@ export class WinUINavigationItem extends WinUIElement {
   slideIndicator(from: number, to: number, outgoing: boolean) {
     const indicator = this.renderRoot.querySelector<HTMLElement>(".indicator");
     if (!indicator) return;
+    // NavigationView::OnAnimationComplete clears the previous batch when the target changes;
+    // without that, a quick second selection leaves the old batch running beside the new one.
+    for (const animation of indicator.getAnimations()) animation.cancel();
     const dimension = indicator.getBoundingClientRect().height || 16;
     const down = from < to;
     const scaleMid = Math.abs(to - from) / dimension + 1;

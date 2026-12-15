@@ -174,3 +174,55 @@ test("closing the pane hides an expanded group's rows in the rail", async ({ pag
   await page.waitForTimeout(400);
   expect(await state()).toMatchObject({ expanded: true, children: "block" });
 });
+
+test("rapid navigation selections leave a single indicator on the new target", async ({ page }) => {
+  await page.goto("/tests/fixture.html");
+  await page.evaluate(async () => {
+    const nav = document.createElement("winui-navigation-view") as HTMLElement & {
+      id: string;
+      open: boolean;
+      selected: string;
+      updateComplete: Promise<unknown>;
+    };
+    nav.id = "probe";
+    nav.open = true;
+    nav.innerHTML = ["home", "one", "two", "three"]
+      .map(
+        (value) =>
+          '<winui-navigation-item value="' + value + '">' + value + "</winui-navigation-item>",
+      )
+      .join("");
+    document.body.append(nav);
+    await nav.updateComplete;
+    const click = (value: string) => {
+      const item = document.querySelector('[value="' + value + '"]') as HTMLElement & {
+        shadowRoot: ShadowRoot;
+      };
+      item.shadowRoot.querySelector<HTMLButtonElement>("button")!.click();
+    };
+    click("home");
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    click("one");
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    click("two");
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    click("three");
+  });
+  await page.waitForTimeout(850);
+  const visible = await page.evaluate(() =>
+    [...document.querySelectorAll("#probe winui-navigation-item")]
+      .filter((item) => {
+        const indicator = (
+          item as HTMLElement & { shadowRoot: ShadowRoot }
+        ).shadowRoot.querySelector(".indicator") as HTMLElement;
+        return (
+          Number(getComputedStyle(indicator).opacity) > 0 &&
+          indicator.getBoundingClientRect().height > 0
+        );
+      })
+      .map((item) => item.getAttribute("value")),
+  );
+  // WinUI's outgoing and incoming indicators overlap during the 600ms transition; once it
+  // finishes, the outgoing one is gone and only the selected target remains.
+  expect(visible).toEqual(["three"]);
+});
