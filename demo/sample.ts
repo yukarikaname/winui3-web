@@ -468,6 +468,45 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const validation = str(node, "ValidationMode");
     if (validation) el.setAttribute("validation-mode", validation);
   }
+  if (name === "TableView") {
+    const columns = node.p.Columns;
+    if (Array.isArray(columns)) {
+      el.setAttribute(
+        "columns",
+        columns
+          .map((column) => str(column, "Header"))
+          .filter(Boolean)
+          .join(","),
+      );
+    }
+    for (const [property, attribute] of [
+      ["CanUserSortColumns", "can-user-sort-columns"],
+      ["CanUserResizeColumns", "can-user-resize-columns"],
+      ["IsReadOnly", "is-read-only"],
+    ] as const) {
+      const value = flag(node, property);
+      if (value !== undefined) el.setAttribute(attribute, String(value));
+    }
+    for (const [property, attribute] of [
+      ["SelectionMode", "selection-mode"],
+      ["GridLinesVisibility", "grid-lines-visibility"],
+      ["Density", "density"],
+      ["RowBackground", "row-background"],
+      ["AlternatingRowBackground", "alternating-row-background"],
+    ] as const) {
+      const value = str(node, property);
+      if (value)
+        el.setAttribute(attribute, attribute.endsWith("background") ? color(value) : value);
+    }
+    const context = node.p.ContextFlyout;
+    if (isNode(context)) {
+      const popup = render(context);
+      if (popup) {
+        popup.hidden = true;
+        (el as HTMLElement & { contextFlyout: HTMLElement | null }).contextFlyout = popup;
+      }
+    }
+  }
   if (name === "Expander") {
     const header = node.p.Header;
     if (typeof header === "string") el.setAttribute("heading", header);

@@ -12011,7 +12011,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-table-view`: a header row over rows of cells.\n\nTableView_themeresources.xaml at the medium size: rows are at least `TableViewRowMinHeightMedium`\n32 tall, cells take `TableViewCellPaddingMedium` 12,6,12,6, and both the cells and the header\ntext are `TableViewCellFontSize` and `TableViewHeaderFontSize` 14.",
+          "description": "A header row over slotted TableViewRow elements.",
           "name": "WinUITableView",
           "members": [
             {
@@ -12023,6 +12023,131 @@
               "default": "\"\"",
               "description": "Comma separated column headers.",
               "attribute": "columns"
+            },
+            {
+              "kind": "field",
+              "name": "canUserResizeColumns",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "can-user-resize-columns"
+            },
+            {
+              "kind": "field",
+              "name": "canUserSortColumns",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "can-user-sort-columns"
+            },
+            {
+              "kind": "field",
+              "name": "contextFlyout",
+              "type": {
+                "text": "(HTMLElement & { show?: (anchor: Element) => void }) | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "gridLinesVisibility",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"All\"",
+              "attribute": "grid-lines-visibility",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "rowBackground",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "row-background"
+            },
+            {
+              "kind": "field",
+              "name": "alternatingRowBackground",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "alternating-row-background"
+            },
+            {
+              "kind": "field",
+              "name": "selectionMode",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Single\"",
+              "attribute": "selection-mode"
+            },
+            {
+              "kind": "field",
+              "name": "density",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Standard\"",
+              "attribute": "density"
+            },
+            {
+              "kind": "field",
+              "name": "isReadOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "is-read-only"
+            },
+            {
+              "kind": "field",
+              "name": "emptyTemplate",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "widths",
+              "type": {
+                "text": "number[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "sortColumn",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "descending",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "ownsFlyout",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
             },
             {
               "kind": "method",
@@ -12037,6 +12162,11 @@
             {
               "kind": "method",
               "name": "syncRows",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "syncEmpty",
               "privacy": "private"
             },
             {
@@ -12060,6 +12190,39 @@
             {
               "kind": "field",
               "name": "onKeyDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "sort",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "onEdit",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onContextMenu",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "resize",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "applyTemplate",
               "privacy": "private"
             },
             {
@@ -12088,6 +12251,70 @@
               "default": "\"\"",
               "description": "Comma separated column headers.",
               "fieldName": "columns"
+            },
+            {
+              "name": "can-user-resize-columns",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "canUserResizeColumns"
+            },
+            {
+              "name": "can-user-sort-columns",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "canUserSortColumns"
+            },
+            {
+              "name": "grid-lines-visibility",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"All\"",
+              "fieldName": "gridLinesVisibility"
+            },
+            {
+              "name": "row-background",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "rowBackground"
+            },
+            {
+              "name": "alternating-row-background",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "alternatingRowBackground"
+            },
+            {
+              "name": "selection-mode",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Single\"",
+              "fieldName": "selectionMode"
+            },
+            {
+              "name": "density",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Standard\"",
+              "fieldName": "density"
+            },
+            {
+              "name": "is-read-only",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isReadOnly"
             }
           ],
           "superclass": {
@@ -12099,7 +12326,7 @@
         },
         {
           "kind": "class",
-          "description": "One row: the slot holds the cells, which share the view's column count.",
+          "description": "One row: the slot holds the cells, which share the view's column template.",
           "name": "WinUITableViewRow",
           "members": [
             {
