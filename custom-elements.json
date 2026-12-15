@@ -2080,6 +2080,16 @@
           "members": [
             {
               "kind": "field",
+              "name": "placement",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"auto\"",
+              "description": "FlyoutPlacementMode: Auto, Bottom, Top, Left, Right or Full.",
+              "attribute": "placement"
+            },
+            {
+              "kind": "field",
               "name": "hidden",
               "type": {
                 "text": "boolean"
@@ -2087,6 +2097,23 @@
               "default": "true",
               "attribute": "hidden",
               "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "type": {
+                    "text": "Element"
+                  }
+                }
+              ],
+              "description": "Show beside an element, then keep the surface inside the viewport."
+            },
+            {
+              "kind": "method",
+              "name": "hide"
             },
             {
               "kind": "method",
@@ -2098,6 +2125,15 @@
             }
           ],
           "attributes": [
+            {
+              "name": "placement",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"auto\"",
+              "description": "FlyoutPlacementMode: Auto, Bottom, Top, Left, Right or Full.",
+              "fieldName": "placement"
+            },
             {
               "name": "hidden",
               "type": {

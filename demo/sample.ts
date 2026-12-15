@@ -421,6 +421,44 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   if (!TEXT_CONTROLS.has(name)) slot(el, childNodes(node));
   /* SelectorBar keeps its items in the Items collection, not as children; each item is a
      SelectorBarItem with Text, Icon and IsSelected. */
+  if (name === "CommandBarFlyout") {
+    const placement = enumValue(node, "Placement");
+    if (placement !== undefined) {
+      el.setAttribute(
+        "placement",
+        [
+          "top",
+          "bottom",
+          "left",
+          "right",
+          "full",
+          "top",
+          "top",
+          "bottom",
+          "bottom",
+          "left",
+          "left",
+          "right",
+          "right",
+          "auto",
+        ][placement] ?? "auto",
+      );
+    }
+    for (const [property, slot] of [
+      ["PrimaryCommands", ""],
+      ["SecondaryCommands", "secondary"],
+    ] as const) {
+      const commands = node.p[property];
+      const list = Array.isArray(commands) ? commands : isNode(commands) ? [commands] : [];
+      for (const command of list) {
+        const child = command.t ? control(command, command.t) : null;
+        if (child) {
+          if (slot) child.setAttribute("slot", slot);
+          el.append(child);
+        }
+      }
+    }
+  }
   if (name === "CommandBar") {
     const position = enumValue(node, "DefaultLabelPosition");
     if (position !== undefined)
