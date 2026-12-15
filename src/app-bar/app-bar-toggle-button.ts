@@ -89,6 +89,8 @@ export class WinUIAppBarToggleButton extends WinUIElement {
   @property({ attribute: "label-position" }) labelPosition = "";
   @property() label = "";
   @property({ type: Boolean, reflect: true }) checked = false;
+  @property({ type: Boolean, attribute: "is-three-state" }) isThreeState = false;
+  @property({ type: Boolean, reflect: true }) indeterminate = false;
   @property({ type: Boolean, reflect: true }) compact = false;
   @property({ type: Boolean, reflect: true }) disabled = false;
 
@@ -97,7 +99,7 @@ export class WinUIAppBarToggleButton extends WinUIElement {
       <button
         type="button"
         part="button"
-        aria-pressed=${this.checked}
+        aria-pressed=${this.indeterminate ? "mixed" : this.checked}
         ?disabled=${this.disabled}
         @click=${this.toggle}
       >
@@ -115,10 +117,34 @@ export class WinUIAppBarToggleButton extends WinUIElement {
     `;
   }
 
+  protected override willUpdate(changed: Map<PropertyKey, unknown>) {
+    if (changed.has("checked") && this.checked) this.indeterminate = false;
+    if (changed.has("indeterminate") && this.indeterminate) this.checked = false;
+  }
+
   private toggle() {
-    this.checked = !this.checked;
+    // ToggleButton::OnToggle: Unchecked -> Checked -> Indeterminate -> Unchecked.
+    if (this.indeterminate) {
+      this.indeterminate = false;
+      this.checked = false;
+    } else if (this.checked && this.isThreeState) {
+      this.checked = false;
+      this.indeterminate = true;
+    } else {
+      this.checked = !this.checked;
+    }
+    const state = this.indeterminate ? null : this.checked;
     this.dispatchEvent(
-      new CustomEvent("toggled", { detail: this.checked, bubbles: true, composed: true }),
+      new CustomEvent("toggled", { detail: state, bubbles: true, composed: true }),
+    );
+    this.dispatchEvent(
+      new CustomEvent(
+        this.indeterminate ? "indeterminate" : this.checked ? "checked" : "unchecked",
+        {
+          bubbles: true,
+          composed: true,
+        },
+      ),
     );
   }
 }

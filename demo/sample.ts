@@ -512,6 +512,8 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     if (count !== undefined) el.setAttribute("number-of-pages", String(count));
   }
   if (name === "AppBarButton" || name === "AppBarToggleButton") {
+    if (name === "AppBarToggleButton" && flag(node, "IsThreeState"))
+      el.setAttribute("is-three-state", "");
     if (typeof node.p.Label === "string") el.setAttribute("label", node.p.Label);
     const iconNode = node.p.Icon;
     if (typeof iconNode === "string" && iconNode) {

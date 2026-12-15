@@ -285,6 +285,25 @@
             },
             {
               "kind": "field",
+              "name": "isThreeState",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "is-three-state"
+            },
+            {
+              "kind": "field",
+              "name": "indeterminate",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "indeterminate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "compact",
               "type": {
                 "text": "boolean"
@@ -320,6 +339,11 @@
           "events": [
             {
               "name": "toggled",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
               "type": {
                 "text": "CustomEvent"
               }
@@ -376,6 +400,22 @@
               },
               "default": "false",
               "fieldName": "checked"
+            },
+            {
+              "name": "is-three-state",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isThreeState"
+            },
+            {
+              "name": "indeterminate",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "indeterminate"
             },
             {
               "name": "compact",
