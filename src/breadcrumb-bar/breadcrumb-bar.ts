@@ -3,6 +3,7 @@ import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 import { customElement, property } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
 import { iconMarkup } from "../internal/icons.js";
+import { onChildrenChange } from "../internal/children.js";
 
 /**
  * `winui-breadcrumb-bar`: the path control above a page.
@@ -25,8 +26,35 @@ export class WinUIBreadcrumbBar extends WinUIElement {
     `,
   ];
 
+  @property({ attribute: false }) items: unknown[] = [];
+  /** A function bound to each owned item; slotted items keep their existing content. */
+  @property({ attribute: "item-template" }) itemTemplate: string | ((data: unknown) => unknown) =
+    "";
+
+  protected override firstUpdated() {
+    this.syncCurrent();
+    onChildrenChange(this, () => this.syncCurrent());
+  }
+
+  protected override updated() {
+    this.syncCurrent();
+  }
+
+  private syncCurrent() {
+    const items = [
+      ...this.querySelectorAll<HTMLElement>("winui-breadcrumb-bar-item"),
+      ...this.renderRoot.querySelectorAll<HTMLElement>("winui-breadcrumb-bar-item"),
+    ];
+    items.forEach((item, index) => item.toggleAttribute("current", index === items.length - 1));
+  }
+
   protected override render() {
-    return html`<slot></slot>`;
+    return html`<slot></slot>${this.items.map(
+        (data, index) =>
+          html`<winui-breadcrumb-bar-item ?current=${index === this.items.length - 1}>
+            ${typeof this.itemTemplate === "function" ? this.itemTemplate(data) : String(data)}
+          </winui-breadcrumb-bar-item>`,
+      )}`;
   }
 }
 

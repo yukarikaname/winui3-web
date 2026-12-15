@@ -760,12 +760,46 @@
           "name": "WinUIBreadcrumbBar",
           "members": [
             {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "unknown[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "itemTemplate",
+              "type": {
+                "text": "string | ((data: unknown) => unknown)"
+              },
+              "default": "\"\"",
+              "description": "A function bound to each owned item; slotted items keep their existing content.",
+              "attribute": "item-template"
+            },
+            {
+              "kind": "method",
+              "name": "syncCurrent",
+              "privacy": "private"
+            },
+            {
               "kind": "method",
               "name": "syncAppearance",
               "inheritedFrom": {
                 "name": "WinUIElement",
                 "module": "src/internal/base.ts"
               }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "item-template",
+              "type": {
+                "text": "string | ((data: unknown) => unknown)"
+              },
+              "default": "\"\"",
+              "description": "A function bound to each owned item; slotted items keep their existing content.",
+              "fieldName": "itemTemplate"
             }
           ],
           "superclass": {

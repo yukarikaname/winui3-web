@@ -468,6 +468,10 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const validation = str(node, "ValidationMode");
     if (validation) el.setAttribute("validation-mode", validation);
   }
+  if (name === "BreadcrumbBar") {
+    const template = resourceKey(node, "ItemTemplate");
+    if (template) el.setAttribute("item-template", template);
+  }
   if (name === "TabView") {
     const selected = num(node, "SelectedIndex");
     if (selected !== undefined) el.setAttribute("selected", String(selected));
