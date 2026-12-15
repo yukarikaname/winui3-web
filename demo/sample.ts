@@ -381,6 +381,33 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const increment = num(node, "MinuteIncrement");
     if (increment !== undefined) el.setAttribute("minute-increment", String(increment));
   }
+  if (name === "Expander") {
+    const header = node.p.Header;
+    if (typeof header === "string") el.setAttribute("heading", header);
+    else if (isNode(header)) {
+      const child = render(header);
+      if (child) {
+        child.setAttribute("slot", "header");
+        el.append(child);
+      }
+    }
+    const direction = str(node, "ExpandDirection");
+    if (direction) el.setAttribute("expand-direction", direction);
+    const expanded = flag(node, "IsExpanded");
+    if (expanded !== undefined) el.setAttribute("is-expanded", String(expanded));
+    const alignment = enumValue(node, "HorizontalContentAlignment");
+    if (alignment !== undefined) {
+      el.setAttribute(
+        "horizontal-content-alignment",
+        ["left", "center", "right", "stretch"][alignment],
+      );
+    }
+    if (typeof node.p.Content === "string") {
+      const content = document.createElement("span");
+      content.textContent = node.p.Content;
+      el.append(content);
+    }
+  }
   if (name === "InfoBar") {
     el.setAttribute("heading", str(node, "Title"));
     el.setAttribute("message", str(node, "Message"));

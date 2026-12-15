@@ -101,3 +101,59 @@ test("ExpandUp slides the content from below", async ({ page }) => {
   expect(String(first.transform)).toMatch(/translateY\(\d+(\.\d+)?px\)/);
   expect(String(first.transform)).not.toContain("-");
 });
+
+test("IsExpanded aliases the state that drives the template animation", async ({ page }) => {
+  await page.goto("/tests/fixture.html");
+  await mount(page, { heading: "More", "is-expanded": "" }, "Body");
+  expect(await page.locator("#probe").evaluate((el: any) => el.isExpanded)).toBe(true);
+  await expect(page.locator("#probe")).toHaveAttribute("expanded", "");
+  await page.locator("#probe .header").click();
+  expect(await page.locator("#probe").evaluate((el: any) => el.isExpanded)).toBe(false);
+  await page.locator("#probe").evaluate(async (el: any) => {
+    el.isExpanded = true;
+    await el.updateComplete;
+  });
+  await expect(page.locator("#probe")).toHaveAttribute("expanded", "");
+  await expect(page.locator("#probe .header")).toHaveAttribute("aria-expanded", "true");
+});
+
+test("HorizontalContentAlignment changes the content presenter's cross axis", async ({ page }) => {
+  await page.goto("/tests/fixture.html");
+  await mount(page, {
+    heading: "More",
+    "is-expanded": "",
+    "horizontal-content-alignment": "Center",
+  });
+  expect(
+    await page.locator("#probe .content").evaluate((el) => getComputedStyle(el).alignItems),
+  ).toBe("center");
+  for (const [value, expected] of [
+    ["Left", ["flex-start", "flow-start"]],
+    ["Right", ["flex-end", "flow-end"]],
+    ["Stretch", ["stretch"]],
+  ]) {
+    await page.locator("#probe").evaluate(async (el: any, value) => {
+      el.horizontalContentAlignment = value;
+      await el.updateComplete;
+    }, value);
+    expect(expected).toContain(
+      await page.locator("#probe .content").evaluate((el) => getComputedStyle(el).alignItems),
+    );
+  }
+});
+
+test("the Gallery renders simple and custom Expander content", async ({ page }) => {
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=Expander");
+  const first = page.locator(".sample-frame winui-expander").first();
+  await expect(first).toHaveAttribute("heading", "This text is in the header");
+  await expect(first).toHaveAttribute("is-expanded", "false");
+  await expect(first.locator("span:not([slot])").first()).toHaveText("This is in the content");
+
+  const custom = page
+    .locator('.sample-frame winui-expander[horizontal-content-alignment="left"]')
+    .first();
+  const header = custom.locator('[slot="header"]');
+  await expect(header).toContainText("This text is centered");
+  expect(await header.evaluate((el) => getComputedStyle(el).justifySelf)).toBe("center");
+  await expect(custom).toContainText("And this text is left aligned");
+});

@@ -57,7 +57,9 @@ export class WinUIExpander extends WinUIElement {
         background: var(--winui-subtle-fill-tertiary);
       }
       .label {
+        display: grid;
         flex: 1;
+        justify-items: stretch;
       }
       .chevron {
         display: grid;
@@ -90,11 +92,23 @@ export class WinUIExpander extends WinUIElement {
       }
       .content {
         box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
         min-height: 48px;
         padding: 16px;
         /* ExpanderContentDownBorderThickness is 1,0,1,1: the header draws the shared edge. */
         border-top: 1px solid var(--winui-card-stroke);
         background: var(--winui-expander-content, transparent);
+      }
+      :host([horizontal-content-alignment="center" i]) .content {
+        align-items: center;
+      }
+      :host([horizontal-content-alignment="right" i]) .content {
+        align-items: flex-end;
+      }
+      :host([horizontal-content-alignment="stretch" i]) .content {
+        align-items: stretch;
       }
       :host([expanded]) .content {
         border-radius: 0 0 4px 4px;
@@ -113,7 +127,21 @@ export class WinUIExpander extends WinUIElement {
   ];
 
   @property({ reflect: true }) heading = "";
+  @property({
+    type: Boolean,
+    attribute: "is-expanded",
+    converter: { fromAttribute: (value) => value !== null && value !== "false" },
+  })
+  get isExpanded() {
+    return this.expanded;
+  }
+  set isExpanded(value: boolean) {
+    this.expanded = value;
+  }
   @property({ type: Boolean, reflect: true }) expanded = false;
+  /** Expander.HorizontalContentAlignment applies to Content, not Header. */
+  @property({ attribute: "horizontal-content-alignment", reflect: true })
+  horizontalContentAlignment = "Left";
   /** ExpandDirection: Down (content below) or Up (content above). */
   @property({ attribute: "expand-direction" }) expandDirection = "Down";
 

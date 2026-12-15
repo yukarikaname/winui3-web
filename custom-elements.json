@@ -2885,12 +2885,28 @@
             },
             {
               "kind": "field",
+              "name": "isExpanded",
+              "attribute": "is-expanded"
+            },
+            {
+              "kind": "field",
               "name": "expanded",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
               "attribute": "expanded",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "horizontalContentAlignment",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Left\"",
+              "description": "Expander.HorizontalContentAlignment applies to Content, not Header.",
+              "attribute": "horizontal-content-alignment",
               "reflects": true
             },
             {
@@ -2935,12 +2951,25 @@
               "fieldName": "heading"
             },
             {
+              "name": "is-expanded",
+              "fieldName": "isExpanded"
+            },
+            {
               "name": "expanded",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
               "fieldName": "expanded"
+            },
+            {
+              "name": "horizontal-content-alignment",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Left\"",
+              "description": "Expander.HorizontalContentAlignment applies to Content, not Header.",
+              "fieldName": "horizontalContentAlignment"
             },
             {
               "name": "expand-direction",
