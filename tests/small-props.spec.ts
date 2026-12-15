@@ -37,13 +37,21 @@ test("RatingControl renders its caption in the caption text style", async ({ pag
 });
 
 test("PipsPager accepts NumberOfPages from the sample", async ({ page }) => {
-  await mount(page, "winui-pips-pager", { "number-of-pages": "8", selected: "2" });
+  await mount(page, "winui-pips-pager", { "number-of-pages": "8", "selected-page-index": "7" });
+  expect(await page.locator("#probe").evaluate((el: any) => el.numberOfPages)).toBe(8);
+  expect(await page.locator("#probe").evaluate((el: any) => el.selectedPageIndex)).toBe(7);
   await expect(page.locator("#probe .pip")).toHaveCount(5);
-  await expect(page.locator("#probe .pip").first()).toHaveAttribute("aria-label", "1");
-  await page.locator("#probe .pip").nth(4).click();
-  // Selecting page 5 centres the five-pip window on it.
-  await expect(page.locator("#probe .pip[aria-current='true']")).toHaveAttribute("aria-label", "5");
-  await expect(page.locator("#probe .pip")).toHaveCount(5);
+  await expect(page.locator("#probe .pip").first()).toHaveAttribute("aria-setsize", "8");
+  await expect(page.locator("#probe .pip").first()).toHaveAttribute("aria-label", "4");
+  await expect(page.locator("#probe .pip").last()).toHaveAttribute("aria-label", "8");
+  await expect(page.locator("#probe .pip[aria-current='true']")).toHaveAttribute("aria-label", "8");
+});
+
+test("the PipsPager sample renders ten pages, not an infinite source", async ({ page }) => {
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=PipsPager");
+  const pager = page.locator('.sample-frame winui-pips-pager[number-of-pages="10"]').first();
+  await expect(pager).toBeVisible();
+  await expect(pager.locator(".pip").first()).toHaveAttribute("aria-setsize", "10");
 });
 
 test("the samples carry PlaceholderText and Caption", async ({ page }) => {

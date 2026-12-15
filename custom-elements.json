@@ -7996,12 +7996,22 @@
           "members": [
             {
               "kind": "field",
+              "name": "numberOfPages",
+              "attribute": "number-of-pages"
+            },
+            {
+              "kind": "field",
               "name": "pages",
               "type": {
                 "text": "number"
               },
               "default": "-1",
               "attribute": "pages"
+            },
+            {
+              "kind": "field",
+              "name": "selectedPageIndex",
+              "attribute": "selected-page-index"
             },
             {
               "kind": "field",
@@ -8095,12 +8105,20 @@
           ],
           "attributes": [
             {
+              "name": "number-of-pages",
+              "fieldName": "numberOfPages"
+            },
+            {
               "name": "pages",
               "type": {
                 "text": "number"
               },
               "default": "-1",
               "fieldName": "pages"
+            },
+            {
+              "name": "selected-page-index",
+              "fieldName": "selectedPageIndex"
             },
             {
               "name": "selected",

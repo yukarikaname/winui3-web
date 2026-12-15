@@ -91,7 +91,22 @@ export class WinUIPipsPager extends WinUIElement {
     `,
   ];
 
+  @property({ type: Number, attribute: "number-of-pages" })
+  get numberOfPages() {
+    return this.pages;
+  }
+  set numberOfPages(value: number) {
+    this.pages = value;
+  }
   @property({ type: Number }) pages = -1;
+
+  @property({ type: Number, attribute: "selected-page-index" })
+  get selectedPageIndex() {
+    return this.selected;
+  }
+  set selectedPageIndex(value: number) {
+    this.selected = value;
+  }
   @property({ type: Number }) selected = 0;
   @property({ type: Number, attribute: "max-visible-pips" }) maxVisiblePips = 5;
   @property({ attribute: "previous-button-visibility" }) previousButtonVisibility = "collapsed";
