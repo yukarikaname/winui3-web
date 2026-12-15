@@ -84,7 +84,8 @@ export class WinUIAppBarButton extends WinUIElement {
         line-height: 16px;
         white-space: nowrap;
       }
-      :host([disabled]) button {
+      :host([disabled]) button,
+      button:disabled {
         color: var(--winui-text-disabled);
         pointer-events: none;
       }
@@ -99,11 +100,28 @@ export class WinUIAppBarButton extends WinUIElement {
   /** CommandBarDefaultLabelPosition: Right puts the label beside the icon. */
   @property({ attribute: "label-position" }) labelPosition = "";
   @property() label = "";
+  @property({ attribute: false }) command: {
+    execute: (parameter?: unknown) => void;
+    canExecute?: (parameter?: unknown) => boolean;
+    addEventListener?: (type: string, listener: () => void) => void;
+    removeEventListener?: (type: string, listener: () => void) => void;
+  } | null = null;
+  @property({ attribute: false }) commandParameter: unknown = null;
+  @property({ attribute: false }) flyout:
+    (HTMLElement & { show?: (anchor: Element) => void }) | null = null;
+  @property({ type: Boolean, attribute: "is-compact" })
+  get isCompact() {
+    return this.compact;
+  }
+  set isCompact(value: boolean) {
+    this.compact = value;
+  }
+  @property({ type: Boolean, reflect: true }) compact = false;
   @property({ type: Boolean, reflect: true }) disabled = false;
 
   protected override render() {
     return html`
-      <button type="button" part="button" ?disabled=${this.disabled} @click=${this.invoke}>
+      <button type="button" part="button" ?disabled=${this.isDisabled()} @click=${this.invoke}>
         ${
           this.iconSrc
             ? html`<img class="icon" src=${this.iconSrc} alt="" />`
@@ -118,7 +136,30 @@ export class WinUIAppBarButton extends WinUIElement {
     `;
   }
 
+  protected override updated(changed: Map<PropertyKey, unknown>) {
+    if (!changed.has("command")) return;
+    const previous = changed.get("command") as typeof this.command;
+    previous?.removeEventListener?.("can-execute-change", this.onCanExecuteChange);
+    this.command?.addEventListener?.("can-execute-change", this.onCanExecuteChange);
+  }
+
+  override disconnectedCallback() {
+    this.command?.removeEventListener?.("can-execute-change", this.onCanExecuteChange);
+    super.disconnectedCallback();
+  }
+
+  private onCanExecuteChange = () => this.requestUpdate();
+
+  private isDisabled() {
+    return this.disabled || this.command?.canExecute?.(this.commandParameter) === false;
+  }
+
   private invoke() {
+    if (this.flyout) {
+      if (this.flyout.show) this.flyout.show(this);
+      else this.flyout.hidden = false;
+    }
+    this.command?.execute(this.commandParameter);
     this.dispatchEvent(new CustomEvent("invoke", { bubbles: true, composed: true }));
   }
 }

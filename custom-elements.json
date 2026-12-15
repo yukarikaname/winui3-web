@@ -61,6 +61,45 @@
             },
             {
               "kind": "field",
+              "name": "command",
+              "type": {
+                "text": "{\n    execute: (parameter?: unknown) => void;\n    canExecute?: (parameter?: unknown) => boolean;\n    addEventListener?: (type: string, listener: () => void) => void;\n    removeEventListener?: (type: string, listener: () => void) => void;\n  } | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "commandParameter",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "flyout",
+              "type": {
+                "text": "(HTMLElement & { show?: (anchor: Element) => void }) | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "isCompact",
+              "attribute": "is-compact"
+            },
+            {
+              "kind": "field",
+              "name": "compact",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "compact",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "disabled",
               "type": {
                 "text": "boolean"
@@ -68,6 +107,16 @@
               "default": "false",
               "attribute": "disabled",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "onCanExecuteChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "isDisabled",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -134,6 +183,18 @@
               },
               "default": "\"\"",
               "fieldName": "label"
+            },
+            {
+              "name": "is-compact",
+              "fieldName": "isCompact"
+            },
+            {
+              "name": "compact",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "compact"
             },
             {
               "name": "disabled",

@@ -522,6 +522,7 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     }
   }
   if (name === "AppBarButton" || name === "AppBarToggleButton") {
+    if (flag(node, "IsCompact")) el.setAttribute("is-compact", "");
     if (name === "AppBarToggleButton" && flag(node, "IsThreeState"))
       el.setAttribute("is-three-state", "");
     if (typeof node.p.Label === "string") el.setAttribute("label", node.p.Label);
