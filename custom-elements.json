@@ -8560,18 +8560,41 @@
             },
             {
               "kind": "field",
+              "name": "groupName",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "group-name"
+            },
+            {
+              "kind": "field",
               "name": "group",
               "type": {
                 "text": "string"
               },
               "default": "\"\"",
+              "deprecated": "Use group-name.",
               "attribute": "group"
+            },
+            {
+              "kind": "field",
+              "name": "fontWeight",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "font-weight"
+            },
+            {
+              "kind": "method",
+              "name": "updateGroup",
+              "privacy": "private"
             },
             {
               "kind": "method",
               "name": "select",
-              "privacy": "private",
-              "description": "Radio buttons in the same group clear each other, as the control does."
+              "privacy": "private"
             },
             {
               "kind": "field",
@@ -8842,12 +8865,29 @@
               "fieldName": "disabled"
             },
             {
+              "name": "group-name",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "groupName"
+            },
+            {
               "name": "group",
               "type": {
                 "text": "string"
               },
               "default": "\"\"",
+              "deprecated": "Use group-name.",
               "fieldName": "group"
+            },
+            {
+              "name": "font-weight",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "fontWeight"
             },
             {
               "name": "name",

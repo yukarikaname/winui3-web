@@ -3,6 +3,7 @@ import { customElement, property } from "lit/decorators.js";
 import { resetStyles } from "../internal/base.js";
 import { WinUIFormElement } from "../internal/form.js";
 import { generatedStyles } from "./radio-button.generated.js";
+import { fontWeight as cssFontWeight } from "../internal/text.js";
 
 /**
  * `winui-radio-button`: the WinUI 3 radio button.
@@ -128,7 +129,10 @@ export class WinUIRadioButton extends WinUIFormElement {
 
   @property({ type: Boolean, reflect: true }) checked = false;
   @property({ type: Boolean, reflect: true }) disabled = false;
+  @property({ attribute: "group-name" }) groupName = "";
+  /** @deprecated Use group-name. */
   @property() group = "";
+  @property({ attribute: "font-weight" }) fontWeight = "";
 
   protected override render() {
     return html`
@@ -150,15 +154,30 @@ export class WinUIRadioButton extends WinUIFormElement {
     `;
   }
 
-  /** Radio buttons in the same group clear each other, as the control does. */
-  private select() {
-    const scope = this.parentElement ?? document;
-    const group = this.group;
-    for (const other of scope.querySelectorAll("winui-radio-button")) {
-      if (other !== this && (group === "" || (other as WinUIRadioButton).group === group)) {
+  protected override updated(changed: Map<PropertyKey, unknown>) {
+    super.updated(changed);
+    this.style.fontWeight = this.fontWeight
+      ? /^\d+$/.test(this.fontWeight)
+        ? this.fontWeight
+        : cssFontWeight(this.fontWeight)
+      : "";
+    // RadioButton::OnChecked updates the group for programmatic changes too.
+    if (changed.has("checked") && this.checked) this.updateGroup();
+  }
+
+  private updateGroup() {
+    const name = this.groupName || this.group;
+    // GetParentForGroup uses the visual root for a named group and the parent otherwise.
+    const scope = (name ? this.getRootNode() : this.parentElement) as
+      Document | ShadowRoot | HTMLElement | null;
+    for (const other of scope?.querySelectorAll("winui-radio-button") ?? []) {
+      if (other !== this && ((other as WinUIRadioButton).groupName || other.group) === name) {
         (other as WinUIRadioButton).checked = false;
       }
     }
+  }
+
+  private select() {
     this.checked = true;
     this.dispatchEvent(new CustomEvent("checked", { bubbles: true, composed: true }));
   }

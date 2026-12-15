@@ -381,6 +381,12 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const increment = num(node, "MinuteIncrement");
     if (increment !== undefined) el.setAttribute("minute-increment", String(increment));
   }
+  if (name === "RadioButton") {
+    const group = str(node, "GroupName");
+    const weight = str(node, "FontWeight");
+    if (group) el.setAttribute("group-name", group);
+    if (weight) el.setAttribute("font-weight", weight);
+  }
   if (name === "CalendarView") {
     const selection = enumValue(node, "SelectionMode");
     if (selection !== undefined) {
