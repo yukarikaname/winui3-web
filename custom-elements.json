@@ -7304,11 +7304,32 @@
             },
             {
               "kind": "field",
+              "name": "passwordChar",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"●\"",
+              "description": "CPasswordBox::Initialize uses U+25CF BlackCircle.",
+              "attribute": "password-char"
+            },
+            {
+              "kind": "field",
+              "name": "passwordRevealMode",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"peek\"",
+              "description": "PasswordRevealMode: Peek, Hidden or Visible.",
+              "attribute": "password-reveal-mode"
+            },
+            {
+              "kind": "field",
               "name": "revealMode",
               "type": {
                 "text": "boolean"
               },
               "default": "true",
+              "deprecated": "Use password-reveal-mode=\"hidden\" to remove the button.",
               "attribute": "reveal-mode"
             },
             {
@@ -7344,6 +7365,45 @@
                 "name": "WinUIFormElement",
                 "module": "src/internal/form.ts"
               }
+            },
+            {
+              "kind": "method",
+              "name": "onRevealStart",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onRevealEnd",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onRevealKey",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
             },
             {
               "kind": "method",
@@ -7612,11 +7672,30 @@
               "fieldName": "value"
             },
             {
+              "name": "password-char",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"●\"",
+              "description": "CPasswordBox::Initialize uses U+25CF BlackCircle.",
+              "fieldName": "passwordChar"
+            },
+            {
+              "name": "password-reveal-mode",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"peek\"",
+              "description": "PasswordRevealMode: Peek, Hidden or Visible.",
+              "fieldName": "passwordRevealMode"
+            },
+            {
               "name": "reveal-mode",
               "type": {
                 "text": "boolean"
               },
               "default": "true",
+              "deprecated": "Use password-reveal-mode=\"hidden\" to remove the button.",
               "fieldName": "revealMode"
             },
             {

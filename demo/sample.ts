@@ -381,6 +381,14 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const increment = num(node, "MinuteIncrement");
     if (increment !== undefined) el.setAttribute("minute-increment", String(increment));
   }
+  if (name === "PasswordBox") {
+    const passwordChar = str(node, "PasswordChar");
+    if (passwordChar) el.setAttribute("password-char", passwordChar);
+    const reveal = enumValue(node, "PasswordRevealMode");
+    if (reveal !== undefined) {
+      el.setAttribute("password-reveal-mode", ["peek", "hidden", "visible"][reveal] ?? "peek");
+    }
+  }
   if (name === "CalendarDatePicker") {
     if (typeof node.p.PlaceholderText === "string")
       el.setAttribute("placeholder-text", node.p.PlaceholderText);

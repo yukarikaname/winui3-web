@@ -39,8 +39,15 @@ export class WinUIPasswordBox extends WinUIFormElement {
       :host(:focus-within) .root {
         border-bottom: 2px solid var(--winui-accent);
       }
+      .input-wrap {
+        position: relative;
+        display: flex;
+        flex: 1;
+        min-width: 0;
+      }
       input {
         flex: 1;
+        width: 100%;
         min-width: 0;
         border: 0;
         padding: 3px 6px 6px 10px;
@@ -51,6 +58,23 @@ export class WinUIPasswordBox extends WinUIFormElement {
       }
       input::placeholder {
         color: var(--winui-text-secondary);
+      }
+      input.masked {
+        color: transparent;
+        caret-color: var(--winui-text-primary);
+      }
+      input.masked::selection {
+        color: transparent;
+      }
+      .mask {
+        position: absolute;
+        inset: 0;
+        padding: 3px 6px 6px 10px;
+        overflow: hidden;
+        color: var(--winui-text-primary);
+        font: inherit;
+        white-space: pre;
+        pointer-events: none;
       }
       .reveal {
         display: grid;
@@ -76,6 +100,11 @@ export class WinUIPasswordBox extends WinUIFormElement {
 
   @property() placeholder = "";
   @property() value = "";
+  /** CPasswordBox::Initialize uses U+25CF BlackCircle. */
+  @property({ attribute: "password-char" }) passwordChar = "●";
+  /** PasswordRevealMode: Peek, Hidden or Visible. */
+  @property({ attribute: "password-reveal-mode" }) passwordRevealMode = "peek";
+  /** @deprecated Use password-reveal-mode="hidden" to remove the button. */
   @property({ type: Boolean, attribute: "reveal-mode" }) revealMode = true;
   @property({ type: Boolean, reflect: true }) disabled = false;
   @state() private revealed = false;
@@ -85,22 +114,36 @@ export class WinUIPasswordBox extends WinUIFormElement {
   }
 
   protected override render() {
+    const mode = this.passwordRevealMode.toLowerCase();
+    const visible = mode === "visible" || (mode === "peek" && this.revealed);
+    const customMask = !visible && this.passwordChar !== "●";
+    const mask = Array.from(this.value, () => Array.from(this.passwordChar)[0] ?? "●").join("");
     return html`
       <div class="root" part="root">
-        <input
-          type=${this.revealed ? "text" : "password"}
-          .value=${this.value}
-          placeholder=${this.placeholder}
-          ?disabled=${this.disabled}
-          @input=${this.onInput}
-        />
+        <div class="input-wrap">
+          <input
+            class=${customMask ? "masked" : ""}
+            type=${customMask || visible ? "text" : "password"}
+            .value=${this.value}
+            placeholder=${this.placeholder}
+            ?disabled=${this.disabled}
+            @input=${this.onInput}
+          />
+          ${customMask ? html`<span class="mask" aria-hidden="true">${mask}</span>` : null}
+        </div>
         ${
-          this.revealMode
+          mode === "peek" && this.revealMode
             ? html`<button
                 class="reveal"
                 part="reveal"
                 aria-label="Show password"
-                @click=${() => (this.revealed = !this.revealed)}
+                aria-pressed=${this.revealed}
+                ?disabled=${this.disabled}
+                @pointerdown=${this.onRevealStart}
+                @pointerup=${this.onRevealEnd}
+                @pointercancel=${this.onRevealEnd}
+                @keydown=${this.onRevealKey}
+                @keyup=${this.onRevealEnd}
               >
                 ${unsafeSVG(iconMarkup("RedEye"))}
               </button>`
@@ -108,6 +151,24 @@ export class WinUIPasswordBox extends WinUIFormElement {
         }
       </div>
     `;
+  }
+
+  private onRevealStart(event: PointerEvent) {
+    if (this.disabled || event.button !== 0) return;
+    event.preventDefault();
+    (event.currentTarget as HTMLButtonElement).setPointerCapture(event.pointerId);
+    this.revealed = true;
+  }
+
+  private onRevealEnd(event: Event) {
+    if (event.type === "keyup" && ![" ", "Enter"].includes((event as KeyboardEvent).key)) return;
+    this.revealed = false;
+  }
+
+  private onRevealKey(event: KeyboardEvent) {
+    if (![" ", "Enter"].includes(event.key)) return;
+    event.preventDefault();
+    this.revealed = true;
   }
 
   private onInput(event: Event) {
