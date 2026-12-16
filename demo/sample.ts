@@ -141,6 +141,42 @@ function scrollViewer(node: XbfNode): HTMLElement {
   return slot(el, childNodes(node));
 }
 
+/* VariableSizedWrapGrid uses a fixed occupancy map in the primary orientation. CSS Grid's
+   column/row auto-flow performs the same first-fit placement and honours both attached spans. */
+function applyVariableGridOrientation(el: HTMLElement, horizontal: boolean) {
+  const itemWidth = Number(el.dataset.itemWidth);
+  const itemHeight = Number(el.dataset.itemHeight);
+  const maximum = Number(el.dataset.maximum);
+  const width = itemWidth > 0 ? itemWidth + "px" : "auto";
+  const height = itemHeight > 0 ? itemHeight + "px" : "auto";
+  el.dataset.orientation = horizontal ? "horizontal" : "vertical";
+  el.style.gridAutoFlow = horizontal ? "row" : "column";
+  el.style.gridAutoColumns = width;
+  el.style.gridAutoRows = height;
+  el.style.gridTemplateColumns = horizontal ? `repeat(${maximum}, ${width})` : "";
+  el.style.gridTemplateRows = horizontal ? "" : `repeat(${maximum}, ${height})`;
+}
+
+function variableSizedWrapGrid(node: XbfNode): HTMLElement {
+  const el = div("x-variable-grid");
+  el.style.display = "grid";
+  el.dataset.itemWidth = String(num(node, "ItemWidth") ?? 0);
+  el.dataset.itemHeight = String(num(node, "ItemHeight") ?? 0);
+  el.dataset.maximum = String(num(node, "MaximumRowsOrColumns") ?? 1);
+  applyVariableGridOrientation(el, enumValue(node, "Orientation") === 1);
+  for (const childNode of childNodes(node)) {
+    const child = render(childNode);
+    if (!child) continue;
+    const rows = num(childNode, "RowSpan") ?? 1;
+    const columns = num(childNode, "ColumnSpan") ?? 1;
+    child.style.gridRow = "span " + rows;
+    child.style.gridColumn = "span " + columns;
+    el.append(child);
+  }
+  frame(node, el);
+  return el;
+}
+
 /* ---- text and media ----------------------------------------------------- */
 
 function textBlock(node: XbfNode): HTMLElement {
@@ -828,6 +864,8 @@ function control(node: XbfNode, name: string): HTMLElement | null {
       (el as HTMLElement & { actionButton: HTMLElement | null }).actionButton = render(action);
   }
   if (name === "RadioButton") {
+    const tag = str(node, "Tag");
+    if (tag) el.setAttribute("tag", tag);
     const group = str(node, "GroupName");
     const weight = str(node, "FontWeight");
     if (group) el.setAttribute("group-name", group);
@@ -1211,6 +1249,8 @@ function renderNode(node: XbfNode): HTMLElement | null {
     case "ScrollViewer":
     case "ScrollView":
       return scrollViewer(node);
+    case "VariableSizedWrapGrid":
+      return variableSizedWrapGrid(node);
     case "WrapPanel": {
       const el = div("x-stack");
       el.style.flexDirection = enumValue(node, "Orientation") === 1 ? "row" : "column";
@@ -1246,7 +1286,12 @@ function renderNode(node: XbfNode): HTMLElement | null {
       return shape(node, name);
     case "ControlExample":
       return controlExample(node);
-    case "RadioButtons":
+    case "RadioButtons": {
+      const el = div("x-page");
+      frame(node, el);
+      const items = nodeList(node.p.Items);
+      return slot(el, items.length ? items : childNodes(node));
+    }
     case "SampleThemeListener":
     case "DeferredElement": {
       const el = div("x-page");
@@ -1296,6 +1341,15 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindSample(file.roots, context.names);
     bindImplicitTransition(context.names);
     bindXamlCommands(context.names, context.commands);
+    /* VariableSizedWrapGridPage.xaml.cs: the selected RadioButton.Tag sets Orientation. */
+    const orientationGroup = context.names.get("OrientationGroup");
+    const variableGrid = context.names.get("Control1");
+    if (orientationGroup && variableGrid?.classList.contains("x-variable-grid")) {
+      orientationGroup.addEventListener("checked", (event) => {
+        const selected = event.target as HTMLElement;
+        applyVariableGridOrientation(variableGrid, selected.getAttribute("tag") === "Horizontal");
+      });
+    }
     /* IconElementPage.xaml.cs: Checked and Unchecked both reapply the bitmap mask. */
     const monochrome = context.names.get("MonochromeButton");
     const slices = context.names.get("SlicesIcon");
