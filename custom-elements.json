@@ -4953,6 +4953,14 @@
         },
         {
           "kind": "js",
+          "name": "WinUIRadioMenuFlyoutItem",
+          "declaration": {
+            "name": "WinUIRadioMenuFlyoutItem",
+            "module": "./menu-flyout/radio-menu-flyout-item.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "WinUIRatingControl",
           "declaration": {
             "name": "WinUIRatingControl",
@@ -7585,7 +7593,7 @@
             {
               "kind": "method",
               "name": "invoke",
-              "privacy": "private"
+              "privacy": "protected"
             },
             {
               "kind": "method",
@@ -7714,6 +7722,191 @@
           "declaration": {
             "name": "WinUIMenuFlyoutSubItem",
             "module": "./menu-flyout-sub-item.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/menu-flyout/radio-menu-flyout-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A MenuFlyoutItem with radio semantics and a CheckMark instead of a toggle on each click.",
+          "name": "WinUIRadioMenuFlyoutItem",
+          "members": [
+            {
+              "kind": "field",
+              "name": "_checked",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "groupName",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "group-name"
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "updateGroup",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "invoke",
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "icon",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "accelerator",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "accelerator",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "group-name",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "groupName"
+            },
+            {
+              "name": "checked",
+              "fieldName": "checked"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "icon",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "name": "accelerator",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "accelerator",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "WinUIMenuFlyoutItem",
+            "module": "/src/menu-flyout/menu-flyout.js"
+          },
+          "tagName": "winui-radio-menu-flyout-item",
+          "customElement": true,
+          "events": [
+            {
+              "name": "invoke",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-radio-menu-flyout-item",
+          "declaration": {
+            "name": "WinUIRadioMenuFlyoutItem",
+            "module": "src/menu-flyout/radio-menu-flyout-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIRadioMenuFlyoutItem",
+          "declaration": {
+            "name": "WinUIRadioMenuFlyoutItem",
+            "module": "src/menu-flyout/radio-menu-flyout-item.ts"
           }
         }
       ]

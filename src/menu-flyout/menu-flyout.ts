@@ -103,7 +103,7 @@ export class WinUIMenuFlyout extends WinUIElement {
   private commands(): HTMLButtonElement[] {
     const items = [
       ...this.querySelectorAll<WinUIMenuFlyoutItem>(
-        "winui-menu-flyout-item, winui-menu-flyout-sub-item",
+        "winui-menu-flyout-item, winui-menu-flyout-sub-item, winui-radio-menu-flyout-item",
       ),
     ];
     return items.flatMap((item) => {
@@ -233,7 +233,7 @@ export class WinUIMenuFlyoutItem extends WinUIElement {
     `;
   }
 
-  private invoke() {
+  protected invoke() {
     this.dispatchEvent(new CustomEvent("invoke", { bubbles: true, composed: true }));
   }
 }

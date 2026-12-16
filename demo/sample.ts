@@ -315,6 +315,7 @@ const TAG: Record<string, string> = {
   ComboBoxItem: "winui-combo-box-item",
   NavigationViewItem: "winui-navigation-item",
   RefreshContainer: "winui-pull-to-refresh",
+  RadioMenuFlyoutItem: "winui-radio-menu-flyout-item",
 };
 
 const TEXT_CONTROLS = new Set([
@@ -994,6 +995,11 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     }
   }
   if (name === "PivotItem") slot(el, childNodes(node));
+  if (name === "RadioMenuFlyoutItem") {
+    el.textContent = str(node, "Text");
+    el.setAttribute("group-name", str(node, "GroupName"));
+    if (flag(node, "IsChecked")) el.setAttribute("checked", "");
+  }
   if (name === "MenuFlyoutSubItem") el.setAttribute("text", str(node, "Text"));
   if (name === "MenuFlyoutItem") {
     el.textContent = str(node, "Text");
@@ -1204,7 +1210,11 @@ export function renderSample(file: XbfFile): HTMLElement {
       if (bar?.tagName !== "WINUI-MENU-BAR" || !selected) continue;
       bar.addEventListener("invoke", (event) => {
         const item = event.target as HTMLElement;
-        if (item.tagName !== "WINUI-MENU-FLYOUT-ITEM") return;
+        if (
+          item.tagName !== "WINUI-MENU-FLYOUT-ITEM" &&
+          item.tagName !== "WINUI-RADIO-MENU-FLYOUT-ITEM"
+        )
+          return;
         selected.textContent = "You clicked: " + item.textContent?.trim();
       });
     }

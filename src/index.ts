@@ -69,6 +69,7 @@ export {
   WinUIMenuFlyoutItem,
   WinUIMenuFlyoutSeparator,
 } from "./menu-flyout/menu-flyout.js";
+export { WinUIRadioMenuFlyoutItem } from "./menu-flyout/radio-menu-flyout-item.js";
 export {
   animate,
   implicit,

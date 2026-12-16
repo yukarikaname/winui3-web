@@ -192,7 +192,17 @@ export class WinUIMenuBarItem extends WinUIElement {
     this.addEventListener("pointerenter", this.onPointerEnter);
     this.addEventListener("click", (event) => {
       if (!this.open) return;
-      if ((event.target as HTMLElement).closest("winui-menu-flyout-item")) this.hideMenu();
+      if (
+        event
+          .composedPath()
+          .some(
+            (node) =>
+              node instanceof HTMLElement &&
+              (node.tagName === "WINUI-MENU-FLYOUT-ITEM" ||
+                node.tagName === "WINUI-RADIO-MENU-FLYOUT-ITEM"),
+          )
+      )
+        this.hideMenu();
     });
   }
 
