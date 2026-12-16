@@ -32,6 +32,7 @@ export type { XbfFile, XbfNode } from "./xaml/node.js";
 
 import { bindSample } from "./xaml/bind.js";
 import { bindImplicitTransition } from "./implicit-transition.js";
+import { bindTitleBarSample } from "./title-bar-sample.js";
 import { acceleratorName, bindXamlCommands, collectXamlCommands } from "./xaml-command.js";
 
 const iconNames = new Map(
@@ -1306,6 +1307,7 @@ function renderNode(node: XbfNode): HTMLElement | null {
     }
     case "XamlUICommand":
       return null;
+    case "Binding":
     case "ResourceDictionary":
     case "Style":
     case "DataTemplate":
@@ -1340,6 +1342,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     // x:Bind is applied once the page exists, then kept live by the source controls.
     bindSample(file.roots, context.names);
     bindImplicitTransition(context.names);
+    bindTitleBarSample(context.names);
     bindXamlCommands(context.names, context.commands);
     /* VariableSizedWrapGridPage.xaml.cs: the selected RadioButton.Tag sets Orientation. */
     const orientationGroup = context.names.get("OrientationGroup");

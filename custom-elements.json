@@ -16260,6 +16260,16 @@
             },
             {
               "kind": "field",
+              "name": "subtitle",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "PART_SubtitleText is visible only when this is nonempty.",
+              "attribute": "subtitle"
+            },
+            {
+              "kind": "field",
               "name": "appIcon",
               "type": {
                 "text": "string"
@@ -16385,6 +16395,15 @@
               "default": "\"\"",
               "description": "The window title. Named heading because HTMLElement already owns `title`.",
               "fieldName": "heading"
+            },
+            {
+              "name": "subtitle",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "PART_SubtitleText is visible only when this is nonempty.",
+              "fieldName": "subtitle"
             },
             {
               "name": "app-icon",

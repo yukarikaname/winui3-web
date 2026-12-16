@@ -80,13 +80,24 @@ export class WinUITitleBar extends WinUIElement {
         margin: 0 16px 0 14px;
         object-fit: contain;
       }
-      .title {
-        /* CaptionTextBlockStyle: 12px normal. */
-        margin-inline-end: 8px;
+      .title,
+      .subtitle {
+        /* CaptionTextBlockStyle: 12px normal, NoWrap and CharacterEllipsis. */
         font-size: 12px;
         line-height: 16px;
         font-weight: 400;
         white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .title {
+        /* TitleBarTitleMargin. */
+        margin-inline-end: 8px;
+      }
+      .subtitle {
+        /* TitleBarSubtitleMargin and TitleBarSubtitleForegroundBrush. */
+        margin-inline-end: 16px;
+        color: var(--winui-text-secondary);
       }
       .content {
         display: flex;
@@ -141,6 +152,8 @@ export class WinUITitleBar extends WinUIElement {
 
   /** The window title. Named heading because HTMLElement already owns `title`. */
   @property() heading = "";
+  /** PART_SubtitleText is visible only when this is nonempty. */
+  @property() subtitle = "";
   @property({ attribute: "app-icon" }) appIcon = "";
   /** Image URL or a built-in Segoe icon name; overrides app-icon. */
   @property({ attribute: "icon-source" }) iconSource = "";
@@ -205,7 +218,8 @@ export class WinUITitleBar extends WinUIElement {
               ? html`<img class="app-icon" src=${this.appIcon} alt="" />`
               : null
         }
-        <span class="title">${this.heading}</span>
+        ${this.heading ? html`<span class="title">${this.heading}</span>` : null}
+        ${this.subtitle ? html`<span class="subtitle">${this.subtitle}</span>` : null}
         <div class="content"><slot></slot></div>
         <div class="right-header" part="right-header">
           ${this.rightHeader}<slot name="right-header"></slot>
