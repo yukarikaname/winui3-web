@@ -743,6 +743,7 @@ export function searchPage(query: string, catalogue: CatalogueGroup[]): HTMLElem
   const nav = document.createElement("winui-navigation-view");
   nav.className = "search-filters";
   nav.setAttribute("pane-display-mode", "top");
+  nav.setAttribute("is-settings-visible", "false");
   nav.setAttribute("aria-label", "Search results");
   const list = document.createElement("div");
   list.className = "search-results";

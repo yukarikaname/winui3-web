@@ -7757,7 +7757,7 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/navigation-view/navigation-view.ts",
+      "path": "src/navigation-view/navigation-item.ts",
       "declarations": [
         {
           "kind": "class",
@@ -8001,7 +8001,47 @@
           },
           "tagName": "winui-navigation-item",
           "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-navigation-header",
+          "declaration": {
+            "name": "WinUINavigationHeader",
+            "module": "src/navigation-view/navigation-item.ts"
+          }
         },
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-navigation-item",
+          "declaration": {
+            "name": "WinUINavigationItem",
+            "module": "src/navigation-view/navigation-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUINavigationHeader",
+          "declaration": {
+            "name": "WinUINavigationHeader",
+            "module": "src/navigation-view/navigation-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUINavigationItem",
+          "declaration": {
+            "name": "WinUINavigationItem",
+            "module": "src/navigation-view/navigation-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/navigation-view/navigation-view.ts",
+      "declarations": [
         {
           "kind": "class",
           "description": "`winui-navigation-view`: the left navigation pane.\n\nThe compact pane is 48px (`NavigationViewCompactPaneLength`) and an item is a 40x36 rounded\nrectangle with a 2px vertical margin. Selection is a `SubtleFillColorSecondary` wash, the 3.5%\nblack WinUI 3 paints (#EAEAEA over Mica). Expanding a group opens the pane at\n`OpenPaneLength` 320 and shows its children.",
@@ -8019,13 +8059,165 @@
             },
             {
               "kind": "field",
-              "name": "open",
+              "name": "_open",
               "type": {
                 "text": "boolean"
               },
-              "default": "false",
+              "privacy": "private",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "adapting",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "forceClosed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "displayMode",
+              "type": {
+                "text": "\"expanded\" | \"compact\" | \"minimal\""
+              },
+              "privacy": "private",
+              "default": "\"minimal\""
+            },
+            {
+              "kind": "field",
+              "name": "displayInitialized",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "description": "NavigationView.properties.cpp: IsPaneOpen defaults to true.",
               "attribute": "open",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "autoSuggestBox",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "compactModeThresholdWidth",
+              "type": {
+                "text": "number"
+              },
+              "default": "641",
+              "description": "NavigationView.properties.cpp: CompactModeThresholdWidth defaults to 641.",
+              "attribute": "compact-mode-threshold-width"
+            },
+            {
+              "kind": "field",
+              "name": "expandedModeThresholdWidth",
+              "type": {
+                "text": "number"
+              },
+              "default": "1008",
+              "attribute": "expanded-mode-threshold-width"
+            },
+            {
+              "kind": "field",
+              "name": "footerMenuItems",
+              "type": {
+                "text": "HTMLElement[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isBackButtonVisible",
+              "type": {
+                "text": "\"collapsed\" | \"visible\" | \"auto\""
+              },
+              "default": "\"auto\"",
+              "attribute": "is-back-button-visible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "isSettingsVisible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "is-settings-visible"
+            },
+            {
+              "kind": "field",
+              "name": "menuItemTemplateSelector",
+              "type": {
+                "text": "((data: unknown) => (data: unknown) => unknown) | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "menuItems",
+              "type": {
+                "text": "HTMLElement[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "paneCustomContent",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "paneFooter",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "paneDisplayMode",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"auto\"",
+              "attribute": "pane-display-mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selectionFollowsFocus",
+              "type": {
+                "text": "\"disabled\" | \"enabled\""
+              },
+              "default": "\"disabled\"",
+              "attribute": "selection-follows-focus",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "templates",
+              "privacy": "private",
+              "default": "new WeakMap<HTMLElement, (data: unknown) => unknown>()"
             },
             {
               "kind": "field",
@@ -8087,6 +8279,29 @@
             },
             {
               "kind": "field",
+              "name": "onBack",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onResize",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "selectValue",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "WinUINavigationItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
               "name": "onSelect",
               "privacy": "private"
             },
@@ -8125,6 +8340,34 @@
             },
             {
               "kind": "method",
+              "name": "updateDisplayMode",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "previousPaneMode",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "NavigationView.cpp UpdateAdaptiveLayout: display mode, not every render, drives IsPaneOpen."
+            },
+            {
+              "kind": "method",
+              "name": "setAdaptiveOpen",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "syncPane",
               "privacy": "private",
               "description": "The pane's state lives on the view; items need it to lay out their label."
@@ -8146,6 +8389,24 @@
             },
             {
               "kind": "method",
+              "name": "syncSettings",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "applyTemplate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "WinUINavigationItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "syncSelection",
               "privacy": "private"
             },
@@ -8158,18 +8419,15 @@
               }
             }
           ],
-          "attributes": [
+          "events": [
             {
-              "name": "open",
+              "name": "selection-change",
               "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "open"
-            },
-            {
-              "name": "pane-display-mode"
-            },
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "attributes": [
             {
               "name": "selected",
               "type": {
@@ -8177,6 +8435,60 @@
               },
               "default": "\"\"",
               "fieldName": "selected"
+            },
+            {
+              "name": "open",
+              "description": "NavigationView.properties.cpp: IsPaneOpen defaults to true.",
+              "fieldName": "open"
+            },
+            {
+              "name": "compact-mode-threshold-width",
+              "type": {
+                "text": "number"
+              },
+              "default": "641",
+              "description": "NavigationView.properties.cpp: CompactModeThresholdWidth defaults to 641.",
+              "fieldName": "compactModeThresholdWidth"
+            },
+            {
+              "name": "expanded-mode-threshold-width",
+              "type": {
+                "text": "number"
+              },
+              "default": "1008",
+              "fieldName": "expandedModeThresholdWidth"
+            },
+            {
+              "name": "is-back-button-visible",
+              "type": {
+                "text": "\"collapsed\" | \"visible\" | \"auto\""
+              },
+              "default": "\"auto\"",
+              "fieldName": "isBackButtonVisible"
+            },
+            {
+              "name": "is-settings-visible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "isSettingsVisible"
+            },
+            {
+              "name": "pane-display-mode",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"auto\"",
+              "fieldName": "paneDisplayMode"
+            },
+            {
+              "name": "selection-follows-focus",
+              "type": {
+                "text": "\"disabled\" | \"enabled\""
+              },
+              "default": "\"disabled\"",
+              "fieldName": "selectionFollowsFocus"
             }
           ],
           "superclass": {
@@ -8190,22 +8502,6 @@
       "exports": [
         {
           "kind": "custom-element-definition",
-          "name": "winui-navigation-header",
-          "declaration": {
-            "name": "WinUINavigationHeader",
-            "module": "src/navigation-view/navigation-view.ts"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "winui-navigation-item",
-          "declaration": {
-            "name": "WinUINavigationItem",
-            "module": "src/navigation-view/navigation-view.ts"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
           "name": "winui-navigation-view",
           "declaration": {
             "name": "WinUINavigationView",
@@ -8217,7 +8513,7 @@
           "name": "WinUINavigationHeader",
           "declaration": {
             "name": "WinUINavigationHeader",
-            "module": "src/navigation-view/navigation-view.ts"
+            "module": "./navigation-item.js"
           }
         },
         {
@@ -8225,7 +8521,7 @@
           "name": "WinUINavigationItem",
           "declaration": {
             "name": "WinUINavigationItem",
-            "module": "src/navigation-view/navigation-view.ts"
+            "module": "./navigation-item.js"
           }
         },
         {
@@ -8234,6 +8530,27 @@
           "declaration": {
             "name": "WinUINavigationView",
             "module": "src/navigation-view/navigation-view.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/navigation-view/pane-styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "paneStyles",
+          "default": "` :host { display: flex; flex-direction: column; /* Safari's automatic dark mode darkens a pane that declares light only; the pane supports both themes through its tokens, so tell it so. */ color-scheme: light dark; width: 48px; height: 100%; overflow: hidden; /* NavigationViewDefaultPaneBackground is AcrylicInAppFillColorDefaultBrush. */ /* SplitViewPaneAnimationCloseDuration is 100ms. */ transition: width 100ms var(--winui-ease-standard); } /* * Compact mode is SplitView's CompactOverlay: the 48px pane overlays the content, and opening * it overlays the full 320px instead of pushing the page. Minimal hides the rail entirely. */ :host([overlay]) { position: absolute; top: 0; inset-inline-start: 0; height: 100%; z-index: 30; } :host([overlay][open]) { box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14); } :host([minimal]:not([open])) { width: 0; } /* Open pane: NavigationViewOpenPaneThemeLength, used when the pane is expanded. */ :host([open]) { width: 320px; border-inline-end: 1px solid var(--winui-card-stroke); /* OverlayCornerRadius, on the pane's trailing edge. */ border-start-end-radius: 8px; border-end-end-radius: 8px; /* SplitViewPaneAnimationOpenDuration is 200ms. */ transition-duration: 200ms; } :host([open]) nav { align-items: stretch; } /* NavigationViewPaneContentGridMargin is -1,3 and the item margin is 4,2. */ nav { display: flex; flex-direction: column; align-items: center; width: 100%; flex: 1; min-height: 0; padding: 3px 0; /* NavigationView wraps the pane in a ScrollViewer with VerticalScrollBarVisibility=Auto, so a long menu scrolls instead of being clipped by the shell. */ overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; /* NavigationViewDefaultPaneBackground is AcrylicInAppFillColorDefaultBrush. The fallback colour sits on the pane element: Safari does not paint a :host background here. */ background-color: var(--winui-acrylic-inapp-fallback); } /* Slotted items are not stretched by the slot itself; without this the open pane's rows collapse to their label width. */ ::slotted(winui-navigation-item), ::slotted(winui-navigation-header) { width: 100%; } .back { display: grid; place-items: center; align-self: flex-start; width: 40px; height: 36px; margin: 2px 4px; border: 0; border-radius: 4px; background: transparent; color: var(--winui-text-primary); } .auto-suggest:empty, .pane-custom-content:empty, .pane-footer:empty { display: none; } /* The footer (Settings) is a fixed pane row in the source, not part of the scrolled list. */ ::slotted(winui-navigation-item[footer]), ::slotted(winui-navigation-item[slot=\"footer\"]) { margin-top: auto; position: sticky; bottom: 0; background: var(--winui-acrylic-inapp-fallback); } /* * Top mode (PaneDisplayMode=\"Top\"): a 48px strip (NavigationViewTopPaneHeight) whose items sit * in a row with a 4px outer margin (TopNavigationViewTopNavGridMargin). The separator header * is a horizontal rule in left mode only. */ :host([pane-display-mode=\"top\"]) { width: 100%; height: 48px; border-inline-end: 0; border-bottom: 1px solid var(--winui-card-stroke); } :host([pane-display-mode=\"top\"]) nav { flex-direction: row; align-items: stretch; gap: 0; padding: 0 4px; } /* Top items are sized by their label; the open pane's width: 100% would stretch them and leave the selected fill wider than the tab. */ :host([pane-display-mode=\"top\"]) ::slotted(winui-navigation-item) { width: auto; } :host([pane-display-mode=\"top\"]) ::slotted(winui-navigation-header) { display: none; } :host([pane-display-mode=\"top\"]) ::slotted(winui-navigation-item[footer]), :host([pane-display-mode=\"top\"]) ::slotted(winui-navigation-item[slot=\"footer\"]) { margin-top: 0; margin-inline-start: auto; } `"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "paneStyles",
+          "declaration": {
+            "name": "paneStyles",
+            "module": "src/navigation-view/pane-styles.ts"
           }
         }
       ]

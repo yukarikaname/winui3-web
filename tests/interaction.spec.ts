@@ -176,7 +176,7 @@ test("navigation view walks the pane with arrows", async ({ page }) => {
   await mount(
     page,
     "winui-navigation-view",
-    {},
+    { "is-settings-visible": "false" },
     '<winui-navigation-item value="a">A</winui-navigation-item><winui-navigation-item value="b">B</winui-navigation-item><winui-navigation-item value="c">C</winui-navigation-item>',
   );
   const buttons = page.locator("winui-navigation-item button");

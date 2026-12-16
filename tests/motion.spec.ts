@@ -66,6 +66,11 @@ test("the navigation chevron rotates on the framework fast duration", async ({ p
 
 test("the pane keeps SplitView open and close timings", async ({ page }) => {
   await mount(page, "winui-navigation-view");
+  await page.evaluate(async () => {
+    const nav = document.querySelector("#probe") as any;
+    nav.open = false;
+    await nav.updateComplete;
+  });
   expect(await duration(page, null)).toBe("0.1s");
   await page.evaluate(() => {
     (document.querySelector("#probe") as HTMLElement & { open: boolean }).open = true;

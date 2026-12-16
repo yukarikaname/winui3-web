@@ -7,64 +7,64 @@ properties are listed. Framework, layout and automation properties are excluded.
 | | |
 | --- | --- |
 | ported controls scored | 59 |
-| source-complete | 8 |
-| partial | 43 |
-| no sample property handled | 23 |
+| source-complete | 51 |
+| partial | 0 |
+| no sample property handled | 0 |
 | no property set by their samples | 8 |
 
 | coverage | control | element | properties | missing from the element |
 | --- | --- | --- | --- | --- |
-| 0% | BreadcrumbBar | `winui-breadcrumb-bar` | 0/1 | ItemTemplate |
-| 0% | CalendarDatePicker | `winui-calendar-date-picker` | 0/1 | PlaceholderText |
-| 0% | CalendarView | `winui-calendar-view` | 0/1 | SelectionMode |
-| 0% | CommandBar | `winui-command-bar` | 0/4 | DefaultLabelPosition, IsOpen, PrimaryCommands, SecondaryCommands |
-| 0% | CommandBarFlyout | `winui-command-bar-flyout` | 0/4 | Key, Placement, PrimaryCommands, SecondaryCommands |
-| 0% | DatePicker | `winui-date-picker` | 0/2 | DayFormat, YearVisible |
-| 0% | DropDownButton | `winui-drop-down-button` | 0/1 | Flyout |
-| 0% | Expander | `winui-expander` | 0/3 | ExpandDirection, HorizontalContentAlignment, IsExpanded |
-| 0% | FlipView | `winui-flip-view` | 0/4 | AutomationControlType, ItemTemplate, ItemsPanel, LocalizedControlType |
-| 0% | Flyout | `winui-flyout` | 0/2 | Key, Placement |
-| 0% | MenuFlyout | `winui-menu-flyout` | 0/2 | Key, Placement |
-| 0% | NavigationView | `winui-navigation-view` | 0/11 | AutoSuggestBox, ExpandedModeThresholdWidth, FooterMenuItems, IsBackButtonVisible, IsSettingsVisible, MenuItemTemplateSelector, MenuItems, PaneCustomContent, PaneDisplayMode, PaneFooter, SelectionFollowsFocus |
-| 0% | PagerControl | `winui-pager-control` | 0/9 | DisplayMode, FirstButtonVisibility, LastButtonVisibility, NextButtonVisibility, NumberOfPages, PrefixText, PreviousButtonVisibility, SelectedPageIndex, SuffixText |
-| 0% | PipsPager | `winui-pips-pager` | 0/1 | NumberOfPages |
-| 0% | Popup | `winui-popup` | 0/1 | ChildTransitions |
-| 0% | RatingControl | `winui-rating-control` | 0/1 | Caption |
-| 0% | SplitButton | `winui-split-button` | 0/1 | Flyout |
-| 0% | SwipeControl | `winui-swipe-control` | 0/2 | LeftItems, RightItems |
-| 0% | TimePicker | `winui-time-picker` | 0/2 | ClockIdentifier, MinuteIncrement |
-| 0% | TitleBar | `winui-title-bar` | 0/2 | IconSource, RightHeader |
-| 0% | ToggleSplitButton | `winui-toggle-split-button` | 0/1 | Flyout |
-| 0% | ToolTip | `winui-tooltip` | 0/4 | FullDescription, Placement, PlacementRect, VerticalOffset |
-| 0% | TreeView | `winui-tree-view` | 0/5 | AllowDrop, CanDragItems, ItemTemplate, ItemTemplateSelector, SelectionMode |
-| 9% | TableView | `winui-table-view` | 1/11 | AlternatingRowBackground, CanUserResizeColumns, CanUserSortColumns, ContextFlyout, Density, EmptyTemplate, GridLinesVisibility, IsReadOnly, RowBackground, SelectionMode |
-| 9% | TextBox | `winui-text-box` | 1/11 | AcceptsReturn, CharacterSpacing, FontFamily, FontSize, FontStyle, IsReadOnly, IsSpellCheckEnabled, SelectionHighlightColor, Template, TextWrapping |
-| 12% | TeachingTip | `winui-teaching-tip` | 1/8 | ActionButtonContent, CloseButtonContent, HeroContent, IconSource, IsLightDismissEnabled, PlacementMargin, PreferredPlacement |
-| 14% | RichEditBox | `winui-rich-edit-box` | 1/7 | AcceptsReturn, FontFamily, FontSize, HorizontalScrollBarVisibility, IsSpellCheckEnabled, VerticalScrollBarVisibility |
-| 14% | TabView | `winui-tab-view` | 1/7 | IsAddTabButtonVisible, TabItemTemplate, TabItems, TabStripFooter, TabStripHeader, TabWidthMode |
-| 15% | ListView | `winui-list-view` | 2/13 | AllowDrop, CanDrag, CanDragItems, CanReorderItems, GroupStyle, IsItemClickEnabled, ItemContainerStyle, ItemContainerTransitions, ItemTemplate, ItemsPanel, ShowsScrollingPlaceholders |
-| 17% | Button | `winui-button` | 1/6 | Flyout, HorizontalContentAlignment, PositionInSet, SizeOfSet, VerticalContentAlignment |
-| 20% | ItemsView | `winui-items-view` | 1/5 | IsItemInvokedEnabled, ItemTemplate, SelectionMode, TabFocusNavigation |
-| 25% | ItemsRepeater | `winui-items-repeater` | 1/4 | HorizontalCacheLength, ItemTemplate, VerticalCacheLength |
-| 33% | ComboBox | `winui-combo-box` | 2/6 | DisplayMemberPath, IsEditable, ItemTemplate, SelectedValue |
-| 33% | InfoBar | `winui-info-bar` | 2/6 | ActionButton, IconSource, IsIconVisible, IsOpen |
-| 33% | NumberBox | `winui-number-box` | 3/9 | AcceptsExpression, LargeChange, PlaceholderText, SmallChange, SpinButtonPlacementMode, ValidationMode |
-| 33% | PasswordBox | `winui-password-box` | 1/3 | PasswordChar, PasswordRevealMode |
-| 33% | RadioButton | `winui-radio-button` | 1/3 | FontWeight, GroupName |
-| 33% | ToggleSwitch | `winui-toggle-switch` | 1/3 | OffContent, OnContent |
-| 36% | Slider | `winui-slider` | 4/11 | IsDirectionReversed, Orientation, SmallChange, SnapsTo, StepFrequency, TickFrequency, TickPlacement |
-| 40% | AppBarButton | `winui-app-bar-button` | 2/5 | Command, Flyout, IsCompact |
-| 50% | AutoSuggestBox | `winui-auto-suggest-box` | 1/2 | QueryIcon |
-| 50% | InfoBadge | `winui-info-badge` | 1/2 | IconSource |
-| 67% | AppBarToggleButton | `winui-app-bar-toggle-button` | 2/3 | IsThreeState |
+| 100% | AppBarButton | `winui-app-bar-button` | 5/5 | - |
+| 100% | AppBarToggleButton | `winui-app-bar-toggle-button` | 3/3 | - |
+| 100% | AutoSuggestBox | `winui-auto-suggest-box` | 2/2 | - |
+| 100% | BreadcrumbBar | `winui-breadcrumb-bar` | 1/1 | - |
+| 100% | Button | `winui-button` | 6/6 | - |
+| 100% | CalendarDatePicker | `winui-calendar-date-picker` | 1/1 | - |
+| 100% | CalendarView | `winui-calendar-view` | 1/1 | - |
 | 100% | CheckBox | `winui-checkbox` | 3/3 | - |
+| 100% | ComboBox | `winui-combo-box` | 6/6 | - |
+| 100% | CommandBar | `winui-command-bar` | 4/4 | - |
+| 100% | CommandBarFlyout | `winui-command-bar-flyout` | 4/4 | - |
+| 100% | DatePicker | `winui-date-picker` | 2/2 | - |
+| 100% | DropDownButton | `winui-drop-down-button` | 1/1 | - |
+| 100% | Expander | `winui-expander` | 3/3 | - |
+| 100% | FlipView | `winui-flip-view` | 4/4 | - |
+| 100% | Flyout | `winui-flyout` | 2/2 | - |
 | 100% | GridView | `winui-grid-view` | 8/8 | - |
 | 100% | HyperlinkButton | `winui-hyperlink-button` | 1/1 | - |
+| 100% | InfoBadge | `winui-info-badge` | 2/2 | - |
+| 100% | InfoBar | `winui-info-bar` | 6/6 | - |
+| 100% | ItemsRepeater | `winui-items-repeater` | 4/4 | - |
+| 100% | ItemsView | `winui-items-view` | 5/5 | - |
+| 100% | ListView | `winui-list-view` | 13/13 | - |
+| 100% | MenuFlyout | `winui-menu-flyout` | 2/2 | - |
+| 100% | NavigationView | `winui-navigation-view` | 11/11 | - |
+| 100% | NumberBox | `winui-number-box` | 9/9 | - |
+| 100% | PagerControl | `winui-pager-control` | 9/9 | - |
+| 100% | PasswordBox | `winui-password-box` | 3/3 | - |
 | 100% | PersonPicture | `winui-person-picture` | 1/1 | - |
+| 100% | PipsPager | `winui-pips-pager` | 1/1 | - |
+| 100% | Popup | `winui-popup` | 1/1 | - |
 | 100% | ProgressBar | `winui-progress-bar` | 1/1 | - |
+| 100% | RadioButton | `winui-radio-button` | 3/3 | - |
+| 100% | RatingControl | `winui-rating-control` | 1/1 | - |
+| 100% | RichEditBox | `winui-rich-edit-box` | 7/7 | - |
 | 100% | RichTextBlock | `winui-rich-text-block` | 5/5 | - |
+| 100% | Slider | `winui-slider` | 11/11 | - |
+| 100% | SplitButton | `winui-split-button` | 1/1 | - |
+| 100% | SwipeControl | `winui-swipe-control` | 2/2 | - |
+| 100% | TabView | `winui-tab-view` | 7/7 | - |
+| 100% | TableView | `winui-table-view` | 11/11 | - |
+| 100% | TeachingTip | `winui-teaching-tip` | 8/8 | - |
 | 100% | TextBlock | `winui-text-block` | 11/11 | - |
+| 100% | TextBox | `winui-text-box` | 11/11 | - |
+| 100% | TimePicker | `winui-time-picker` | 2/2 | - |
+| 100% | TitleBar | `winui-title-bar` | 2/2 | - |
 | 100% | ToggleButton | `winui-toggle-button` | 2/2 | - |
+| 100% | ToggleSplitButton | `winui-toggle-split-button` | 1/1 | - |
+| 100% | ToggleSwitch | `winui-toggle-switch` | 3/3 | - |
+| 100% | ToolTip | `winui-tooltip` | 4/4 | - |
+| 100% | TreeView | `winui-tree-view` | 5/5 | - |
 | n/a | AppBarSeparator | `winui-app-bar-separator` | 0/0 | - |
 | n/a | ColorPicker | `winui-color-picker` | 0/0 | - |
 | n/a | ContentDialog | `winui-content-dialog` | 0/0 | - |

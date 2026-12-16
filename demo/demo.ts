@@ -58,7 +58,8 @@ function setPane(value: string) {
     nav.setAttribute("pane-display-mode", "top");
     shell.dataset.pane = "top";
   } else {
-    nav.removeAttribute("pane-display-mode");
+    /* syncNavMode chooses a concrete mode from the Gallery window, including ?w/?h. */
+    nav.setAttribute("pane-display-mode", "leftcompact");
     delete shell.dataset.pane;
   }
 }
@@ -226,9 +227,11 @@ function syncNavMode() {
   if (mode !== navMode) {
     navMode = mode;
     window_.dataset.navMode = mode;
-    nav.toggleAttribute("minimal", mode === "minimal");
-    nav.toggleAttribute("overlay", mode !== "expanded");
-    nav.open = mode === "expanded";
+    if (paneValue() === "Left") {
+      nav.paneDisplayMode =
+        mode === "expanded" ? "Left" : mode === "compact" ? "LeftCompact" : "LeftMinimal";
+      if (mode === "compact") nav.open = false;
+    }
   }
   syncColumn();
 }

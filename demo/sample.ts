@@ -31,6 +31,13 @@ export type { XbfFile, XbfNode } from "./xaml/node.js";
 
 import { bindSample } from "./xaml/bind.js";
 
+function enumName(node: XbfNode, property: string, names: string[]): string | undefined {
+  const value = node.p[property];
+  if (typeof value === "string") return value.toLowerCase();
+  const ordinal = enumValue(node, property);
+  return ordinal === undefined ? undefined : names[ordinal];
+}
+
 function slot(el: HTMLElement, nodes: XbfNode[]) {
   for (const node of nodes) {
     const child = render(node);
@@ -45,7 +52,10 @@ function stack(node: XbfNode): HTMLElement {
   const spacing = num(node, "Spacing");
   if (spacing !== undefined) el.style.gap = spacing + "px";
   frame(node, el);
-  return slot(el, childNodes(node));
+  /* NavigationViewPage.xaml's compiled StackPanel keeps Resources in c and its actual
+     ControlExample children in Children; a non-empty c must not hide the latter. */
+  const children = nodeList(node.p.Children);
+  return slot(el, children.length ? children : childNodes(node));
 }
 
 /* GridLength keeps its unit in the dump: 0 Auto, 1 Pixel, 2 Star. A definition with
@@ -467,6 +477,65 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     if (placement) el.setAttribute("spin-button-placement-mode", placement);
     const validation = str(node, "ValidationMode");
     if (validation) el.setAttribute("validation-mode", validation);
+  }
+  if (name === "NavigationView") {
+    for (const [property, attribute] of [
+      ["ExpandedModeThresholdWidth", "expanded-mode-threshold-width"],
+      ["CompactModeThresholdWidth", "compact-mode-threshold-width"],
+    ] as const) {
+      const threshold = num(node, property);
+      if (threshold !== undefined) el.setAttribute(attribute, String(threshold));
+    }
+    const mode = enumName(node, "PaneDisplayMode", [
+      "auto",
+      "left",
+      "top",
+      "leftcompact",
+      "leftminimal",
+    ]);
+    if (mode !== undefined) el.setAttribute("pane-display-mode", mode);
+    const settings = flag(node, "IsSettingsVisible");
+    if (settings !== undefined) el.setAttribute("is-settings-visible", String(settings));
+    const back = enumName(node, "IsBackButtonVisible", ["collapsed", "visible", "auto"]);
+    if (back !== undefined) el.setAttribute("is-back-button-visible", back);
+    const follows = enumName(node, "SelectionFollowsFocus", ["disabled", "enabled"]);
+    if (follows !== undefined) el.setAttribute("selection-follows-focus", follows);
+    for (const item of nodeList(node.p.MenuItems)) {
+      const child = render(item);
+      if (child) el.append(child);
+    }
+    for (const item of nodeList(node.p.FooterMenuItems)) {
+      const child = render(item);
+      if (child) {
+        child.setAttribute("slot", "footer");
+        el.append(child);
+      }
+    }
+    for (const [property, target] of [
+      ["AutoSuggestBox", "autoSuggestBox"],
+      ["PaneCustomContent", "paneCustomContent"],
+      ["PaneFooter", "paneFooter"],
+    ] as const) {
+      const value = node.p[property];
+      if (isNode(value)) {
+        const content = render(value);
+        if (content) (el as any)[target] = content;
+      }
+    }
+  }
+  if (name === "NavigationViewItem") {
+    const content = str(node, "Content");
+    if (content) el.setAttribute("value", content);
+    const icon = str(node, "Icon");
+    if (icon) el.setAttribute("icon", icon);
+    if (nodeList(node.p.MenuItems).length) el.setAttribute("expandable", "");
+    for (const child of nodeList(node.p.MenuItems)) {
+      const nested = render(child);
+      if (nested) {
+        nested.setAttribute("slot", "children");
+        el.append(nested);
+      }
+    }
   }
   if (name === "ListView") {
     for (const [property, attribute] of [

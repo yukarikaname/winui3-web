@@ -520,6 +520,11 @@ test("forced colors map the accent and borders onto system colors", async ({ pag
 
 test("the pane is acrylic and opens at SplitView's durations", async ({ page }) => {
   await mount(page, "winui-navigation-view");
+  await page.evaluate(async () => {
+    const nav = document.querySelector("#probe") as any;
+    nav.open = false;
+    await nav.updateComplete;
+  });
   const closed = await page.evaluate(() => {
     const host = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
     const pane = host.shadowRoot.querySelector("nav")!;
@@ -661,13 +666,13 @@ test("a content dialog opens with the popup transition", async ({ page }) => {
 });
 
 test("the navigation selection indicator plays NavigationView's keyframes", async ({ page }) => {
-  await mount(page, "winui-navigation-view");
+  await mount(page, "winui-navigation-view", { "is-settings-visible": "false" });
   await page.evaluate(async () => {
     const nav = document.querySelector("#probe") as HTMLElement & {
       selected: string;
       updateComplete: Promise<unknown>;
     };
-    for (const value of ["home", "settings"]) {
+    for (const value of ["home", "other"]) {
       const item = document.createElement("winui-navigation-item");
       item.setAttribute("value", value);
       item.textContent = value;
@@ -675,7 +680,7 @@ test("the navigation selection indicator plays NavigationView's keyframes", asyn
     }
     nav.selected = "home";
     await nav.updateComplete;
-    nav.selected = "settings";
+    nav.selected = "other";
     await nav.updateComplete;
   });
 
@@ -828,8 +833,10 @@ test("a compact group opens its children in a flyout", async ({ page }) => {
   await mount(page, "winui-navigation-view");
   await page.evaluate(async () => {
     const nav = document.querySelector("#probe") as HTMLElement & {
+      open: boolean;
       updateComplete: Promise<unknown>;
     };
+    nav.open = false;
     nav.innerHTML = `
       <winui-navigation-item value="group" icon="Library" expandable>
         Group
@@ -880,8 +887,10 @@ test("the group header appears only in the open pane", async ({ page }) => {
   await mount(page, "winui-navigation-view");
   await page.evaluate(async () => {
     const nav = document.querySelector("#probe") as HTMLElement & {
+      open: boolean;
       updateComplete: Promise<unknown>;
     };
+    nav.open = false;
     nav.innerHTML = "<winui-navigation-header>Controls</winui-navigation-header>";
     await nav.updateComplete;
   });
@@ -902,13 +911,16 @@ test("the navigation pane keeps its source metrics", async ({ page }) => {
   await mount(page, "winui-navigation-view");
   await page.evaluate(async () => {
     const nav = document.querySelector("#probe") as HTMLElement & {
+      open: boolean;
       updateComplete: Promise<unknown>;
     };
+    nav.open = false;
     nav.innerHTML = `
       <winui-navigation-item value="home" icon="Home">Home</winui-navigation-item>
       <winui-navigation-header>Controls</winui-navigation-header>
     `;
     await nav.updateComplete;
+    await Promise.all(nav.getAnimations().map((animation) => animation.finished.catch(() => null)));
   });
 
   const compact = await page.evaluate(() => {

@@ -278,6 +278,12 @@ test("expander, info bar, dialog, tip, pickers, slider, pips and person keep the
 
 test("navigation view and title bar", async ({ page }) => {
   await mount(page, "winui-navigation-view");
+  await page.evaluate(async () => {
+    const nav = document.querySelector("#probe") as any;
+    nav.open = false;
+    await nav.updateComplete;
+    await Promise.all(nav.getAnimations().map((animation) => animation.finished.catch(() => null)));
+  });
   expect(await style(page, null, "width")).toBe(expected.navCompactPane + "px");
 
   await mount(page, "winui-navigation-item", { value: "home" }, "Home");

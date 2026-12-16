@@ -51,6 +51,12 @@ test("compact flyout rows drop the pane indent and size to their content", async
       (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
     return row?.shadowRoot?.querySelector(".label") != null;
   });
+  await page.evaluate(async () => {
+    const surface = document.querySelector("[data-nav-flyout]") as HTMLElement;
+    await Promise.all(
+      surface.getAnimations().map((animation) => animation.finished.catch(() => null)),
+    );
+  });
   const flyout = await page.evaluate(() => {
     const surface = document.querySelector("[data-nav-flyout]") as HTMLElement;
     const child = surface.querySelector("winui-navigation-item") as HTMLElement & {
@@ -253,6 +259,7 @@ test("retargeting a selection aborts the previous indicator batch", async ({ pag
       updateComplete: Promise<unknown>;
     };
     nav.id = "probe";
+    nav.setAttribute("is-settings-visible", "false");
     nav.open = true;
     nav.innerHTML = ["home", "one", "two"]
       .map(
