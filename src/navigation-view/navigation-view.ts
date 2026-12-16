@@ -41,6 +41,8 @@ export class WinUINavigationView extends WinUIElement {
     if (!this.adapting) this.forceClosed = !value;
     this.requestUpdate("open", previous);
   }
+  /** PaneTitleTextBlock, using NavigationViewItemHeaderTextStyle. */
+  @property({ attribute: "pane-title" }) paneTitle = "";
   @property({ attribute: false }) autoSuggestBox: HTMLElement | null = null;
   /** NavigationView.properties.cpp: CompactModeThresholdWidth defaults to 641. */
   @property({ type: Number, attribute: "compact-mode-threshold-width" })
@@ -103,6 +105,7 @@ export class WinUINavigationView extends WinUIElement {
             </button>`
           : null
       }
+      ${this.paneTitle ? html`<div class="pane-title" part="pane-title">${this.paneTitle}</div>` : null}
       <div class="auto-suggest" part="auto-suggest">
         ${this.autoSuggestBox}<slot name="auto-suggest"></slot>
       </div>

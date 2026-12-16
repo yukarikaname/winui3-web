@@ -33,6 +33,7 @@ export type { XbfFile, XbfNode } from "./xaml/node.js";
 import { bindSample } from "./xaml/bind.js";
 import { bindImplicitTransition } from "./implicit-transition.js";
 import { bindTitleBarSample } from "./title-bar-sample.js";
+import { bindNavigationViewSample } from "./navigation-view-sample.js";
 import { acceleratorName, bindXamlCommands, collectXamlCommands } from "./xaml-command.js";
 
 const iconNames = new Map(
@@ -570,6 +571,8 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     if (validation) el.setAttribute("validation-mode", validation);
   }
   if (name === "NavigationView") {
+    const paneTitle = str(node, "PaneTitle");
+    if (paneTitle) el.setAttribute("pane-title", paneTitle);
     for (const [property, attribute] of [
       ["ExpandedModeThresholdWidth", "expanded-mode-threshold-width"],
       ["CompactModeThresholdWidth", "compact-mode-threshold-width"],
@@ -1343,6 +1346,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindSample(file.roots, context.names);
     bindImplicitTransition(context.names);
     bindTitleBarSample(context.names);
+    bindNavigationViewSample(context.names);
     bindXamlCommands(context.names, context.commands);
     /* VariableSizedWrapGridPage.xaml.cs: the selected RadioButton.Tag sets Orientation. */
     const orientationGroup = context.names.get("OrientationGroup");

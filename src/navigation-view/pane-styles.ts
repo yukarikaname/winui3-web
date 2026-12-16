@@ -67,6 +67,18 @@ export const paneStyles = `
   ::slotted(winui-navigation-header) {
     width: 100%;
   }
+  /* PaneTitleHolder is 40px; NavigationViewItemHeaderTextStyle is 14px SemiBold. */
+  .pane-title {
+    display: flex;
+    align-items: center;
+    flex: none;
+    height: 40px;
+    margin: 0 16px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
   .back {
     display: grid;
     place-items: center;
