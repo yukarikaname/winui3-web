@@ -980,7 +980,7 @@ function control(node: XbfNode, name: string): HTMLElement | null {
       );
     }
   }
-  if (name === "MenuFlyout") {
+  if (name === "MenuFlyout" || name === "MenuBar" || name === "MenuBarItem") {
     for (const item of nodeList(node.p.Items)) {
       const child = render(item);
       if (child) el.append(child);
@@ -1181,6 +1181,22 @@ export function renderSample(file: XbfFile): HTMLElement {
       output.setAttribute("aria-live", "polite");
       repeat.addEventListener("invoke", () => {
         output.textContent = "Number of clicks: " + ++clicks;
+      });
+    }
+    /* MenuBarPage.xaml.cs OnElementClicked: each of the three named examples writes the
+       clicked MenuFlyoutItem.Text to its own output block. */
+    for (const [example, name] of [
+      ["Example1", "SelectedOptionText"],
+      ["Example2", "SelectedOptionText1"],
+      ["Example3", "SelectedOptionText2"],
+    ] as const) {
+      const bar = context.names.get(example);
+      const selected = context.names.get(name);
+      if (bar?.tagName !== "WINUI-MENU-BAR" || !selected) continue;
+      bar.addEventListener("invoke", (event) => {
+        const item = event.target as HTMLElement;
+        if (item.tagName !== "WINUI-MENU-FLYOUT-ITEM") return;
+        selected.textContent = "You clicked: " + item.textContent?.trim();
       });
     }
   } finally {

@@ -7071,8 +7071,15 @@
           "name": "WinUIMenuBar",
           "members": [
             {
-              "kind": "method",
+              "kind": "field",
               "name": "items",
+              "type": {
+                "text": "WinUIMenuBarItem[]"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "menuBarItems",
               "privacy": "private",
               "return": {
                 "type": {
@@ -7118,6 +7125,15 @@
           "members": [
             {
               "kind": "field",
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "title"
+            },
+            {
+              "kind": "field",
               "name": "open",
               "type": {
                 "text": "boolean"
@@ -7125,6 +7141,13 @@
               "default": "false",
               "attribute": "open",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "HTMLElement[]"
+              }
             },
             {
               "kind": "method",
@@ -7174,6 +7197,14 @@
             }
           ],
           "attributes": [
+            {
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "title"
+            },
             {
               "name": "open",
               "type": {

@@ -44,12 +44,24 @@ export class WinUIMenuBar extends WinUIElement {
     super.disconnectedCallback();
   }
 
-  private items(): WinUIMenuBarItem[] {
-    return [...this.querySelectorAll<WinUIMenuBarItem>("winui-menu-bar-item")];
+  @property({ attribute: false })
+  get items(): WinUIMenuBarItem[] {
+    return this.menuBarItems();
+  }
+  set items(items: WinUIMenuBarItem[]) {
+    for (const item of this.menuBarItems()) item.remove();
+    this.append(...items);
+    this.syncTabStops();
+  }
+
+  private menuBarItems(): WinUIMenuBarItem[] {
+    return [...this.children].filter(
+      (item): item is WinUIMenuBarItem => item.tagName === "WINUI-MENU-BAR-ITEM",
+    );
   }
 
   private syncTabStops() {
-    const items = this.items();
+    const items = this.menuBarItems();
     const active = items.find((item) => item.open) ?? items[0];
     items.forEach((item) => {
       const button = item.renderRoot.querySelector<HTMLButtonElement>("button");
@@ -59,12 +71,12 @@ export class WinUIMenuBar extends WinUIElement {
 
   private onPointerDown = (event: PointerEvent) => {
     if (event.composedPath().some((node) => node instanceof WinUIMenuBarItem && node.open)) return;
-    for (const item of this.items()) item.hideMenu();
+    for (const item of this.menuBarItems()) item.hideMenu();
     this.syncTabStops();
   };
 
   private onKeyDown = (event: KeyboardEvent) => {
-    const items = this.items();
+    const items = this.menuBarItems();
     if (!items.length) return;
     const active = items.find((item) => item.open);
     const current =
@@ -78,7 +90,8 @@ export class WinUIMenuBar extends WinUIElement {
     const fromMenu = event.composedPath().some((node) => node instanceof WinUIMenuFlyout);
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault();
-      const delta = event.key === "ArrowRight" ? 1 : -1;
+      /* MenuBarItem.cpp reverses Left/Right under FlowDirection=RightToLeft. */
+      const delta = (event.key === "ArrowRight" ? 1 : -1) * (this.dir === "rtl" ? -1 : 1);
       const next = items[(index + delta + items.length) % items.length];
       /* OpenFlyoutFrom closes the flyout, focuses the neighbour and opens its flyout
          (MenuBarItem.cpp:295-320), which is what Left/Right do from an open menu. */
@@ -94,7 +107,7 @@ export class WinUIMenuBar extends WinUIElement {
     } else if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
       /* Inside the flyout these keys belong to the command: up/down move the focus and
          Enter/Space invoke the item (MenuFlyoutKeyPressProcess.h:13-26,101-145). */
-      if (fromMenu) return;
+      if (fromMenu || event.altKey) return;
       event.preventDefault();
       if (active && active !== current) active.hideMenu();
       current.showMenu();
@@ -145,7 +158,19 @@ export class WinUIMenuBarItem extends WinUIElement {
     `,
   ];
 
+  @property() override title = "";
   @property({ type: Boolean, reflect: true }) open = false;
+  @property({ attribute: false })
+  get items(): HTMLElement[] {
+    return [...this.children].filter(
+      (item): item is HTMLElement =>
+        !item.hasAttribute("slot") && item.tagName.startsWith("WINUI-MENU-FLYOUT-"),
+    );
+  }
+  set items(items: HTMLElement[]) {
+    for (const item of this.items) item.remove();
+    this.append(...items);
+  }
 
   protected override render() {
     return html`
@@ -156,7 +181,7 @@ export class WinUIMenuBarItem extends WinUIElement {
         aria-expanded=${this.open}
         @click=${() => (this.open ? this.hideMenu() : this.showMenu())}
       >
-        <slot name="label"></slot>
+        ${this.title}<slot name="label"></slot>
       </button>
       <div class="drop" ?hidden=${!this.open}><slot></slot></div>
     `;
@@ -176,6 +201,8 @@ export class WinUIMenuBarItem extends WinUIElement {
     const flyout = this.querySelector<HTMLElement & { hidden: boolean }>("winui-menu-flyout");
     if (flyout) flyout.hidden = false;
     await this.updateComplete;
+    // A rapid hover/keyboard switch can close this item before Lit resolves the update.
+    if (!this.open) return;
     this.menuButtons()[0]?.focus();
   }
 
