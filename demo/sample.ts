@@ -31,6 +31,7 @@ import {
 export type { XbfFile, XbfNode } from "./xaml/node.js";
 
 import { bindSample } from "./xaml/bind.js";
+import { bindImplicitTransition } from "./implicit-transition.js";
 
 const iconNames = new Map(
   Object.entries(iconPaths).map(([name, entry]) => [entry.code.toLowerCase(), name]),
@@ -376,6 +377,7 @@ const TAG: Record<string, string> = {
   CheckBox: "winui-checkbox",
   ComboBoxItem: "winui-combo-box-item",
   NavigationViewItem: "winui-navigation-item",
+  NavigationViewItemHeader: "winui-navigation-header",
   RefreshContainer: "winui-pull-to-refresh",
   RadioMenuFlyoutItem: "winui-radio-menu-flyout-item",
   ToggleMenuFlyoutItem: "winui-toggle-menu-flyout-item",
@@ -473,6 +475,8 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     }
   }
   if (name === "Button") {
+    const tag = str(node, "Tag");
+    if (tag) el.setAttribute("tag", tag);
     const flyout = node.p.Flyout;
     if (isNode(flyout)) {
       const popup = render(flyout);
@@ -588,6 +592,9 @@ function control(node: XbfNode, name: string): HTMLElement | null {
         if (content) (el as any)[target] = content;
       }
     }
+  }
+  if (name === "NavigationViewItemHeader") {
+    el.textContent = str(node, "Content");
   }
   if (name === "NavigationViewItem") {
     const content = str(node, "Content");
@@ -1186,7 +1193,8 @@ function renderNode(node: XbfNode): HTMLElement | null {
     case "SemanticZoom":
     case "Viewbox":
     case "RelativePanel":
-    case "ItemsControl": {
+    case "ItemsControl":
+    case "ContentPresenter": {
       const el = div("x-page");
       frame(node, el);
       return slot(el, childNodes(node));
@@ -1283,6 +1291,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     }
     // x:Bind is applied once the page exists, then kept live by the source controls.
     bindSample(file.roots, context.names);
+    bindImplicitTransition(context.names);
     /* IconElementPage.xaml.cs: Checked and Unchecked both reapply the bitmap mask. */
     const monochrome = context.names.get("MonochromeButton");
     const slices = context.names.get("SlicesIcon");
