@@ -114,7 +114,7 @@ export class WinUISplitMenuFlyoutItem extends WinUIMenuFlyoutItem {
   }
 
   protected override firstUpdated() {
-    super.firstUpdated(new Map());
+    super.firstUpdated();
     this.addEventListener("keydown", this.onKeyDown);
     this.addEventListener("pointerenter", this.onPointerEnter);
     this.addEventListener("pointerleave", this.onPointerLeave);

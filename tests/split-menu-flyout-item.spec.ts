@@ -70,7 +70,8 @@ test("the Gallery reports a nested split command", async ({ page }) => {
   const save = page
     .locator("body > winui-menu-flyout:not([hidden]) winui-split-menu-flyout-item")
     .first();
-  await save.locator(".secondary").click();
+  await save.locator(".secondary").focus();
+  await page.keyboard.press("Enter");
   await save.locator("winui-menu-flyout-item button").first().click();
   await expect(
     page.locator(".sample-frame winui-text-block").filter({ hasText: "Clicked: Save as .docx" }),

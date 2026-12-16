@@ -6,6 +6,7 @@
 // the sample itself instead of a hand-copied approximation.
 
 import { symbols } from "../src/internal/symbols.js";
+import { iconPaths } from "../src/internal/icons.generated.js";
 import { assetUrl } from "./base.js";
 import {
   RAMP,
@@ -30,6 +31,34 @@ import {
 export type { XbfFile, XbfNode } from "./xaml/node.js";
 
 import { bindSample } from "./xaml/bind.js";
+
+const iconNames = new Map(
+  Object.entries(iconPaths).map(([name, entry]) => [entry.code.toLowerCase(), name]),
+);
+
+function glyphName(value: unknown): string {
+  if (!isNode(value)) return "";
+  const glyph = str(value, "Glyph");
+  const code = glyph.codePointAt(0)?.toString(16).toLowerCase();
+  return code ? (iconNames.get(code) ?? "") : "";
+}
+
+function acceleratorName(node: XbfNode): string {
+  const accelerator = nodeList(node.p.KeyboardAccelerators)[0];
+  if (!accelerator) return "";
+  const key = enumValue(accelerator, "Key");
+  if (key === undefined) return "";
+  const modifiers = enumValue(accelerator, "Modifiers") ?? 0;
+  return [
+    modifiers & 1 ? "Ctrl" : "",
+    modifiers & 2 ? "Alt" : "",
+    modifiers & 4 ? "Shift" : "",
+    modifiers & 8 ? "Meta" : "",
+    key === 46 ? "Delete" : String.fromCharCode(key),
+  ]
+    .filter(Boolean)
+    .join("+");
+}
 
 function enumName(node: XbfNode, property: string, names: string[]): string | undefined {
   const value = node.p[property];
@@ -395,7 +424,7 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const increment = num(node, "MinuteIncrement");
     if (increment !== undefined) el.setAttribute("minute-increment", String(increment));
   }
-  if (["DropDownButton", "SplitButton", "ToggleSplitButton"].includes(name)) {
+  if (["DropDownButton", "SplitButton", "ToggleSplitButton", "AppBarButton"].includes(name)) {
     const flyout = node.p.Flyout;
     if (isNode(flyout)) {
       const popup = render(flyout);
@@ -1005,10 +1034,15 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   }
   if (name === "MenuFlyoutSubItem" || name === "SplitMenuFlyoutItem")
     el.setAttribute("text", str(node, "Text"));
-  if (name === "MenuFlyoutItem") {
-    el.textContent = str(node, "Text");
-    const icon = str(node, "Icon");
+  if (name === "MenuFlyoutItem" || name === "SplitMenuFlyoutItem") {
+    if (name === "MenuFlyoutItem") el.textContent = str(node, "Text");
+    else el.setAttribute("text", str(node, "Text"));
+    const icon = str(node, "Icon") || glyphName(node.p.Icon);
     if (icon) el.setAttribute("icon", icon);
+    const accelerator = acceleratorName(node);
+    if (accelerator) el.setAttribute("accelerator", accelerator);
+    const tag = str(node, "Tag");
+    if (tag) el.setAttribute("tag", tag);
   }
   if (name === "CommandBarFlyout") {
     const key = str(node, "Key");
@@ -1212,9 +1246,11 @@ export function renderSample(file: XbfFile): HTMLElement {
       });
     }
     /* MenuFlyoutPage.xaml.cs MenuFlyoutItem_Click writes the selected sort Tag. */
-    const sort = context.names.get("Control1");
+    const sortHost = context.names.get("Control1");
     const sortOutput = context.names.get("Control1Output");
-    const sortFlyout = (sort as (HTMLElement & { flyout?: HTMLElement }) | undefined)?.flyout;
+    const sortFlyout = sortHost?.querySelector<HTMLElement & { flyout?: HTMLElement }>(
+      "winui-app-bar-button",
+    )?.flyout;
     if (sortFlyout && sortOutput) {
       sortFlyout.addEventListener("invoke", (event) => {
         const item = event.target as HTMLElement;

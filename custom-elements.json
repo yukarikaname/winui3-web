@@ -110,6 +110,15 @@
             },
             {
               "kind": "field",
+              "name": "ownsFlyout",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
               "name": "onCanExecuteChange",
               "privacy": "private"
             },
@@ -7655,6 +7664,11 @@
               "reflects": true
             },
             {
+              "kind": "field",
+              "name": "onAccelerator",
+              "privacy": "private"
+            },
+            {
               "kind": "method",
               "name": "invoke",
               "privacy": "protected"
@@ -7872,6 +7886,15 @@
               "default": "false",
               "attribute": "disabled",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onAccelerator",
+              "privacy": "private",
               "inheritedFrom": {
                 "name": "WinUIMenuFlyoutItem",
                 "module": "src/menu-flyout/menu-flyout.ts"
@@ -8182,6 +8205,15 @@
               }
             },
             {
+              "kind": "field",
+              "name": "onAccelerator",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
               "kind": "method",
               "name": "syncAppearance",
               "inheritedFrom": {
@@ -8346,6 +8378,15 @@
               "default": "false",
               "attribute": "disabled",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onAccelerator",
+              "privacy": "private",
               "inheritedFrom": {
                 "name": "WinUIMenuFlyoutItem",
                 "module": "src/menu-flyout/menu-flyout.ts"

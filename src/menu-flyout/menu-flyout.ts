@@ -219,6 +219,37 @@ export class WinUIMenuFlyoutItem extends WinUIElement {
   @property() accelerator = "";
   @property({ type: Boolean, reflect: true }) disabled = false;
 
+  protected override firstUpdated() {
+    document.addEventListener("keydown", this.onAccelerator);
+  }
+
+  override disconnectedCallback() {
+    document.removeEventListener("keydown", this.onAccelerator);
+    super.disconnectedCallback();
+  }
+
+  private onAccelerator = (event: KeyboardEvent) => {
+    if (!this.accelerator || this.disabled) return;
+    const menu = this.closest("winui-menu-flyout");
+    if (menu?.hidden) return;
+    const barItem = this.closest("winui-menu-bar-item");
+    if (barItem && !barItem.open) return;
+    const presenter = this.parentElement;
+    if (presenter?.classList.contains("submenu") && presenter.hidden) return;
+    const parts = this.accelerator.split("+");
+    if (
+      event.ctrlKey !== parts.includes("Ctrl") ||
+      event.altKey !== parts.includes("Alt") ||
+      event.shiftKey !== parts.includes("Shift") ||
+      event.metaKey !== parts.includes("Meta") ||
+      event.key.toUpperCase() !== parts.at(-1)?.toUpperCase()
+    )
+      return;
+    event.preventDefault();
+    event.stopPropagation();
+    this.invoke();
+  };
+
   protected override render() {
     return html`
       <button type="button" part="item" ?disabled=${this.disabled} @click=${this.invoke}>

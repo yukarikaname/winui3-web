@@ -119,6 +119,14 @@ export class WinUIAppBarButton extends WinUIElement {
   }
   @property({ type: Boolean, reflect: true }) compact = false;
   @property({ type: Boolean, reflect: true }) disabled = false;
+  private ownsFlyout = false;
+
+  protected override firstUpdated() {
+    if (this.flyout && (!this.flyout.isConnected || this.flyout.parentElement === this)) {
+      document.body.append(this.flyout);
+      this.ownsFlyout = true;
+    }
+  }
 
   protected override render() {
     return html`
@@ -146,6 +154,8 @@ export class WinUIAppBarButton extends WinUIElement {
 
   override disconnectedCallback() {
     this.command?.removeEventListener?.("can-execute-change", this.onCanExecuteChange);
+    if (this.ownsFlyout) this.flyout?.remove();
+    this.ownsFlyout = false;
     super.disconnectedCallback();
   }
 
