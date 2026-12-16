@@ -32,6 +32,7 @@ export type { XbfFile, XbfNode } from "./xaml/node.js";
 
 import { bindSample } from "./xaml/bind.js";
 import { bindImplicitTransition } from "./implicit-transition.js";
+import { acceleratorName, bindXamlCommands, collectXamlCommands } from "./xaml-command.js";
 
 const iconNames = new Map(
   Object.entries(iconPaths).map(([name, entry]) => [entry.code.toLowerCase(), name]),
@@ -42,23 +43,6 @@ function glyphName(value: unknown): string {
   const glyph = str(value, "Glyph");
   const code = glyph.codePointAt(0)?.toString(16).toLowerCase();
   return code ? (iconNames.get(code) ?? "") : "";
-}
-
-function acceleratorName(node: XbfNode): string {
-  const accelerator = nodeList(node.p.KeyboardAccelerators)[0];
-  if (!accelerator) return "";
-  const key = enumValue(accelerator, "Key");
-  if (key === undefined) return "";
-  const modifiers = enumValue(accelerator, "Modifiers") ?? 0;
-  return [
-    modifiers & 1 ? "Ctrl" : "",
-    modifiers & 2 ? "Alt" : "",
-    modifiers & 4 ? "Shift" : "",
-    modifiers & 8 ? "Meta" : "",
-    key === 46 ? "Delete" : String.fromCharCode(key),
-  ]
-    .filter(Boolean)
-    .join("+");
 }
 
 function enumName(node: XbfNode, property: string, names: string[]): string | undefined {
@@ -897,6 +881,20 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     }
   }
   if (name === "AppBarButton" || name === "AppBarToggleButton") {
+    const command = context?.commands.get(resourceKey(node, "Command"));
+    if (command) {
+      if (!str(node, "Label")) el.setAttribute("label", command.label);
+      if (!node.p.Icon && command.iconGlyph) el.setAttribute("icon-glyph", command.iconGlyph);
+      if (command.description && !el.hasAttribute("title")) {
+        // CommandingHelpers maps Description to AutomationProperties.HelpText and ToolTip.
+        el.setAttribute("title", command.description);
+        el.setAttribute("aria-description", command.description);
+      }
+      if (command.accelerator) {
+        el.setAttribute("aria-keyshortcuts", command.accelerator.replace("Ctrl", "Control"));
+      }
+      (el as HTMLElement & { command: unknown }).command = command;
+    }
     if (flag(node, "IsCompact")) el.setAttribute("is-compact", "");
     if (name === "AppBarToggleButton" && flag(node, "IsThreeState"))
       el.setAttribute("is-three-state", "");
@@ -1175,7 +1173,10 @@ function control(node: XbfNode, name: string): HTMLElement | null {
 /* ---- dispatch ----------------------------------------------------------- */
 
 /* The elements an x:Name points at, filled while the page renders. */
-let context: { names: Map<string, HTMLElement> } | null = null;
+let context: {
+  names: Map<string, HTMLElement>;
+  commands: ReturnType<typeof collectXamlCommands>;
+} | null = null;
 
 function render(node: XbfNode): HTMLElement | null {
   const el = renderNode(node);
@@ -1258,6 +1259,8 @@ function renderNode(node: XbfNode): HTMLElement | null {
       frame(node, el);
       return el;
     }
+    case "XamlUICommand":
+      return null;
     case "ResourceDictionary":
     case "Style":
     case "DataTemplate":
@@ -1283,7 +1286,7 @@ function renderNode(node: XbfNode): HTMLElement | null {
 /** Renders one sample page from its pruned XBF dump. */
 export function renderSample(file: XbfFile): HTMLElement {
   const root = div("x-sample");
-  context = { names: new Map() };
+  context = { names: new Map(), commands: collectXamlCommands(file.roots) };
   try {
     for (const node of file.roots) {
       const rendered = render(node);
@@ -1292,6 +1295,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     // x:Bind is applied once the page exists, then kept live by the source controls.
     bindSample(file.roots, context.names);
     bindImplicitTransition(context.names);
+    bindXamlCommands(context.names, context.commands);
     /* IconElementPage.xaml.cs: Checked and Unchecked both reapply the bitmap mask. */
     const monochrome = context.names.get("MonochromeButton");
     const slices = context.names.get("SlicesIcon");
