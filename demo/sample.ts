@@ -314,6 +314,7 @@ const TAG: Record<string, string> = {
   CheckBox: "winui-checkbox",
   ComboBoxItem: "winui-combo-box-item",
   NavigationViewItem: "winui-navigation-item",
+  RefreshContainer: "winui-pull-to-refresh",
 };
 
 const TEXT_CONTROLS = new Set([

@@ -10449,17 +10449,17 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-pull-to-refresh`: a region that refreshes when dragged down.\n\nRefreshVisualizer.xaml is 100 tall with a MinHeight of 80, and its indicator is a\nProgressRing. ProgressRing's visual is an AnimatedVisualPlayer Lottie, which this port cannot\nread from the sources, so the indicator here is a `winui-progress-bar` in its indeterminate\nstate -- the substitution is deliberate and marked in docs/porting.md by ProgressRing's own\nblocked entry.",
+          "description": "`winui-pull-to-refresh`: a region that refreshes when dragged down.\n\nRefreshVisualizer.xaml is 100 tall with a MinHeight of 80, and its indicator is a\nProgressRing. ProgressRing's visual is an AnimatedVisualPlayer Lottie, which this port cannot\nread from the sources, so the indicator here is a `winui-progress-bar` in its indeterminate\nstate -- the substitution is deliberate and marked in docs/porting.md by ProgressRing's own\nblocked entry. ExecutionRatio is 0.8, so Pending starts above 80px and remains there until\nthe refresh deferral completes.",
           "name": "WinUIPullToRefresh",
           "members": [
             {
               "kind": "field",
-              "name": "refreshing",
+              "name": "_state",
               "type": {
-                "text": "boolean"
+                "text": "RefreshVisualizerState"
               },
-              "default": "false",
-              "attribute": "refreshing"
+              "privacy": "private",
+              "default": "\"idle\""
             },
             {
               "kind": "field",
@@ -10481,7 +10481,69 @@
             },
             {
               "kind": "field",
-              "name": "start",
+              "name": "drag",
+              "type": {
+                "text": "{ pointerId: number; originY: number; content: HTMLElement } | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "state",
+              "type": {
+                "text": "RefreshVisualizerState"
+              },
+              "description": "RefreshVisualizer.State is read-only and changes through interaction or RequestRefresh.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "refreshing",
+              "description": "Compatibility with the original visual-only API; setting it does not raise RefreshRequested.",
+              "attribute": "refreshing"
+            },
+            {
+              "kind": "method",
+              "name": "setState",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "RefreshVisualizerState"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "requestRefresh",
+              "description": "RefreshVisualizer::RequestRefresh: enter Refreshing and raise RefreshRequested."
+            },
+            {
+              "kind": "method",
+              "name": "refreshCompleted",
+              "description": "RefreshVisualizer::RefreshCompleted: return to Idle and release the visualizer offset."
+            },
+            {
+              "kind": "method",
+              "name": "raiseRefreshRequested",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onPointerMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onPointerEnd",
               "privacy": "private"
             },
             {
@@ -10493,13 +10555,30 @@
               }
             }
           ],
+          "events": [
+            {
+              "name": "refresh-state-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "refresh",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "refresh-requested",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
           "attributes": [
             {
               "name": "refreshing",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
+              "description": "Compatibility with the original visual-only API; setting it does not raise RefreshRequested.",
               "fieldName": "refreshing"
             }
           ],
