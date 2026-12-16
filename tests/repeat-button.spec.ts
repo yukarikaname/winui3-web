@@ -139,6 +139,15 @@ test("the Gallery sample counts actual held pointer invocations", async ({ page 
   await page.goto("/index.html?page=RepeatButton");
   const repeat = page.locator(".sample-frame winui-repeat-button");
   await repeat.waitFor();
+  await repeat.evaluate(async (el) => {
+    const pending: Promise<unknown>[] = [];
+    for (let node: Element | null = el; node; node = node.parentElement) {
+      for (const animation of node.getAnimations()) {
+        pending.push(animation.finished.catch(() => null));
+      }
+    }
+    await Promise.all(pending);
+  });
   await repeat.evaluate((el: any) => {
     el.delay = 60;
     el.interval = 33;

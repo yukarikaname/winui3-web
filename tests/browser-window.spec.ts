@@ -54,6 +54,7 @@ test("the gallery fills the browser and follows its resize across pane threshold
       };
     });
 
+  await settle("compact");
   expect((await state()).mode).toBe("compact");
   await page.setViewportSize({ width: 1280, height: 900 });
   await settle("expanded");
