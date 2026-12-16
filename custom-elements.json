@@ -7259,6 +7259,173 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/menu-flyout/menu-flyout-sub-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A MenuFlyoutItemBase that owns a nested MenuFlyoutPresenter.",
+          "name": "WinUIMenuFlyoutSubItem",
+          "members": [
+            {
+              "kind": "field",
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "text"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "HTMLElement[]"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "commands",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLButtonElement[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "closePeers",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "openMenu",
+              "parameters": [
+                {
+                  "name": "focus",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "closeMenu",
+              "parameters": [
+                {
+                  "name": "focus",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onPointerEnter",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onPointerLeave",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onDocumentPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onKeyDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "text"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "WinUIElement",
+            "module": "/src/internal/base.js"
+          },
+          "tagName": "winui-menu-flyout-sub-item",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-menu-flyout-sub-item",
+          "declaration": {
+            "name": "WinUIMenuFlyoutSubItem",
+            "module": "src/menu-flyout/menu-flyout-sub-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIMenuFlyoutSubItem",
+          "declaration": {
+            "name": "WinUIMenuFlyoutSubItem",
+            "module": "src/menu-flyout/menu-flyout-sub-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/menu-flyout/menu-flyout.ts",
       "declarations": [
         {
@@ -7539,6 +7706,14 @@
           "declaration": {
             "name": "WinUIMenuFlyoutSeparator",
             "module": "src/menu-flyout/menu-flyout.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIMenuFlyoutSubItem",
+          "declaration": {
+            "name": "WinUIMenuFlyoutSubItem",
+            "module": "./menu-flyout-sub-item.js"
           }
         }
       ]

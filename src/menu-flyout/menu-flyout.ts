@@ -5,6 +5,8 @@ import { popupEnter } from "../motion/motion.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
 import { iconMarkup } from "../internal/icons.js";
 import { placeFlyout } from "../internal/flyout.js";
+import "./menu-flyout-sub-item.js";
+export { WinUIMenuFlyoutSubItem } from "./menu-flyout-sub-item.js";
 
 /**
  * `winui-menu-flyout`: the surface a WinUI 3 MenuFlyout presents.
@@ -99,7 +101,11 @@ export class WinUIMenuFlyout extends WinUIElement {
   /** The commands the presenter can focus, in order. Separators carry no button and disabled
       items are not focusable, so both are skipped (MenuFlyoutPresenter_Partial.cpp:158-200). */
   private commands(): HTMLButtonElement[] {
-    const items = [...this.querySelectorAll<WinUIMenuFlyoutItem>("winui-menu-flyout-item")];
+    const items = [
+      ...this.querySelectorAll<WinUIMenuFlyoutItem>(
+        "winui-menu-flyout-item, winui-menu-flyout-sub-item",
+      ),
+    ];
     return items.flatMap((item) => {
       const button = item.renderRoot.querySelector<HTMLButtonElement>("button");
       return button && !button.disabled ? [button] : [];
