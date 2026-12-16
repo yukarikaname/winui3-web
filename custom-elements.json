@@ -11073,7 +11073,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-repeat-button`: a button that fires again while it is held.\n\nThe look is the button's (ButtonPadding 11,5,11,6, a 32px minimum height, 4px corners and the\n83ms BrushTransition). RepeatButton adds `Delay` and `Interval`; those defaults live in the\ngenerated IDL, which this checkout does not carry, so they are attributes here and the values\nbelow are this library's.",
+          "description": "`winui-repeat-button`: a button that fires again while it is held.\n\nThe look is the button's (ButtonPadding 11,5,11,6, a 32px minimum height, 4px corners and the\n83ms BrushTransition). RepeatButton adds `Delay` and `Interval`; DependencyProperty.cpp\ngives their defaults as 500ms and 33ms. RepeatButton_Partial.cpp starts with ClickMode.Press,\nthen repeats while the pointer or Space key remains pressed.",
           "name": "WinUIRepeatButton",
           "members": [
             {
@@ -11088,21 +11088,21 @@
             },
             {
               "kind": "field",
-              "name": "delay",
+              "name": "_delay",
               "type": {
                 "text": "number"
               },
-              "default": "500",
-              "attribute": "delay"
+              "privacy": "private",
+              "default": "500"
             },
             {
               "kind": "field",
-              "name": "interval",
+              "name": "_interval",
               "type": {
                 "text": "number"
               },
-              "default": "100",
-              "attribute": "interval"
+              "privacy": "private",
+              "default": "33"
             },
             {
               "kind": "field",
@@ -11114,18 +11114,125 @@
               "default": "null"
             },
             {
+              "kind": "field",
+              "name": "keyboardCausingRepeat",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "pointerCausingRepeat",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "pointerOver",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "pressed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "delay",
+              "description": "DependencyProperty.cpp: RepeatButton_Delay defaults to 500 and cannot be negative.",
+              "attribute": "delay"
+            },
+            {
+              "kind": "field",
+              "name": "interval",
+              "description": "DependencyProperty.cpp: RepeatButton_Interval defaults to 33 and must be positive.",
+              "attribute": "interval"
+            },
+            {
               "kind": "method",
               "name": "fire",
               "privacy": "private"
             },
             {
-              "kind": "field",
-              "name": "start",
+              "kind": "method",
+              "name": "canRepeat",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "updateRepeatState",
+              "privacy": "private",
+              "description": "RepeatButton_Partial.cpp UpdateRepeatState: start once, stop when neither input can repeat."
+            },
+            {
+              "kind": "method",
+              "name": "arm",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "delay",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "stopTimer",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "reset",
               "privacy": "private"
             },
             {
               "kind": "field",
-              "name": "stop",
+              "name": "onPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onPointerUp",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onPointerEnter",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onPointerLeave",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onKeyDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onKeyUp",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onFocusOut",
               "privacy": "private"
             },
             {
@@ -11156,18 +11263,12 @@
             },
             {
               "name": "delay",
-              "type": {
-                "text": "number"
-              },
-              "default": "500",
+              "description": "DependencyProperty.cpp: RepeatButton_Delay defaults to 500 and cannot be negative.",
               "fieldName": "delay"
             },
             {
               "name": "interval",
-              "type": {
-                "text": "number"
-              },
-              "default": "100",
+              "description": "DependencyProperty.cpp: RepeatButton_Interval defaults to 33 and must be positive.",
               "fieldName": "interval"
             }
           ],

@@ -1172,6 +1172,17 @@ export function renderSample(file: XbfFile): HTMLElement {
     }
     // x:Bind is applied once the page exists, then kept live by the source controls.
     bindSample(file.roots, context.names);
+    /* RepeatButtonPage.xaml.cs RepeatButton_Click: increment the counter on every Click,
+       including repeats, and announce it through the polite output live region. */
+    const repeat = context.names.get("Control1");
+    const output = context.names.get("Control1Output");
+    if (repeat?.tagName === "WINUI-REPEAT-BUTTON" && output) {
+      let clicks = 0;
+      output.setAttribute("aria-live", "polite");
+      repeat.addEventListener("invoke", () => {
+        output.textContent = "Number of clicks: " + ++clicks;
+      });
+    }
   } finally {
     context = null;
   }
