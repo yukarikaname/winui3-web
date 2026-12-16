@@ -22,6 +22,7 @@ jobs:
       - run: python3 tools/conformance.py --check
       - run: npm run manifest
       - run: git diff --exit-code custom-elements.json
+      - run: npm run lint:docs
       - run: npm run build
 
       - name: install the browser

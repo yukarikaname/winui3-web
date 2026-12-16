@@ -12,10 +12,15 @@ npm test             # Playwright: metrics, behaviour, motion, gallery
 npm run typecheck
 npm run lint:tokens  # every --winui-* used is defined
 npm run lint:engines # portable selectors only
+npm run lint:docs   # every registered custom element has an API description
 npm run manifest     # custom-elements.json, sorted for a stable diff
 npm run check:icons  # the compiled icon table is current
 npm run format       # prettier over the tree
 ```
+
+API descriptions live in TSDoc and are published through `custom-elements.json`. The lint
+currently gates element descriptions; public properties, methods and events are not yet fully
+documented. Document their behaviour, defaults and event payloads when adding or changing them.
 
 `docs/generation.md` lists what is generated from Microsoft's sources and what a component
 generator can still take over. Generators live in `tools/`: `tokens.py`, `metrics.py`,

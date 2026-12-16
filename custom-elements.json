@@ -7021,7 +7021,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "",
+          "description": "`<winui-material kind=\"mica | mica-alt | acrylic | acrylic-window\">`.\n\nThe element exists so the material can be named the way WinUI names it; the painting is\nsrc/materials.css, which keys off the classes this element sets on its host. No shadow root:\nthe content sits in the material, not inside a template, and the ::before layer is the\nbackdrop the CSS paints behind it.",
           "name": "WinUIMaterial",
           "members": [
             {

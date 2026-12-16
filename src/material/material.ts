@@ -1,3 +1,6 @@
+const KINDS = ["mica", "mica-alt", "acrylic", "acrylic-window"] as const;
+const GRAINED = new Set<string>(["acrylic", "acrylic-window"]);
+
 /**
  * `<winui-material kind="mica | mica-alt | acrylic | acrylic-window">`.
  *
@@ -6,9 +9,6 @@
  * the content sits in the material, not inside a template, and the ::before layer is the
  * backdrop the CSS paints behind it.
  */
-const KINDS = ["mica", "mica-alt", "acrylic", "acrylic-window"] as const;
-const GRAINED = new Set<string>(["acrylic", "acrylic-window"]);
-
 export class WinUIMaterial extends HTMLElement {
   static get observedAttributes(): string[] {
     return ["kind"];
