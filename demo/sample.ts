@@ -815,6 +815,12 @@ function control(node: XbfNode, name: string): HTMLElement | null {
       el.setAttribute("selection-mode", ["none", "single", "multiple"][selection] ?? "single");
     }
   }
+  if (name === "ProgressRing") {
+    const active = flag(node, "IsActive");
+    if (active !== undefined) el.setAttribute("is-active", String(active));
+    const indeterminate = flag(node, "IsIndeterminate");
+    if (indeterminate !== undefined) el.setAttribute("indeterminate", String(indeterminate));
+  }
   if (name === "ToggleSwitch") {
     const onContent = str(node, "OnContent");
     const offContent = str(node, "OffContent");
@@ -1118,6 +1124,11 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     if (node.p.IsSelected === true) el.setAttribute("selected", "");
   }
   frame(node, el);
+  if (name === "ProgressRing" && el.style.background) {
+    // ProgressRing::SetLottieBackgroundColor paints the circular track, not the host rectangle.
+    (el as HTMLElement & { background: string }).background = el.style.background;
+    el.style.removeProperty("background");
+  }
   return el;
 }
 
@@ -1225,6 +1236,29 @@ export function renderSample(file: XbfFile): HTMLElement {
     }
     // x:Bind is applied once the page exists, then kept live by the source controls.
     bindSample(file.roots, context.names);
+    /* ProgressRingPage.xaml.cs: NumberBox writes Value; each ComboBox paints its own ring. */
+    const progressValue = context.names.get("ProgressValue");
+    const determinateRing = context.names.get("ProgressRing2") as
+      (HTMLElement & { value: number; background: string }) | undefined;
+    if (progressValue && determinateRing?.tagName === "WINUI-PROGRESS-RING") {
+      progressValue.addEventListener("change", (event) => {
+        determinateRing.value = (event as CustomEvent<number>).detail;
+      });
+    }
+    for (const [comboName, ringName] of [
+      ["BackgroundComboBox1", "ProgressRing1"],
+      ["BackgroundComboBox2", "ProgressRing2"],
+    ] as const) {
+      const combo = context.names.get(comboName);
+      const ring = context.names.get(ringName) as
+        (HTMLElement & { background: string }) | undefined;
+      if (!combo || ring?.tagName !== "WINUI-PROGRESS-RING") continue;
+      combo.addEventListener("selection-change", (event) => {
+        const selected = (event as CustomEvent<string>).detail;
+        // ProgressRingPage.xaml.cs uses Windows.UI.Colors.LightGray (#FFD3D3D3).
+        ring.background = selected === "LightGray" ? "#d3d3d3" : "transparent";
+      });
+    }
     /* RepeatButtonPage.xaml.cs RepeatButton_Click: increment the counter on every Click,
        including repeats, and announce it through the polite output live region. */
     const repeat = context.names.get("Control1");

@@ -9,10 +9,10 @@ element reads, with CI failing on a regression.
 
 | status | count |
 | --- | --- |
-| ported | 59 |
+| ported | 60 |
 | todo | 0 |
 | covered | 30 |
-| blocked | 15 |
+| blocked | 14 |
 | doc | 23 |
 | total | 127 |
 
@@ -102,7 +102,7 @@ element reads, with CI failing on a regression.
 | InfoBadge | ported | `winui-info-badge` |
 | InfoBar | ported | `winui-info-bar` |
 | ProgressBar | ported | `winui-progress-bar` |
-| ProgressRing | blocked | its visual is an AnimatedVisualPlayer Lottie; no XAML geometry to read |
+| ProgressRing | ported | `winui-progress-ring` |
 | ToolTip | ported | `winui-tooltip` |
 ## Dialogs & flyouts
 
@@ -185,6 +185,7 @@ element reads, with CI failing on a regression.
 | RichTextBlock | ported | `winui-rich-text-block` |
 | TextBlock | ported | `winui-text-block` |
 | TextBox | ported | `winui-text-box` |
+
 ## Logic coverage
 
 - `tools/logiccoverage.py <source-dir>...` scans the C++ control sources for the entry
@@ -271,8 +272,8 @@ element reads, with CI failing on a regression.
 - Not ported, with the reason: ListViewItem and TabView declare 150-240ms transitions for
   drag, reorder and multi-select states. This port has no drag and drop, so those states
   do not exist here; if drag arrives, those are the durations to use.
-- ProgressRing, AnimatedIcon and AnimatedVisualPlayer animate through Lottie assets, which
-  is why they are blocked above instead of half-ported.
+- ProgressRing reads its Lottie-generated geometry and keyframes from AnimatedVisuals;
+  AnimatedIcon and AnimatedVisualPlayer remain blocked because their sources are not ported.
 
 
 ## Sample pages

@@ -4946,6 +4946,14 @@
         },
         {
           "kind": "js",
+          "name": "WinUIProgressRing",
+          "declaration": {
+            "name": "WinUIProgressRing",
+            "module": "./progress-ring/progress-ring.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "WinUIPullToRefresh",
           "declaration": {
             "name": "WinUIPullToRefresh",
@@ -11443,6 +11451,227 @@
           "declaration": {
             "name": "WinUIProgressBar",
             "module": "src/progress-bar/progress-bar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/progress-ring/progress-ring.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`winui-progress-ring`: the current Lottie-backed WinUI 3 ProgressRing.\n\nProgressRing.xaml supplies 32px defaults, 16px minima, Inactive opacity 0 and transparent\nbackground. AnimatedVisuals/ProgressRingIndeterminate.cpp supplies the 2s, 900-degree rotor\nand its two alternating trimmed arcs; ProgressRingDeterminate.cpp supplies the range trim.\nThose values are extracted by tools/progress-ring.py, not approximated here.",
+          "name": "WinUIProgressRing",
+          "members": [
+            {
+              "kind": "field",
+              "name": "currentValue",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "currentMin",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "currentMax",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "100"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "RangeBase.Value, coerced into Minimum..Maximum like ProgressRing::CoerceValue.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "isActive",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "is-active",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "indeterminate",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "indeterminate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "foreground",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Control.Foreground; the usual CSS color property is also accepted.",
+              "attribute": "foreground"
+            },
+            {
+              "kind": "field",
+              "name": "background",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Control.Background, painted as the Lottie track rather than a rectangular host fill.",
+              "attribute": "background"
+            },
+            {
+              "kind": "method",
+              "name": "progress",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "default": "this.value"
+                },
+                {
+                  "name": "min",
+                  "default": "this.min"
+                },
+                {
+                  "name": "max",
+                  "default": "this.max"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "play",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "indicator",
+                  "type": {
+                    "text": "SVGCircleElement"
+                  }
+                },
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "description": "RangeBase.Value, coerced into Minimum..Maximum like ProgressRing::CoerceValue.",
+              "fieldName": "value"
+            },
+            {
+              "name": "min",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "fieldName": "max"
+            },
+            {
+              "name": "is-active",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "isActive"
+            },
+            {
+              "name": "indeterminate",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "indeterminate"
+            },
+            {
+              "name": "foreground",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Control.Foreground; the usual CSS color property is also accepted.",
+              "fieldName": "foreground"
+            },
+            {
+              "name": "background",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Control.Background, painted as the Lottie track rather than a rectangular host fill.",
+              "fieldName": "background"
+            }
+          ],
+          "superclass": {
+            "name": "WinUIElement",
+            "module": "/src/internal/base.js"
+          },
+          "tagName": "winui-progress-ring",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-progress-ring",
+          "declaration": {
+            "name": "WinUIProgressRing",
+            "module": "src/progress-ring/progress-ring.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIProgressRing",
+          "declaration": {
+            "name": "WinUIProgressRing",
+            "module": "src/progress-ring/progress-ring.ts"
           }
         }
       ]

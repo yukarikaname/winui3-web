@@ -31,6 +31,7 @@ COMPONENTS = {
     'SelectorBar': 'winui-selector-bar',
     'TitleBar': 'winui-title-bar',
     'ProgressBar': 'winui-progress-bar',
+    'ProgressRing': 'winui-progress-ring',
     'MenuFlyout': 'winui-menu-flyout',
     'RadioButton': 'winui-radio-button',
     'ToggleButton': 'winui-toggle-button',

@@ -147,6 +147,10 @@
   "coverage": 100,
   "total": 1
  },
+ "ProgressRing": {
+  "coverage": 100,
+  "total": 1
+ },
  "PullToRefresh": {
   "coverage": null,
   "total": 0

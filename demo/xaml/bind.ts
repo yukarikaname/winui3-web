@@ -134,6 +134,12 @@ function apply(el: HTMLElement, property: string, value: unknown): boolean {
     case "IsChecked":
       setChecked(el, value);
       return true;
+    case "IsActive": {
+      const active = Boolean(value);
+      (el as HTMLElement & { isActive?: boolean }).isActive = active;
+      el.setAttribute("is-active", String(active));
+      return true;
+    }
     default:
       return false;
   }

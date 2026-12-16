@@ -6,8 +6,8 @@ properties are listed. Framework, layout and automation properties are excluded.
 
 | | |
 | --- | --- |
-| ported controls scored | 59 |
-| source-complete | 51 |
+| ported controls scored | 60 |
+| source-complete | 52 |
 | partial | 0 |
 | no sample property handled | 0 |
 | no property set by their samples | 8 |
@@ -46,6 +46,7 @@ properties are listed. Framework, layout and automation properties are excluded.
 | 100% | PipsPager | `winui-pips-pager` | 1/1 | - |
 | 100% | Popup | `winui-popup` | 1/1 | - |
 | 100% | ProgressBar | `winui-progress-bar` | 1/1 | - |
+| 100% | ProgressRing | `winui-progress-ring` | 1/1 | - |
 | 100% | RadioButton | `winui-radio-button` | 3/3 | - |
 | 100% | RatingControl | `winui-rating-control` | 1/1 | - |
 | 100% | RichEditBox | `winui-rich-edit-box` | 7/7 | - |
