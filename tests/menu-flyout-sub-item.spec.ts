@@ -66,7 +66,7 @@ test("RTL swaps the submenu keys and hover opens and closes", async ({ page }) =
 test("the Gallery opens a nested item and reports its command", async ({ page }) => {
   await page.goto("/index.html?page=MenuBar");
   const bar = page.locator(".sample-frame winui-menu-bar").nth(2);
-  await bar.waitFor();
+  await bar.waitFor({ state: "attached" });
   const file = bar.locator("winui-menu-bar-item").first();
   await file.locator(":scope > button").click();
   const sub = file.locator("winui-menu-flyout-sub-item");
