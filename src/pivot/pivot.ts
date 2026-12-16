@@ -5,8 +5,12 @@ import { onChildrenChange } from "../internal/children.js";
 
 interface PivotEntry {
   heading: string;
-  element: HTMLElement;
+  element: WinUIPivotItem;
 }
+
+const trueUnlessFalse = {
+  fromAttribute: (value: string | null) => value === null || value !== "false",
+};
 
 /**
  * `winui-pivot`: the tabbed pages control WinUI inherits from UWP.
@@ -17,8 +21,8 @@ interface PivotEntry {
  * child of the padded header grid, so it is also inset by the 12px side margins; its
  * `PivotHeaderItemSelectedPipeCornerRadius` is 1.5.
  *
- * Pivot_Partial.cpp: the header moves on Left/Right (wrapping, `ShouldWrap`) and on Home/End
- * (no wrap), so the headers keep a roving tab stop here.
+ * Pivot_Partial.cpp: the header moves on Left/Right and on Home/End. RTL swaps the arrow keys;
+ * static headers do not wrap, so disabling the carousel disables wrapping here too.
  */
 @customElement("winui-pivot")
 export class WinUIPivot extends WinUIElement {
@@ -67,8 +71,43 @@ export class WinUIPivot extends WinUIElement {
     `,
   ];
 
+  /** Backwards-compatible name for SelectedIndex. */
   @property({ type: Number }) selected = 0;
+  @property({
+    type: Boolean,
+    attribute: "is-header-items-carousel-enabled",
+    converter: trueUnlessFalse,
+  })
+  isHeaderItemsCarouselEnabled = true;
   @state() private entries: PivotEntry[] = [];
+
+  @property({ attribute: false })
+  get selectedIndex() {
+    return this.selected;
+  }
+  set selectedIndex(index: number) {
+    this.select(index);
+  }
+
+  @property({ attribute: false })
+  get selectedItem(): WinUIPivotItem | null {
+    return this.entries[this.selected]?.element ?? null;
+  }
+  set selectedItem(item: WinUIPivotItem | null) {
+    const index = this.entries.findIndex((entry) => entry.element === item);
+    if (index < 0) throw new RangeError("selectedItem must belong to the Pivot");
+    this.select(index);
+  }
+
+  @property({ attribute: false })
+  get items(): WinUIPivotItem[] {
+    return this.entries.map((entry) => entry.element);
+  }
+  set items(items: WinUIPivotItem[]) {
+    for (const item of this.items) item.remove();
+    this.append(...items);
+    this.readItems();
+  }
 
   protected override render() {
     return html`
@@ -91,48 +130,77 @@ export class WinUIPivot extends WinUIElement {
     `;
   }
 
+  protected override willUpdate() {
+    if (!this.hasUpdated) this.readItems();
+  }
+
   protected override firstUpdated() {
-    this.readItems();
     onChildrenChange(this, () => this.readItems());
   }
 
+  protected override updated(changed: Map<PropertyKey, unknown>) {
+    if (changed.has("selected") || changed.has("entries")) this.syncVisibility();
+  }
+
   private readItems() {
-    this.entries = [...this.querySelectorAll("winui-pivot-item")].map((item) => ({
-      heading: item.getAttribute("heading") ?? "",
-      element: item as HTMLElement,
-    }));
+    const entries = [...this.children]
+      .filter((item): item is WinUIPivotItem => item.tagName === "WINUI-PIVOT-ITEM")
+      .map((item) => ({
+        heading: item.header || item.getAttribute("heading") || "",
+        element: item,
+      }));
+    if (!entries.length) this.selected = 0;
+    else if (this.selected >= entries.length) this.selected = entries.length - 1;
+    this.entries = entries;
+    this.syncVisibility();
+  }
+
+  private syncVisibility() {
     this.entries.forEach((entry, index) => {
       entry.element.hidden = index !== this.selected;
     });
   }
 
   private select(index: number) {
+    if (!Number.isInteger(index) || index < 0 || index >= this.entries.length) {
+      throw new RangeError("selectedIndex is outside the Pivot Items collection");
+    }
+    if (index === this.selected) return;
     this.selected = index;
-    this.entries.forEach((entry, position) => {
-      entry.element.hidden = position !== index;
-    });
+    this.syncVisibility();
     this.dispatchEvent(
       new CustomEvent("selection-change", { detail: index, bubbles: true, composed: true }),
     );
   }
 
-  /* Pivot_Partial.cpp:2902 moves the header on Left/Right with wrap, Home/End without. */
+  /* Pivot_Partial.cpp OnHeaderKeyDown: swap arrows under RTL and handle only actual movement. */
   private onKeyDown = (event: KeyboardEvent) => {
     if (!this.entries.length) return;
+    let key = event.key;
+    if (this.dir === "rtl") {
+      if (key === "ArrowLeft") key = "ArrowRight";
+      else if (key === "ArrowRight") key = "ArrowLeft";
+    }
+    const wrap = this.isHeaderItemsCarouselEnabled;
+    const last = this.entries.length - 1;
     let next = this.selected;
-    if (event.key === "ArrowRight") next = (this.selected + 1) % this.entries.length;
-    else if (event.key === "ArrowLeft")
-      next = (this.selected - 1 + this.entries.length) % this.entries.length;
-    else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = this.entries.length - 1;
+    if (key === "ArrowRight") {
+      if (this.selected < last) next++;
+      else if (wrap) next = 0;
+    } else if (key === "ArrowLeft") {
+      if (this.selected > 0) next--;
+      else if (wrap) next = last;
+    } else if (key === "Home") next = 0;
+    else if (key === "End") next = last;
     else return;
+    if (next === this.selected) return;
     event.preventDefault();
     this.select(next);
     this.renderRoot.querySelectorAll<HTMLElement>(".header")[next]?.focus();
   };
 }
 
-/** One pivot page; its content is the slot. */
+/** One pivot page; Header names its tab and its content is the default slot. */
 @customElement("winui-pivot-item")
 export class WinUIPivotItem extends WinUIElement {
   static override styles = [
@@ -148,6 +216,12 @@ export class WinUIPivotItem extends WinUIElement {
       }
     `,
   ];
+
+  @property() header = "";
+
+  protected override render() {
+    return html`<slot></slot>`;
+  }
 }
 
 declare global {

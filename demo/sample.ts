@@ -981,12 +981,13 @@ function control(node: XbfNode, name: string): HTMLElement | null {
       );
     }
   }
-  if (name === "MenuFlyout" || name === "MenuBar" || name === "MenuBarItem") {
+  if (name === "MenuFlyout" || name === "MenuBar" || name === "MenuBarItem" || name === "Pivot") {
     for (const item of nodeList(node.p.Items)) {
       const child = render(item);
       if (child) el.append(child);
     }
   }
+  if (name === "PivotItem") slot(el, childNodes(node));
   if (name === "MenuFlyoutItem") {
     el.textContent = str(node, "Text");
     const icon = str(node, "Icon");

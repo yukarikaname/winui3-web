@@ -10087,7 +10087,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-pivot`: the tabbed pages control WinUI inherits from UWP.\n\nPivot_themeresources.xaml: a 48px header row (the header item style sets Height 48), headers at\n`PivotHeaderItemFontSize` 24 with `PivotItemMargin` 12,0,12,0, and a 3px\n`PivotHeaderItemSelectedPipeFill` (the accent) along the bottom, inset by 2. The pipe is a\nchild of the padded header grid, so it is also inset by the 12px side margins; its\n`PivotHeaderItemSelectedPipeCornerRadius` is 1.5.\n\nPivot_Partial.cpp: the header moves on Left/Right (wrapping, `ShouldWrap`) and on Home/End\n(no wrap), so the headers keep a roving tab stop here.",
+          "description": "`winui-pivot`: the tabbed pages control WinUI inherits from UWP.\n\nPivot_themeresources.xaml: a 48px header row (the header item style sets Height 48), headers at\n`PivotHeaderItemFontSize` 24 with `PivotItemMargin` 12,0,12,0, and a 3px\n`PivotHeaderItemSelectedPipeFill` (the accent) along the bottom, inset by 2. The pipe is a\nchild of the padded header grid, so it is also inset by the 12px side margins; its\n`PivotHeaderItemSelectedPipeCornerRadius` is 1.5.\n\nPivot_Partial.cpp: the header moves on Left/Right and on Home/End. RTL swaps the arrow keys;\nstatic headers do not wrap, so disabling the carousel disables wrapping here too.",
           "name": "WinUIPivot",
           "members": [
             {
@@ -10097,7 +10097,17 @@
                 "text": "number"
               },
               "default": "0",
+              "description": "Backwards-compatible name for SelectedIndex.",
               "attribute": "selected"
+            },
+            {
+              "kind": "field",
+              "name": "isHeaderItemsCarouselEnabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "is-header-items-carousel-enabled"
             },
             {
               "kind": "field",
@@ -10109,8 +10119,31 @@
               "default": "[]"
             },
             {
+              "kind": "field",
+              "name": "selectedIndex"
+            },
+            {
+              "kind": "field",
+              "name": "selectedItem",
+              "type": {
+                "text": "WinUIPivotItem | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "WinUIPivotItem[]"
+              }
+            },
+            {
               "kind": "method",
               "name": "readItems",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "syncVisibility",
               "privacy": "private"
             },
             {
@@ -10155,7 +10188,16 @@
                 "text": "number"
               },
               "default": "0",
+              "description": "Backwards-compatible name for SelectedIndex.",
               "fieldName": "selected"
+            },
+            {
+              "name": "is-header-items-carousel-enabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "isHeaderItemsCarouselEnabled"
             }
           ],
           "superclass": {
@@ -10167,9 +10209,18 @@
         },
         {
           "kind": "class",
-          "description": "One pivot page; its content is the slot.",
+          "description": "One pivot page; Header names its tab and its content is the default slot.",
           "name": "WinUIPivotItem",
           "members": [
+            {
+              "kind": "field",
+              "name": "header",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "header"
+            },
             {
               "kind": "method",
               "name": "syncAppearance",
@@ -10177,6 +10228,16 @@
                 "name": "WinUIElement",
                 "module": "src/internal/base.ts"
               }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "header",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "header"
             }
           ],
           "superclass": {
