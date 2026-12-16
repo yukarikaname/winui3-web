@@ -5033,6 +5033,14 @@
         },
         {
           "kind": "js",
+          "name": "WinUISplitMenuFlyoutItem",
+          "declaration": {
+            "name": "WinUISplitMenuFlyoutItem",
+            "module": "./menu-flyout/split-menu-flyout-item.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "WinUISwipeControl",
           "declaration": {
             "name": "WinUISwipeControl",
@@ -5125,6 +5133,14 @@
           "declaration": {
             "name": "WinUIToggleButton",
             "module": "./toggle-button/toggle-button.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIToggleMenuFlyoutItem",
+          "declaration": {
+            "name": "WinUIToggleMenuFlyoutItem",
+            "module": "./menu-flyout/toggle-menu-flyout-item.js"
           }
         },
         {
@@ -7311,6 +7327,49 @@
               }
             },
             {
+              "kind": "field",
+              "name": "closeTimer",
+              "type": {
+                "text": "number | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "openTimer",
+              "type": {
+                "text": "number | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "method",
+              "name": "cancelOpenTimer",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "scheduleOpen",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "cancelCloseTimer",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "scheduleClose",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "positionSubmenu",
+              "privacy": "private"
+            },
+            {
               "kind": "method",
               "name": "commands",
               "privacy": "private",
@@ -7358,6 +7417,11 @@
             {
               "kind": "field",
               "name": "onPointerLeave",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onDocumentPointerMove",
               "privacy": "private"
             },
             {
@@ -7907,6 +7971,476 @@
           "declaration": {
             "name": "WinUIRadioMenuFlyoutItem",
             "module": "src/menu-flyout/radio-menu-flyout-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/menu-flyout/split-menu-flyout-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A command with separate primary action and 38px submenu button.",
+          "name": "WinUISplitMenuFlyoutItem",
+          "members": [
+            {
+              "kind": "field",
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "text"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "HTMLElement[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "openedByHover",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "closeTimer",
+              "type": {
+                "text": "number | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "openTimer",
+              "type": {
+                "text": "number | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "method",
+              "name": "cancelOpenTimer",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "scheduleOpen",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "cancelCloseTimer",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "scheduleClose",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "positionSubmenu",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "commands",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLButtonElement[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "closePeers",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "openMenu",
+              "parameters": [
+                {
+                  "name": "focus",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "closeMenu",
+              "parameters": [
+                {
+                  "name": "focusSecondary",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "invoke",
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onSecondaryClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onPointerEnter",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onSecondaryEnter",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onPointerLeave",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onDocumentPointerMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onDocumentPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onKeyDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "icon",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "accelerator",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "accelerator",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "text"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "icon",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "name": "accelerator",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "accelerator",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "WinUIMenuFlyoutItem",
+            "module": "/src/menu-flyout/menu-flyout.js"
+          },
+          "tagName": "winui-split-menu-flyout-item",
+          "customElement": true,
+          "events": [
+            {
+              "name": "invoke",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-split-menu-flyout-item",
+          "declaration": {
+            "name": "WinUISplitMenuFlyoutItem",
+            "module": "src/menu-flyout/split-menu-flyout-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUISplitMenuFlyoutItem",
+          "declaration": {
+            "name": "WinUISplitMenuFlyoutItem",
+            "module": "src/menu-flyout/split-menu-flyout-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/menu-flyout/toggle-menu-flyout-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "ToggleMenuFlyoutItem_Partial.cpp::Invoke flips IsChecked before raising Click.",
+          "name": "WinUIToggleMenuFlyoutItem",
+          "members": [
+            {
+              "kind": "field",
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "invoke",
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "icon",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "accelerator",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "accelerator",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "checked"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "icon",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "name": "accelerator",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "accelerator",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "WinUIMenuFlyoutItem",
+            "module": "/src/menu-flyout/menu-flyout.js"
+          },
+          "tagName": "winui-toggle-menu-flyout-item",
+          "customElement": true,
+          "events": [
+            {
+              "name": "invoke",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "WinUIMenuFlyoutItem",
+                "module": "src/menu-flyout/menu-flyout.ts"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-toggle-menu-flyout-item",
+          "declaration": {
+            "name": "WinUIToggleMenuFlyoutItem",
+            "module": "src/menu-flyout/toggle-menu-flyout-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIToggleMenuFlyoutItem",
+          "declaration": {
+            "name": "WinUIToggleMenuFlyoutItem",
+            "module": "src/menu-flyout/toggle-menu-flyout-item.ts"
           }
         }
       ]

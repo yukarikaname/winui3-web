@@ -164,7 +164,10 @@ export class WinUIMenuBarItem extends WinUIElement {
   get items(): HTMLElement[] {
     return [...this.children].filter(
       (item): item is HTMLElement =>
-        !item.hasAttribute("slot") && item.tagName.startsWith("WINUI-MENU-FLYOUT-"),
+        !item.hasAttribute("slot") &&
+        (item.tagName.startsWith("WINUI-MENU-FLYOUT-") ||
+          item.tagName === "WINUI-RADIO-MENU-FLYOUT-ITEM" ||
+          item.tagName === "WINUI-TOGGLE-MENU-FLYOUT-ITEM"),
     );
   }
   set items(items: HTMLElement[]) {
@@ -199,7 +202,8 @@ export class WinUIMenuBarItem extends WinUIElement {
             (node) =>
               node instanceof HTMLElement &&
               (node.tagName === "WINUI-MENU-FLYOUT-ITEM" ||
-                node.tagName === "WINUI-RADIO-MENU-FLYOUT-ITEM"),
+                node.tagName === "WINUI-RADIO-MENU-FLYOUT-ITEM" ||
+                node.tagName === "WINUI-SPLIT-MENU-FLYOUT-ITEM"),
           )
       )
         this.hideMenu();
@@ -231,7 +235,11 @@ export class WinUIMenuBarItem extends WinUIElement {
   }
 
   private menuButtons(): HTMLButtonElement[] {
-    return [...this.querySelectorAll("winui-menu-flyout-item")].flatMap((item) => {
+    return [
+      ...this.querySelectorAll(
+        "winui-menu-flyout-item, winui-menu-flyout-sub-item, winui-radio-menu-flyout-item, winui-toggle-menu-flyout-item, winui-split-menu-flyout-item",
+      ),
+    ].flatMap((item) => {
       const button = item.shadowRoot?.querySelector("button");
       return button ? [button] : [];
     });

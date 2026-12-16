@@ -3,7 +3,6 @@ import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 import { customElement, property } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
 import { iconMarkup } from "../internal/icons.js";
-import { popupEnter } from "../motion/motion.js";
 
 /** A MenuFlyoutItemBase that owns a nested MenuFlyoutPresenter. */
 @customElement("winui-menu-flyout-sub-item")
@@ -86,7 +85,11 @@ export class WinUIMenuFlyoutSubItem extends WinUIElement {
   get items(): HTMLElement[] {
     return [...this.children].filter(
       (item): item is HTMLElement =>
-        !item.hasAttribute("slot") && item.tagName.startsWith("WINUI-MENU-FLYOUT-"),
+        !item.hasAttribute("slot") &&
+        (item.tagName.startsWith("WINUI-MENU-FLYOUT-") ||
+          item.tagName === "WINUI-RADIO-MENU-FLYOUT-ITEM" ||
+          item.tagName === "WINUI-TOGGLE-MENU-FLYOUT-ITEM" ||
+          item.tagName === "WINUI-SPLIT-MENU-FLYOUT-ITEM"),
     );
   }
   set items(items: HTMLElement[]) {
@@ -117,20 +120,66 @@ export class WinUIMenuFlyoutSubItem extends WinUIElement {
   protected override firstUpdated() {
     this.addEventListener("keydown", this.onKeyDown);
     this.addEventListener("pointerenter", this.onPointerEnter);
+    this.addEventListener("pointerenter", this.onPointerEnter);
     this.addEventListener("pointerleave", this.onPointerLeave);
+    document.addEventListener("pointermove", this.onDocumentPointerMove);
     document.addEventListener("pointerdown", this.onDocumentPointerDown);
   }
 
   override disconnectedCallback() {
+    this.cancelOpenTimer();
+    this.cancelCloseTimer();
+    document.removeEventListener("pointermove", this.onDocumentPointerMove);
     document.removeEventListener("pointerdown", this.onDocumentPointerDown);
     super.disconnectedCallback();
   }
 
+  private closeTimer: number | null = null;
+  private openTimer: number | null = null;
+
+  private cancelOpenTimer() {
+    if (this.openTimer === null) return;
+    window.clearTimeout(this.openTimer);
+    this.openTimer = null;
+  }
+
+  private scheduleOpen() {
+    this.cancelOpenTimer();
+    // DefaultMenuShowDelay also prevents a diagonal pointer crossing from opening a peer.
+    this.openTimer = window.setTimeout(() => {
+      this.openTimer = null;
+      void this.openMenu();
+    }, 400);
+  }
+
+  private cancelCloseTimer() {
+    if (this.closeTimer === null) return;
+    window.clearTimeout(this.closeTimer);
+    this.closeTimer = null;
+  }
+
+  private scheduleClose() {
+    this.cancelCloseTimer();
+    // CascadingMenuHelper uses DefaultMenuShowDelay (400ms) for the close timer too.
+    this.closeTimer = window.setTimeout(() => {
+      this.closeTimer = null;
+      this.closeMenu();
+    }, 400);
+  }
+
+  private positionSubmenu() {
+    const submenu = this.renderRoot.querySelector<HTMLElement>(".submenu");
+    if (!submenu) return;
+    const itemRect = this.getBoundingClientRect();
+    const height = submenu.getBoundingClientRect().height;
+    // GetPositionAndDirection keeps the presenter reachable instead of opening below the viewport.
+    const desiredTop = Math.max(4, Math.min(itemRect.top - 3, window.innerHeight - height - 4));
+    submenu.style.top = desiredTop - itemRect.top + "px";
+  }
+
   protected override updated(changed: Map<PropertyKey, unknown>) {
-    if (changed.has("open") && this.open) {
-      const submenu = this.renderRoot.querySelector<HTMLElement>(".submenu");
-      if (submenu) popupEnter(submenu, "flyout", "x");
-    }
+    super.updated(changed);
+    if (changed.has("open") && this.open) this.positionSubmenu();
   }
 
   private commands(): HTMLButtonElement[] {
@@ -144,7 +193,7 @@ export class WinUIMenuFlyoutSubItem extends WinUIElement {
     const parent = this.parentElement;
     if (!parent) return;
     for (const sibling of parent.querySelectorAll<WinUIMenuFlyoutSubItem>(
-      ":scope > winui-menu-flyout-sub-item",
+      ":scope > winui-menu-flyout-sub-item, :scope > winui-split-menu-flyout-item",
     )) {
       if (sibling !== this) sibling.closeMenu();
     }
@@ -152,6 +201,8 @@ export class WinUIMenuFlyoutSubItem extends WinUIElement {
 
   async openMenu(focus = false) {
     if (this.disabled) return;
+    this.cancelOpenTimer();
+    this.cancelCloseTimer();
     this.closePeers();
     this.open = true;
     if (!focus) return;
@@ -160,6 +211,8 @@ export class WinUIMenuFlyoutSubItem extends WinUIElement {
   }
 
   closeMenu(focus = false) {
+    this.cancelOpenTimer();
+    this.cancelCloseTimer();
     this.open = false;
     for (const item of this.items) {
       if (item instanceof WinUIMenuFlyoutSubItem) item.closeMenu();
@@ -172,10 +225,28 @@ export class WinUIMenuFlyoutSubItem extends WinUIElement {
   };
 
   private onPointerEnter = () => {
-    if (!this.open) void this.openMenu();
+    this.cancelCloseTimer();
+    if (!this.open) this.scheduleOpen();
   };
 
-  private onPointerLeave = () => this.closeMenu();
+  private onPointerLeave = (event: PointerEvent) => {
+    this.cancelOpenTimer();
+    const inside = (rect: DOMRect) =>
+      event.clientX >= rect.left &&
+      event.clientX <= rect.right &&
+      event.clientY >= rect.top &&
+      event.clientY <= rect.bottom;
+    const submenu = this.renderRoot.querySelector(".submenu")?.getBoundingClientRect();
+    // MenuFlyoutSubItem_Partial.cpp keeps the popup open when the exit point is on either surface.
+    if (inside(this.getBoundingClientRect()) || (submenu && inside(submenu))) return;
+    this.scheduleClose();
+  };
+
+  private onDocumentPointerMove = (event: PointerEvent) => {
+    const inside = event.composedPath().includes(this);
+    if (!inside) this.cancelOpenTimer();
+    if (inside && this.open) this.cancelCloseTimer();
+  };
 
   private onDocumentPointerDown = (event: PointerEvent) => {
     if (!event.composedPath().includes(this)) this.closeMenu();

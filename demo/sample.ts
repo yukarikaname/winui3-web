@@ -316,6 +316,8 @@ const TAG: Record<string, string> = {
   NavigationViewItem: "winui-navigation-item",
   RefreshContainer: "winui-pull-to-refresh",
   RadioMenuFlyoutItem: "winui-radio-menu-flyout-item",
+  ToggleMenuFlyoutItem: "winui-toggle-menu-flyout-item",
+  SplitMenuFlyoutItem: "winui-split-menu-flyout-item",
 };
 
 const TEXT_CONTROLS = new Set([
@@ -987,6 +989,7 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     name === "MenuBar" ||
     name === "MenuBarItem" ||
     name === "MenuFlyoutSubItem" ||
+    name === "SplitMenuFlyoutItem" ||
     name === "Pivot"
   ) {
     for (const item of nodeList(node.p.Items)) {
@@ -995,12 +998,13 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     }
   }
   if (name === "PivotItem") slot(el, childNodes(node));
-  if (name === "RadioMenuFlyoutItem") {
+  if (name === "RadioMenuFlyoutItem" || name === "ToggleMenuFlyoutItem") {
     el.textContent = str(node, "Text");
-    el.setAttribute("group-name", str(node, "GroupName"));
+    if (name === "RadioMenuFlyoutItem") el.setAttribute("group-name", str(node, "GroupName"));
     if (flag(node, "IsChecked")) el.setAttribute("checked", "");
   }
-  if (name === "MenuFlyoutSubItem") el.setAttribute("text", str(node, "Text"));
+  if (name === "MenuFlyoutSubItem" || name === "SplitMenuFlyoutItem")
+    el.setAttribute("text", str(node, "Text"));
   if (name === "MenuFlyoutItem") {
     el.textContent = str(node, "Text");
     const icon = str(node, "Icon");
@@ -1196,6 +1200,25 @@ export function renderSample(file: XbfFile): HTMLElement {
       output.setAttribute("aria-live", "polite");
       repeat.addEventListener("invoke", () => {
         output.textContent = "Number of clicks: " + ++clicks;
+      });
+    }
+    /* MenuFlyoutPage.xaml.cs: report the split item's primary or nested command text. */
+    const saveSplit = context.names.get("SaveSplitItem");
+    const splitOutput = context.names.get("Control3bOutput");
+    if (saveSplit?.tagName === "WINUI-SPLIT-MENU-FLYOUT-ITEM" && splitOutput) {
+      saveSplit.parentElement?.addEventListener("invoke", (event) => {
+        const item = event.target as HTMLElement & { text?: string };
+        splitOutput.textContent = "Clicked: " + (item.text || item.textContent?.trim());
+      });
+    }
+    /* MenuFlyoutPage.xaml.cs MenuFlyoutItem_Click writes the selected sort Tag. */
+    const sort = context.names.get("Control1");
+    const sortOutput = context.names.get("Control1Output");
+    const sortFlyout = (sort as (HTMLElement & { flyout?: HTMLElement }) | undefined)?.flyout;
+    if (sortFlyout && sortOutput) {
+      sortFlyout.addEventListener("invoke", (event) => {
+        const item = event.target as HTMLElement;
+        sortOutput.textContent = "Sort by: " + item.getAttribute("tag");
       });
     }
     /* MenuBarPage.xaml.cs OnElementClicked: each of the three named examples writes the
