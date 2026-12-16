@@ -178,12 +178,45 @@ function textBlock(node: XbfNode): HTMLElement {
   return el;
 }
 
-function image(node: XbfNode): HTMLElement {
+function image(node: XbfNode, property = "Source"): HTMLImageElement {
   const el = document.createElement("img");
-  const source = str(node, "Source");
+  const source = str(node, property);
   if (source) el.src = assetUrl(source.replace(/^ms-appx:\/\/\//, ""));
-  el.alt = str(node, "Name");
+  el.alt = property === "Source" ? str(node, "Name") : "";
   frame(node, el);
+  return el;
+}
+
+/* CBitmapIcon::CreateWritableBitmapFromSource preserves alpha and replaces RGB with
+   Foreground. A masked, currentColor container is the browser equivalent. */
+function paintBitmapMonochrome(el: HTMLElement, monochrome: boolean) {
+  const source = el.dataset.uri ?? "";
+  el.dataset.monochrome = String(monochrome);
+  el.style.backgroundColor = monochrome ? "currentColor" : "transparent";
+  const mask = monochrome ? 'url("' + source + '")' : "none";
+  el.style.maskImage = mask;
+  el.style.setProperty("-webkit-mask-image", mask);
+  el.style.maskSize = "contain";
+  el.style.setProperty("-webkit-mask-size", "contain");
+  el.style.maskPosition = "center";
+  el.style.setProperty("-webkit-mask-position", "center");
+  el.style.maskRepeat = "no-repeat";
+  el.style.setProperty("-webkit-mask-repeat", "no-repeat");
+  const image = el.querySelector("img");
+  if (image) image.style.visibility = monochrome ? "hidden" : "visible";
+}
+
+function bitmapIcon(node: XbfNode): HTMLElement {
+  const el = div("x-bitmap-icon");
+  el.style.display = "inline-block";
+  el.style.lineHeight = "0";
+  const source = str(node, "UriSource");
+  el.dataset.uri = assetUrl(source.replace(/^ms-appx:\/\/\//, ""));
+  const child = image(node, "UriSource");
+  child.style.display = "block";
+  el.append(child);
+  frame(node, el);
+  paintBitmapMonochrome(el, flag(node, "ShowAsMonochrome") ?? true);
   return el;
 }
 
@@ -1181,6 +1214,20 @@ function renderNode(node: XbfNode): HTMLElement | null {
       return textBlock(node);
     case "Image":
       return image(node);
+    case "ImageIcon": {
+      const el = image(node);
+      el.className = "x-image-icon";
+      el.alt = "";
+      return el;
+    }
+    case "BitmapIcon":
+      return bitmapIcon(node);
+    // IconSource objects create an icon for their owner; they are not visual children.
+    case "FontIconSource":
+    case "SymbolIconSource":
+    case "BitmapIconSource":
+    case "ImageIconSource":
+      return null;
     case "FontIcon":
       return icon(node, "FontIcon");
     case "SymbolIcon":
@@ -1236,6 +1283,14 @@ export function renderSample(file: XbfFile): HTMLElement {
     }
     // x:Bind is applied once the page exists, then kept live by the source controls.
     bindSample(file.roots, context.names);
+    /* IconElementPage.xaml.cs: Checked and Unchecked both reapply the bitmap mask. */
+    const monochrome = context.names.get("MonochromeButton");
+    const slices = context.names.get("SlicesIcon");
+    if (monochrome && slices?.classList.contains("x-bitmap-icon")) {
+      monochrome.addEventListener("change", (event) => {
+        paintBitmapMonochrome(slices, (event as CustomEvent<boolean | null>).detail === true);
+      });
+    }
     /* ProgressRingPage.xaml.cs: NumberBox writes Value; each ComboBox paints its own ring. */
     const progressValue = context.names.get("ProgressValue");
     const determinateRing = context.names.get("ProgressRing2") as
