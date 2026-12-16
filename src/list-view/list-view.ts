@@ -2,6 +2,7 @@ import { css, html } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
 import { onChildrenChange } from "../internal/children.js";
+import { animate } from "../motion/motion.js";
 
 type SelectionMode = "none" | "single" | "multiple" | "extended";
 
@@ -29,11 +30,44 @@ export class WinUIListView extends WinUIElement {
         display: flex;
         flex-direction: column;
       }
+      :host([items-panel="horizontal" i]) .items {
+        flex-direction: row;
+        overflow-x: auto;
+      }
+      .group-header {
+        font-weight: 600;
+      }
+      ::slotted([data-scrolling-placeholder="true"]) {
+        visibility: hidden;
+      }
     `,
   ];
 
   @property({ type: Number }) selected = -1;
   @property({ attribute: "selection-mode", reflect: true }) selectionMode: SelectionMode = "single";
+  @property({ type: Boolean, attribute: "allow-drop" }) allowDrop = false;
+  @property({ type: Boolean, attribute: "can-drag" }) canDrag = false;
+  @property({ type: Boolean, attribute: "can-drag-items" }) canDragItems = false;
+  @property({ type: Boolean, attribute: "can-reorder-items" }) canReorderItems = false;
+  @property({ attribute: false }) groupStyle: {
+    headerTemplate?: (group: string) => unknown;
+  } | null = null;
+  @property({ type: Boolean, attribute: "is-item-click-enabled" }) isItemClickEnabled = false;
+  @property({ attribute: false }) itemContainerStyle: Partial<CSSStyleDeclaration> = {};
+  @property({
+    attribute: "item-container-transitions",
+    converter: { fromAttribute: (value) => (value ? value.split(/[\s,]+/).filter(Boolean) : []) },
+  })
+  itemContainerTransitions: string[] = [];
+  @property({ attribute: "item-template" }) itemTemplate: string | ((data: unknown) => unknown) =
+    "";
+  @property({ attribute: "items-panel", reflect: true }) itemsPanel = "vertical";
+  @property({ type: Boolean, attribute: "shows-scrolling-placeholders" })
+  showsScrollingPlaceholders = false;
+  private dragged: HTMLElement | null = null;
+  private templates = new WeakMap<HTMLElement, (data: unknown) => unknown>();
+  private placeholders?: IntersectionObserver;
+  private grouping = false;
   @state() private items: HTMLElement[] = [];
   private chosen = new Set<number>();
   private anchor = -1;
@@ -44,13 +78,33 @@ export class WinUIListView extends WinUIElement {
 
   protected override firstUpdated() {
     this.readItems();
-    onChildrenChange(this, () => this.readItems());
+    onChildrenChange(this, () => {
+      if (!this.grouping) this.readItems();
+    });
     this.addEventListener("click", this.onClick);
     this.addEventListener("keydown", this.onKeyDown);
+    this.addEventListener("dragstart", this.onDragStart);
+    this.addEventListener("dragover", this.onDragOver);
+    this.addEventListener("drop", this.onDrop);
+  }
+
+  override disconnectedCallback() {
+    this.placeholders?.disconnect();
+    super.disconnectedCallback();
   }
 
   private readItems() {
+    const previous = this.items;
     this.items = [...this.querySelectorAll("winui-list-view-item")];
+    this.animateAdditions(previous);
+    this.syncGroups();
+    for (const item of this.items) {
+      item.draggable = this.canDrag || this.canDragItems;
+      Object.assign(item.style, this.itemContainerStyle);
+      this.applyTemplate(item);
+    }
+    if (this.showsScrollingPlaceholders) this.observePlaceholders();
+    else this.placeholders?.disconnect();
     if (this.selected >= this.items.length) this.selected = this.items.length - 1;
     if (this.selectionMode === "single" && this.selected >= 0) {
       this.chosen = new Set([this.selected]);
@@ -58,6 +112,127 @@ export class WinUIListView extends WinUIElement {
     }
     this.syncSelection();
   }
+
+  private animateAdditions(previous: HTMLElement[]) {
+    if (!this.itemContainerTransitions.length) return;
+    for (const item of this.items.filter((entry) => !previous.includes(entry))) {
+      animate(
+        item,
+        [{ opacity: 0 }, { opacity: 1 }],
+        { duration: 300, easing: "standard" },
+        "container",
+      );
+    }
+  }
+
+  private applyTemplate(item: HTMLElement) {
+    if (typeof this.itemTemplate !== "function") return;
+    const template = this.itemTemplate;
+    if (this.templates.get(item) === template) return;
+    const data = item.getAttribute("value") ?? item.textContent?.trim() ?? "";
+    const content = template(data);
+    item.textContent = "";
+    this.templates.set(item, template);
+    if (content instanceof Node) item.append(content);
+    else item.textContent = String(content ?? "");
+  }
+
+  private syncGroups() {
+    this.grouping = true;
+    this.querySelectorAll(":scope > .group-header").forEach((header) => header.remove());
+    if (this.groupStyle) {
+      let previous = "";
+      for (const item of this.items) {
+        const group = item.getAttribute("group") ?? "";
+        if (group !== previous) {
+          const header = document.createElement("div");
+          header.className = "group-header";
+          const content = this.groupStyle.headerTemplate?.(group) ?? group;
+          if (content instanceof Node) header.append(content);
+          else header.textContent = String(content);
+          item.before(header);
+        }
+        previous = group;
+      }
+    }
+    this.grouping = false;
+  }
+
+  private observePlaceholders() {
+    this.placeholders?.disconnect();
+    this.placeholders = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        (entry.target as HTMLElement).dataset.scrollingPlaceholder = String(!entry.isIntersecting);
+      }
+    });
+    for (const item of this.items) this.placeholders.observe(item);
+  }
+
+  private onDragStart = (event: DragEvent) => {
+    const item = (event.target as HTMLElement).closest("winui-list-view-item") as HTMLElement;
+    if ((!this.canDrag && !this.canDragItems) || !item) {
+      event.preventDefault();
+      return;
+    }
+    this.dragged = item;
+    this.dispatchEvent(
+      new CustomEvent("drag-items-starting", {
+        detail: { items: [item] },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  };
+
+  private onDragOver = (event: DragEvent) => {
+    const target = (event.target as HTMLElement).closest("winui-list-view-item") as HTMLElement;
+    if (
+      !this.allowDrop ||
+      !this.canReorderItems ||
+      !this.dragged ||
+      !target ||
+      target === this.dragged
+    )
+      return;
+    event.preventDefault();
+  };
+
+  private onDrop = (event: DragEvent) => {
+    const target = (event.target as HTMLElement).closest("winui-list-view-item") as HTMLElement;
+    const dragged = this.dragged;
+    if (!this.allowDrop || !this.canReorderItems || !dragged || !target || target === dragged)
+      return;
+    event.preventDefault();
+    const selectedItems = this.items.filter((_, index) => this.chosen.has(index));
+    const anchorItem = this.items[this.anchor];
+    const before = dragged.getBoundingClientRect();
+    target.before(dragged);
+    const after = dragged.getBoundingClientRect();
+    if (this.itemContainerTransitions.includes("AddDeleteThemeTransition")) {
+      animate(
+        dragged,
+        [
+          { transform: `translate(${before.x - after.x}px, ${before.y - after.y}px)` },
+          { transform: "translate(0, 0)" },
+        ],
+        { duration: 300, easing: "standard" },
+        "container",
+      );
+    }
+    this.items = [...this.querySelectorAll("winui-list-view-item")];
+    this.chosen = new Set(selectedItems.map((item) => this.items.indexOf(item)));
+    this.anchor = this.items.indexOf(anchorItem);
+    this.selected = this.items.indexOf(dragged);
+    this.dragged = null;
+    this.syncSelection();
+    this.dispatchEvent(
+      new CustomEvent("drag-items-completed", {
+        detail: { items: [dragged] },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  };
 
   private syncSelection() {
     const multiple = this.selectionMode === "multiple" || this.selectionMode === "extended";
@@ -174,6 +349,11 @@ export class WinUIListView extends WinUIElement {
       shift: event.shiftKey,
       toggle: event.ctrlKey || event.metaKey,
     });
+    if (this.isItemClickEnabled) {
+      this.dispatchEvent(
+        new CustomEvent("item-click", { detail: { index, item }, bubbles: true, composed: true }),
+      );
+    }
   };
 
   private onKeyDown = (event: KeyboardEvent) => {

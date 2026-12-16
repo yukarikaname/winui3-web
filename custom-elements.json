@@ -6521,6 +6521,136 @@
             },
             {
               "kind": "field",
+              "name": "allowDrop",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "allow-drop"
+            },
+            {
+              "kind": "field",
+              "name": "canDrag",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "can-drag"
+            },
+            {
+              "kind": "field",
+              "name": "canDragItems",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "can-drag-items"
+            },
+            {
+              "kind": "field",
+              "name": "canReorderItems",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "can-reorder-items"
+            },
+            {
+              "kind": "field",
+              "name": "groupStyle",
+              "type": {
+                "text": "{\n    headerTemplate?: (group: string) => unknown;\n  } | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "isItemClickEnabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "is-item-click-enabled"
+            },
+            {
+              "kind": "field",
+              "name": "itemContainerStyle",
+              "type": {
+                "text": "Partial<CSSStyleDeclaration>"
+              },
+              "default": "{}"
+            },
+            {
+              "kind": "field",
+              "name": "itemContainerTransitions",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]",
+              "attribute": "item-container-transitions"
+            },
+            {
+              "kind": "field",
+              "name": "itemTemplate",
+              "type": {
+                "text": "string | ((data: unknown) => unknown)"
+              },
+              "default": "\"\"",
+              "attribute": "item-template"
+            },
+            {
+              "kind": "field",
+              "name": "itemsPanel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"vertical\"",
+              "attribute": "items-panel",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "showsScrollingPlaceholders",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "shows-scrolling-placeholders"
+            },
+            {
+              "kind": "field",
+              "name": "dragged",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "templates",
+              "privacy": "private",
+              "default": "new WeakMap<HTMLElement, (data: unknown) => unknown>()"
+            },
+            {
+              "kind": "field",
+              "name": "placeholders",
+              "type": {
+                "text": "IntersectionObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "grouping",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
               "name": "items",
               "type": {
                 "text": "HTMLElement[]"
@@ -6546,6 +6676,57 @@
             {
               "kind": "method",
               "name": "readItems",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "animateAdditions",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "previous",
+                  "type": {
+                    "text": "HTMLElement[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "applyTemplate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncGroups",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "observePlaceholders",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onDragStart",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onDragOver",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onDrop",
               "privacy": "private"
             },
             {
@@ -6688,6 +6869,78 @@
               },
               "default": "\"single\"",
               "fieldName": "selectionMode"
+            },
+            {
+              "name": "allow-drop",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "allowDrop"
+            },
+            {
+              "name": "can-drag",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "canDrag"
+            },
+            {
+              "name": "can-drag-items",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "canDragItems"
+            },
+            {
+              "name": "can-reorder-items",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "canReorderItems"
+            },
+            {
+              "name": "is-item-click-enabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isItemClickEnabled"
+            },
+            {
+              "name": "item-container-transitions",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]",
+              "fieldName": "itemContainerTransitions"
+            },
+            {
+              "name": "item-template",
+              "type": {
+                "text": "string | ((data: unknown) => unknown)"
+              },
+              "default": "\"\"",
+              "fieldName": "itemTemplate"
+            },
+            {
+              "name": "items-panel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"vertical\"",
+              "fieldName": "itemsPanel"
+            },
+            {
+              "name": "shows-scrolling-placeholders",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "showsScrollingPlaceholders"
             }
           ],
           "superclass": {

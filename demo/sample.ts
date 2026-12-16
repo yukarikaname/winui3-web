@@ -468,6 +468,41 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const validation = str(node, "ValidationMode");
     if (validation) el.setAttribute("validation-mode", validation);
   }
+  if (name === "ListView") {
+    for (const [property, attribute] of [
+      ["AllowDrop", "allow-drop"],
+      ["CanDrag", "can-drag"],
+      ["CanDragItems", "can-drag-items"],
+      ["CanReorderItems", "can-reorder-items"],
+      ["IsItemClickEnabled", "is-item-click-enabled"],
+      ["ShowsScrollingPlaceholders", "shows-scrolling-placeholders"],
+    ] as const) {
+      if (flag(node, property)) el.setAttribute(attribute, "");
+    }
+    const template = resourceKey(node, "ItemTemplate");
+    if (template) el.setAttribute("item-template", template);
+    const transitions = node.p.ItemContainerTransitions;
+    if (isNode(transitions)) {
+      el.setAttribute(
+        "item-container-transitions",
+        transitions.c
+          .filter(isNode)
+          .map((child) => child.t)
+          .join(" "),
+      );
+    }
+    for (const item of nodeList(node.p.Items)) {
+      if (item.t === "String") {
+        const child = document.createElement("winui-list-view-item");
+        child.setAttribute("value", str(item, "Value"));
+        child.textContent = str(item, "Value");
+        el.append(child);
+      } else {
+        const child = render(item);
+        if (child) el.append(child);
+      }
+    }
+  }
   if (name === "ItemsRepeater") {
     const horizontal = num(node, "HorizontalCacheLength");
     const vertical = num(node, "VerticalCacheLength");
