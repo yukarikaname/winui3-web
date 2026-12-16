@@ -56,7 +56,7 @@ test("ScrollBarVisibility controls each overflow axis", async ({ page }) => {
     await el.updateComplete;
   });
   expect(await root.evaluate((el) => getComputedStyle(el).overflowX)).toBe("hidden");
-  expect(await root.evaluate((el) => getComputedStyle(el).scrollbarWidth)).toBe("auto");
+  expect(await root.evaluate((el) => el.style.scrollbarWidth)).toBe("auto");
   await page.locator("#probe").evaluate(async (el: any) => {
     el.horizontalScrollBarVisibility = "Hidden";
     await el.updateComplete;

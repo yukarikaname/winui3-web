@@ -96,6 +96,11 @@ export class WinUIRichEditBox extends WinUIElement {
           : "auto";
     root.style.overflowX = overflow(this.horizontalScrollBarVisibility);
     root.style.overflowY = overflow(this.verticalScrollBarVisibility);
+    root.style.scrollbarWidth =
+      this.horizontalScrollBarVisibility.toLowerCase() === "hidden" &&
+      this.verticalScrollBarVisibility.toLowerCase() === "hidden"
+        ? "none"
+        : "auto";
     this.dataset.scrollbars =
       this.horizontalScrollBarVisibility.toLowerCase() +
       "-" +
