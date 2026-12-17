@@ -37,6 +37,7 @@ import { bindNavigationViewSample } from "./navigation-view-sample.js";
 import { bindParallaxSample } from "./parallax-sample.js";
 import { bindShapeSample } from "./shape-sample.js";
 import { bindListViewSample } from "./list-view-sample.js";
+import { renderCopyButton, renderSampleCodePresenter } from "./code-presenter.js";
 import { renderSvgShape } from "./shapes.js";
 import { acceleratorName, bindXamlCommands, collectXamlCommands } from "./xaml-command.js";
 
@@ -1324,6 +1325,13 @@ function renderNode(node: XbfNode): HTMLElement | null {
       return renderSvgShape(node);
     case "ControlExample":
       return controlExample(node);
+    case "SampleCodePresenter":
+      return renderSampleCodePresenter(node);
+    case "CopyButton":
+      return renderCopyButton(node);
+    case "String":
+    case "Double":
+      return null;
     case "RadioButtons": {
       const el = div("x-page");
       frame(node, el);
