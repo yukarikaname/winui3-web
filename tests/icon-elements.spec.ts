@@ -40,7 +40,9 @@ test("BitmapIcon keeps colour and applies the Gallery monochrome mask", async ({
 });
 
 test("ImageIcon loads package and absolute web sources", async ({ page }) => {
-  await page.goto("/index.html?w=1200&h=800&theme=light&page=IconElement");
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=IconElement", {
+    waitUntil: "domcontentloaded",
+  });
   const icons = page.locator(".sample-frame img.x-image-icon");
   await expect(icons).toHaveCount(2);
   await expect(icons.first()).toHaveAttribute("src", /\/Assets\/SampleMedia\/Slices\.png$/);

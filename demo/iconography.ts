@@ -274,18 +274,28 @@ export function bindIconography(names: Map<string, HTMLElement>) {
 
   copyGlyph?.addEventListener("click", () => {
     if (!selected) return;
-    void navigator.clipboard?.writeText(selected.Character).then(() => {
-      announcer.textContent = "Glyph copied.";
-    });
+    void navigator.clipboard
+      ?.writeText(selected.Character)
+      .then(() => {
+        announcer.textContent = "Glyph copied.";
+      })
+      .catch(() => {
+        // Clipboard permission belongs to the browser; a denial is not an unhandled rejection.
+      });
   });
   const flyout = svgActions?.flyout;
   for (const item of flyout?.querySelectorAll("winui-menu-flyout-item") ?? []) {
     if (item.textContent === "Copy SVG") {
       item.addEventListener("click", () => {
         if (!selectedSvg) return;
-        void navigator.clipboard?.writeText(selectedSvg).then(() => {
-          announcer.textContent = "SVG copied.";
-        });
+        void navigator.clipboard
+          ?.writeText(selectedSvg)
+          .then(() => {
+            announcer.textContent = "SVG copied.";
+          })
+          .catch(() => {
+            // Clipboard permission belongs to the browser; a denial is not an unhandled rejection.
+          });
       });
     } else if (item.textContent === "Save SVG...") {
       item.addEventListener("click", () => {

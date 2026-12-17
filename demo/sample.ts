@@ -11,6 +11,7 @@ import { assetUrl } from "./base.js";
 import {
   RAMP,
   WEIGHT,
+  box,
   childNodes,
   color,
   paint,
@@ -46,6 +47,7 @@ import {
 import { bindSystemBackdrop } from "./backdrop-sample.js";
 import { bindDesignGuidance, renderTypographyControl } from "./design-guidance.js";
 import { bindIconography } from "./iconography.js";
+import { bindThemeShadow } from "./theme-shadow.js";
 import { bindAnimatedVisualPlayer, renderAnimatedVisualPlayer } from "./animated-visual-player.js";
 import {
   bindCustomUserControls,
@@ -154,6 +156,13 @@ function canvas(node: XbfNode): HTMLElement {
 function border(node: XbfNode): HTMLElement {
   const el = div("x-border");
   frame(node, el);
+  if (isNode(node.p.Shadow)) el.dataset.themeShadow = "";
+  if (!box(node, "CornerRadius")) {
+    // GeometryPage.xaml publishes OverlayCornerRadius 8 and ControlCornerRadius 4.
+    const key = resourceKey(node, "CornerRadius");
+    if (key === "OverlayCornerRadius") el.style.borderRadius = "8px";
+    else if (key === "ControlCornerRadius") el.style.borderRadius = "4px";
+  }
   return slot(el, childNodes(node));
 }
 
@@ -1369,6 +1378,7 @@ function renderNode(node: XbfNode): HTMLElement | null {
       return el;
     }
     case "DesktopAcrylicBackdrop":
+    case "ThemeShadow":
       return null;
     case "InlineColorPicker":
       return renderInlineColorPicker(node);
@@ -1436,6 +1446,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindCustomUserControls(context.names);
     bindDesignGuidance(context.names);
     bindIconography(context.names);
+    bindThemeShadow(context.names);
     bindShapeSample(context.names);
     bindListViewSample(context.names);
     bindColorContrast(context.names);
