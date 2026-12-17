@@ -49,6 +49,7 @@ import { bindDesignGuidance, renderTypographyControl } from "./design-guidance.j
 import { bindIconography } from "./iconography.js";
 import { bindThemeShadow } from "./theme-shadow.js";
 import { bindLayoutPanel, renderLayoutPanel } from "./layout-panel.js";
+import { bindTreeViewSample } from "./tree-view-sample.js";
 import { samplePages } from "./sample-pages.generated.js";
 import { bindAnimatedVisualPlayer, renderAnimatedVisualPlayer } from "./animated-visual-player.js";
 import {
@@ -720,6 +721,8 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   if (name === "TreeView") {
     if (flag(node, "AllowDrop")) el.setAttribute("allow-drop", "");
     if (flag(node, "CanDragItems")) el.setAttribute("can-drag-items", "");
+    const selection = str(node, "SelectionMode");
+    if (selection) el.setAttribute("selection-mode", selection);
     const template = resourceKey(node, "ItemTemplate");
     if (template) el.setAttribute("item-template", template);
   }
@@ -1418,6 +1421,7 @@ function renderNode(node: XbfNode): HTMLElement | null {
       return el;
     }
     case "XamlUICommand":
+    case "ExplorerItemTemplateSelector":
       return null;
     case "CollectionViewSource":
     case "EmptyCollectionToObjectConverter":
@@ -1460,6 +1464,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindIconography(context.names);
     bindThemeShadow(context.names);
     bindLayoutPanel(context.names);
+    bindTreeViewSample(context.names);
     bindShapeSample(context.names);
     bindListViewSample(context.names);
     bindColorContrast(context.names);

@@ -95,7 +95,10 @@ export class WinUITreeView extends WinUIElement {
       else item.removeAttribute("aria-expanded");
       item.tabIndex = item === active ? 0 : -1;
     });
-    this.setAttribute("aria-multiselectable", String(this.selectionMode === "multiple"));
+    this.setAttribute(
+      "aria-multiselectable",
+      String(this.selectionMode.toLowerCase() === "multiple"),
+    );
   }
 
   private applyTemplate(item: WinUITreeViewItem) {
@@ -194,7 +197,7 @@ export class WinUITreeView extends WinUIElement {
   private onItemSelect = (event: Event) => {
     const item = (event as CustomEvent).detail as WinUITreeViewItem;
     if (!item) return;
-    if (this.selectionMode !== "multiple") {
+    if (this.selectionMode.toLowerCase() !== "multiple") {
       for (const other of this.items()) if (other !== item) other.selected = false;
     }
     item.selected = true;
