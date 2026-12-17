@@ -43,6 +43,7 @@ import {
   renderColorSelector,
   renderInlineColorPicker,
 } from "./color-selectors.js";
+import { bindSystemBackdrop } from "./backdrop-sample.js";
 import { renderSvgShape } from "./shapes.js";
 import { acceleratorName, bindXamlCommands, collectXamlCommands } from "./xaml-command.js";
 
@@ -451,6 +452,11 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   if (value !== undefined) el.setAttribute("value", String(value));
   const onChange = node.p.IsOn ?? node.p.IsChecked;
   if (onChange === true) el.setAttribute("checked", "");
+  if (name === "ComboBoxItem") {
+    const content = str(node, "Content");
+    el.setAttribute("value", str(node, "Tag") || content);
+    el.textContent = content;
+  }
   if (name === "PagerControl") {
     const display = enumValue(node, "DisplayMode");
     const displayName =
@@ -1334,6 +1340,16 @@ function renderNode(node: XbfNode): HTMLElement | null {
       return renderSampleCodePresenter(node);
     case "ColorSelector":
       return renderColorSelector(node);
+    case "SystemBackdropElement": {
+      const el = document.createElement("winui-material");
+      el.className = "x-backdrop-host";
+      el.setAttribute("kind", "acrylic");
+      el.style.display = "block";
+      frame(node, el);
+      return el;
+    }
+    case "DesktopAcrylicBackdrop":
+      return null;
     case "InlineColorPicker":
       return renderInlineColorPicker(node);
     case "CopyButton":
@@ -1399,6 +1415,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindShapeSample(context.names);
     bindListViewSample(context.names);
     bindColorContrast(context.names);
+    bindSystemBackdrop(context.names);
     bindImplicitTransition(context.names);
     bindTitleBarSample(context.names);
     bindNavigationViewSample(context.names);
