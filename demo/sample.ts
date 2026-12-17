@@ -38,6 +38,11 @@ import { bindParallaxSample } from "./parallax-sample.js";
 import { bindShapeSample } from "./shape-sample.js";
 import { bindListViewSample } from "./list-view-sample.js";
 import { renderCopyButton, renderSampleCodePresenter } from "./code-presenter.js";
+import {
+  bindColorContrast,
+  renderColorSelector,
+  renderInlineColorPicker,
+} from "./color-selectors.js";
 import { renderSvgShape } from "./shapes.js";
 import { acceleratorName, bindXamlCommands, collectXamlCommands } from "./xaml-command.js";
 
@@ -1327,6 +1332,10 @@ function renderNode(node: XbfNode): HTMLElement | null {
       return controlExample(node);
     case "SampleCodePresenter":
       return renderSampleCodePresenter(node);
+    case "ColorSelector":
+      return renderColorSelector(node);
+    case "InlineColorPicker":
+      return renderInlineColorPicker(node);
     case "CopyButton":
       return renderCopyButton(node);
     case "String":
@@ -1389,6 +1398,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindSample(file.roots, context.names);
     bindShapeSample(context.names);
     bindListViewSample(context.names);
+    bindColorContrast(context.names);
     bindImplicitTransition(context.names);
     bindTitleBarSample(context.names);
     bindNavigationViewSample(context.names);
