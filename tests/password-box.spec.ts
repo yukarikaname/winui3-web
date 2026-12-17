@@ -11,6 +11,14 @@ async function mount(page: Page, props: Record<string, string>) {
   await page.evaluate(async () => await (document.querySelector("#probe") as any).updateComplete);
 }
 
+test("Header uses the PasswordBox template's 8px bottom margin", async ({ page }) => {
+  await mount(page, { header: "Password", placeholder: "Enter your password" });
+  const header = page.locator("#probe .header");
+  await expect(header).toHaveText("Password");
+  await expect(header).toHaveCSS("margin-bottom", "8px");
+  await expect(header).toHaveCSS("font-weight", "400");
+});
+
 test("a custom PasswordChar masks the value without replacing the real input value", async ({
   page,
 }) => {

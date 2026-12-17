@@ -20,7 +20,18 @@ export class WinUIPasswordBox extends WinUIFormElement {
     css`
       :host {
         display: inline-flex;
+        flex-direction: column;
         min-width: 64px;
+      }
+      .header {
+        margin-bottom: 8px;
+        font-weight: 400;
+      }
+      .header:empty {
+        display: none;
+      }
+      :host([disabled]) .header {
+        color: var(--winui-text-disabled);
       }
       .root {
         display: flex;
@@ -98,6 +109,8 @@ export class WinUIPasswordBox extends WinUIFormElement {
     `,
   ];
 
+  /* PasswordBox_themeresources.xaml: PasswordBoxTopHeaderMargin is 0,0,0,8. */
+  @property() header = "";
   @property() placeholder = "";
   @property() value = "";
   /** CPasswordBox::Initialize uses U+25CF BlackCircle. */
@@ -119,6 +132,7 @@ export class WinUIPasswordBox extends WinUIFormElement {
     const customMask = !visible && this.passwordChar !== "●";
     const mask = Array.from(this.value, () => Array.from(this.passwordChar)[0] ?? "●").join("");
     return html`
+      <div class="header" part="header">${this.header}</div>
       <div class="root" part="root">
         <div class="input-wrap">
           <input

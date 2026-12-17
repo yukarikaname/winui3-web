@@ -44,6 +44,12 @@ import {
   renderInlineColorPicker,
 } from "./color-selectors.js";
 import { bindSystemBackdrop } from "./backdrop-sample.js";
+import {
+  bindCustomUserControls,
+  renderCounterControl,
+  renderTemperatureConverter,
+  renderValidatedPasswordBox,
+} from "./custom-user-controls.js";
 import { renderSvgShape } from "./shapes.js";
 import { acceleratorName, bindXamlCommands, collectXamlCommands } from "./xaml-command.js";
 
@@ -1340,6 +1346,12 @@ function renderNode(node: XbfNode): HTMLElement | null {
       return renderSampleCodePresenter(node);
     case "ColorSelector":
       return renderColorSelector(node);
+    case "CounterControl":
+      return renderCounterControl(node);
+    case "TemperatureConverterControl":
+      return renderTemperatureConverter(node);
+    case "ValidatedPasswordBox":
+      return renderValidatedPasswordBox(node);
     case "SystemBackdropElement": {
       const el = document.createElement("winui-material");
       el.className = "x-backdrop-host";
@@ -1412,6 +1424,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     }
     // x:Bind is applied once the page exists, then kept live by the source controls.
     bindSample(file.roots, context.names);
+    bindCustomUserControls(context.names);
     bindShapeSample(context.names);
     bindListViewSample(context.names);
     bindColorContrast(context.names);
