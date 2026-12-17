@@ -48,6 +48,7 @@ import { bindSystemBackdrop } from "./backdrop-sample.js";
 import { bindDesignGuidance, renderTypographyControl } from "./design-guidance.js";
 import { bindIconography } from "./iconography.js";
 import { bindThemeShadow } from "./theme-shadow.js";
+import { bindLayoutPanel, renderLayoutPanel } from "./layout-panel.js";
 import { bindAnimatedVisualPlayer, renderAnimatedVisualPlayer } from "./animated-visual-player.js";
 import {
   bindCustomUserControls,
@@ -476,6 +477,8 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     el.setAttribute("value", str(node, "Tag") || content);
     el.textContent = content;
   }
+  const frameworkTag = str(node, "Tag");
+  if (frameworkTag) el.dataset.tag = frameworkTag;
   if (name === "PagerControl") {
     const display = enumValue(node, "DisplayMode");
     const displayName =
@@ -1309,6 +1312,10 @@ function renderNode(node: XbfNode): HTMLElement | null {
       return scrollViewer(node);
     case "VariableSizedWrapGrid":
       return variableSizedWrapGrid(node);
+    case "LayoutPanel":
+      return slot(renderLayoutPanel(node), nodeList(node.p.Children));
+    case "FeaturedTileLayout":
+      return null;
     case "WrapPanel": {
       const el = div("x-stack");
       el.style.flexDirection = enumValue(node, "Orientation") === 1 ? "row" : "column";
@@ -1447,6 +1454,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindDesignGuidance(context.names);
     bindIconography(context.names);
     bindThemeShadow(context.names);
+    bindLayoutPanel(context.names);
     bindShapeSample(context.names);
     bindListViewSample(context.names);
     bindColorContrast(context.names);
