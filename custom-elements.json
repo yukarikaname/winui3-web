@@ -5269,6 +5269,14 @@
         },
         {
           "kind": "js",
+          "name": "WinUIMediaPlayerElement",
+          "declaration": {
+            "name": "WinUIMediaPlayerElement",
+            "module": "./media-player-element/media-player-element.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "WinUIMenuBar",
           "declaration": {
             "name": "WinUIMenuBar",
@@ -7634,6 +7642,325 @@
           "declaration": {
             "name": "WinUIMaterial",
             "module": "src/material/material.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/media-player-element/media-player-element.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`winui-media-player-element`: HTML media playback with WinUI's transport-control model.\n\nMediaPlayerElement.h initializes AutoPlay and AreTransportControlsEnabled to false.\nMediaTransportControls_themeresources.xaml supplies the bottom panel, 32px timeline,\n40x40 command buttons, 12px outer margin and 300/700ms panel fades. The redistributable\ngenerated icon table has the equivalent Play/Pause symbols E768/E769 rather than the\ntemplate's newer private-use glyphs F5B0/F8AE, so those published outlines are used.\nHTML's autoplay policy is deliberately preserved: AutoPlay requests playback, but a\nbrowser may require a user gesture before audible media can start.",
+          "name": "WinUIMediaPlayerElement",
+          "members": [
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "autoPlay",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "auto-play"
+            },
+            {
+              "kind": "field",
+              "name": "areTransportControlsEnabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "are-transport-controls-enabled"
+            },
+            {
+              "kind": "field",
+              "name": "poster",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "poster",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "stretch",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Uniform\"",
+              "attribute": "stretch",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "playbackRate",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "attribute": "playback-rate"
+            },
+            {
+              "kind": "field",
+              "name": "controlsVisible",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "true",
+              "attribute": "controls-visible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "playing",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "currentTime",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "duration",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "muted",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "volume",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "1"
+            },
+            {
+              "kind": "field",
+              "name": "volumeOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "failed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hideTimer",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "mediaPlayer",
+              "type": {
+                "text": "HTMLVideoElement | null"
+              },
+              "description": "The media playback object, equivalent to MediaPlayerElement.MediaPlayer.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "paused",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "play",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "pause"
+            },
+            {
+              "kind": "method",
+              "name": "clearHideTimer",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "showControls",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "scheduleHide",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "togglePlay",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "seek",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "changeVolume",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "toggleMute",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "src"
+            },
+            {
+              "name": "auto-play",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "autoPlay"
+            },
+            {
+              "name": "are-transport-controls-enabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "areTransportControlsEnabled"
+            },
+            {
+              "name": "poster",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "poster"
+            },
+            {
+              "name": "stretch",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Uniform\"",
+              "fieldName": "stretch"
+            },
+            {
+              "name": "playback-rate",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "fieldName": "playbackRate"
+            },
+            {
+              "name": "controls-visible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "controlsVisible"
+            }
+          ],
+          "superclass": {
+            "name": "WinUIElement",
+            "module": "/src/internal/base.js"
+          },
+          "tagName": "winui-media-player-element",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-media-player-element",
+          "declaration": {
+            "name": "WinUIMediaPlayerElement",
+            "module": "src/media-player-element/media-player-element.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIMediaPlayerElement",
+          "declaration": {
+            "name": "WinUIMediaPlayerElement",
+            "module": "src/media-player-element/media-player-element.ts"
           }
         }
       ]

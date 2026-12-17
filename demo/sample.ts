@@ -50,6 +50,7 @@ import { bindIconography } from "./iconography.js";
 import { bindThemeShadow } from "./theme-shadow.js";
 import { bindLayoutPanel, renderLayoutPanel } from "./layout-panel.js";
 import { bindTreeViewSample } from "./tree-view-sample.js";
+import { bindMediaPlayerSample } from "./media-player-sample.js";
 import { samplePages } from "./sample-pages.generated.js";
 import { bindAnimatedVisualPlayer, renderAnimatedVisualPlayer } from "./animated-visual-player.js";
 import {
@@ -465,6 +466,20 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   }
   if (name === "HyperlinkButton" && typeof node.p.NavigateUri === "string") {
     el.setAttribute("href", node.p.NavigateUri);
+  }
+  if (name === "MediaPlayerElement") {
+    const source = str(node, "Source");
+    if (source) {
+      /* tools/media.py preserves the Gallery streams in browser-decodable WebM. */
+      const local = source.replace(/^ms-appx:\/\/\//, "").replace(/\.wmv$/i, ".webm");
+      el.setAttribute("src", assetUrl(local));
+    }
+    if (flag(node, "AreTransportControlsEnabled")) {
+      el.setAttribute("are-transport-controls-enabled", "");
+    }
+    if (flag(node, "AutoPlay")) el.setAttribute("auto-play", "");
+    const stretch = str(node, "Stretch");
+    if (stretch) el.setAttribute("stretch", stretch);
   }
   if (name === "PersonPicture") {
     const initials = str(node, "Initials");
@@ -1465,6 +1480,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindThemeShadow(context.names);
     bindLayoutPanel(context.names);
     bindTreeViewSample(context.names);
+    bindMediaPlayerSample(context.names);
     bindShapeSample(context.names);
     bindListViewSample(context.names);
     bindColorContrast(context.names);

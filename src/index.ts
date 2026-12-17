@@ -20,6 +20,7 @@ export { WinUIInfoBar, type InfoBarSeverity } from "./info-bar/info-bar.js";
 export { WinUIProgressBar } from "./progress-bar/progress-bar.js";
 export { WinUIProgressRing } from "./progress-ring/progress-ring.js";
 export { WinUIAnimatedVisualPlayer } from "./animated-visual-player/animated-visual-player.js";
+export { WinUIMediaPlayerElement } from "./media-player-element/media-player-element.js";
 export { WinUIParallaxView } from "./parallax-view/parallax-view.js";
 export { WinUIRadioButton } from "./radio-button/radio-button.js";
 export { WinUIToggleButton } from "./toggle-button/toggle-button.js";
