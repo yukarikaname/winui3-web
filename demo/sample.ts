@@ -34,6 +34,7 @@ import { bindSample } from "./xaml/bind.js";
 import { bindImplicitTransition } from "./implicit-transition.js";
 import { bindTitleBarSample } from "./title-bar-sample.js";
 import { bindNavigationViewSample } from "./navigation-view-sample.js";
+import { bindParallaxSample } from "./parallax-sample.js";
 import { acceleratorName, bindXamlCommands, collectXamlCommands } from "./xaml-command.js";
 
 const iconNames = new Map(
@@ -875,6 +876,24 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     if (group) el.setAttribute("group-name", group);
     if (weight) el.setAttribute("font-weight", weight);
   }
+  if (name === "ParallaxView") {
+    for (const [property, attribute] of [
+      ["HorizontalShift", "horizontal-shift"],
+      ["VerticalShift", "vertical-shift"],
+      ["MaxHorizontalShiftRatio", "max-horizontal-shift-ratio"],
+      ["MaxVerticalShiftRatio", "max-vertical-shift-ratio"],
+    ] as const) {
+      const value = num(node, property);
+      if (value !== undefined) el.setAttribute(attribute, String(value));
+    }
+    for (const [property, attribute] of [
+      ["IsHorizontalShiftClamped", "is-horizontal-shift-clamped"],
+      ["IsVerticalShiftClamped", "is-vertical-shift-clamped"],
+    ] as const) {
+      const value = flag(node, property);
+      if (value !== undefined) el.setAttribute(attribute, String(value));
+    }
+  }
   if (name === "CalendarView") {
     const selection = enumValue(node, "SelectionMode");
     if (selection !== undefined) {
@@ -1230,6 +1249,7 @@ function renderNode(node: XbfNode): HTMLElement | null {
   const name = node.t;
   switch (name) {
     case "Page":
+    case "ItemsPageBase":
     case "UserControl":
     case "Frame":
     case "SplitView":
@@ -1347,6 +1367,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindImplicitTransition(context.names);
     bindTitleBarSample(context.names);
     bindNavigationViewSample(context.names);
+    bindParallaxSample(context.names);
     bindXamlCommands(context.names, context.commands);
     /* VariableSizedWrapGridPage.xaml.cs: the selected RadioButton.Tag sets Orientation. */
     const orientationGroup = context.names.get("OrientationGroup");

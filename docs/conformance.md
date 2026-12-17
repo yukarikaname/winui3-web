@@ -6,8 +6,8 @@ properties are listed. Framework, layout and automation properties are excluded.
 
 | | |
 | --- | --- |
-| ported controls scored | 60 |
-| source-complete | 52 |
+| ported controls scored | 61 |
+| source-complete | 53 |
 | partial | 0 |
 | no sample property handled | 0 |
 | no property set by their samples | 8 |
@@ -41,6 +41,7 @@ properties are listed. Framework, layout and automation properties are excluded.
 | 100% | NavigationView | `winui-navigation-view` | 11/11 | - |
 | 100% | NumberBox | `winui-number-box` | 9/9 | - |
 | 100% | PagerControl | `winui-pager-control` | 9/9 | - |
+| 100% | ParallaxView | `winui-parallax-view` | 1/1 | - |
 | 100% | PasswordBox | `winui-password-box` | 3/3 | - |
 | 100% | PersonPicture | `winui-person-picture` | 1/1 | - |
 | 100% | PipsPager | `winui-pips-pager` | 1/1 | - |

@@ -123,6 +123,10 @@
   "coverage": 100,
   "total": 9
  },
+ "ParallaxView": {
+  "coverage": 100,
+  "total": 1
+ },
  "PasswordBox": {
   "coverage": 100,
   "total": 3

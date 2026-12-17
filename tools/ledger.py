@@ -152,6 +152,10 @@ def main():
             notes = existing.split(marker, 1)[1]
             notes = '## Logic coverage\n' + notes
             notes = notes.replace(
+                '| ParallaxView | doc | a concept page; src/motion covers the parts with code |',
+                '| ParallaxView | ported | `winui-parallax-view` |',
+            )
+            notes = notes.replace(
                 '- ProgressRing, AnimatedIcon and AnimatedVisualPlayer animate through Lottie assets, which\n'
                 '  is why they are blocked above instead of half-ported.',
                 '- ProgressRing reads its Lottie-generated geometry and keyframes from AnimatedVisuals;\n'

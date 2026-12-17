@@ -4890,6 +4890,14 @@
         },
         {
           "kind": "js",
+          "name": "WinUIParallaxView",
+          "declaration": {
+            "name": "WinUIParallaxView",
+            "module": "./parallax-view/parallax-view.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "WinUIPasswordBox",
           "declaration": {
             "name": "WinUIPasswordBox",
@@ -10270,6 +10278,208 @@
           "declaration": {
             "name": "WinUIPagerControl",
             "module": "src/pager-control/pager-control.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/parallax-view/parallax-view.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`winui-parallax-view`: the Gallery's source-driven vertical or horizontal parallax.",
+          "name": "WinUIParallaxView",
+          "members": [
+            {
+              "kind": "field",
+              "name": "horizontalShift",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "horizontal-shift"
+            },
+            {
+              "kind": "field",
+              "name": "verticalShift",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "vertical-shift"
+            },
+            {
+              "kind": "field",
+              "name": "maxHorizontalShiftRatio",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "attribute": "max-horizontal-shift-ratio"
+            },
+            {
+              "kind": "field",
+              "name": "maxVerticalShiftRatio",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "attribute": "max-vertical-shift-ratio"
+            },
+            {
+              "kind": "field",
+              "name": "isHorizontalShiftClamped",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "is-horizontal-shift-clamped"
+            },
+            {
+              "kind": "field",
+              "name": "isVerticalShiftClamped",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "is-vertical-shift-clamped"
+            },
+            {
+              "kind": "field",
+              "name": "source",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "listening",
+              "type": {
+                "text": "Element | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "resizeObserver",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "mutationObserver",
+              "type": {
+                "text": "MutationObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "scrollTarget",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Element | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "observeSource",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "refresh",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "horizontal-shift",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "horizontalShift"
+            },
+            {
+              "name": "vertical-shift",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "verticalShift"
+            },
+            {
+              "name": "max-horizontal-shift-ratio",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "fieldName": "maxHorizontalShiftRatio"
+            },
+            {
+              "name": "max-vertical-shift-ratio",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "fieldName": "maxVerticalShiftRatio"
+            },
+            {
+              "name": "is-horizontal-shift-clamped",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "isHorizontalShiftClamped"
+            },
+            {
+              "name": "is-vertical-shift-clamped",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "isVerticalShiftClamped"
+            }
+          ],
+          "superclass": {
+            "name": "WinUIElement",
+            "module": "/src/internal/base.js"
+          },
+          "tagName": "winui-parallax-view",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-parallax-view",
+          "declaration": {
+            "name": "WinUIParallaxView",
+            "module": "src/parallax-view/parallax-view.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIParallaxView",
+          "declaration": {
+            "name": "WinUIParallaxView",
+            "module": "src/parallax-view/parallax-view.ts"
           }
         }
       ]

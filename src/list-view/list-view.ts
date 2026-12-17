@@ -24,11 +24,17 @@ export class WinUIListView extends WinUIElement {
     resetStyles,
     css`
       :host {
-        display: block;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
       }
       .items {
         display: flex;
+        flex: 1;
         flex-direction: column;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
       }
       :host([items-panel="horizontal" i]) .items {
         flex-direction: row;

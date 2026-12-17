@@ -744,15 +744,23 @@ winui-button .icon {
 
 .x-example-display {
   display: flex;
+  flex: 1;
   align-items: stretch;
+  min-height: 0;
 }
 
 .x-example-card {
   flex: 1 1 auto;
   min-width: 0;
+  min-height: 0;
   padding: 12px;
   border-radius: 8px 8px 0 0;
   background: var(--winui-solid-base);
+}
+
+/* Grid defaults to VerticalAlignment=Stretch in a ControlExample. */
+.x-example-card > .x-grid {
+  height: 100%;
 }
 
 .x-example-output {

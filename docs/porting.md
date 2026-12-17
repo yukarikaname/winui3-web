@@ -9,11 +9,11 @@ element reads, with CI failing on a regression.
 
 | status | count |
 | --- | --- |
-| ported | 60 |
+| ported | 61 |
 | todo | 0 |
 | covered | 30 |
 | blocked | 14 |
-| doc | 23 |
+| doc | 22 |
 | total | 127 |
 
 ## Fundamentals
@@ -233,7 +233,7 @@ element reads, with CI failing on a regression.
 | Implicit Transitions | doc | a concept page; src/motion covers the parts with code |
 | Page Transitions | doc | a concept page; src/motion covers the parts with code |
 | Theme Transitions | doc | a concept page; src/motion covers the parts with code |
-| ParallaxView | doc | a concept page; src/motion covers the parts with code |
+| ParallaxView | ported | `winui-parallax-view` |
 ## Windowing
 
 | control | status | note |
