@@ -1,0 +1,246 @@
+[
+  {
+    "key": "B",
+    "items": [
+      {
+        "firstName": "Victoria",
+        "lastName": "Burke",
+        "company": "Bellows College",
+        "name": "Victoria Burke",
+        "index": 3
+      },
+      {
+        "firstName": "Ana",
+        "lastName": "Bowman",
+        "company": "Fabrikam, Inc.",
+        "name": "Ana Bowman",
+        "index": 9
+      },
+      {
+        "firstName": "Madison",
+        "lastName": "Butler",
+        "company": "Fourth Coffee",
+        "name": "Madison Butler",
+        "index": 12
+      },
+      {
+        "firstName": "Graham",
+        "lastName": "Barnes",
+        "company": "Graphic Design Institute",
+        "name": "Graham Barnes",
+        "index": 13
+      }
+    ]
+  },
+  {
+    "key": "C",
+    "items": [
+      {
+        "firstName": "Kendall",
+        "lastName": "Collins",
+        "company": "Adatum Corporation",
+        "name": "Kendall Collins",
+        "index": 0
+      },
+      {
+        "firstName": "Quinn",
+        "lastName": "Campbell",
+        "company": "Contoso Suites",
+        "name": "Quinn Campbell",
+        "index": 7
+      },
+      {
+        "firstName": "Morgan",
+        "lastName": "Connors",
+        "company": "Liberty's Delightful Sinful Bakery & Cafe",
+        "name": "Morgan Connors",
+        "index": 16
+      },
+      {
+        "firstName": "Hayden",
+        "lastName": "Cook",
+        "company": "Tailwind Traders",
+        "name": "Hayden Cook",
+        "index": 26
+      }
+    ]
+  },
+  {
+    "key": "D",
+    "items": [
+      {
+        "firstName": "Vance",
+        "lastName": "DeLeon",
+        "company": "Alpine Ski House",
+        "name": "Vance DeLeon",
+        "index": 2
+      }
+    ]
+  },
+  {
+    "key": "H",
+    "items": [
+      {
+        "firstName": "Shawn",
+        "lastName": "Hughes",
+        "company": "Fabrikam Residences",
+        "name": "Shawn Hughes",
+        "index": 10
+      },
+      {
+        "firstName": "Briana",
+        "lastName": "Hernandez",
+        "company": "Nod Publishers",
+        "name": "Briana Hernandez",
+        "index": 19
+      }
+    ]
+  },
+  {
+    "key": "I",
+    "items": [
+      {
+        "firstName": "Jessie",
+        "lastName": "Irwin",
+        "company": "Contoso Pharmaceuticals",
+        "name": "Jessie Irwin",
+        "index": 6
+      },
+      {
+        "firstName": "Anthony",
+        "lastName": "Ivanov",
+        "company": "Humongous Insurance",
+        "name": "Anthony Ivanov",
+        "index": 14
+      }
+    ]
+  },
+  {
+    "key": "L",
+    "items": [
+      {
+        "firstName": "Andre",
+        "lastName": "Lawson",
+        "company": "Lucerne Publishing",
+        "name": "Andre Lawson",
+        "index": 17
+      },
+      {
+        "firstName": "Eugenia",
+        "lastName": "Lopez",
+        "company": "Relecloud",
+        "name": "Eugenia Lopez",
+        "index": 22
+      }
+    ]
+  },
+  {
+    "key": "M",
+    "items": [
+      {
+        "firstName": "Preston",
+        "lastName": "Morales",
+        "company": "Margie's Travel",
+        "name": "Preston Morales",
+        "index": 18
+      }
+    ]
+  },
+  {
+    "key": "P",
+    "items": [
+      {
+        "firstName": "Michael",
+        "lastName": "Peltier",
+        "company": "Lamna Healthcare Company",
+        "name": "Michael Peltier",
+        "index": 15
+      }
+    ]
+  },
+  {
+    "key": "R",
+    "items": [
+      {
+        "firstName": "Henry",
+        "lastName": "Ross",
+        "company": "Adventure Works Cycles",
+        "name": "Henry Ross",
+        "index": 1
+      },
+      {
+        "firstName": "Amber",
+        "lastName": "Rodriguez",
+        "company": "Best For You Organics Company",
+        "name": "Amber Rodriguez",
+        "index": 4
+      },
+      {
+        "firstName": "Amari",
+        "lastName": "Rivera",
+        "company": "Contoso, Ltd.",
+        "name": "Amari Rivera",
+        "index": 5
+      },
+      {
+        "firstName": "Mario",
+        "lastName": "Rogers",
+        "company": "Proseware, Inc.",
+        "name": "Mario Rogers",
+        "index": 21
+      },
+      {
+        "firstName": "Nathan",
+        "lastName": "Rigby",
+        "company": "School of Fine Art",
+        "name": "Nathan Rigby",
+        "index": 23
+      },
+      {
+        "firstName": "Miguel",
+        "lastName": "Reyes",
+        "company": "Tailspin Toys",
+        "name": "Miguel Reyes",
+        "index": 25
+      }
+    ]
+  },
+  {
+    "key": "T",
+    "items": [
+      {
+        "firstName": "Ellis",
+        "lastName": "Turner",
+        "company": "Southridge Video",
+        "name": "Ellis Turner",
+        "index": 24
+      }
+    ]
+  },
+  {
+    "key": "W",
+    "items": [
+      {
+        "firstName": "Olivia",
+        "lastName": "Wilson",
+        "company": "Consolidated Messenger",
+        "name": "Olivia Wilson",
+        "index": 8
+      },
+      {
+        "firstName": "Oscar",
+        "lastName": "Ward",
+        "company": "First Up Consultants",
+        "name": "Oscar Ward",
+        "index": 11
+      },
+      {
+        "firstName": "Nicole",
+        "lastName": "Wagner",
+        "company": "Northwind Traders",
+        "name": "Nicole Wagner",
+        "index": 20
+      }
+    ]
+  }
+]

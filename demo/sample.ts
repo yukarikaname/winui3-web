@@ -36,6 +36,7 @@ import { bindTitleBarSample } from "./title-bar-sample.js";
 import { bindNavigationViewSample } from "./navigation-view-sample.js";
 import { bindParallaxSample } from "./parallax-sample.js";
 import { bindShapeSample } from "./shape-sample.js";
+import { bindListViewSample } from "./list-view-sample.js";
 import { renderSvgShape } from "./shapes.js";
 import { acceleratorName, bindXamlCommands, collectXamlCommands } from "./xaml-command.js";
 
@@ -1343,6 +1344,7 @@ function renderNode(node: XbfNode): HTMLElement | null {
     }
     case "XamlUICommand":
       return null;
+    case "CollectionViewSource":
     case "Binding":
     case "ResourceDictionary":
     case "Style":
@@ -1378,6 +1380,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     // x:Bind is applied once the page exists, then kept live by the source controls.
     bindSample(file.roots, context.names);
     bindShapeSample(context.names);
+    bindListViewSample(context.names);
     bindImplicitTransition(context.names);
     bindTitleBarSample(context.names);
     bindNavigationViewSample(context.names);

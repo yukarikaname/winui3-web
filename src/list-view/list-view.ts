@@ -43,6 +43,14 @@ export class WinUIListView extends WinUIElement {
       .group-header {
         font-weight: 600;
       }
+      /* ItemsStackPanel.AreStickyGroupHeadersEnabled keeps the active group at the scroll top. */
+      :host([sticky-groups]) ::slotted(.group-header) {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        /* The Gallery's ControlExample card uses SolidBackgroundFillColorBaseBrush. */
+        background: var(--winui-solid-base);
+      }
       ::slotted([data-scrolling-placeholder="true"]) {
         visibility: hidden;
       }
@@ -85,7 +93,12 @@ export class WinUIListView extends WinUIElement {
   protected override firstUpdated() {
     this.readItems();
     onChildrenChange(this, () => {
-      if (!this.grouping) this.readItems();
+      if (this.grouping) return;
+      const next = [...this.querySelectorAll("winui-list-view-item")];
+      const unchanged =
+        next.length === this.items.length &&
+        next.every((item, index) => item === this.items[index]);
+      if (!unchanged) this.readItems();
     });
     this.addEventListener("click", this.onClick);
     this.addEventListener("keydown", this.onKeyDown);
