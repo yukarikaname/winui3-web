@@ -460,6 +460,11 @@ export class WinUITabViewItem extends WinUIElement {
   /* TabView.idl: IsClosable defaults to true. */
   @property({ type: Boolean, attribute: "is-closable", converter: trueUnlessFalse })
   isClosable = true;
+
+  /** The item's light DOM is the selected page, not an unnamed unslotted fragment. */
+  protected override render() {
+    return html`<slot></slot>`;
+  }
 }
 
 declare global {

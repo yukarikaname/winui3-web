@@ -49,6 +49,7 @@ import { bindDesignGuidance, renderTypographyControl } from "./design-guidance.j
 import { bindIconography } from "./iconography.js";
 import { bindThemeShadow } from "./theme-shadow.js";
 import { bindLayoutPanel, renderLayoutPanel } from "./layout-panel.js";
+import { samplePages } from "./sample-pages.generated.js";
 import { bindAnimatedVisualPlayer, renderAnimatedVisualPlayer } from "./animated-visual-player.js";
 import {
   bindCustomUserControls,
@@ -1368,6 +1369,10 @@ function renderNode(node: XbfNode): HTMLElement | null {
       return renderAnimatedVisualPlayer(node);
     case "LottieLogo1":
       return null;
+    case "SamplePage1":
+    case "SamplePage2":
+    case "SamplePage3":
+      return render(samplePages[name].roots[0]);
     case "TypographyControl":
       return renderTypographyControl(node);
     case "CounterControl":
