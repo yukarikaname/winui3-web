@@ -175,13 +175,18 @@ export class WinUIAnimatedVisualPlayer extends WinUIElement {
     try {
       // LottieLogo1 has no expressions; the light SVG player omits the eval-based compiler.
       const { default: lottie } = await import("lottie-web/build/player/lottie_light");
+      // lottie-web's XHR fallback reads responseText even when responseType=json is restricted.
+      // fetch also lets us reject bad status codes before constructing the SVG.
+      const response = await fetch(this.src);
+      if (!response.ok) throw new Error(`Animated visual HTTP ${response.status}`);
+      const animationData = await response.json();
       if (version !== this.loadVersion || !container) return;
       const animation = lottie.loadAnimation({
         container,
         renderer: "svg",
         loop: false,
         autoplay: false,
-        path: this.src,
+        animationData,
         rendererSettings: {
           preserveAspectRatio: this.aspectRatio(),
           progressiveLoad: false,

@@ -53,6 +53,7 @@ import { bindTreeViewSample } from "./tree-view-sample.js";
 import { bindMediaPlayerSample } from "./media-player-sample.js";
 import { renderInline, renderParagraph } from "./inline-text.js";
 import { bindRichTextSample } from "./rich-text-sample.js";
+import { bindAnimatedIconSample } from "./animated-icon-sample.js";
 import { samplePages } from "./sample-pages.generated.js";
 import { bindAnimatedVisualPlayer, renderAnimatedVisualPlayer } from "./animated-visual-player.js";
 import {
@@ -467,6 +468,8 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const value = node.p[prop];
     if (typeof value === "string" && value) el.setAttribute(attr, value);
   }
+  const automationName = str(node, "Name");
+  if (automationName) el.setAttribute("aria-label", automationName);
   if (name === "HyperlinkButton" && typeof node.p.NavigateUri === "string") {
     el.setAttribute("href", node.p.NavigateUri);
   }
@@ -618,6 +621,13 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const template = resourceKey(node, "Template");
     if (template) el.setAttribute("template", template);
   }
+  if (name === "AnimatedIcon") {
+    const fallback = node.p.FallbackIconSource;
+    const symbol = isNode(fallback) ? enumValue(fallback, "Symbol") : undefined;
+    const glyph = isNode(fallback) ? glyphName(fallback) : "";
+    if (symbol !== undefined) el.setAttribute("fallback-icon", symbols[symbol] ?? "");
+    else if (glyph) el.setAttribute("fallback-icon", glyph);
+  }
   if (name === "RichTextBlock") {
     const selection = str(node, "SelectionHighlightColor");
     if (selection) el.setAttribute("selection-highlight-color", selection);
@@ -689,7 +699,13 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   }
   if (name === "NavigationViewItem") {
     const content = str(node, "Content");
-    if (content) el.setAttribute("value", content);
+    if (content) {
+      el.setAttribute("value", content);
+      const label = document.createElement("span");
+      label.className = "x-navigation-label";
+      label.textContent = content;
+      el.append(label);
+    }
     const icon = str(node, "Icon");
     if (icon) el.setAttribute("icon", icon);
     if (nodeList(node.p.MenuItems).length) el.setAttribute("expandable", "");
@@ -1444,6 +1460,7 @@ function renderNode(node: XbfNode): HTMLElement | null {
     }
     case "DesktopAcrylicBackdrop":
     case "ThemeShadow":
+    case "AnimatedSettingsVisualSource":
       return null;
     case "InlineColorPicker":
       return renderInlineColorPicker(node);
@@ -1520,6 +1537,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindShapeSample(context.names);
     bindListViewSample(context.names);
     bindRichTextSample(root, context.names);
+    bindAnimatedIconSample(context.names);
     bindColorContrast(context.names);
     bindSystemBackdrop(context.names);
     bindAnimatedVisualPlayer(context.names);

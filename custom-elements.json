@@ -4,6 +4,441 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "src/animated-icon/animated-icon.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`winui-animated-icon`: marker-driven transitions over an AnimatedVisualPlayer.\n\nAnimatedIcon.cpp queues state changes to the next layout cycle, resolves FromTo_Start/End,\ncuts to a matching destination marker when no transition exists, and keeps at most one queued\nstate by default. Durations below 20ms cut immediately. The SVG produced by lottie-web is\nrecolored to currentColor, matching AnimatedVisualSource.Foreground instead of pinning black.",
+          "name": "WinUIAnimatedIcon",
+          "members": [
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "markers",
+              "type": {
+                "text": "Record<string, number>"
+              },
+              "default": "{}"
+            },
+            {
+              "kind": "field",
+              "name": "state",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Normal\"",
+              "attribute": "state",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "queueBehavior",
+              "type": {
+                "text": "QueueBehavior"
+              },
+              "default": "\"SpeedUpQueueOne\"",
+              "attribute": "queue-behavior"
+            },
+            {
+              "kind": "field",
+              "name": "queueLength",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "attribute": "queue-length"
+            },
+            {
+              "kind": "field",
+              "name": "speedUpMultiplier",
+              "type": {
+                "text": "number"
+              },
+              "default": "2",
+              "attribute": "speed-up-multiplier"
+            },
+            {
+              "kind": "field",
+              "name": "durationMultiplier",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "attribute": "duration-multiplier"
+            },
+            {
+              "kind": "field",
+              "name": "fallbackIcon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Find\"",
+              "attribute": "fallback-icon"
+            },
+            {
+              "kind": "field",
+              "name": "mirroredWhenRightToLeft",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "mirrored-when-right-to-left"
+            },
+            {
+              "kind": "field",
+              "name": "isPlaying",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "is-playing",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "currentState",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "\"Normal\""
+            },
+            {
+              "kind": "field",
+              "name": "pendingState",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "stateQueued",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "queuedState",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "ActiveTransition | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "version",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "colorObserver",
+              "type": {
+                "text": "MutationObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "colorTarget",
+              "type": {
+                "text": "WinUIAnimatedVisualPlayer | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "applyColors",
+              "type": {
+                "text": "() => void | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "setState",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "element",
+                  "type": {
+                    "text": "WinUIAnimatedIcon"
+                  }
+                },
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "AnimatedIcon.SetState is static so a parent Button/NavigationViewItem can drive the icon."
+            },
+            {
+              "kind": "field",
+              "name": "player",
+              "type": {
+                "text": "WinUIAnimatedVisualPlayer | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "observeColors",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "routeTransition",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "fromState",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "toState",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "startTransition",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "fromState",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "toState",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "cut",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "progress",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "toState",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "playSegment",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "fromState",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "toState",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "multiplier",
+                  "default": "1"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "completeTransition",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "toState",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "version",
+                  "optional": true,
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "src"
+            },
+            {
+              "name": "state",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Normal\"",
+              "fieldName": "state"
+            },
+            {
+              "name": "queue-behavior",
+              "type": {
+                "text": "QueueBehavior"
+              },
+              "default": "\"SpeedUpQueueOne\"",
+              "fieldName": "queueBehavior"
+            },
+            {
+              "name": "queue-length",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "fieldName": "queueLength"
+            },
+            {
+              "name": "speed-up-multiplier",
+              "type": {
+                "text": "number"
+              },
+              "default": "2",
+              "fieldName": "speedUpMultiplier"
+            },
+            {
+              "name": "duration-multiplier",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "fieldName": "durationMultiplier"
+            },
+            {
+              "name": "fallback-icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Find\"",
+              "fieldName": "fallbackIcon"
+            },
+            {
+              "name": "mirrored-when-right-to-left",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "mirroredWhenRightToLeft"
+            },
+            {
+              "name": "is-playing",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isPlaying"
+            }
+          ],
+          "superclass": {
+            "name": "WinUIElement",
+            "module": "/src/internal/base.js"
+          },
+          "tagName": "winui-animated-icon",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-animated-icon",
+          "declaration": {
+            "name": "WinUIAnimatedIcon",
+            "module": "src/animated-icon/animated-icon.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIAnimatedIcon",
+          "declaration": {
+            "name": "WinUIAnimatedIcon",
+            "module": "src/animated-icon/animated-icon.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/animated-visual-player/animated-visual-player.ts",
       "declarations": [
         {
@@ -4997,6 +5432,14 @@
         },
         {
           "kind": "js",
+          "name": "WinUIAnimatedIcon",
+          "declaration": {
+            "name": "WinUIAnimatedIcon",
+            "module": "./animated-icon/animated-icon.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "WinUIAnimatedVisualPlayer",
           "declaration": {
             "name": "WinUIAnimatedVisualPlayer",
@@ -9690,6 +10133,15 @@
               },
               "default": "\"\"",
               "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "iconContent",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null",
+              "description": "Rich icon content such as AnimatedIcon, placed in the template's Icon column."
             },
             {
               "kind": "field",

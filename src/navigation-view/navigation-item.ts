@@ -226,6 +226,8 @@ export class WinUINavigationItem extends WinUIElement {
 
   @property() value = "";
   @property() icon = "";
+  /** Rich icon content such as AnimatedIcon, placed in the template's Icon column. */
+  @property({ attribute: false }) iconContent: HTMLElement | null = null;
   /** Base URL of a generated Segoe set; when set, the icon comes from there. */
   @property({ attribute: "icon-set" }) iconSet = "";
   /** A raw SVG for glyphs the Fluent set does not carry (the gallery's Segoe icons). */
@@ -324,9 +326,11 @@ export class WinUINavigationItem extends WinUIElement {
       >
         <span class="icon" aria-hidden="true"
           >${
-            this.iconSet
-              ? html`<winui-icon name=${this.icon} set=${this.iconSet} size="16"></winui-icon>`
-              : unsafeSVG(this.iconSvg ? this.iconSvg : iconMarkup(this.icon))
+            this.iconContent
+              ? this.iconContent
+              : this.iconSet
+                ? html`<winui-icon name=${this.icon} set=${this.iconSet} size="16"></winui-icon>`
+                : unsafeSVG(this.iconSvg ? this.iconSvg : iconMarkup(this.icon))
           }</span
         >
         <span class="label"><slot></slot></span>
