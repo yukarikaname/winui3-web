@@ -51,6 +51,8 @@ import { bindThemeShadow } from "./theme-shadow.js";
 import { bindLayoutPanel, renderLayoutPanel } from "./layout-panel.js";
 import { bindTreeViewSample } from "./tree-view-sample.js";
 import { bindMediaPlayerSample } from "./media-player-sample.js";
+import { renderInline, renderParagraph } from "./inline-text.js";
+import { bindRichTextSample } from "./rich-text-sample.js";
 import { samplePages } from "./sample-pages.generated.js";
 import { bindAnimatedVisualPlayer, renderAnimatedVisualPlayer } from "./animated-visual-player.js";
 import {
@@ -616,6 +618,14 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const template = resourceKey(node, "Template");
     if (template) el.setAttribute("template", template);
   }
+  if (name === "RichTextBlock") {
+    const selection = str(node, "SelectionHighlightColor");
+    if (selection) el.setAttribute("selection-highlight-color", selection);
+    const alignment = enumValue(node, "TextAlignment");
+    if (alignment !== undefined) el.setAttribute("text-alignment", String(alignment));
+    const wrapping = enumValue(node, "TextWrapping");
+    if (wrapping !== undefined) el.setAttribute("text-wrapping", String(wrapping));
+  }
   if (name === "NumberBox") {
     if (flag(node, "AcceptsExpression")) el.setAttribute("accepts-expression", "");
     const small = num(node, "SmallChange");
@@ -817,6 +827,8 @@ function control(node: XbfNode, name: string): HTMLElement | null {
       el.setAttribute("tab-focus-navigation", ["local", "cycle", "once"][navigation]);
   }
   if (name === "ComboBox") {
+    const initial = nodeList(node.p.Items).find((item) => flag(item, "IsSelected") === true);
+    if (initial) el.setAttribute("selected", str(initial, "Content"));
     const selectedIndex = num(node, "SelectedIndex");
     if (selectedIndex !== undefined) el.setAttribute("selected-index", String(selectedIndex));
     const selectedValue = str(node, "SelectedValue");
@@ -1355,8 +1367,19 @@ function renderNode(node: XbfNode): HTMLElement | null {
       return slot(el, childNodes(node));
     }
     case "TextBlock":
-    case "RichTextBlock":
       return textBlock(node);
+    case "RichTextBlock":
+      return control(node, name);
+    case "Paragraph":
+      return renderParagraph(node);
+    case "Run":
+    case "Span":
+    case "Bold":
+    case "Italic":
+    case "Underline":
+    case "Hyperlink":
+    case "LineBreak":
+      return renderInline(node);
     case "Image":
       return image(node);
     case "ImageIcon": {
@@ -1496,6 +1519,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindMediaPlayerSample(context.names);
     bindShapeSample(context.names);
     bindListViewSample(context.names);
+    bindRichTextSample(root, context.names);
     bindColorContrast(context.names);
     bindSystemBackdrop(context.names);
     bindAnimatedVisualPlayer(context.names);
