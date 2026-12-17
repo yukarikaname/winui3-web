@@ -2,8 +2,8 @@
  * Copy the gallery's sample definitions and the media its samples use.
  *
  * SampleDefinition names a .txt under Samples/; the file carries the header text and
- * the XAML and C# the ControlExample shows. The images come from Assets/SampleMedia,
- * which the compiled pages reference by path.
+ * the XAML and C# the ControlExample shows. Images come from Assets/SampleMedia and the
+ * design guidance ThemeDictionaries in Assets/Design.
  *
  * Usage: node tools/sample-assets.mjs <gallery-out-dir> <public-dir>
  */
@@ -48,3 +48,17 @@ for (const name of local) {
   copyFileSync(source, target);
 }
 console.log("sample media copied: " + local.length);
+
+/* HeaderImage ThemeDictionaries keep their exact light/dark design illustrations. */
+const design = join(outDir, "..", "Assets", "Design");
+if (statSync(design, { throwIfNoEntry: false })?.isDirectory()) {
+  let count = 0;
+  for (const entry of readdirSync(design)) {
+    if (!entry.endsWith(".png")) continue;
+    const target = join(publicDir, "Assets", "Design", entry);
+    mkdirSync(dirname(target), { recursive: true });
+    copyFileSync(join(design, entry), target);
+    count += 1;
+  }
+  console.log("design images copied: " + count);
+}

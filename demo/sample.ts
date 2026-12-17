@@ -44,6 +44,7 @@ import {
   renderInlineColorPicker,
 } from "./color-selectors.js";
 import { bindSystemBackdrop } from "./backdrop-sample.js";
+import { bindDesignGuidance, renderTypographyControl } from "./design-guidance.js";
 import { bindAnimatedVisualPlayer, renderAnimatedVisualPlayer } from "./animated-visual-player.js";
 import {
   bindCustomUserControls,
@@ -223,6 +224,7 @@ function image(node: XbfNode, property = "Source"): HTMLImageElement {
   const el = document.createElement("img");
   const source = str(node, property);
   if (source) el.src = assetUrl(source.replace(/^ms-appx:\/\/\//, ""));
+  if (resourceKey(node, property) === "HeaderImage") el.dataset.designHeader = "";
   el.alt = property === "Source" ? str(node, "Name") : "";
   frame(node, el);
   return el;
@@ -1040,8 +1042,6 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   /* SelectorBar keeps its items in the Items collection, not as children; each item is a
      SelectorBarItem with Text, Icon and IsSelected. */
   if (name === "TeachingTip") {
-    // TeachingTipPage.xaml.cs opens all three samples from OnLoaded.
-    el.setAttribute("is-open", "");
     el.setAttribute("heading", str(node, "Title"));
     for (const [property, attribute] of [
       ["Subtitle", "subtitle"],
@@ -1351,6 +1351,8 @@ function renderNode(node: XbfNode): HTMLElement | null {
       return renderAnimatedVisualPlayer(node);
     case "LottieLogo1":
       return null;
+    case "TypographyControl":
+      return renderTypographyControl(node);
     case "CounterControl":
       return renderCounterControl(node);
     case "TemperatureConverterControl":
@@ -1430,6 +1432,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     // x:Bind is applied once the page exists, then kept live by the source controls.
     bindSample(file.roots, context.names);
     bindCustomUserControls(context.names);
+    bindDesignGuidance(context.names);
     bindShapeSample(context.names);
     bindListViewSample(context.names);
     bindColorContrast(context.names);

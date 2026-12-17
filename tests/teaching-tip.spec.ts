@@ -105,4 +105,9 @@ test("the Gallery maps icon, buttons and hero content", async ({ page }) => {
     tips.nth(1).locator("winui-button").filter({ hasText: "Close button" }),
   ).toBeVisible();
   await expect(tips.nth(2).locator(".hero img")).toBeVisible();
+  const second = tips.nth(1);
+  await second.locator("winui-button").filter({ hasText: "Close button" }).click();
+  await expect(second).toBeHidden();
+  await second.evaluate((tip) => (tip.previousElementSibling as HTMLElement).click());
+  await expect(second).toBeVisible();
 });
