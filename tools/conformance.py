@@ -44,6 +44,7 @@ ALIASES = {
     'IsEnabled': 'disabled',
     'NavigateUri': 'href',
     'PlaceholderText': 'placeholder',
+    'Source': 'src',
     'SelectedIndex': 'selected',
     'Value': 'value',
     'Minimum': 'min',

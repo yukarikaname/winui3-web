@@ -12,10 +12,9 @@ export interface RefreshDeferral {
  * `winui-pull-to-refresh`: a region that refreshes when dragged down.
  *
  * RefreshVisualizer.xaml is 100 tall with a MinHeight of 80, and its indicator is a
- * ProgressRing. ProgressRing's visual is an AnimatedVisualPlayer Lottie, which this port cannot
- * read from the sources, so the indicator here is a `winui-progress-bar` in its indeterminate
- * state -- the substitution is deliberate and marked in docs/porting.md by ProgressRing's own
- * blocked entry. ExecutionRatio is 0.8, so Pending starts above 80px and remains there until
+ * ProgressRing played by an AnimatedVisualPlayer. This element deliberately substitutes an
+ * indeterminate `winui-progress-bar`; it does not claim to port the RefreshVisualizer's native
+ * state animation. ExecutionRatio is 0.8, so Pending starts above 80px and remains there until
  * the refresh deferral completes.
  */
 @customElement("winui-pull-to-refresh")

@@ -4,6 +4,457 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "src/animated-visual-player/animated-visual-player.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "resolve",
+          "type": {
+            "text": "() => void"
+          }
+        },
+        {
+          "kind": "variable",
+          "name": "to"
+        },
+        {
+          "kind": "class",
+          "description": "`winui-animated-visual-player`: Lottie rendering with AnimatedVisualPlayer's playback model.\n\nlottie-web draws the Bodymovin JSON. AnimatedVisualPlayer.cpp drives a linear Progress\nkeyframe instead: a negative PlaybackRate starts at the end of that keyframe, Pause keeps\nPlayAsync alive, and Stop returns to the current play's fromProgress. The small clock below\nfollows those rules rather than substituting lottie-web's differently-shaped playback API.",
+          "name": "WinUIAnimatedVisualPlayer",
+          "members": [
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "autoPlay",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "auto-play"
+            },
+            {
+              "kind": "field",
+              "name": "playbackRate",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "attribute": "playback-rate"
+            },
+            {
+              "kind": "field",
+              "name": "isPlaying",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "is-playing",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "isAnimatedVisualLoaded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "is-animated-visual-loaded",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "stretch",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Uniform\"",
+              "attribute": "stretch"
+            },
+            {
+              "kind": "field",
+              "name": "failed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "animation",
+              "type": {
+                "text": "AnimationItem | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "loadVersion",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "loadReady",
+              "type": {
+                "text": "Promise<void>"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "signalReady",
+              "type": {
+                "text": "() => void"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "ActivePlay | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "request",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "previousTime",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "totalFrames",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "milliseconds",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "currentProgress",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "duration",
+              "description": "Duration in milliseconds, matching the JSON's Composition duration after rounding.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "progress",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "playAsync",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "fromProgress",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "toProgress",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "looped",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Starts a linear from/to keyframe. Calls supersede and complete an earlier play."
+            },
+            {
+              "kind": "method",
+              "name": "pause",
+              "description": "Pausing does not complete PlayAsync and therefore leaves IsPlaying set."
+            },
+            {
+              "kind": "method",
+              "name": "resume"
+            },
+            {
+              "kind": "method",
+              "name": "setProgress",
+              "parameters": [
+                {
+                  "name": "progress",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "stop",
+              "description": "AnimatedVisualPlayer::Stop is a no-op when no PlayAsync is underway."
+            },
+            {
+              "kind": "method",
+              "name": "load",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "fail",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "version",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "start",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "active",
+                  "type": {
+                    "text": "ActivePlay"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "timelineProgress",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "active",
+                  "type": {
+                    "text": "ActivePlay"
+                  }
+                },
+                {
+                  "name": "position",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderTimeline",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "active",
+                  "type": {
+                    "text": "ActivePlay"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderProgress",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "progress",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "scheduleFrame",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "tick",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "cancelFrame",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "completePlay",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "aspectRatio",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "updateStretch",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "load",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "play-state-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "src"
+            },
+            {
+              "name": "auto-play",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "autoPlay"
+            },
+            {
+              "name": "playback-rate",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "fieldName": "playbackRate"
+            },
+            {
+              "name": "is-playing",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isPlaying"
+            },
+            {
+              "name": "is-animated-visual-loaded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isAnimatedVisualLoaded"
+            },
+            {
+              "name": "stretch",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Uniform\"",
+              "fieldName": "stretch"
+            }
+          ],
+          "superclass": {
+            "name": "WinUIElement",
+            "module": "/src/internal/base.js"
+          },
+          "tagName": "winui-animated-visual-player",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-animated-visual-player",
+          "declaration": {
+            "name": "WinUIAnimatedVisualPlayer",
+            "module": "src/animated-visual-player/animated-visual-player.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIAnimatedVisualPlayer",
+          "declaration": {
+            "name": "WinUIAnimatedVisualPlayer",
+            "module": "src/animated-visual-player/animated-visual-player.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/app-bar/app-bar-button.ts",
       "declarations": [
         {
@@ -4542,6 +4993,14 @@
           "declaration": {
             "name": "TextSize",
             "module": "./text-block/text-block.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIAnimatedVisualPlayer",
+          "declaration": {
+            "name": "WinUIAnimatedVisualPlayer",
+            "module": "./animated-visual-player/animated-visual-player.js"
           }
         },
         {
@@ -10495,6 +10954,15 @@
           "members": [
             {
               "kind": "field",
+              "name": "header",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "header"
+            },
+            {
+              "kind": "field",
               "name": "placeholder",
               "type": {
                 "text": "string"
@@ -10864,6 +11332,14 @@
             }
           ],
           "attributes": [
+            {
+              "name": "header",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "header"
+            },
             {
               "name": "placeholder",
               "type": {
@@ -11911,7 +12387,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-pull-to-refresh`: a region that refreshes when dragged down.\n\nRefreshVisualizer.xaml is 100 tall with a MinHeight of 80, and its indicator is a\nProgressRing. ProgressRing's visual is an AnimatedVisualPlayer Lottie, which this port cannot\nread from the sources, so the indicator here is a `winui-progress-bar` in its indeterminate\nstate -- the substitution is deliberate and marked in docs/porting.md by ProgressRing's own\nblocked entry. ExecutionRatio is 0.8, so Pending starts above 80px and remains there until\nthe refresh deferral completes.",
+          "description": "`winui-pull-to-refresh`: a region that refreshes when dragged down.\n\nRefreshVisualizer.xaml is 100 tall with a MinHeight of 80, and its indicator is a\nProgressRing played by an AnimatedVisualPlayer. This element deliberately substitutes an\nindeterminate `winui-progress-bar`; it does not claim to port the RefreshVisualizer's native\nstate animation. ExecutionRatio is 0.8, so Pending starts above 80px and remains there until\nthe refresh deferral completes.",
           "name": "WinUIPullToRefresh",
           "members": [
             {

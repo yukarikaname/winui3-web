@@ -44,6 +44,7 @@ import {
   renderInlineColorPicker,
 } from "./color-selectors.js";
 import { bindSystemBackdrop } from "./backdrop-sample.js";
+import { bindAnimatedVisualPlayer, renderAnimatedVisualPlayer } from "./animated-visual-player.js";
 import {
   bindCustomUserControls,
   renderCounterControl,
@@ -1346,6 +1347,10 @@ function renderNode(node: XbfNode): HTMLElement | null {
       return renderSampleCodePresenter(node);
     case "ColorSelector":
       return renderColorSelector(node);
+    case "AnimatedVisualPlayer":
+      return renderAnimatedVisualPlayer(node);
+    case "LottieLogo1":
+      return null;
     case "CounterControl":
       return renderCounterControl(node);
     case "TemperatureConverterControl":
@@ -1429,6 +1434,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindListViewSample(context.names);
     bindColorContrast(context.names);
     bindSystemBackdrop(context.names);
+    bindAnimatedVisualPlayer(context.names);
     bindImplicitTransition(context.names);
     bindTitleBarSample(context.names);
     bindNavigationViewSample(context.names);

@@ -16,3 +16,10 @@ if your use cannot rely on it, build the set from your own licensed copy and pub
 without `iconset/`.
 
 `src/internal/icons/github.svg` is this repository's own drawing and stays MIT.
+
+## Lottie
+
+`lottie-web` is Copyright (c) 2015 Bodymovin and is used under the MIT licence.
+The Gallery's `LottieLogo1.json` is the Bodymovin original verified against Microsoft's
+generated `LottieLogo1.cs`; `tools/lottie-logo.mjs` records its pinned source and checks
+the canvas, duration and every generated shape-layer name before publishing it.

@@ -1,4 +1,8 @@
 {
+ "AnimatedVisualPlayer": {
+  "coverage": 100,
+  "total": 2
+ },
  "AppBarButton": {
   "coverage": 100,
   "total": 5

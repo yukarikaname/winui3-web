@@ -65,7 +65,8 @@
   ],
   "author": "Yukari Kaname",
   "dependencies": {
-    "lit": "^3.3.3"
+    "lit": "^3.3.3",
+    "lottie-web": "^5.13.0"
   },
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "^0.11.0",

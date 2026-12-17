@@ -6,7 +6,10 @@ notes below (a reason the visual cannot be ported from source), and the group a 
 belongs to (the Fundamentals, Design, Accessibility and Motion entries are documentation pages,
 not controls, and the System and Shell ones are platform APIs).
 
-Usage: tools/ledger.py [> docs/porting.md]
+Usage: tools/ledger.py > /tmp/porting.md && mv /tmp/porting.md docs/porting.md
+
+Write to a temporary file first: redirecting straight onto docs/porting.md truncates the
+maintained suffix before this script can read it.
 """
 import json
 import os
@@ -159,7 +162,8 @@ def main():
                 '- ProgressRing, AnimatedIcon and AnimatedVisualPlayer animate through Lottie assets, which\n'
                 '  is why they are blocked above instead of half-ported.',
                 '- ProgressRing reads its Lottie-generated geometry and keyframes from AnimatedVisuals;\n'
-                '  AnimatedIcon and AnimatedVisualPlayer remain blocked because their sources are not ported.',
+                '  AnimatedVisualPlayer uses lottie-web with the verified Bodymovin JSON and the native\n'
+                '  playback clock. AnimatedIcon remains blocked because its source is not ported.',
             )
     if notes:
         sys.stdout.write(notes)
@@ -173,7 +177,8 @@ def main():
     print('  drag, reorder and multi-select states. This port has no drag and drop, so those states')
     print('  do not exist here; if drag arrives, those are the durations to use.')
     print('- ProgressRing reads its Lottie-generated geometry and keyframes from AnimatedVisuals;')
-    print('  AnimatedIcon and AnimatedVisualPlayer remain blocked because their sources are not ported.')
+    print('  AnimatedVisualPlayer uses lottie-web with the verified Bodymovin JSON and the native')
+    print('  playback clock. AnimatedIcon remains blocked because its source is not ported.')
 
 
 if __name__ == '__main__':

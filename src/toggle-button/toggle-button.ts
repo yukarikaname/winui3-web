@@ -21,6 +21,7 @@ export class WinUIToggleButton extends WinUIElement {
       }
       button {
         display: inline-flex;
+        flex: 1;
         align-items: center;
         justify-content: center;
         position: relative;

@@ -9,10 +9,10 @@ element reads, with CI failing on a regression.
 
 | status | count |
 | --- | --- |
-| ported | 61 |
+| ported | 62 |
 | todo | 0 |
 | covered | 30 |
-| blocked | 14 |
+| blocked | 13 |
 | doc | 22 |
 | total | 127 |
 
@@ -150,7 +150,7 @@ element reads, with CI failing on a regression.
 
 | control | status | note |
 | --- | --- | --- |
-| AnimatedVisualPlayer | blocked | plays Lottie or composition sources; it has no visual of its own |
+| AnimatedVisualPlayer | ported | `winui-animated-visual-player` |
 | Capture Element / Camera Preview | covered | getUserMedia() |
 | Chart | blocked | WinUI Charts is a separate library with its own renderer |
 | Image | covered | <img> |
@@ -273,7 +273,8 @@ element reads, with CI failing on a regression.
   drag, reorder and multi-select states. This port has no drag and drop, so those states
   do not exist here; if drag arrives, those are the durations to use.
 - ProgressRing reads its Lottie-generated geometry and keyframes from AnimatedVisuals;
-  AnimatedIcon and AnimatedVisualPlayer remain blocked because their sources are not ported.
+  AnimatedVisualPlayer uses lottie-web with the verified Bodymovin JSON and the native
+  playback clock. AnimatedIcon remains blocked because its source is not ported.
 
 
 ## Sample pages
