@@ -46,7 +46,7 @@ test("Extended supports Shift ranges, Ctrl toggles and Ctrl+A", async ({ page })
   expect(await selected(page)).toEqual(["A", "B", "C"]);
 });
 
-test("invocation needs the property and DoubleTap when selection is None", async ({ page }) => {
+test("invocation uses Tap for None and DoubleTap for selectable modes", async ({ page }) => {
   await mount(page);
   await page.locator("#probe").evaluate((el) => {
     (el as any).calls = 0;
@@ -58,7 +58,7 @@ test("invocation needs the property and DoubleTap when selection is None", async
     el.isItemInvokedEnabled = true;
     await el.updateComplete;
   });
-  await page.locator("#probe winui-list-view-item").first().click();
+  await page.locator("#probe winui-list-view-item").first().dblclick();
   expect(await page.locator("#probe").evaluate((el: any) => el.calls)).toBe(1);
 
   await mount(page, { "selection-mode": "None", "is-item-invoked-enabled": "" });
@@ -67,9 +67,21 @@ test("invocation needs the property and DoubleTap when selection is None", async
     el.addEventListener("item-invoked", () => (el as any).calls++);
   });
   await page.locator("#probe winui-list-view-item").first().click();
-  expect(await page.locator("#probe").evaluate((el: any) => el.calls)).toBe(0);
-  await page.locator("#probe winui-list-view-item").first().dblclick();
   expect(await page.locator("#probe").evaluate((el: any) => el.calls)).toBe(1);
+});
+
+test("Select updates CurrentItemIndex and raises SelectionChanged", async ({ page }) => {
+  await mount(page);
+  await page.locator("#probe").evaluate((el) => {
+    (el as any).selectedIndex = -2;
+    el.addEventListener("selection-change", (event) => {
+      (el as any).selectedIndex = (event as CustomEvent<number>).detail;
+    });
+    (el as any).select(1);
+  });
+  expect(await selected(page)).toEqual(["B"]);
+  expect(await page.locator("#probe").evaluate((el: any) => el.currentItemIndex)).toBe(1);
+  expect(await page.locator("#probe").evaluate((el: any) => el.selectedIndex)).toBe(1);
 });
 
 test("TabFocusNavigation supports Local, Once and Cycle", async ({ page }) => {
@@ -114,6 +126,16 @@ test("ItemTemplate renders owned items", async ({ page }) => {
     "Alpha",
     "Beta",
   ]);
+  await page.locator("#probe").evaluate((el) => {
+    (el as any).invoked = "";
+    el.setAttribute("selection-mode", "None");
+    el.setAttribute("is-item-invoked-enabled", "");
+    el.addEventListener("item-invoked", (event) => {
+      (el as any).invoked = (event as CustomEvent<string>).detail;
+    });
+  });
+  await page.locator("#probe winui-list-view-item").first().click();
+  expect(await page.locator("#probe").evaluate((el: any) => el.invoked)).toBe("Alpha");
 });
 
 test("the Gallery maps SelectionMode and TabFocusNavigation", async ({ page }) => {

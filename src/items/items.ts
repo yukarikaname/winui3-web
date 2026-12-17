@@ -136,10 +136,33 @@ export class WinUIItemsView extends WinUIElement {
         display: flex;
         flex-direction: column;
       }
+      :host([layout="uniform-grid"]) .items {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, 96px);
+        gap: 8px;
+      }
+      :host([layout="wrap"]) .items {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      /* Iconography's tag DataTemplate: MinHeight 24, Padding 8,2, CornerRadius 12. */
+      :host([layout="wrap"]) .items > winui-list-view-item {
+        min-height: 24px;
+        padding: 2px 8px;
+        border: 1px solid var(--winui-card-stroke);
+        border-radius: 12px;
+        background: var(--winui-card-fill);
+        color: var(--winui-text-secondary);
+        font-size: var(--winui-text-caption, 12px);
+        line-height: var(--winui-leading-caption, 16px);
+      }
     `,
   ];
 
   @property({ type: Boolean, attribute: "is-item-invoked-enabled" }) isItemInvokedEnabled = false;
+  /** UniformGridLayout and WrapLayout spacing used by the Gallery's Iconography page. */
+  @property({ reflect: true }) layout = "stack";
   @property({ attribute: false }) items: unknown[] = [];
   @property({ attribute: "item-template" }) itemTemplate: string | ((data: unknown) => unknown) =
     "";
@@ -190,10 +213,43 @@ export class WinUIItemsView extends WinUIElement {
     return this.elements().indexOf(item);
   }
 
+  get currentItemIndex() {
+    return this.elements().findIndex((item) => item.hasAttribute("selected"));
+  }
+
+  /** ItemsView.Select: Single selection plus the matching SelectionChanged notification. */
+  select(index: number) {
+    if (this.selectionMode.toLowerCase() === "none") return;
+    const items = this.elements();
+    if (index < 0 || index >= items.length) return;
+    for (const item of items) this.setSelected(item, this.index(item) === index);
+    this.syncItems();
+    this.notifySelection();
+  }
+
+  private notifySelection() {
+    this.dispatchEvent(
+      new CustomEvent("selection-change", {
+        detail: this.currentItemIndex,
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+
+  private eventItem(event: Event): HTMLElement | null {
+    return (
+      event
+        .composedPath()
+        .find(
+          (node): node is HTMLElement =>
+            node instanceof HTMLElement && node.tagName === "WINUI-LIST-VIEW-ITEM",
+        ) ?? null
+    );
+  }
+
   private onClick = (event: MouseEvent) => {
-    const item = (event.target as HTMLElement).closest(
-      "winui-list-view-item",
-    ) as HTMLElement | null;
+    const item = this.eventItem(event);
     if (!item) return;
     const mode = this.selectionMode.toLowerCase();
     const index = this.index(item);
@@ -210,19 +266,29 @@ export class WinUIItemsView extends WinUIElement {
       this.anchor = index;
     }
     this.syncItems();
-    if (this.isItemInvokedEnabled && this.selectionMode.toLowerCase() !== "none") {
+    if (mode !== "none") this.notifySelection();
+    // ItemsView.cpp: None invokes on Tap; the selectable modes invoke on DoubleTap.
+    if (this.isItemInvokedEnabled && mode === "none") {
       this.dispatchEvent(
-        new CustomEvent("item-invoked", { detail: item, bubbles: true, composed: true }),
+        new CustomEvent("item-invoked", {
+          detail: this.items[this.index(item)] ?? item,
+          bubbles: true,
+          composed: true,
+        }),
       );
     }
   };
 
   private onDoubleClick = (event: MouseEvent) => {
-    if (!this.isItemInvokedEnabled || this.selectionMode.toLowerCase() !== "none") return;
-    const item = (event.target as HTMLElement).closest("winui-list-view-item");
+    if (!this.isItemInvokedEnabled || this.selectionMode.toLowerCase() === "none") return;
+    const item = this.eventItem(event);
     if (item)
       this.dispatchEvent(
-        new CustomEvent("item-invoked", { detail: item, bubbles: true, composed: true }),
+        new CustomEvent("item-invoked", {
+          detail: this.items[this.index(item)] ?? item,
+          bubbles: true,
+          composed: true,
+        }),
       );
   };
 

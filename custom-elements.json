@@ -6807,6 +6807,17 @@
             },
             {
               "kind": "field",
+              "name": "layout",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"stack\"",
+              "description": "UniformGridLayout and WrapLayout spacing used by the Gallery's Iconography page.",
+              "attribute": "layout",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "items",
               "type": {
                 "text": "unknown[]"
@@ -6899,6 +6910,47 @@
             },
             {
               "kind": "field",
+              "name": "currentItemIndex",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "ItemsView.Select: Single selection plus the matching SelectionChanged notification."
+            },
+            {
+              "kind": "method",
+              "name": "notifySelection",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "eventItem",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
               "name": "onClick",
               "privacy": "private"
             },
@@ -6921,6 +6973,14 @@
               }
             }
           ],
+          "events": [
+            {
+              "name": "selection-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
           "attributes": [
             {
               "name": "is-item-invoked-enabled",
@@ -6929,6 +6989,15 @@
               },
               "default": "false",
               "fieldName": "isItemInvokedEnabled"
+            },
+            {
+              "name": "layout",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"stack\"",
+              "description": "UniformGridLayout and WrapLayout spacing used by the Gallery's Iconography page.",
+              "fieldName": "layout"
             },
             {
               "name": "item-template",

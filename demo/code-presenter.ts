@@ -68,14 +68,17 @@ export function renderCopyButton(node: XbfNode): HTMLElement {
   return button;
 }
 
+export interface SampleCodePresenterElement extends HTMLElement {
+  setCode: (source: string) => void;
+}
+
 /** SampleCodePresenter: normalized code, optional file loading, copy and Inline scrolling. */
 export function renderSampleCodePresenter(node: XbfNode): HTMLElement | null {
   const codeValue = node.p.Code;
   let code =
     typeof codeValue === "string" ? codeValue : isNode(codeValue) ? str(codeValue, "Value") : "";
   const sourceFile = str(node, "CodeSourceFile");
-  if (!code && !sourceFile) return null;
-  const root = document.createElement("div");
+  const root = document.createElement("div") as unknown as SampleCodePresenterElement;
   root.className = "x-code-presenter";
   root.style.position = "relative";
   const pre = document.createElement("pre");
@@ -91,8 +94,9 @@ export function renderSampleCodePresenter(node: XbfNode): HTMLElement | null {
     code = normalizeCode(source);
     pre.textContent = code;
   };
+  root.setCode = show;
   if (code) show(code);
-  else {
+  else if (sourceFile) {
     void fetch(assetUrl("Samples/SampleCode/" + sourceFile.replace(/\\/g, "/")))
       .then((response) => (response.ok ? response.text() : ""))
       .then((source) => {

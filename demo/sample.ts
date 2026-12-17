@@ -45,6 +45,7 @@ import {
 } from "./color-selectors.js";
 import { bindSystemBackdrop } from "./backdrop-sample.js";
 import { bindDesignGuidance, renderTypographyControl } from "./design-guidance.js";
+import { bindIconography } from "./iconography.js";
 import { bindAnimatedVisualPlayer, renderAnimatedVisualPlayer } from "./animated-visual-player.js";
 import {
   bindCustomUserControls,
@@ -1397,6 +1398,7 @@ function renderNode(node: XbfNode): HTMLElement | null {
     case "XamlUICommand":
       return null;
     case "CollectionViewSource":
+    case "EmptyCollectionToObjectConverter":
     case "Binding":
     case "ResourceDictionary":
     case "Style":
@@ -1433,6 +1435,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindSample(file.roots, context.names);
     bindCustomUserControls(context.names);
     bindDesignGuidance(context.names);
+    bindIconography(context.names);
     bindShapeSample(context.names);
     bindListViewSample(context.names);
     bindColorContrast(context.names);

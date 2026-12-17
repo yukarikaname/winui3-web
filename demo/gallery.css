@@ -711,6 +711,47 @@ winui-button .icon {
   max-height: 100%;
 }
 
+/* Iconography's 96x96 ItemContainer and selected AccentFillColorDefaultBrush resources. */
+.x-icon-container {
+  border: 1px solid var(--winui-card-stroke);
+  background: var(--winui-card-fill);
+  color: var(--winui-text-primary);
+}
+.x-icon-container[selected] {
+  background: var(--winui-accent);
+  color: var(--winui-text-on-accent);
+}
+.x-icon-container[selected]:hover {
+  background: color-mix(in srgb, var(--winui-accent) 90%, transparent);
+}
+.x-icon-glyph {
+  align-self: end;
+  margin-bottom: 16px;
+  font-size: 28px;
+}
+.x-icon-name {
+  align-self: end;
+  max-width: calc(100% - 16px);
+  margin: 0 8px 8px;
+  overflow: hidden;
+  color: var(--winui-text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.x-icon-container[selected] .x-icon-name {
+  color: inherit;
+}
+.x-icon-announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* SymbolIcon and FontIcon paint a Segoe Fluent Icons glyph, as the framework does. */
 .x-glyph {
   display: inline-block;
