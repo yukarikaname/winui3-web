@@ -138,7 +138,7 @@ export function paint(
   node: XbfNode,
   el: HTMLElement,
   property: string,
-  cssProperty: "background" | "color" | "borderColor",
+  cssProperty: "background" | "color" | "borderColor" | "fill" | "stroke",
 ) {
   const value = node.p[property];
   if (typeof value === "string") {
@@ -190,6 +190,11 @@ export function frame(node: XbfNode, el: HTMLElement) {
   if (border) el.style.borderWidth = border;
   const radius = box(node, "CornerRadius");
   if (radius) el.style.borderRadius = radius;
+  const zIndex = num(node, "ZIndex");
+  if (zIndex !== undefined) {
+    el.style.zIndex = String(zIndex);
+    el.dataset.zIndex = String(zIndex);
+  }
   return el;
 }
 

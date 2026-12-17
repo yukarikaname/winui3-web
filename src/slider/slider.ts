@@ -195,6 +195,14 @@ export class WinUISlider extends WinUIFormElement {
   /** TickPlacement: none, top-left, bottom-right, outside or inline (WinUI's 0-4). */
   @property({ attribute: "tick-placement" }) tickPlacement = "none";
 
+  protected override willUpdate(changed: Map<PropertyKey, unknown>) {
+    super.willUpdate(changed);
+    if (!this.hasUpdated) {
+      // RangeBase coerces the initial Value into the locally supplied Minimum..Maximum.
+      this.value = Math.min(this.max, Math.max(this.min, this.value));
+    }
+  }
+
   protected override render() {
     return html`
       <div

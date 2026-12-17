@@ -28,9 +28,13 @@ const read = (target: unknown, property: string): unknown => {
         );
       case "Value": {
         const value = (target as HTMLElement & { value?: unknown }).value;
-        return typeof value === "number"
-          ? value
-          : Number(value ?? target.getAttribute("value") ?? 0);
+        const numeric =
+          typeof value === "number" ? value : Number(value ?? target.getAttribute("value") ?? 0);
+        if (Number.isNaN(numeric)) return numeric;
+        const host = target as HTMLElement & { min?: number; max?: number };
+        const min = Number(host.min ?? target.getAttribute("min") ?? Number.NEGATIVE_INFINITY);
+        const max = Number(host.max ?? target.getAttribute("max") ?? Number.POSITIVE_INFINITY);
+        return Math.min(max, Math.max(min, numeric));
       }
       case "Text":
       case "Content":
@@ -128,6 +132,42 @@ function apply(el: HTMLElement, property: string, value: unknown): boolean {
       if (Number.isNaN(numeric)) return false;
       (el as HTMLElement & { value?: number }).value = numeric;
       el.setAttribute("value", String(numeric));
+      return true;
+    }
+    case "Width":
+    case "Height": {
+      const numeric = Number(value);
+      if (Number.isNaN(numeric)) return false;
+      if (property === "Width") el.style.width = numeric + "px";
+      else el.style.height = numeric + "px";
+      return true;
+    }
+    case "StrokeThickness": {
+      const numeric = Number(value);
+      if (Number.isNaN(numeric)) return false;
+      el.style.strokeWidth = numeric + "px";
+      el.style.borderWidth = numeric + "px";
+      return true;
+    }
+    case "X1":
+    case "X2":
+    case "Y1":
+    case "Y2": {
+      const numeric = Number(value);
+      if (Number.isNaN(numeric)) return false;
+      el.setAttribute(property.toLowerCase(), String(numeric));
+      return true;
+    }
+    case "RadiusX":
+    case "RadiusY": {
+      const numeric = Number(value);
+      if (Number.isNaN(numeric)) return false;
+      const x = property === "RadiusX" ? numeric : Number(el.dataset.radiusX ?? 0);
+      const y = property === "RadiusY" ? numeric : Number(el.dataset.radiusY ?? 0);
+      el.dataset.radiusX = String(x);
+      el.dataset.radiusY = String(y);
+      el.style.borderRadius = x + "px " + y + "px";
+      el.setAttribute(property === "RadiusX" ? "rx" : "ry", String(numeric));
       return true;
     }
     case "IsOn":

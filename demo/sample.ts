@@ -35,6 +35,8 @@ import { bindImplicitTransition } from "./implicit-transition.js";
 import { bindTitleBarSample } from "./title-bar-sample.js";
 import { bindNavigationViewSample } from "./navigation-view-sample.js";
 import { bindParallaxSample } from "./parallax-sample.js";
+import { bindShapeSample } from "./shape-sample.js";
+import { renderSvgShape } from "./shapes.js";
 import { acceleratorName, bindXamlCommands, collectXamlCommands } from "./xaml-command.js";
 
 const iconNames = new Map(
@@ -376,6 +378,7 @@ function icon(node: XbfNode, name: "FontIcon" | "SymbolIcon"): HTMLElement {
 /* Rectangle and Ellipse only carry a brush and a corner radius in the samples. */
 function shape(node: XbfNode, name: "Rectangle" | "Ellipse"): HTMLElement {
   const el = div("x-shape");
+  el.dataset.shape = name.toLowerCase();
   frame(node, el);
   paint(node, el, "Fill", "background");
   paint(node, el, "Stroke", "borderColor");
@@ -1241,6 +1244,7 @@ let context: {
 
 function render(node: XbfNode): HTMLElement | null {
   const el = renderNode(node);
+  if (el && node.n) el.dataset.xName = node.n;
   if (el && context && node.n) context.names.set(node.n, el);
   return el;
 }
@@ -1308,6 +1312,15 @@ function renderNode(node: XbfNode): HTMLElement | null {
     case "Rectangle":
     case "Ellipse":
       return shape(node, name);
+    case "Line":
+    case "Polyline":
+    case "Polygon":
+    case "Path":
+    case "GeometryGroup":
+    case "LineGeometry":
+    case "EllipseGeometry":
+    case "RectangleGeometry":
+      return renderSvgShape(node);
     case "ControlExample":
       return controlExample(node);
     case "RadioButtons": {
@@ -1364,6 +1377,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     }
     // x:Bind is applied once the page exists, then kept live by the source controls.
     bindSample(file.roots, context.names);
+    bindShapeSample(context.names);
     bindImplicitTransition(context.names);
     bindTitleBarSample(context.names);
     bindNavigationViewSample(context.names);
