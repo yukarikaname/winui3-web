@@ -3,9 +3,17 @@ import type { XbfFile } from "./xaml/node.js";
 import { samplePage as SamplePage1 } from "./samplepage1.generated.js";
 import { samplePage as SamplePage2 } from "./samplepage2.generated.js";
 import { samplePage as SamplePage3 } from "./samplepage3.generated.js";
+import { samplePage as SamplePage4 } from "./samplepage4.generated.js";
+import { samplePage as SamplePage5 } from "./samplepage5.generated.js";
+import { samplePage as SamplePage6 } from "./samplepage6.generated.js";
+import { samplePage as SampleSettingsPage } from "./samplesettingspage.generated.js";
 
 export const samplePages: Record<string, XbfFile> = {
   SamplePage1,
   SamplePage2,
   SamplePage3,
+  SamplePage4,
+  SamplePage5,
+  SamplePage6,
+  SampleSettingsPage,
 };

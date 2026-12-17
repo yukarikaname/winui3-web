@@ -6,8 +6,13 @@ import { onChildrenChange } from "../internal/children.js";
 import { popupEnter } from "../motion/motion.js";
 import { iconMarkup } from "../internal/icons.js";
 import { paneStyles } from "./pane-styles.js";
+import { animateNavigationIndicator } from "./navigation-indicator.js";
 import { WinUINavigationItem } from "./navigation-item.js";
-export { WinUINavigationItem, WinUINavigationHeader } from "./navigation-item.js";
+export {
+  WinUINavigationItem,
+  WinUINavigationHeader,
+  WinUINavigationItemSeparator,
+} from "./navigation-item.js";
 
 const booleanAttribute = {
   fromAttribute: (value: string | null) => value !== null && value !== "false",
@@ -43,6 +48,8 @@ export class WinUINavigationView extends WinUIElement {
   }
   /** PaneTitleTextBlock, using NavigationViewItemHeaderTextStyle. */
   @property({ attribute: "pane-title" }) paneTitle = "";
+  /** NavigationViewTitleHeaderContentControlTextStyle: 28px SemiBold above the content. */
+  @property() header = "";
   @property({ attribute: false }) autoSuggestBox: HTMLElement | null = null;
   /** NavigationView.properties.cpp: CompactModeThresholdWidth defaults to 641. */
   @property({ type: Number, attribute: "compact-mode-threshold-width" })
@@ -98,23 +105,34 @@ export class WinUINavigationView extends WinUIElement {
     return html`<style>
         ${paneStyles}
       </style>
-      ${
-        this.isBackButtonVisible === "visible"
-          ? html`<button class="back icon flip" part="back" aria-label="Back" @click=${this.onBack}>
-              ${unsafeSVG(iconMarkup("ChevronLeft"))}
-            </button>`
-          : null
-      }
-      ${this.paneTitle ? html`<div class="pane-title" part="pane-title">${this.paneTitle}</div>` : null}
-      <div class="auto-suggest" part="auto-suggest">
-        ${this.autoSuggestBox}<slot name="auto-suggest"></slot>
+      <div class="pane-shell">
+        ${
+          this.isBackButtonVisible === "visible"
+            ? html`<button
+                class="back icon flip"
+                part="back"
+                aria-label="Back"
+                @click=${this.onBack}
+              >
+                ${unsafeSVG(iconMarkup("ChevronLeft"))}
+              </button>`
+            : null
+        }
+        ${this.paneTitle ? html`<div class="pane-title" part="pane-title">${this.paneTitle}</div>` : null}
+        <div class="auto-suggest" part="auto-suggest">
+          ${this.autoSuggestBox}<slot name="auto-suggest"></slot>
+        </div>
+        <div class="pane-custom-content" part="pane-custom-content">
+          ${this.paneCustomContent}<slot name="pane-custom-content"></slot>
+        </div>
+        <nav part="pane" role="navigation"><slot></slot><slot name="footer"></slot></nav>
+        <div class="pane-footer" part="pane-footer">
+          ${this.paneFooter}<slot name="pane-footer"></slot>
+        </div>
       </div>
-      <div class="pane-custom-content" part="pane-custom-content">
-        ${this.paneCustomContent}<slot name="pane-custom-content"></slot>
-      </div>
-      <nav part="pane" role="navigation"><slot></slot><slot name="footer"></slot></nav>
-      <div class="pane-footer" part="pane-footer">
-        ${this.paneFooter}<slot name="pane-footer"></slot>
+      <div class="navigation-content" part="content">
+        ${this.header ? html`<div class="navigation-header" part="header">${this.header}</div>` : null}
+        <div class="navigation-body"><slot name="content"></slot></div>
       </div>`;
   }
 
@@ -293,52 +311,8 @@ export class WinUINavigationView extends WinUIElement {
     this.syncSelection();
     this.syncPane();
     if (changed.has("selected") && previous !== undefined && previous !== this.selected) {
-      this.animateIndicator(previous);
+      animateNavigationIndicator(this, previous);
     }
-  }
-
-  /**
-   * NavigationView.cpp: the outgoing indicator slides to the new item while the incoming one
-   * starts at the old position, both over 600ms, with the position stepping at 0.333 and the
-   * opacity easing over the remainder.
-   */
-  private animateIndicator(previous: string) {
-    const items = [...this.querySelectorAll<WinUINavigationItem>("winui-navigation-item")];
-    const previousItem = items.find((item) => item.value === previous);
-    const selectedItem = items.find((item) => item.selected);
-    if (!previousItem || !selectedItem) return;
-    const from = this.indicatorHost(previousItem);
-    const to = this.indicatorHost(selectedItem);
-    if (from === to) return;
-    // NavigationView::AnimateSelectionChanged aborts the old batch before measuring a new one.
-    // Otherwise an outgoing item from that batch remains lit beside the new outgoing/incoming pair.
-    for (const item of items) {
-      const indicator = item.renderRoot.querySelector<HTMLElement>(".indicator");
-      for (const animation of indicator?.getAnimations() ?? []) animation.cancel();
-    }
-    const fromIndicator = from.renderRoot.querySelector<HTMLElement>(".indicator");
-    const toIndicator = to.renderRoot.querySelector<HTMLElement>(".indicator");
-    if (!fromIndicator || !toIndicator) return;
-    // TransformToVisual(paneContentGrid) measures the indicators, not item hosts: an expanded
-    // group's host also contains its children and therefore has a different vertical centre.
-    const offset =
-      toIndicator.getBoundingClientRect().top - fromIndicator.getBoundingClientRect().top;
-    from.slideIndicator(0, offset, true);
-    to.slideIndicator(-offset, 0, false);
-  }
-
-  /**
-   * NavigationView.cpp FindLowestLevelContainerToDisplaySelectionIndicator: a selected child
-   * shows the indicator on its lowest collapsed ancestor, so a closed group still marks itself.
-   */
-  private indicatorHost(item: WinUINavigationItem): WinUINavigationItem {
-    let current = item;
-    let parent = current.parentElement?.closest<WinUINavigationItem>("winui-navigation-item");
-    while (parent && !parent.expanded) {
-      current = parent;
-      parent = current.parentElement?.closest<WinUINavigationItem>("winui-navigation-item");
-    }
-    return current;
   }
 
   /** NavigationView.cpp UpdateAdaptiveLayout: display mode, not every render, drives IsPaneOpen. */
@@ -373,6 +347,7 @@ export class WinUINavigationView extends WinUIElement {
 
   /** The pane's state lives on the view; items need it to lay out their label. */
   private syncPane() {
+    this.toggleAttribute("has-content", this.querySelector(':scope > [slot="content"]') !== null);
     const mode = (this.paneDisplayMode || "auto").toLowerCase();
     this.toggleAttribute("open", this.open);
     const top = mode === "top";
@@ -380,6 +355,9 @@ export class WinUINavigationView extends WinUIElement {
     if (open) this.closeFlyout();
     for (const header of this.querySelectorAll("winui-navigation-header")) {
       header.toggleAttribute("pane-open", open);
+    }
+    for (const separator of this.querySelectorAll("winui-navigation-item-separator")) {
+      separator.toggleAttribute("top", top);
     }
     for (const item of this.querySelectorAll("winui-navigation-item")) {
       // A child sits inside another item's children slot.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate XbfNode trees for the three standalone TabView SamplePages.
+"""Generate XbfNode trees for the Gallery's standalone navigation SamplePages.
 
 The main Gallery XBF contains these custom Page types only as empty shells. Their published
 XAML is small and static, so parse the actual elements and resources instead of duplicating it.
@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 P = '{http://schemas.microsoft.com/winfx/2006/xaml/presentation}'
 X = '{http://schemas.microsoft.com/winfx/2006/xaml}'
-VISUAL = {'Page', 'ScrollViewer', 'Grid', 'StackPanel', 'TextBlock', 'ColumnDefinition', 'RowDefinition'}
+VISUAL = {'Page', 'ScrollViewer', 'Grid', 'StackPanel', 'TextBlock', 'Ellipse', 'ColumnDefinition', 'RowDefinition'}
 ALIGN = {'Left': 0, 'Top': 0, 'Center': 1, 'Right': 2, 'Bottom': 2, 'Stretch': 3}
 
 
@@ -76,7 +76,7 @@ def parse_element(element, resources):
             props[name] = metric(value, resources)
         elif name == 'Margin':
             props[name] = thickness(value)
-        elif name in {'Background', 'Foreground', 'Style'}:
+        elif name in {'Background', 'Foreground', 'Fill', 'Style'}:
             props[name] = resource(value)
         elif name in {'HorizontalAlignment', 'VerticalAlignment'}:
             props[name] = {'e': ALIGN[value]}
@@ -105,7 +105,8 @@ def parse_element(element, resources):
 def main():
     folder = sys.argv[1]
     output = {}
-    for name in ['SamplePage1', 'SamplePage2', 'SamplePage3']:
+    for name in ['SamplePage1', 'SamplePage2', 'SamplePage3', 'SamplePage4',
+                 'SamplePage5', 'SamplePage6', 'SampleSettingsPage']:
         tree = ET.parse(os.path.join(folder, name + '.xaml'))
         tile = tree.find('.//' + P + 'Grid.Resources/' + X + 'Double')
         resources = {'TileHeight': number(tile.text) if tile is not None else 150}
@@ -129,7 +130,7 @@ def main():
     index += '};\n'
     with open(os.path.join(ROOT, 'demo', 'sample-pages.generated.ts'), 'w', encoding='utf-8') as out:
         out.write(index)
-    print('TabView SamplePages: ' + ', '.join(output))
+    print('Navigation SamplePages: ' + ', '.join(output))
 
 
 if __name__ == '__main__':

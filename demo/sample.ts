@@ -435,6 +435,7 @@ const TAG: Record<string, string> = {
   ComboBoxItem: "winui-combo-box-item",
   NavigationViewItem: "winui-navigation-item",
   NavigationViewItemHeader: "winui-navigation-header",
+  NavigationViewItemSeparator: "winui-navigation-item-separator",
   RefreshContainer: "winui-pull-to-refresh",
   RadioMenuFlyoutItem: "winui-radio-menu-flyout-item",
   ToggleMenuFlyoutItem: "winui-toggle-menu-flyout-item",
@@ -1058,8 +1059,13 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   if (flag(node, "IsEnabled") === false) el.setAttribute("disabled", "");
 
   const content = node.p.Content;
-  if (isNode(content)) slot(el, [content]);
-  else if (typeof content === "string" && TEXT_CONTROLS.has(name)) {
+  if (isNode(content)) {
+    const rendered = render(content);
+    if (rendered) {
+      if (name === "NavigationView") rendered.setAttribute("slot", "content");
+      el.append(rendered);
+    }
+  } else if (typeof content === "string" && TEXT_CONTROLS.has(name)) {
     const label = document.createElement("span");
     label.textContent = content;
     el.append(label);
@@ -1068,7 +1074,13 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   if (!TEXT_CONTROLS.has(name)) {
     slot(
       el,
-      childNodes(node).filter((child) => child.t !== flyoutType),
+      childNodes(node).filter(
+        (child) =>
+          child.t !== flyoutType &&
+          (name !== "NavigationView" ||
+            !isNode(content) ||
+            (child !== content && (child.t !== content.t || child.n !== content.n))),
+      ),
     );
   }
   /* SelectorBar keeps its items in the Items collection, not as children; each item is a
@@ -1437,6 +1449,7 @@ function renderNode(node: XbfNode): HTMLElement | null {
     }
     case "XamlUICommand":
     case "ExplorerItemTemplateSelector":
+    case "MenuItemTemplateSelector":
       return null;
     case "CollectionViewSource":
     case "EmptyCollectionToObjectConverter":
@@ -1488,7 +1501,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindAnimatedVisualPlayer(context.names);
     bindImplicitTransition(context.names);
     bindTitleBarSample(context.names);
-    bindNavigationViewSample(context.names);
+    bindNavigationViewSample(context.names, (name) => render(samplePages[name].roots[0]));
     bindParallaxSample(context.names);
     bindXamlCommands(context.names, context.commands);
     /* VariableSizedWrapGridPage.xaml.cs: the selected RadioButton.Tag sets Orientation. */

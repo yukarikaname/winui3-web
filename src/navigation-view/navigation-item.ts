@@ -404,9 +404,37 @@ export class WinUINavigationHeader extends WinUIElement {
   }
 }
 
+/** NavigationViewItemSeparator: 1px divider with NavigationViewItemSeparatorMargin 0,3,0,4. */
+@customElement("winui-navigation-item-separator")
+export class WinUINavigationItemSeparator extends WinUIElement {
+  static override styles = [
+    resetStyles,
+    css`
+      :host {
+        display: block;
+      }
+      .line {
+        height: 1px;
+        margin: 0 3px 0 4px;
+        background: var(--winui-divider);
+      }
+      :host([top]) .line {
+        width: 1px;
+        height: 24px;
+        margin: 3px 0 4px;
+      }
+    `,
+  ];
+
+  protected override render() {
+    return html`<div class="line" role="separator" aria-hidden="true"></div>`;
+  }
+}
+
 declare global {
   interface HTMLElementTagNameMap {
     "winui-navigation-item": WinUINavigationItem;
     "winui-navigation-header": WinUINavigationHeader;
+    "winui-navigation-item-separator": WinUINavigationItemSeparator;
   }
 }

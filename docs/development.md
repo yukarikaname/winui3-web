@@ -27,7 +27,7 @@ generator can still take over. Generators live in `tools/`: `tokens.py`, `metric
 `motion.py`, `controls.py`, `samples.py`, `sample-json.mjs`, `sample-assets.mjs`,
 `symbols.py`, `segoe-icons.py`, `iconset.py`, `composition.py`, `glyphs.py`,
 `lottie-logo.mjs`, `iconography.py`, `theme-shadow.mjs`, `sample-pages.py`, `tree-view.py`,
-`media.py`, `status.py`, `ledger.py`.
+`media.py`, `navigation-view.py`, `status.py`, `ledger.py`.
 
 The demo server is expected to stay up while tests run; Playwright reuses
 `http://127.0.0.1:5173` rather than starting its own.

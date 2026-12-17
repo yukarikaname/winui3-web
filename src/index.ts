@@ -10,6 +10,7 @@ export {
   WinUINavigationView,
   WinUINavigationItem,
   WinUINavigationHeader,
+  WinUINavigationItemSeparator,
 } from "./navigation-view/navigation-view.js";
 export { WinUISelectorBar, WinUISelectorBarItem } from "./selector-bar/selector-bar.js";
 export { WinUITile } from "./tile/tile.js";
