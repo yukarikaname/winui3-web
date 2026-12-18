@@ -571,7 +571,7 @@ test("check box and toggle button cycle through three states", async ({ page }) 
   const clickBox = () =>
     page.evaluate(() => (document.querySelector("#probe") as HTMLElement).click());
 
-  expect(await readBox()).toEqual({ checked: false, indeterminate: false, aria: null });
+  expect(await readBox()).toEqual({ checked: false, indeterminate: false, aria: "false" });
   await clickBox();
   expect(await readBox()).toEqual({ checked: true, indeterminate: false, aria: "true" });
   await clickBox();

@@ -178,6 +178,8 @@ export const paneStyles = `
     box-shadow: none;
   }
   :host([has-content]) .pane-shell {
+    position: relative;
+    z-index: 1;
     width: 48px;
   }
   :host([has-content][open]) .pane-shell {

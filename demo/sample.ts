@@ -55,6 +55,9 @@ import { renderInline, renderParagraph } from "./inline-text.js";
 import { bindRichTextSample } from "./rich-text-sample.js";
 import { bindAnimatedIconSample } from "./animated-icon-sample.js";
 import { bindInkSample } from "./ink-sample.js";
+import { bindItemsViewSample } from "./items-view-sample.js";
+import { bindButtonSample } from "./button-sample.js";
+import { typescriptSamples } from "./typescript-samples.generated.js";
 import { samplePages } from "./sample-pages.generated.js";
 import { bindAnimatedVisualPlayer, renderAnimatedVisualPlayer } from "./animated-visual-player.js";
 import {
@@ -308,10 +311,7 @@ function codeBlock(): HTMLElement {
     pre.textContent = text;
     el.hidden = !text;
   };
-  for (const [label, key] of [
-    ["XAML", "xaml"],
-    ["C#", "sharp"],
-  ] as const) {
+  for (const [label, key] of [["TypeScript", "typescript"]] as const) {
     const tab = document.createElement("button");
     tab.className = "x-code-tab";
     tab.textContent = label;
@@ -360,7 +360,7 @@ function controlExample(node: XbfNode): HTMLElement {
   }
   section.append(display);
 
-  // Source code: the .txt beside the page holds the header, the XAML and the C# the app shows.
+  // Source code: the header stays with the original .txt; the code shown is the live TS binding.
   const definition = str(node, "SampleDefinition");
   const expander = document.createElement("winui-expander");
   expander.setAttribute("heading", "Source code");
@@ -369,15 +369,20 @@ function controlExample(node: XbfNode): HTMLElement {
     expander.append(body);
     fetch(assetUrl("Samples/" + definition.replace(/\\/g, "/")))
       .then((response) => (response.ok ? response.text() : ""))
-      .then((text) => {
+      .then(async (text) => {
         if (!text) return;
         const parts = parseDefinition(text);
-        body.dataset.xaml = parts.xaml;
-        body.dataset.sharp = parts.sharp;
         if (parts.header) {
           header.textContent = parts.header;
           header.hidden = false;
         }
+        const page = definition.split("\\")[0];
+        const source = typescriptSamples[page];
+        body.dataset.typescript = source
+          ? await fetch(assetUrl("Samples/TypeScript/" + source)).then((response) =>
+              response.ok ? response.text() : "// The TypeScript source could not be loaded.",
+            )
+          : "// This sample is declarative XAML; no TypeScript code-behind is required.";
         const first = body.querySelector(".x-code-tab") as HTMLElement | null;
         first?.click();
       })
@@ -1540,6 +1545,8 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindRichTextSample(root, context.names);
     bindAnimatedIconSample(context.names);
     bindInkSample(root, context.names);
+    bindItemsViewSample(context.names);
+    bindButtonSample(context.names);
     bindColorContrast(context.names);
     bindSystemBackdrop(context.names);
     bindAnimatedVisualPlayer(context.names);

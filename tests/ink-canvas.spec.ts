@@ -1,6 +1,8 @@
 import { test, expect, type Locator } from "@playwright/test";
 
 async function draw(target: Locator, from = { x: 50, y: 60 }, to = { x: 120, y: 100 }) {
+  await expect(target).toBeVisible();
+  await target.scrollIntoViewIfNeeded();
   const box = await target.boundingBox();
   if (!box) throw new Error("drawing target has no box");
   await target.page().mouse.move(box.x + from.x, box.y + from.y);
@@ -11,10 +13,8 @@ async function draw(target: Locator, from = { x: 50, y: 60 }, to = { x: 120, y: 
 
 async function choose(combo: Locator, name: string) {
   await combo.locator(".root").click();
-  await combo
-    .locator(".option")
-    .filter({ hasText: new RegExp(`^${name}$`) })
-    .click();
+  await expect(combo.locator(".root")).toHaveAttribute("aria-expanded", "true");
+  await combo.getByRole("option", { name, exact: true }).click();
 }
 
 test("InkCanvas captures, filters, saves and restores real pointer strokes", async ({ page }) => {
@@ -33,6 +33,7 @@ test("InkCanvas captures, filters, saves and restores real pointer strokes", asy
   await expect(canvas.locator("path")).toHaveCount(1);
   await expect(canvas.locator("path")).toHaveAttribute("stroke", "red");
   await expect(canvas.locator("path")).toHaveAttribute("stroke-width", "4");
+  await expect.poll(async () => canvas.evaluate((el: any) => el.getStrokes().length)).toBe(1);
   expect(await canvas.evaluate((el: any) => el.getStrokes()[0].points.length)).toBeGreaterThan(2);
   const saved = await canvas.evaluate((el: any) => el.save());
   await canvas.evaluate((el: any) => el.clear());
@@ -60,6 +61,7 @@ test("InkCanvas captures, filters, saves and restores real pointer strokes", asy
 });
 
 test("the Gallery saves, clears and restores ink with the source status text", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
   await page.goto("/index.html?w=1200&h=800&theme=light&page=InkCanvas");
   const drawing = page.locator('[data-x-name="drawingCanvas"]');
   await draw(drawing);
@@ -94,6 +96,7 @@ test("the Gallery saves, clears and restores ink with the source status text", a
 test("InkToolbar applies tool defaults, visibility, erasing and flyout placement", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
   await page.goto("/index.html?w=1200&h=800&theme=light&page=InkCanvas");
   const toolbar = page.locator('[data-x-name="sampleToolbar"]');
   const canvas = page.locator('[data-x-name="toolbarCanvas"]');

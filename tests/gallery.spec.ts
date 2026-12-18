@@ -281,7 +281,7 @@ test("a sample option drives the sample through its x:Bind", async ({ page }) =>
   );
 });
 
-test("the source code view carries the sample's XAML and C#", async ({ page }) => {
+test("the source code view carries the live TypeScript binding", async ({ page }) => {
   await openItem(page, "Button");
   await page.waitForSelector(".x-example", { timeout: 5000 });
 
@@ -291,7 +291,7 @@ test("the source code view carries the sample's XAML and C#", async ({ page }) =
     .evaluate((element) => (element as HTMLElement).setAttribute("expanded", ""));
   await page.waitForFunction(() => {
     const body = document.querySelector(".sample-frame .x-example .x-code-body");
-    return body !== null && body.textContent !== "";
+    return body?.textContent?.includes("bindButtonSample");
   });
 
   const code = await page.evaluate(() => {
@@ -301,17 +301,17 @@ test("the source code view carries the sample's XAML and C#", async ({ page }) =
       body: first.querySelector(".x-code-body")?.textContent ?? "",
     };
   });
-  expect(code.tabs).toEqual(["XAML", "C#"]);
-  expect(code.body).toContain('<Button Content="Standard XAML button"');
+  expect(code.tabs).toEqual(["TypeScript"]);
+  expect(code.body).toContain("bindButtonSample");
 
   await page.evaluate(() => {
     const tabs = [...document.querySelectorAll(".x-code-tab")] as HTMLElement[];
-    tabs.find((tab) => tab.textContent === "C#")!.click();
+    tabs.find((tab) => tab.textContent === "TypeScript")!.click();
   });
-  const sharp = await page.evaluate(
+  const typescript = await page.evaluate(
     () => document.querySelector(".x-code-body")?.textContent ?? "",
   );
-  expect(sharp).toContain("Button_Click");
+  expect(typescript).toContain("output.textContent");
 });
 
 test("a sample page with unported controls still renders its layout", async ({ page }) => {

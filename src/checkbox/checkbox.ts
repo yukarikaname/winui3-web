@@ -86,6 +86,12 @@ export class WinUICheckBox extends WinUIFormElement {
     `;
   }
 
+  protected override updated(changed: Map<PropertyKey, unknown>) {
+    if (changed.has("checked") || changed.has("indeterminate")) {
+      this.setAttribute("aria-checked", this.indeterminate ? "mixed" : String(this.checked));
+    }
+  }
+
   protected override firstUpdated() {
     this.setAttribute("role", "checkbox");
     this.addEventListener("click", () => {

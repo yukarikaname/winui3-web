@@ -80,9 +80,9 @@ test("all seven generated sources have geometry and complete their named transit
         : name === "AnimatedChevronDownSmallVisualSource"
           ? "Pressed"
           : "PointerOver";
-    await icon.evaluate((el: any) => {
-      el.state = next;
-    });
+    await icon.evaluate((el: any, state: string) => {
+      el.state = state;
+    }, next);
     const transition =
       next === "NormalOff" ? "NormalOnToNormalOff_End" : "NormalTo" + next + "_End";
     await expect
@@ -104,11 +104,11 @@ test("the selector reaches every source without an unsupported fallback", async 
   });
   for (const [name, source] of sources) {
     await selector.locator(".root").click();
-    await selector
-      .locator(".option")
-      .filter({ hasText: new RegExp(`^${name}$`) })
-      .click();
-    await expect(search).toHaveAttribute("src", new RegExp(`${name}\\.json$`));
+    await expect(selector.locator(".root")).toHaveAttribute("aria-expanded", "true");
+    await selector.getByRole("option", { name, exact: true }).click();
+    await expect
+      .poll(async () => search.evaluate((el: any) => el.src))
+      .toMatch(new RegExp(name + "\\.json$"));
     await expect(search).not.toHaveAttribute("data-unsupported-source");
     await expect(player).toHaveAttribute("is-animated-visual-loaded", "");
     await expect(player.locator("path[d]").first()).not.toHaveCount(0);
@@ -120,7 +120,9 @@ test("the Gallery drives Find and Settings from their parent controls", async ({
   await page.goto("/index.html?w=1200&h=800&theme=light&page=AnimatedIcon");
   const search = page.locator('[data-x-name="SearchAnimatedIcon"]');
   const searchPlayer = search.locator("winui-animated-visual-player");
-  await expect(search).toHaveAttribute("src", /AnimatedFindVisualSource\.json$/);
+  await expect
+    .poll(async () => search.evaluate((el: any) => el.src))
+    .toMatch(/AnimatedFindVisualSource\.json$/);
   await expect(searchPlayer).toHaveAttribute("is-animated-visual-loaded", "");
   const selector = page.locator('[data-x-name="AnimatedVisualSourceSelection"]');
   await expect(selector).toHaveAttribute("selected", "AnimatedFindVisualSource");
@@ -135,16 +137,18 @@ test("the Gallery drives Find and Settings from their parent controls", async ({
     .toBeCloseTo(0.363125014, 5);
 
   await selector.locator(".root").click();
-  await selector
-    .locator(".option")
-    .filter({ hasText: /^AnimatedSettingsVisualSource$/ })
-    .click();
-  await expect(search).toHaveAttribute("src", /AnimatedSettingsVisualSource\.json$/);
+  await expect(selector.locator(".root")).toHaveAttribute("aria-expanded", "true");
+  await selector.getByRole("option", { name: "AnimatedSettingsVisualSource", exact: true }).click();
+  await expect
+    .poll(async () => search.evaluate((el: any) => el.src))
+    .toMatch(/AnimatedSettingsVisualSource\.json$/);
   await expect(searchPlayer).toHaveAttribute("is-animated-visual-loaded", "");
 
   const item = page.locator("winui-navigation-item").filter({ hasText: "Game Settings" });
   const game = item.locator('[data-x-name="GameSettingsIcon"]');
-  await expect(game).toHaveAttribute("src", /AnimatedSettingsVisualSource\.json$/);
+  await expect
+    .poll(async () => game.evaluate((el: any) => el.src))
+    .toMatch(/AnimatedSettingsVisualSource\.json$/);
   const gamePlayer = game.locator("winui-animated-visual-player");
   await expect(gamePlayer).toHaveAttribute("is-animated-visual-loaded", "");
   await item.hover();

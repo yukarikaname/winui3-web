@@ -346,7 +346,7 @@ def main():
         with open(os.path.join(folder, short + '.cpp'), encoding='utf-8-sig') as source:
             text = source.read()
         data = builder(text)
-        metadata[short] = {'src': 'Assets/AnimatedVisuals/' + short + '.json', 'markers': markers(text)}
+        metadata[short] = {'src': '/Assets/AnimatedVisuals/' + short + '.json', 'markers': markers(text)}
         target = os.path.join(ROOT, 'demo', 'public', 'Assets', 'AnimatedVisuals', short + '.json')
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with open(target, 'w', encoding='utf-8') as out:

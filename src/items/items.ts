@@ -136,6 +136,11 @@ export class WinUIItemsView extends WinUIElement {
         display: flex;
         flex-direction: column;
       }
+      /* ItemContainer is not ListViewItem: no list row padding or 40px minimum. */
+      .items > winui-list-view-item {
+        min-height: 0;
+        padding: 0;
+      }
       :host([layout="uniform-grid"]) .items {
         display: grid;
         grid-template-columns: repeat(auto-fill, 96px);
@@ -163,6 +168,10 @@ export class WinUIItemsView extends WinUIElement {
   @property({ type: Boolean, attribute: "is-item-invoked-enabled" }) isItemInvokedEnabled = false;
   /** UniformGridLayout and WrapLayout spacing used by the Gallery's Iconography page. */
   @property({ reflect: true }) layout = "stack";
+  /** UniformGridLayout: zero keeps Iconography's auto-fill 96px tracks. */
+  @property({ type: Number }) columns = 0;
+  @property({ type: Number, attribute: "min-column-spacing" }) minColumnSpacing = 8;
+  @property({ type: Number, attribute: "min-row-spacing" }) minRowSpacing = 8;
   @property({ attribute: false }) items: unknown[] = [];
   @property({ attribute: "item-template" }) itemTemplate: string | ((data: unknown) => unknown) =
     "";
@@ -180,8 +189,23 @@ export class WinUIItemsView extends WinUIElement {
   }
 
   protected override updated(changed: Map<PropertyKey, unknown>) {
+    const container = this.renderRoot.querySelector<HTMLElement>(".items");
+    if (container) {
+      container.style.gridTemplateColumns =
+        this.columns > 0 ? "repeat(" + this.columns + ", minmax(0, 1fr))" : "";
+      if (this.layout === "uniform-grid") {
+        container.style.gap = this.minRowSpacing + "px " + this.minColumnSpacing + "px";
+      } else {
+        container.style.removeProperty("gap");
+      }
+    }
     if (changed.has("items") || changed.has("tabFocusNavigation") || changed.has("selectionMode")) {
+      const cleared =
+        changed.has("selectionMode" as PropertyKey) &&
+        this.selectionMode.toLowerCase() === "none" &&
+        this.elements().some((item) => item.hasAttribute("selected"));
       this.syncItems();
+      if (cleared) this.notifySelection();
     }
   }
 
@@ -215,6 +239,11 @@ export class WinUIItemsView extends WinUIElement {
 
   get currentItemIndex() {
     return this.elements().findIndex((item) => item.hasAttribute("selected"));
+  }
+
+  /** ItemsView.SelectedItems, independent of whether items are slotted or template-rendered. */
+  get selectedItems(): HTMLElement[] {
+    return this.elements().filter((item) => item.hasAttribute("selected"));
   }
 
   /** ItemsView.Select: Single selection plus the matching SelectionChanged notification. */
@@ -279,17 +308,20 @@ export class WinUIItemsView extends WinUIElement {
     }
   };
 
+  private invoke(item: HTMLElement) {
+    this.dispatchEvent(
+      new CustomEvent("item-invoked", {
+        detail: this.items[this.index(item)] ?? item,
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+
   private onDoubleClick = (event: MouseEvent) => {
     if (!this.isItemInvokedEnabled || this.selectionMode.toLowerCase() === "none") return;
     const item = this.eventItem(event);
-    if (item)
-      this.dispatchEvent(
-        new CustomEvent("item-invoked", {
-          detail: this.items[this.index(item)] ?? item,
-          bubbles: true,
-          composed: true,
-        }),
-      );
+    if (item) this.invoke(item);
   };
 
   private onKeyDown = (event: KeyboardEvent) => {
@@ -315,6 +347,14 @@ export class WinUIItemsView extends WinUIElement {
     else if (event.key === " " || event.key === "Enter") {
       event.preventDefault();
       current.click();
+      // ItemsView.cpp: Space is selection-only outside None; Enter invokes in every mode.
+      if (
+        event.key === "Enter" &&
+        this.isItemInvokedEnabled &&
+        this.selectionMode.toLowerCase() !== "none"
+      ) {
+        this.invoke(current);
+      }
       return;
     } else if (
       (event.ctrlKey || event.metaKey) &&

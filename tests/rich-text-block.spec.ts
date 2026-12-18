@@ -35,19 +35,16 @@ test("TextHighlighter keeps the C# range and follows the selected color", async 
   await expect(mark).toHaveCount(1);
   await expect(mark).toHaveText("consectetur");
   await expect(mark).toHaveCSS("background-color", "rgb(255, 255, 0)");
-  const combo = block
-    .locator("xpath=ancestor::*[contains(@class,'x-example')]")
-    .locator("winui-combo-box");
+  const example = page.locator(".x-example").filter({ has: block });
+  const combo = example.locator("winui-combo-box");
   await expect(combo).toHaveAttribute("selected", "Yellow");
   for (const [name, rgb] of [
     ["Red", "rgb(255, 0, 0)"],
     ["Blue", "rgb(0, 0, 255)"],
   ] as const) {
     await combo.locator(".root").click();
-    await combo
-      .locator(".option")
-      .filter({ hasText: new RegExp(`^${name}$`) })
-      .click();
+    await expect(combo.locator(".root")).toHaveAttribute("aria-expanded", "true");
+    await combo.getByRole("option", { name, exact: true }).click();
     await expect(mark).toHaveText("consectetur");
     await expect(mark).toHaveCSS("background-color", rgb);
     await expect(block.locator(".x-text-highlight")).toHaveCount(1);

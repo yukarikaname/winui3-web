@@ -147,7 +147,7 @@ export class WinUIInkCanvas extends WinUIElement {
       return;
     }
     this.pointerId = event.pointerId;
-    this.setPointerCapture(event.pointerId);
+    this.renderRoot.querySelector("svg")!.setPointerCapture(event.pointerId);
     this.active = {
       id: this.nextId,
       tool: this.tool,
@@ -176,7 +176,8 @@ export class WinUIInkCanvas extends WinUIElement {
     const stroke = this.active;
     this.pointerId = null;
     this.active = null;
-    if (this.hasPointerCapture(event.pointerId)) this.releasePointerCapture(event.pointerId);
+    const svg = this.renderRoot.querySelector("svg")!;
+    if (svg.hasPointerCapture(event.pointerId)) svg.releasePointerCapture(event.pointerId);
     this.strokes = [...this.strokes, stroke];
     this.nextId += 1;
     this.dispatchEvent(new Event("strokes-collected"));
