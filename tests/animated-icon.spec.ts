@@ -47,6 +47,75 @@ test("SpeedUpQueueOne finishes the queued state at its own end marker", async ({
   await expect(icon).not.toHaveAttribute("is-playing", "");
 });
 
+test("all seven generated sources have geometry and complete their named transitions", async ({
+  page,
+}) => {
+  await page.goto("/tests/fixture.html");
+  const sources = await page.evaluate(async () => {
+    const { animatedVisualSources } = await import("/demo/animated-visuals.generated.ts");
+    return Object.entries(animatedVisualSources);
+  });
+  for (const [name, source] of sources) {
+    await page.evaluate(
+      async ({ name, source }) => {
+        const icon = document.createElement("winui-animated-icon") as any;
+        icon.id = "probe";
+        icon.src = (source as any).src;
+        icon.markers = (source as any).markers;
+        if (name.includes("UpDownSmall") || name.includes("RightDownSmall")) {
+          icon.state = "NormalOn";
+        }
+        document.body.append(icon);
+        await icon.updateComplete;
+      },
+      { name, source },
+    );
+    const icon = page.locator("#probe");
+    const player = icon.locator("winui-animated-visual-player");
+    await expect(player).toHaveAttribute("is-animated-visual-loaded", "");
+    await expect(player.locator("path[d]").first()).not.toHaveCount(0);
+    const next =
+      name.includes("UpDownSmall") || name.includes("RightDownSmall")
+        ? "NormalOff"
+        : name === "AnimatedChevronDownSmallVisualSource"
+          ? "Pressed"
+          : "PointerOver";
+    await icon.evaluate((el: any) => {
+      el.state = next;
+    });
+    const transition =
+      next === "NormalOff" ? "NormalOnToNormalOff_End" : "NormalTo" + next + "_End";
+    await expect
+      .poll(async () => player.evaluate((el: any) => el.progress))
+      .toBeCloseTo((source as any).markers[transition], 5);
+    await expect(icon).not.toHaveAttribute("is-playing", "");
+    await icon.evaluate((el) => el.remove());
+  }
+});
+
+test("the selector reaches every source without an unsupported fallback", async ({ page }) => {
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=AnimatedIcon");
+  const search = page.locator('[data-x-name="SearchAnimatedIcon"]');
+  const player = search.locator("winui-animated-visual-player");
+  const selector = page.locator('[data-x-name="AnimatedVisualSourceSelection"]');
+  const sources = await page.evaluate(async () => {
+    const { animatedVisualSources } = await import("/demo/animated-visuals.generated.ts");
+    return Object.entries(animatedVisualSources);
+  });
+  for (const [name, source] of sources) {
+    await selector.locator(".root").click();
+    await selector
+      .locator(".option")
+      .filter({ hasText: new RegExp(`^${name}$`) })
+      .click();
+    await expect(search).toHaveAttribute("src", new RegExp(`${name}\\.json$`));
+    await expect(search).not.toHaveAttribute("data-unsupported-source");
+    await expect(player).toHaveAttribute("is-animated-visual-loaded", "");
+    await expect(player.locator("path[d]").first()).not.toHaveCount(0);
+    expect((source as any).src).toContain(name);
+  }
+});
+
 test("the Gallery drives Find and Settings from their parent controls", async ({ page }) => {
   await page.goto("/index.html?w=1200&h=800&theme=light&page=AnimatedIcon");
   const search = page.locator('[data-x-name="SearchAnimatedIcon"]');

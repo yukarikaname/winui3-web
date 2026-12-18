@@ -26,6 +26,10 @@ function setSource(icon: WinUIAnimatedIcon, name: string) {
     return;
   }
   delete icon.dataset.unsupportedSource;
+  const onOff = /^(Normal|PointerOver|Pressed)(On|Off)$/.test(icon.state);
+  const usesOnOff = name.includes("UpDownSmall") || name.includes("RightDownSmall");
+  if (usesOnOff && !onOff) icon.state = "NormalOn";
+  else if (!usesOnOff && onOff) icon.state = "Normal";
   icon.src = assetUrl(source.src);
   icon.markers = { ...source.markers };
 }
