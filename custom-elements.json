@@ -5400,6 +5400,30 @@
         },
         {
           "kind": "js",
+          "name": "InkPoint",
+          "declaration": {
+            "name": "InkPoint",
+            "module": "./ink/ink-canvas.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "InkStroke",
+          "declaration": {
+            "name": "InkStroke",
+            "module": "./ink/ink-canvas.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "InkTool",
+          "declaration": {
+            "name": "InkTool",
+            "module": "./ink/ink-canvas.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "prefersReducedMotion",
           "declaration": {
             "name": "prefersReducedMotion",
@@ -5668,6 +5692,62 @@
           "declaration": {
             "name": "WinUIInfoBar",
             "module": "./info-bar/info-bar.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIInkCanvas",
+          "declaration": {
+            "name": "WinUIInkCanvas",
+            "module": "./ink/ink-canvas.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIInkToolbar",
+          "declaration": {
+            "name": "WinUIInkToolbar",
+            "module": "./ink/ink-toolbar.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIInkToolbarBallpointPenButton",
+          "declaration": {
+            "name": "WinUIInkToolbarBallpointPenButton",
+            "module": "./ink/ink-toolbar.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIInkToolbarEraserButton",
+          "declaration": {
+            "name": "WinUIInkToolbarEraserButton",
+            "module": "./ink/ink-toolbar.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIInkToolbarHighlighterButton",
+          "declaration": {
+            "name": "WinUIInkToolbarHighlighterButton",
+            "module": "./ink/ink-toolbar.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIInkToolbarPencilButton",
+          "declaration": {
+            "name": "WinUIInkToolbarPencilButton",
+            "module": "./ink/ink-toolbar.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIInkToolbarToolButton",
+          "declaration": {
+            "name": "WinUIInkToolbarToolButton",
+            "module": "./ink/ink-toolbar.js"
           }
         },
         {
@@ -6436,6 +6516,910 @@
           "declaration": {
             "name": "WinUIInfoBar",
             "module": "src/info-bar/info-bar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/ink/ink-canvas.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`winui-ink-canvas`: pointer input and inspectable vector ink strokes.\n\nThe stroke list is the web equivalent of InkPresenter.StrokeContainer: each committed path\nkeeps its tool, color, size and pressure samples. Save/restore deliberately uses an in-memory\nsnapshot of that list, not Microsoft's ISF stream format; no ISF interoperability is claimed.\nInputDeviceTypes and IsInputEnabled gate input before pointer capture. Eraser removes a whole\nstroke within its hit radius, matching InkToolbarEraserButton's default Stroke eraser.",
+          "name": "WinUIInkCanvas",
+          "members": [
+            {
+              "kind": "field",
+              "name": "isInputEnabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "is-input-enabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "inputDeviceTypes",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Pen Mouse Touch\"",
+              "attribute": "input-device-types"
+            },
+            {
+              "kind": "field",
+              "name": "tool",
+              "type": {
+                "text": "InkTool"
+              },
+              "default": "\"BallpointPen\"",
+              "attribute": "tool"
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"black\"",
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "strokeWidth",
+              "type": {
+                "text": "number"
+              },
+              "default": "2",
+              "attribute": "stroke-width"
+            },
+            {
+              "kind": "field",
+              "name": "eraserWidth",
+              "type": {
+                "text": "number"
+              },
+              "default": "24",
+              "attribute": "eraser-width"
+            },
+            {
+              "kind": "field",
+              "name": "strokes",
+              "type": {
+                "text": "InkStroke[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "InkStroke | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "pointerId",
+              "type": {
+                "text": "number | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "nextId",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "1"
+            },
+            {
+              "kind": "field",
+              "name": "resizeObserver",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "getStrokes",
+              "return": {
+                "type": {
+                  "text": "InkStroke[]"
+                }
+              },
+              "description": "InkPresenter.StrokeContainer.GetStrokes returns independent stroke data."
+            },
+            {
+              "kind": "method",
+              "name": "clear"
+            },
+            {
+              "kind": "method",
+              "name": "save",
+              "return": {
+                "type": {
+                  "text": "InkStroke[]"
+                }
+              },
+              "description": "The Gallery's save operation snapshots committed strokes, not the in-progress pointer."
+            },
+            {
+              "kind": "method",
+              "name": "loadStrokes",
+              "parameters": [
+                {
+                  "name": "strokes",
+                  "type": {
+                    "text": "InkStroke[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "accepts",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "position",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "InkPoint"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "onPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onPointerMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onPointerUp",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onPointerCancel",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "eraseAt",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "point",
+                  "type": {
+                    "text": "InkPoint"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "strokes-erased",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "strokes-collected",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "is-input-enabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "isInputEnabled"
+            },
+            {
+              "name": "input-device-types",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Pen Mouse Touch\"",
+              "fieldName": "inputDeviceTypes"
+            },
+            {
+              "name": "tool",
+              "type": {
+                "text": "InkTool"
+              },
+              "default": "\"BallpointPen\"",
+              "fieldName": "tool"
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"black\"",
+              "fieldName": "color"
+            },
+            {
+              "name": "stroke-width",
+              "type": {
+                "text": "number"
+              },
+              "default": "2",
+              "fieldName": "strokeWidth"
+            },
+            {
+              "name": "eraser-width",
+              "type": {
+                "text": "number"
+              },
+              "default": "24",
+              "fieldName": "eraserWidth"
+            }
+          ],
+          "superclass": {
+            "name": "WinUIElement",
+            "module": "/src/internal/base.js"
+          },
+          "tagName": "winui-ink-canvas",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-ink-canvas",
+          "declaration": {
+            "name": "WinUIInkCanvas",
+            "module": "src/ink/ink-canvas.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIInkCanvas",
+          "declaration": {
+            "name": "WinUIInkCanvas",
+            "module": "src/ink/ink-canvas.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/ink/ink-toolbar.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`winui-ink-toolbar`: tool selection and its TargetInkCanvas drawing attributes.\n\nInkToolbar.xaml uses SelectedStrokeWidth 2 for BallpointPen, 4 for Pencil and 36 for\nHighlighter. Selection is exposed as ActiveToolChanged so the Gallery's ComboBox follows\neither the buttons or the options without a second source of truth.",
+          "name": "WinUIInkToolbar",
+          "members": [
+            {
+              "kind": "field",
+              "name": "targetInkCanvas",
+              "type": {
+                "text": "WinUIInkCanvas | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "activeTool",
+              "type": {
+                "text": "WinUIInkToolbarToolButton | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "buttonFlyoutPlacement",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Auto\"",
+              "attribute": "button-flyout-placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "syncedTool",
+              "type": {
+                "text": "WinUIInkToolbarToolButton | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "buttons",
+              "type": {
+                "text": "WinUIInkToolbarToolButton[]"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "sync",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "active-tool-changed",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "button-flyout-placement",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Auto\"",
+              "fieldName": "buttonFlyoutPlacement"
+            }
+          ],
+          "superclass": {
+            "name": "WinUIElement",
+            "module": "/src/internal/base.js"
+          },
+          "tagName": "winui-ink-toolbar",
+          "customElement": true
+        },
+        {
+          "kind": "class",
+          "description": "Ballpoint pen tool with the source SelectedStrokeWidth of 2px.",
+          "name": "WinUIInkToolbarBallpointPenButton",
+          "members": [
+            {
+              "kind": "field",
+              "name": "description",
+              "type": {
+                "text": "ToolDescription"
+              },
+              "static": true,
+              "default": "{ tool: \"BallpointPen\", label: \"Ballpoint pen\", glyph: \"\\uE76D\", }",
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "tool",
+              "type": {
+                "text": "InkTool"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "WinUIInkToolbarToolButton",
+            "module": "src/ink/ink-toolbar.ts"
+          },
+          "tagName": "winui-ink-toolbar-ballpoint-pen-button",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "selected",
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "ink-tool-select",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "description": "Whole-stroke eraser tool with the source InkToolbar button presentation.",
+          "name": "WinUIInkToolbarEraserButton",
+          "members": [
+            {
+              "kind": "field",
+              "name": "description",
+              "type": {
+                "text": "ToolDescription"
+              },
+              "static": true,
+              "default": "{ tool: \"Eraser\", label: \"Eraser\", glyph: \"\\uED60\" }",
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "tool",
+              "type": {
+                "text": "InkTool"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "WinUIInkToolbarToolButton",
+            "module": "src/ink/ink-toolbar.ts"
+          },
+          "tagName": "winui-ink-toolbar-eraser-button",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "selected",
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "ink-tool-select",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "description": "Highlighter tool with the source 36px translucent stroke.",
+          "name": "WinUIInkToolbarHighlighterButton",
+          "members": [
+            {
+              "kind": "field",
+              "name": "description",
+              "type": {
+                "text": "ToolDescription"
+              },
+              "static": true,
+              "default": "{ tool: \"Highlighter\", label: \"Highlighter\", glyph: \"\\uE7E6\", }",
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "tool",
+              "type": {
+                "text": "InkTool"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "WinUIInkToolbarToolButton",
+            "module": "src/ink/ink-toolbar.ts"
+          },
+          "tagName": "winui-ink-toolbar-highlighter-button",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "selected",
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "ink-tool-select",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "description": "Pencil tool with the source SelectedStrokeWidth of 4px.",
+          "name": "WinUIInkToolbarPencilButton",
+          "members": [
+            {
+              "kind": "field",
+              "name": "description",
+              "type": {
+                "text": "ToolDescription"
+              },
+              "static": true,
+              "default": "{ tool: \"Pencil\", label: \"Pencil\", glyph: \"\\uED63\" }",
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "tool",
+              "type": {
+                "text": "InkTool"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "WinUIInkToolbarToolButton",
+            "module": "src/ink/ink-toolbar.ts"
+          },
+          "tagName": "winui-ink-toolbar-pencil-button",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "selected",
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "ink-tool-select",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "WinUIInkToolbarToolButton",
+                "module": "src/ink/ink-toolbar.ts"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "description": "Shared 36x36 InkToolbarCommonButtonStyle and its selected subtle fill.",
+          "name": "WinUIInkToolbarToolButton",
+          "members": [
+            {
+              "kind": "field",
+              "name": "description",
+              "type": {
+                "text": "ToolDescription"
+              },
+              "static": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tool",
+              "type": {
+                "text": "InkTool"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "ink-tool-select",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "selected"
+            }
+          ],
+          "superclass": {
+            "name": "WinUIElement",
+            "module": "/src/internal/base.js"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-ink-toolbar",
+          "declaration": {
+            "name": "WinUIInkToolbar",
+            "module": "src/ink/ink-toolbar.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-ink-toolbar-ballpoint-pen-button",
+          "declaration": {
+            "name": "WinUIInkToolbarBallpointPenButton",
+            "module": "src/ink/ink-toolbar.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-ink-toolbar-eraser-button",
+          "declaration": {
+            "name": "WinUIInkToolbarEraserButton",
+            "module": "src/ink/ink-toolbar.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-ink-toolbar-highlighter-button",
+          "declaration": {
+            "name": "WinUIInkToolbarHighlighterButton",
+            "module": "src/ink/ink-toolbar.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-ink-toolbar-pencil-button",
+          "declaration": {
+            "name": "WinUIInkToolbarPencilButton",
+            "module": "src/ink/ink-toolbar.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIInkToolbar",
+          "declaration": {
+            "name": "WinUIInkToolbar",
+            "module": "src/ink/ink-toolbar.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIInkToolbarBallpointPenButton",
+          "declaration": {
+            "name": "WinUIInkToolbarBallpointPenButton",
+            "module": "src/ink/ink-toolbar.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIInkToolbarEraserButton",
+          "declaration": {
+            "name": "WinUIInkToolbarEraserButton",
+            "module": "src/ink/ink-toolbar.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIInkToolbarHighlighterButton",
+          "declaration": {
+            "name": "WinUIInkToolbarHighlighterButton",
+            "module": "src/ink/ink-toolbar.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIInkToolbarPencilButton",
+          "declaration": {
+            "name": "WinUIInkToolbarPencilButton",
+            "module": "src/ink/ink-toolbar.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIInkToolbarToolButton",
+          "declaration": {
+            "name": "WinUIInkToolbarToolButton",
+            "module": "src/ink/ink-toolbar.ts"
           }
         }
       ]

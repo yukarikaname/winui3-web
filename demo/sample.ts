@@ -54,6 +54,7 @@ import { bindMediaPlayerSample } from "./media-player-sample.js";
 import { renderInline, renderParagraph } from "./inline-text.js";
 import { bindRichTextSample } from "./rich-text-sample.js";
 import { bindAnimatedIconSample } from "./animated-icon-sample.js";
+import { bindInkSample } from "./ink-sample.js";
 import { samplePages } from "./sample-pages.generated.js";
 import { bindAnimatedVisualPlayer, renderAnimatedVisualPlayer } from "./animated-visual-player.js";
 import {
@@ -1538,6 +1539,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindListViewSample(context.names);
     bindRichTextSample(root, context.names);
     bindAnimatedIconSample(context.names);
+    bindInkSample(root, context.names);
     bindColorContrast(context.names);
     bindSystemBackdrop(context.names);
     bindAnimatedVisualPlayer(context.names);
