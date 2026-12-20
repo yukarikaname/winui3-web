@@ -70,16 +70,109 @@ export function bindListViewSample(names: Map<string, HTMLElement>) {
       };
       populate(base, false);
       populate(selection, true);
-      if (!grouped || grouped.dataset.contactsLoaded) return;
-      grouped.dataset.contactsLoaded = "true";
-      for (const group of groups) {
-        for (const contact of group.items) {
+      if (grouped && !grouped.dataset.contactsLoaded) {
+        grouped.dataset.contactsLoaded = "true";
+        for (const group of groups) {
+          for (const contact of group.items) {
+            const item = document.createElement("winui-list-view-item");
+            item.setAttribute("value", contact.name);
+            item.setAttribute("group", group.key);
+            item.append(contactTemplate(contact));
+            grouped.append(item);
+          }
+        }
+      }
+
+      /* ListViewPage.xaml.cs:50-95 -- the remaining lists carry the same contacts or
+         strings built from them: the two drag-and-drop lists, the filterable list, the
+         context-menu list and the two scroll lists. The dump keeps none of the items. */
+      populate(names.get("DragDropListView"), true);
+      populate(names.get("ContextMenuList"), true);
+      populate(names.get("FilteredListView"), true);
+
+      const fixed = names.get("DragDropListView2");
+      if (fixed && !fixed.dataset.contactsLoaded) {
+        fixed.dataset.contactsLoaded = "true";
+        // DragDropListView2 carries the three fixed contacts (ListViewPage.xaml.cs:59-62).
+        const fixedContacts: Contact[] = [
+          {
+            firstName: "John",
+            lastName: "Doe",
+            company: "ABC Printers",
+            name: "John Doe",
+            index: 0,
+          },
+          {
+            firstName: "Jane",
+            lastName: "Doe",
+            company: "XYZ Refrigerators",
+            name: "Jane Doe",
+            index: 1,
+          },
+          {
+            firstName: "Santa",
+            lastName: "Claus",
+            company: "North Pole Toy Factory Inc.",
+            name: "Santa Claus",
+            index: 2,
+          },
+        ];
+        for (const contact of fixedContacts) {
           const item = document.createElement("winui-list-view-item");
           item.setAttribute("value", contact.name);
-          item.setAttribute("group", group.key);
           item.append(contactTemplate(contact));
-          grouped.append(item);
+          fixed.append(item);
         }
+      }
+
+      // The scroll lists carry "N. Name" strings; ScrollIntoViewListView seeds ten copies
+      // numbered 1..270 so the long list makes scrolling interesting (ListViewPage.xaml.cs:
+      // 73-89).
+      const populateStrings = (name: string, copies: number) => {
+        const list = names.get(name);
+        if (!list || list.dataset.contactsLoaded) return;
+        list.dataset.contactsLoaded = "true";
+        let number = 1;
+        for (let copy = 0; copy < copies; copy++) {
+          for (const contact of contacts) {
+            const item = document.createElement("winui-list-view-item");
+            const row = `${number++}. ${contact.name}`;
+            item.setAttribute("value", row);
+            item.textContent = row;
+            list.append(item);
+          }
+        }
+      };
+      populateStrings("RestoreScrollListView", 1);
+      populateStrings("ScrollIntoViewListView", 10);
+
+      // OnFilterChanged keeps the contacts whose first name, last name and company all
+      // contain the three boxes' text, case-insensitively (ListViewPage.xaml.cs:283-303);
+      // the list's item hides for the rows it does not keep.
+      const filteredList = names.get("FilteredListView");
+      if (filteredList?.dataset.contactsLoaded) {
+        const boxes = ["FilterByFirstName", "FilterByLastName", "FilterByCompany"].map(
+          (name) => names.get(name) as (HTMLElement & { value?: string }) | undefined,
+        );
+        const rows = [...filteredList.querySelectorAll<HTMLElement>("winui-list-view-item")];
+        const applyFilter = () => {
+          const [first, last, company] = boxes.map((box) =>
+            (box?.value ?? "").trim().toLowerCase(),
+          );
+          rows.forEach((row, index) => {
+            const contact = contacts[index];
+            row.toggleAttribute(
+              "hidden",
+              !contact ||
+                !(
+                  contact.firstName.toLowerCase().includes(first) &&
+                  contact.lastName.toLowerCase().includes(last) &&
+                  contact.company.toLowerCase().includes(company)
+                ),
+            );
+          });
+        };
+        for (const box of boxes) box?.addEventListener("input", applyFilter);
       }
     });
 

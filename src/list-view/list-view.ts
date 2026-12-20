@@ -437,6 +437,11 @@ export class WinUIListViewItem extends WinUIElement {
         cursor: default;
         transition: background var(--winui-duration-faster) var(--winui-ease-standard);
       }
+      /* The page's filter hides the rows it does not keep, the way Remove_NonMatching takes
+         them out of the list. */
+      :host([hidden]) {
+        display: none;
+      }
       :host(:hover) {
         background: var(--winui-subtle-fill-secondary);
       }

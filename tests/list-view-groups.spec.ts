@@ -76,3 +76,45 @@ test("SelectionModeComboBox changes Control2 selection behavior", async ({ page 
   await items.nth(2).click();
   await expect(items.nth(2)).toHaveAttribute("aria-selected", "false");
 });
+
+test("the ListView page fills its remaining lists and filters the contact one", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=ListView");
+  // ListViewPage.xaml.cs:50-95 fills the drag, context-menu, filter and scroll lists from
+  // the same contacts; the second drag list carries the three fixed contacts.
+  await expect(page.locator('[data-x-name="DragDropListView"] winui-list-view-item')).toHaveCount(
+    27,
+    { timeout: 10_000 },
+  );
+  const fixed = page.locator('[data-x-name="DragDropListView2"] winui-list-view-item');
+  await expect(fixed).toHaveCount(3);
+  await expect(fixed.first()).toContainText("John Doe");
+  await expect(fixed.last()).toContainText("Santa Claus");
+  await expect(page.locator('[data-x-name="ContextMenuList"] winui-list-view-item')).toHaveCount(
+    27,
+  );
+  await expect(
+    page.locator('[data-x-name="RestoreScrollListView"] winui-list-view-item').first(),
+  ).toHaveText("1. Kendall Collins");
+  await expect(
+    page.locator('[data-x-name="ScrollIntoViewListView"] winui-list-view-item'),
+  ).toHaveCount(270);
+
+  // OnFilterChanged keeps the contacts whose first name, last name and company contain the
+  // boxes' text, case-insensitively.
+  const filtered = page.locator(
+    '[data-x-name="FilteredListView"] winui-list-view-item:not([hidden])',
+  );
+  await expect(filtered).toHaveCount(27);
+  await page.evaluate(() => {
+    const box = document.querySelector('[data-x-name="FilterByFirstName"]') as HTMLElement & {
+      value?: string;
+    };
+    box.value = "victoria";
+    box.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+  });
+  await expect(filtered).toHaveCount(1);
+  await expect(filtered.first()).toHaveAttribute("value", "Victoria Burke");
+});
