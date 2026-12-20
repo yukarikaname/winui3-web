@@ -265,6 +265,13 @@ function apply(el: HTMLElement, property: string, value: unknown): boolean {
       );
       return true;
     }
+    case "Margin": {
+      // doubleToThicknessConverter wraps the slider's number as a uniform Thickness.
+      const numeric = Number(value);
+      if (Number.isNaN(numeric)) return false;
+      el.style.margin = numeric + "px";
+      return true;
+    }
     case "HorizontalOffset":
     case "VerticalOffset": {
       // Popup's placement offsets are the element's own properties.
@@ -326,8 +333,14 @@ export function bindSample(nodes: XbfNode[], names: Map<string, HTMLElement>) {
   }> = [];
   for (const entry of pending) {
     if (!entry.el) continue;
-    // A converter sits between value and attribute; the sample's converters are not ported.
-    const bindings = Object.entries(entry.bindings).filter(([, binding]) => !binding.converter);
+    /* A converter sits between value and attribute; the sample's converters are not ported.
+       The dump carries only two, and both are identity for our purposes -- SplitView's
+       IsPaneOpen through nullableBooleanToBooleanConverter (the page binder links it) and
+       TextBlock's Margin through doubleToThicknessConverter, which wraps a number as a
+       uniform Thickness. Only Margin survives the filter. */
+    const bindings = Object.entries(entry.bindings).filter(
+      ([property, binding]) => !binding.converter || property === "Margin",
+    );
     const sources = new Set<HTMLElement>();
     for (const [property, binding] of bindings) {
       const value = evaluate(binding.path, names);

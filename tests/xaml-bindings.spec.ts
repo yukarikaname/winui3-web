@@ -92,17 +92,27 @@ test("RatingControl's clear and read-only options follow their checkboxes", asyn
   expect(await rate(0)).toBe(3);
 });
 
-test("the XamlCompInterop font size slider drives its target", async ({ page }) => {
+test("the XamlCompInterop font size and margin sliders drive their target", async ({ page }) => {
   await open(page, "XamlCompInterop");
   const size = () =>
     page.evaluate(() => {
       const target = document.querySelector('[data-x-name="PopupTarget"]') as HTMLElement;
       return getComputedStyle(target).fontSize;
     });
+  const margins = () =>
+    page.evaluate(() => {
+      const target = document.querySelector('[data-x-name="PopupTarget"]') as HTMLElement;
+      const cs = getComputedStyle(target);
+      return [cs.marginTop, cs.marginRight, cs.marginBottom, cs.marginLeft];
+    });
   // The slider starts clamped at its minimum of 12, and the binding places that size.
   expect(await size()).toBe("12px");
   await setValue(page, "FontSizeSlider", 22);
   expect(await size()).toBe("22px");
+  // The margin binding runs through doubleToThicknessConverter: a number as uniform margin.
+  expect(await margins()).toEqual(["0px", "0px", "0px", "0px"]);
+  await setValue(page, "MarginSlider", 24);
+  expect(await margins()).toEqual(["24px", "24px", "24px", "24px"]);
 });
 
 test("the RatingControl placeholder example follows its slider", async ({ page }) => {
