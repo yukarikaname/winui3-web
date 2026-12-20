@@ -50,4 +50,33 @@ export function bindPipsPagerSample(names: Map<string, HTMLElement>) {
   pips.addEventListener("selection-change", (event) => {
     gallery.selected = Number((event as CustomEvent).detail ?? 0);
   });
+
+  /* TestPipsPager2's Prev/Next button combos set the pager's button visibility
+     (PipsPagerPage.xaml.cs:55-110); the Orientation and WrapMode combos' properties are not
+     in the port yet, so those two stay unwired. */
+  const pager2 = names.get("TestPipsPager2") as
+    (HTMLElement & { previousButtonVisibility: string; nextButtonVisibility: string }) | undefined;
+  if (pager2) {
+    const visibilityOf = (value: unknown) => {
+      const text = String(value ?? "");
+      return text === "Collapsed"
+        ? "collapsed"
+        : text === "VisibleOnPointerOver"
+          ? "pointerover"
+          : "visible";
+    };
+    const bindVisibility = (
+      comboName: string,
+      property: "previousButtonVisibility" | "nextButtonVisibility",
+    ) => {
+      const combo = names.get(comboName) as (HTMLElement & { selectedValue?: unknown }) | undefined;
+      if (!combo) return;
+      combo.addEventListener("selection-change", (event) => {
+        pager2[property] = visibilityOf((event as CustomEvent).detail);
+      });
+      pager2[property] = visibilityOf(combo.selectedValue);
+    };
+    bindVisibility("PrevButtonComboBox", "previousButtonVisibility");
+    bindVisibility("NextButtonComboBox", "nextButtonVisibility");
+  }
 }

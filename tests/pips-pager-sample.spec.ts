@@ -32,4 +32,19 @@ test("the PipsPager page's FlipView carries the pictures and the pips follow", a
     el.renderRoot.querySelectorAll("button.pip")[4].click();
   });
   await expect.poll(() => gallery.evaluate((el: any) => el.selected)).toBe(4);
+
+  // TestPipsPager2's Prev/Next combos set the pager's button visibility; the combos open on
+  // Visible, so the buttons exist, and Collapsed takes them out.
+  const pager2 = page.locator('[data-x-name="TestPipsPager2"]');
+  await expect(pager2.locator("button[part='previous']")).toHaveCount(1);
+  await expect(pager2.locator("button[part='next']")).toHaveCount(1);
+  await page.evaluate(() => {
+    const combo = document.querySelector('[data-x-name="PrevButtonComboBox"]') as HTMLElement & {
+      dispatchEvent: (event: Event) => void;
+    };
+    combo.dispatchEvent(
+      new CustomEvent("selection-change", { detail: "Collapsed", bubbles: true, composed: true }),
+    );
+  });
+  await expect(pager2.locator("button[part='previous']")).toHaveCount(0);
 });

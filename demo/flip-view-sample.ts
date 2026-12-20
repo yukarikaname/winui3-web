@@ -13,7 +13,11 @@ type FlipHost = HTMLElement & {
 
 export function bindFlipViewSample(root: HTMLElement) {
   const gallery = [...root.querySelectorAll<HTMLElement>("winui-flip-view")].find(
-    (flip) => flip.querySelectorAll("winui-flip-view-item").length === 0,
+    (flip) =>
+      flip.querySelectorAll("winui-flip-view-item").length === 0 &&
+      /* The PipsPager page's Gallery pairs with its pips and fills from its own binder;
+         the bound example here stands alone. */
+      !flip.parentElement?.querySelector("winui-pips-pager"),
   );
   if (!gallery) return;
   void fetch(assetUrl("controls.json"))
