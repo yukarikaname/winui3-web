@@ -45,6 +45,9 @@ ALIASES = {
     'NavigateUri': 'href',
     'PlaceholderText': 'placeholder',
     'Source': 'src',
+    # AnimatedIcon.FallbackIconSource is an IconSource; the demo resolves it to the glyph name
+    # the element's fallback-icon attribute carries (demo/sample.ts, AnimatedIcon case).
+    'FallbackIconSource': 'fallback-icon',
     'SelectedIndex': 'selected',
     'Value': 'value',
     'Minimum': 'min',

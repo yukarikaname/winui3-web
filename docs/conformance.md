@@ -6,14 +6,15 @@ properties are listed. Framework, layout and automation properties are excluded.
 
 | | |
 | --- | --- |
-| ported controls scored | 62 |
-| source-complete | 54 |
+| ported controls scored | 64 |
+| source-complete | 55 |
 | partial | 0 |
 | no sample property handled | 0 |
-| no property set by their samples | 8 |
+| no property set by their samples | 9 |
 
 | coverage | control | element | properties | missing from the element |
 | --- | --- | --- | --- | --- |
+| 100% | AnimatedIcon | `winui-animated-icon` | 2/2 | - |
 | 100% | AnimatedVisualPlayer | `winui-animated-visual-player` | 2/2 | - |
 | 100% | AppBarButton | `winui-app-bar-button` | 5/5 | - |
 | 100% | AppBarToggleButton | `winui-app-bar-toggle-button` | 3/3 | - |
@@ -71,6 +72,7 @@ properties are listed. Framework, layout and automation properties are excluded.
 | n/a | AppBarSeparator | `winui-app-bar-separator` | 0/0 | - |
 | n/a | ColorPicker | `winui-color-picker` | 0/0 | - |
 | n/a | ContentDialog | `winui-content-dialog` | 0/0 | - |
+| n/a | InkCanvas / InkToolbar | `winui-ink-canvas` | 0/0 | - |
 | n/a | MenuBar | `winui-menu-bar` | 0/0 | - |
 | n/a | Pivot | `winui-pivot` | 0/0 | - |
 | n/a | PullToRefresh | `winui-pull-to-refresh` | 0/0 | - |

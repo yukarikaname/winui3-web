@@ -1,4 +1,8 @@
 {
+ "AnimatedIcon": {
+  "coverage": 100,
+  "total": 2
+ },
  "AnimatedVisualPlayer": {
   "coverage": 100,
   "total": 2
@@ -94,6 +98,10 @@
  "InfoBar": {
   "coverage": 100,
   "total": 6
+ },
+ "InkCanvas / InkToolbar": {
+  "coverage": null,
+  "total": 0
  },
  "ItemsRepeater": {
   "coverage": 100,
