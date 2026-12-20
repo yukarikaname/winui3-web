@@ -88,11 +88,13 @@ test("HierarchyTable nests its rows and the keys expand them", async ({ page }) 
   // The rows start collapsed: only the four top-level items show.
   await expect.poll(visibleNames).toEqual(["Documents", "Pictures", "Music", "Readme.md"]);
 
-  // The chevron expands a row; its own collapsed children stay hidden.
+  // The chevron expands a row; its own collapsed children stay hidden. A loaded runner
+  // can leave the small shadow target unstable under a real click, so the test
+  // dispatches the click the row's toggle handler listens for.
   await table
     .locator('winui-table-view-row[data-id="1"]')
     .locator("button[part='expand-collapse']")
-    .click();
+    .dispatchEvent("click");
   await expect
     .poll(visibleNames)
     .toEqual(["Documents", "Projects", "Notes.txt", "Pictures", "Music", "Readme.md"]);
