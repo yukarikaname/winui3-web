@@ -85,3 +85,29 @@ test("the pane overlays the content and carries the chrome background", async ({
   expect(layout.paneText).toContain("PANE CONTENT");
   expect(layout.contentText).toContain("SPLITVIEW CONTENT");
 });
+
+test("the pane's nav links fill the list, answer clicks and swap with the placement", async ({
+  page,
+}) => {
+  await open(page);
+  const items = page.locator('[data-x-name="NavLinksList"] winui-list-view-item');
+  // SplitViewPage.xaml.cs fills the four nav links; the left layout leads with the icon.
+  await expect(items).toHaveCount(4);
+  await expect(items.first()).toContainText("People");
+  const iconLeads = () =>
+    page.evaluate(() => {
+      const grid = document.querySelector(
+        '[data-x-name="NavLinksList"] winui-list-view-item > div',
+      ) as HTMLElement | null;
+      return grid?.children[0]?.className.includes("x-glyph") ?? false;
+    });
+  await expect.poll(iconLeads).toBe(true);
+
+  // NavLinksList_ItemClick writes "<Label> Page" into the content TextBlock.
+  await items.nth(2).click();
+  await expect(page.locator('[data-x-name="content"]')).toHaveText("Message Page");
+
+  // The Placement toggle moves the pane right and trails the icon.
+  await page.locator('winui-toggle-switch[header="Placement"]').locator("button").click();
+  await expect.poll(iconLeads).toBe(false);
+});
