@@ -1014,3 +1014,18 @@ export const tableViewLiveItems = [
   { Id: 8, Name: "Charlie 1", Value: 27 },
   { Id: 9, Name: "Charlie 2", Value: 66 },
 ];
+export const tableViewHierarchyItems = [
+  { Id: 1, ParentId: 0, Name: "Documents", Kind: "Folder", Size: "" },
+  { Id: 2, ParentId: 1, Name: "Projects", Kind: "Folder", Size: "" },
+  { Id: 3, ParentId: 2, Name: "Roadmap.docx", Kind: "Document", Size: "24 KB" },
+  { Id: 4, ParentId: 2, Name: "Budget.xlsx", Kind: "Spreadsheet", Size: "18 KB" },
+  { Id: 5, ParentId: 1, Name: "Notes.txt", Kind: "Text file", Size: "2 KB" },
+  { Id: 6, ParentId: 0, Name: "Pictures", Kind: "Folder", Size: "" },
+  { Id: 7, ParentId: 6, Name: "Vacation", Kind: "Folder", Size: "" },
+  { Id: 8, ParentId: 7, Name: "Beach.jpg", Kind: "Image", Size: "2.4 MB" },
+  { Id: 9, ParentId: 7, Name: "Sunset.jpg", Kind: "Image", Size: "3.1 MB" },
+  { Id: 10, ParentId: 6, Name: "Profile.png", Kind: "Image", Size: "640 KB" },
+  { Id: 11, ParentId: 0, Name: "Music", Kind: "Folder", Size: "" },
+  { Id: 12, ParentId: 11, Name: "Playlist.m3u", Kind: "Playlist", Size: "1 KB" },
+  { Id: 13, ParentId: 0, Name: "Readme.md", Kind: "Markdown file", Size: "4 KB" },
+];

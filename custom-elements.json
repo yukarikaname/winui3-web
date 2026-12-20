@@ -18429,6 +18429,20 @@
             },
             {
               "kind": "method",
+              "name": "syncHierarchy",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "rows",
+                  "type": {
+                    "text": "WinUITableViewRow[]"
+                  }
+                }
+              ],
+              "description": "A hierarchical row shows only while every ancestor is expanded -- TableViewSource.ParentBy\nlinks the rows by data-id/data-parent, and rows without a parent are flat and always show."
+            },
+            {
+              "kind": "method",
               "name": "syncEmpty",
               "privacy": "private"
             },
@@ -18603,6 +18617,40 @@
               "reflects": true
             },
             {
+              "kind": "field",
+              "name": "expandable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "expandable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "expanded",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "depth",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "depth"
+            },
+            {
+              "kind": "field",
+              "name": "toggle",
+              "privacy": "private"
+            },
+            {
               "kind": "method",
               "name": "syncAppearance",
               "inheritedFrom": {
@@ -18619,6 +18667,30 @@
               },
               "default": "false",
               "fieldName": "selected"
+            },
+            {
+              "name": "expandable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "expandable"
+            },
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "expanded"
+            },
+            {
+              "name": "depth",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "depth"
             }
           ],
           "superclass": {

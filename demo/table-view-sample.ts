@@ -3,9 +3,14 @@
 // Presentation -- and the dump keeps neither. The rows are filled from the generated data
 // along the column descriptors the renderer captured: Binding paths for plain cells, the
 // template columns' SortMemberPath for the custom cells.
-import { tableViewLiveItems, tableViewSetItems } from "./table-view-data.generated.js";
+import {
+  tableViewHierarchyItems,
+  tableViewLiveItems,
+  tableViewSetItems,
+} from "./table-view-data.generated.js";
 
 type Item = (typeof tableViewSetItems)[number];
+type HierarchyItem = (typeof tableViewHierarchyItems)[number];
 
 interface ColumnSpec {
   path: string;
@@ -169,6 +174,41 @@ function fillLiveTable(table: HTMLElement) {
   }, 1000);
 }
 
+/* HierarchyTable: TableViewSource.ParentBy links the flat collection by Id/ParentId. The
+   binder lays the rows out pre-order with their depth, parent and expandable flags; the view
+   hides a row while any ancestor is collapsed, and the rows start collapsed. */
+function fillHierarchyTable(table: HTMLElement) {
+  const specs = readColumns(table);
+  if (!specs.length) return;
+  const byId = new Map(tableViewHierarchyItems.map((item) => [item.Id, item]));
+  const depthOf = (item: HierarchyItem): number => {
+    let depth = 0;
+    let parent = byId.get(item.ParentId);
+    while (parent) {
+      depth += 1;
+      parent = byId.get(parent.ParentId);
+    }
+    return depth;
+  };
+  const rows = tableViewHierarchyItems.map((item) => {
+    const row = document.createElement("winui-table-view-row") as HTMLElement & {
+      depth: number;
+      expandable: boolean;
+    };
+    row.dataset.id = String(item.Id);
+    if (item.ParentId) row.dataset.parent = String(item.ParentId);
+    row.depth = depthOf(item);
+    row.expandable = tableViewHierarchyItems.some((child) => child.ParentId === item.Id);
+    for (const spec of specs) {
+      const cell = document.createElement("span");
+      cell.textContent = String((item as Record<string, unknown>)[spec.path] ?? "");
+      row.append(cell);
+    }
+    return row;
+  });
+  table.replaceChildren(...rows);
+}
+
 export function bindTableViewSample(names: Map<string, HTMLElement>) {
   for (const [name, count] of FLAT_TABLES) {
     const table = names.get(name);
@@ -205,4 +245,7 @@ export function bindTableViewSample(names: Map<string, HTMLElement>) {
 
   const live = names.get("LiveDataTable");
   if (live) fillLiveTable(live);
+
+  const hierarchy = names.get("HierarchyTable");
+  if (hierarchy) fillHierarchyTable(hierarchy);
 }

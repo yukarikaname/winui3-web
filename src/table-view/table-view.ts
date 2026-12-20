@@ -1,8 +1,10 @@
 import { css, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
 import { onChildrenChange } from "../internal/children.js";
 import { showFlyout } from "../internal/flyout.js";
+import { iconMarkup } from "../internal/icons.js";
 
 /** A header row over slotted TableViewRow elements. */
 @customElement("winui-table-view")
@@ -87,6 +89,7 @@ export class WinUITableView extends WinUIElement {
     this.addEventListener("click", this.onClick);
     this.addEventListener("dblclick", this.onEdit);
     this.addEventListener("contextmenu", this.onContextMenu);
+    this.addEventListener("expand-change", () => this.syncRows());
     this.syncRows();
     onChildrenChange(this, () => {
       this.syncRows();
@@ -119,6 +122,29 @@ export class WinUITableView extends WinUIElement {
       row.setAttribute("aria-selected", String(row.selected));
       row.tabIndex = row === active ? 0 : -1;
     });
+    this.syncHierarchy(rows);
+  }
+
+  /**
+   * A hierarchical row shows only while every ancestor is expanded -- TableViewSource.ParentBy
+   * links the rows by data-id/data-parent, and rows without a parent are flat and always show.
+   */
+  private syncHierarchy(rows: WinUITableViewRow[]) {
+    if (!rows.some((row) => row.dataset.id !== undefined)) return;
+    const byId = new Map(rows.map((row) => [row.dataset.id ?? "", row]));
+    for (const row of rows) {
+      let visible = true;
+      let parentId = row.dataset.parent;
+      while (parentId !== undefined) {
+        const parent = byId.get(parentId);
+        if (!parent || !parent.expanded) {
+          visible = false;
+          break;
+        }
+        parentId = parent.dataset.parent;
+      }
+      row.toggleAttribute("hidden", !visible);
+    }
   }
 
   private syncEmpty() {
@@ -144,17 +170,57 @@ export class WinUITableView extends WinUIElement {
   }
 
   private onKeyDown = (event: KeyboardEvent) => {
-    const rows = this.rows();
-    if (!rows.length) return;
+    const all = this.rows();
+    if (!all.length) return;
     const current =
-      rows.find((row) => row.matches(":focus")) ?? rows.find((row) => row.selected) ?? rows[0];
-    const index = rows.indexOf(current);
+      all.find((row) => row.matches(":focus")) ?? all.find((row) => row.selected) ?? all[0];
+    /* Navigation walks the visible rows; the hierarchy keys follow the page's description --
+       Right expands a collapsed parent, Left collapses an expanded one or steps to the
+       parent, and * expands everything below the focused row. */
+    const rows = all.filter((row) => !row.hasAttribute("hidden"));
+    const index = Math.max(0, rows.indexOf(current));
     let next: WinUITableViewRow | undefined;
     if (event.key === "ArrowDown") next = rows[Math.min(rows.length - 1, index + 1)];
     else if (event.key === "ArrowUp") next = rows[Math.max(0, index - 1)];
     else if (event.key === "Home") next = rows[0];
     else if (event.key === "End") next = rows[rows.length - 1];
-    else if (event.key === " " || event.key === "Enter") {
+    else if (event.key === "ArrowRight") {
+      if (current.expandable && !current.expanded) {
+        event.preventDefault();
+        current.expanded = true;
+        this.syncRows();
+        return;
+      }
+      next = rows[Math.min(rows.length - 1, index + 1)];
+    } else if (event.key === "ArrowLeft") {
+      if (current.expanded) {
+        event.preventDefault();
+        current.expanded = false;
+        this.syncRows();
+        return;
+      }
+      const parentId = current.dataset.parent;
+      next = parentId
+        ? all.find((row) => row.dataset.id === parentId)
+        : rows[Math.max(0, index - 1)];
+    } else if (event.key === "*") {
+      const id = current.dataset.id;
+      if (id === undefined) return;
+      event.preventDefault();
+      // The focused row opens first, or its children would stay behind a collapsed ancestor.
+      if (current.expandable) current.expanded = true;
+      const expandBelow = (parent: string) => {
+        for (const row of all) {
+          if (row.dataset.parent === parent) {
+            row.expanded = true;
+            expandBelow(row.dataset.id ?? "");
+          }
+        }
+      };
+      expandBelow(id);
+      this.syncRows();
+      return;
+    } else if (event.key === " " || event.key === "Enter") {
       event.preventDefault();
       this.select(current);
       return;
@@ -319,6 +385,11 @@ export class WinUITableView extends WinUIElement {
 @customElement("winui-table-view-row")
 export class WinUITableViewRow extends WinUIElement {
   @property({ type: Boolean, reflect: true }) selected = false;
+  /* Hierarchy: expandable rows carry a chevron, depth indents the first cell, and the view
+     hides a row while any ancestor is collapsed. */
+  @property({ type: Boolean, reflect: true }) expandable = false;
+  @property({ type: Boolean, reflect: true }) expanded = false;
+  @property({ type: Number }) depth = 0;
 
   static override styles = [
     resetStyles,
@@ -333,6 +404,30 @@ export class WinUITableViewRow extends WinUIElement {
         min-height: var(--table-row-height, 32px);
         border-bottom: var(--table-horizontal-line, 1px solid var(--winui-divider));
         background: var(--table-row-background, transparent);
+        cursor: default;
+      }
+      :host([hidden]) {
+        display: none;
+      }
+      /* Hierarchical rows indent their first cell by depth; the chevron sits in that room. */
+      :host([data-id]) ::slotted(*:first-child) {
+        padding-inline-start: calc(16px + var(--table-depth, 0) * 16px);
+      }
+      .chevron {
+        position: absolute;
+        inset-inline-start: calc(4px + var(--table-depth, 0) * 16px);
+        top: 50%;
+        transform: translateY(-50%);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 12px;
+        height: 12px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--winui-text-primary);
+        font-size: 8px;
         cursor: default;
       }
       :host(:nth-child(even)) {
@@ -377,8 +472,35 @@ export class WinUITableViewRow extends WinUIElement {
   ];
 
   protected override render() {
-    return html`<slot></slot>`;
+    return html`
+      <slot></slot>
+      ${
+        this.expandable
+          ? html`<button
+              type="button"
+              class="chevron icon flip"
+              part="expand-collapse"
+              aria-expanded=${String(this.expanded)}
+              aria-label=${this.expanded ? "Collapse" : "Expand"}
+              @click=${this.toggle}
+            >
+              ${unsafeSVG(iconMarkup(this.expanded ? "ChevronDown" : "ChevronRight"))}
+            </button>`
+          : null
+      }
+    `;
   }
+
+  protected override updated() {
+    this.style.setProperty("--table-depth", String(this.depth));
+  }
+
+  private toggle = (event: MouseEvent) => {
+    // The chevron expands without selecting the row.
+    event.stopPropagation();
+    this.expanded = !this.expanded;
+    this.dispatchEvent(new CustomEvent("expand-change", { bubbles: true, composed: true }));
+  };
 }
 
 declare global {

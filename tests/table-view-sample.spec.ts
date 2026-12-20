@@ -44,6 +44,54 @@ test("LiveDataTable fills its rows and the one-second timer moves them", async (
   await expect.poll(async () => /▲|▼/.test(await readRows()), { timeout: 20_000 }).toBe(true);
 });
 
+test("HierarchyTable nests its rows and the keys expand them", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=TableView");
+  const table = page.locator('[data-x-name="HierarchyTable"]');
+  const visibleNames = () =>
+    table.evaluate((el) =>
+      [...el.querySelectorAll("winui-table-view-row")]
+        .filter((row) => !row.hasAttribute("hidden"))
+        .map((row) => row.children[0]?.textContent),
+    );
+  // The rows start collapsed: only the four top-level items show.
+  await expect.poll(visibleNames).toEqual(["Documents", "Pictures", "Music", "Readme.md"]);
+
+  // The chevron expands a row; its own collapsed children stay hidden.
+  await table
+    .locator('winui-table-view-row[data-id="1"]')
+    .locator("button[part='expand-collapse']")
+    .click();
+  await expect
+    .poll(visibleNames)
+    .toEqual(["Documents", "Projects", "Notes.txt", "Pictures", "Music", "Readme.md"]);
+
+  // ArrowLeft collapses the focused row again.
+  await table.locator('winui-table-view-row[data-id="1"]').evaluate((row) => {
+    (row as HTMLElement).focus();
+    row.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+  });
+  await expect.poll(visibleNames).toEqual(["Documents", "Pictures", "Music", "Readme.md"]);
+
+  // * expands the focused row and everything below it.
+  await table.locator('winui-table-view-row[data-id="1"]').evaluate((row) => {
+    (row as HTMLElement).focus();
+    row.dispatchEvent(new KeyboardEvent("keydown", { key: "*", bubbles: true }));
+  });
+  await expect
+    .poll(visibleNames)
+    .toEqual([
+      "Documents",
+      "Projects",
+      "Roadmap.docx",
+      "Budget.xlsx",
+      "Notes.txt",
+      "Pictures",
+      "Music",
+      "Readme.md",
+    ]);
+});
+
 test("CustomColumnsTable renders its template cells", async ({ page }) => {
   await page.setViewportSize({ width: 1400, height: 900 });
   await page.goto("/index.html?w=1200&h=800&theme=light&page=TableView");

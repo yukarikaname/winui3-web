@@ -16,7 +16,7 @@ ROOT = os.path.join(os.path.dirname(__file__), '..')
 
 
 def main():
-    source_path, live_path = sys.argv[1], sys.argv[2]
+    source_path, live_path, hierarchy_path = sys.argv[1], sys.argv[2], sys.argv[3]
     with open(source_path, encoding='utf-8-sig') as source:
         text = source.read()
     # The shapes the generator reproduces; any edit to the C# fails the run instead of
@@ -81,9 +81,40 @@ def main():
         )
     output += '];\n'
 
+    # TableViewHierarchyItem.CreateItems is a literal list of (Id, ParentId, Name, Kind,
+    # Size); a null parent makes a top-level row, published as 0 because ids start at 1.
+    with open(hierarchy_path, encoding='utf-8-sig') as source:
+        hierarchy_text = source.read()
+    if 'public static ObservableCollection<TableViewHierarchyItem> CreateItems()' not in hierarchy_text:
+        raise ValueError('TableViewHierarchyItem.CreateItems changed')
+    hierarchy_items = [
+        {
+            'Id': int(match[0]),
+            'ParentId': 0 if match[1] == 'null' else int(match[1]),
+            'Name': match[2],
+            'Kind': match[3],
+            'Size': match[4],
+        }
+        for match in re.findall(
+            r'new\((\d+),\s*(null|\d+),\s*"([^"]+)",\s*"([^"]+)",\s*"([^"]*)"\)', hierarchy_text
+        )
+    ]
+    if len(hierarchy_items) != 13:
+        raise ValueError('TableViewHierarchyItem list shape changed')
+    output += 'export const tableViewHierarchyItems = [\n'
+    for item in hierarchy_items:
+        output += (
+            '  { Id: %d, ParentId: %d, Name: "%s", Kind: "%s", Size: "%s" },\n'
+            % (item['Id'], item['ParentId'], item['Name'], item['Kind'], item['Size'])
+        )
+    output += '];\n'
+
     with open(os.path.join(ROOT, 'demo', 'table-view-data.generated.ts'), 'w', encoding='utf-8') as out:
         out.write(output)
-    print('TableView: %d sample items and %d live items generated' % (len(items), len(live_items)))
+    print(
+        'TableView: %d sample items, %d live items and %d hierarchy items generated'
+        % (len(items), len(live_items), len(hierarchy_items))
+    )
 
 
 if __name__ == '__main__':
