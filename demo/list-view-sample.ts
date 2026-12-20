@@ -1,5 +1,6 @@
 import { assetUrl } from "./base.js";
 import { imageFeedItems } from "./image-feed-data.generated.js";
+import { hideFlyout, showFlyout } from "../src/internal/flyout.js";
 
 type Contact = {
   firstName: string;
@@ -333,6 +334,42 @@ export function bindListViewSample(names: Map<string, HTMLElement>) {
       );
     buttonFor("Send Message")?.addEventListener("click", () => addMessage("flex-end"));
     buttonFor("Receive Message")?.addEventListener("click", () => addMessage("flex-start"));
+  }
+
+  /* ContextMenuList: the item template's ContextFlyout offers a Delete item that removes
+     that entry (ListViewPage.xaml:425-448, ListViewPage.xaml.cs:338-346). The dump loses
+     the template's flyout, so the binder builds the menu, tracks the right-clicked row and
+     light-dismisses on a click outside it, the way the gallery's menu does. */
+  const contextList = names.get("ContextMenuList");
+  if (contextList && contextList.tagName === "WINUI-LIST-VIEW") {
+    const flyout = document.createElement("winui-menu-flyout");
+    const deleteItem = document.createElement("winui-menu-flyout-item");
+    deleteItem.textContent = "Delete";
+    flyout.append(deleteItem);
+    flyout.hidden = true;
+    let anchored: HTMLElement | undefined;
+    const close = () => {
+      hideFlyout(flyout);
+      document.removeEventListener("pointerdown", dismiss, true);
+    };
+    const dismiss = (event: Event) => {
+      // The menu's own commands keep the flyout open long enough to invoke.
+      if (flyout.contains(event.target as Node)) return;
+      close();
+    };
+    contextList.addEventListener("contextmenu", (event) => {
+      const item = (event.target as HTMLElement).closest("winui-list-view-item");
+      if (!item) return;
+      event.preventDefault();
+      anchored = item as HTMLElement;
+      if (!flyout.isConnected) document.body.append(flyout);
+      void showFlyout(flyout, anchored);
+      document.addEventListener("pointerdown", dismiss, true);
+    });
+    deleteItem.addEventListener("invoke", () => {
+      anchored?.remove();
+      close();
+    });
   }
 
   /* ScrollIntoViewButton_Click scrolls the list to the NumberBox's index with the

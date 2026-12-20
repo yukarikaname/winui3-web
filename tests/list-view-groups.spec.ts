@@ -127,6 +127,39 @@ test("the ListView page fills its remaining lists and filters the contact one", 
   await expect(filtered.first()).toHaveAttribute("value", "Victoria Burke");
 });
 
+test("the context-menu list deletes the entry its menu names", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=ListView");
+  const list = page.locator('[data-x-name="ContextMenuList"]');
+  const items = list.locator("winui-list-view-item");
+  await expect(items).toHaveCount(27, { timeout: 10_000 });
+
+  /* The list sits below the fold, where the scrolling placeholders hide it; bring it into
+     the viewport and wait for the observer to unmark the rows before right-clicking. The
+     poll re-scrolls because the page's layout can still shift under a fast runner. */
+  await expect
+    .poll(async () => {
+      await list.evaluate((el) => el.scrollIntoView({ block: "center" }));
+      return items.nth(3).evaluate((el) => getComputedStyle(el).visibility);
+    })
+    .toBe("visible");
+
+  // The template's ContextFlyout offers a Delete item; right-clicking a row opens it.
+  // The page header carries other (hidden) menus, so the content picks this one out.
+  await items.nth(3).click({ button: "right" });
+  const flyout = page.locator("winui-menu-flyout", { hasText: "Delete" });
+  await expect(flyout).toBeVisible();
+  await flyout.locator("winui-menu-flyout-item").click();
+  await expect(items).toHaveCount(26);
+
+  // A click outside the menu dismisses it without deleting anything.
+  await items.nth(1).click({ button: "right" });
+  await expect(flyout).toBeVisible();
+  await page.mouse.click(10, 10);
+  await expect(flyout).toBeHidden();
+  await expect(items).toHaveCount(26);
+});
+
 test("the inverted message list seeds, bubbles and answers its buttons", async ({ page }) => {
   await page.setViewportSize({ width: 1400, height: 900 });
   await page.goto("/index.html?w=1200&h=800&theme=light&page=ListView");
