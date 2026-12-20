@@ -200,14 +200,18 @@ test("recipe masonry filters, sorts and virtualizes measured variable-height ite
   const repeater = page.locator('[data-x-name="VariedImageSizeRepeater"]');
   await expect(repeater).toHaveAttribute("data-result-count", "1000");
   const items = repeater.locator(".x-recipe-item");
-  expect(await items.count()).toBeGreaterThan(0);
+  /* Virtualized items realize and the masonry surface grows as image heights measure in;
+     a loaded runner needs retries before both are true. */
+  await expect.poll(async () => items.count()).toBeGreaterThan(0);
   expect(await items.count()).toBeLessThan(100);
   await expect(items.first()).toHaveAttribute("data-key", "0");
-  expect(
-    Number.parseFloat(
-      await repeater.locator(".x-recipe-surface").evaluate((el) => el.style.height),
-    ),
-  ).toBeGreaterThan(600);
+  await expect
+    .poll(async () =>
+      Number.parseFloat(
+        await repeater.locator(".x-recipe-surface").evaluate((el) => el.style.height),
+      ),
+    )
+    .toBeGreaterThan(600);
 
   const input = page.locator('[data-x-name="FilterRecipes"]');
   await input.evaluate((element: any) => {

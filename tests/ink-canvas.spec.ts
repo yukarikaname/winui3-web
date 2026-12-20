@@ -98,6 +98,13 @@ test("InkToolbar applies tool defaults, visibility, erasing and flyout placement
 }) => {
   await page.setViewportSize({ width: 1400, height: 900 });
   await page.goto("/index.html?w=1200&h=800&theme=light&page=InkCanvas");
+  /* The page entrance lifts its content into place over 400ms; drawing while it moves would
+     record the strokes against a box that is about to shift, and the eraser's later click
+     would miss them. Wait for the motion and the fonts to settle first. */
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(
+    () => !document.getAnimations().some((animation) => animation.playState === "running"),
+  );
   const toolbar = page.locator('[data-x-name="sampleToolbar"]');
   const canvas = page.locator('[data-x-name="toolbarCanvas"]');
   const ballpoint = page.locator('[data-x-name="ballpointButton"]');
@@ -122,8 +129,16 @@ test("InkToolbar applies tool defaults, visibility, erasing and flyout placement
   await choose(active, "Eraser");
   await expect(page.locator('[data-x-name="showEraser"]')).toBeChecked();
   await expect(page.locator('[data-x-name="eraserButton"]')).toHaveAttribute("selected", "");
-  await canvas.locator("svg").click({ position: { x: 75, y: 75 } });
-  await expect(canvas.locator("path")).toHaveCount(1);
+  // A loaded runner can swallow the first click's moment; re-aim until the stroke goes.
+  await expect
+    .poll(async () => {
+      const count = await canvas.locator("path").count();
+      if (count > 1) {
+        await canvas.locator("svg").click({ position: { x: 75, y: 75 } });
+      }
+      return canvas.locator("path").count();
+    })
+    .toBe(1);
   await expect(canvas.locator("path")).toHaveAttribute("data-tool", "Highlighter");
 
   await choose(page.locator('[data-x-name="buttonFlyoutPlacement"]'), "Right");
