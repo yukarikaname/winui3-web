@@ -69,6 +69,7 @@ import { bindSwipeControlSample } from "./swipe-control-sample.js";
 import { bindThemeTransitionSample } from "./theme-transition-sample.js";
 import { bindStandardUICommandSample } from "./standard-ui-command-sample.js";
 import { bindFlipViewSample } from "./flip-view-sample.js";
+import { bindEasingFunctionSample } from "./easing-function-sample.js";
 import { bindAnimatedIconSample } from "./animated-icon-sample.js";
 import { bindInkSample } from "./ink-sample.js";
 import { bindItemsViewSample } from "./items-view-sample.js";
@@ -1634,6 +1635,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindThemeTransitionSample(context.names);
     bindStandardUICommandSample(context.names);
     bindFlipViewSample(root);
+    bindEasingFunctionSample(context.names);
     bindAnimatedIconSample(context.names);
     bindInkSample(root, context.names);
     bindItemsViewSample(context.names);
