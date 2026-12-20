@@ -42,7 +42,9 @@ export class WinUIGridView extends WinUIElement {
       .items {
         display: flex;
         flex-wrap: wrap;
-        gap: 4px;
+        /* The 4px stands in for GridViewItem's default 0,0,4,4 margin; a page that styles its
+           containers' margins itself (the Gallery's StyledGrid) zeroes the gap instead. */
+        gap: var(--grid-gap, 4px);
       }
       /* ItemsWrapGrid leaves ItemWidth unset and packs each item at its own size with
          the GridViewItem margin of 0,0,4,4; the flex gap stands in for that margin. */

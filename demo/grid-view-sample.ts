@@ -123,10 +123,61 @@ const TEMPLATES: Record<string, (data: DataObject) => HTMLElement> = {
   TextTemplate: textTemplate,
 };
 
+/** ImageOverlayTemplate: the image with the caption bar, styled in gallery.css. */
+function overlayTemplate(data: DataObject): HTMLElement {
+  const el = item(data.Title);
+  const container = document.createElement("div");
+  container.className = "x-grid-overlay";
+  const img = document.createElement("img");
+  img.src = assetUrl(data.ImageLocation);
+  img.alt = "";
+  container.append(img);
+  const bar = document.createElement("div");
+  bar.className = "bar";
+  const title = document.createElement("span");
+  title.textContent = data.Title;
+  const likes = document.createElement("span");
+  likes.className = "likes";
+  likes.textContent = `${data.Likes} Likes`;
+  bar.append(title, likes);
+  container.append(bar);
+  el.append(container);
+  return el;
+}
+
+/**
+ * StyledGrid's ItemsPanel is an ItemsWrapGrid with MaximumRowsOrColumns 3 and its
+ * ItemContainerStyle margin 5 is rewritten by the NumberBoxes: ColumnSpace/RowSpace set the
+ * item margins and WrapItemCount the per-row count. The wrap grid is modelled with a width
+ * that fits exactly N item boxes, so the flex wrap breaks at the right place, and the
+ * container gap is zeroed because the margins replace it.
+ */
+function bindStyledGrid(names: Map<string, HTMLElement>) {
+  const grid = names.get("StyledGrid") as GridViewHost | undefined;
+  if (!grid) return;
+  grid.style.setProperty("--grid-gap", "0px");
+  grid.replaceChildren(...itemsViewData.slice(0, 8).map(overlayTemplate));
+  const column = names.get("ColumnSpace") as (HTMLElement & { value: number }) | undefined;
+  const row = names.get("RowSpace") as (HTMLElement & { value: number }) | undefined;
+  const wrap = names.get("WrapItemCount") as (HTMLElement & { value: number }) | undefined;
+  const apply = () => {
+    const col = column?.value ?? 5;
+    const rows = row?.value ?? 5;
+    const count = wrap?.value ?? 3;
+    for (const el of grid.querySelectorAll<HTMLElement>("winui-list-view-item")) {
+      el.style.margin = `${rows}px ${col}px ${rows}px ${col}px`;
+    }
+    grid.style.width = count * (100 + 2 * col) + "px";
+  };
+  for (const box of [column, row, wrap]) box?.addEventListener("change", apply);
+  apply();
+}
+
 export function bindGridViewSample(names: Map<string, HTMLElement>) {
   /* GridViewPage.xaml.cs calls GetDataObjects() without the includeAllItems flag, so the
      grids carry the first eight of the thirteen published objects. */
   const pageItems = itemsViewData.slice(0, 8);
+  bindStyledGrid(names);
   const basic = names.get("BasicGridView") as GridViewHost | undefined;
   const content = names.get("ContentGridView") as GridViewHost | undefined;
   if (basic) basic.replaceChildren(...pageItems.map(imageTemplate));

@@ -734,6 +734,43 @@ winui-button .icon {
   min-width: 0;
 }
 
+/* GridView's ImageOverlayTemplate: the 100px image carries a 40px caption bar over its
+   bottom edge -- SystemControlBackgroundBaseMediumBrush at .75 opacity (#99000000 in the
+   light dictionary, #99FFFFFF in the dark one) with SystemControlForegroundAltHighBrush
+   text (#FFFFFFFF light, #FF000000 dark). */
+.x-grid-overlay {
+  position: relative;
+  width: 100px;
+}
+.x-grid-overlay img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.x-grid-overlay .bar {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 40px;
+  padding: 1px 5px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  opacity: 0.75;
+  font-size: var(--winui-text-body);
+  line-height: var(--winui-leading-body);
+}
+.x-grid-overlay .bar .likes {
+  font-size: var(--winui-text-caption);
+  line-height: var(--winui-leading-caption);
+}
+:root[data-theme="dark"] .x-grid-overlay .bar {
+  background: rgba(255, 255, 255, 0.6);
+  color: #000;
+}
+
 .x-border {
   box-sizing: border-box;
 }

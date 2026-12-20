@@ -77,6 +77,31 @@ test("the page's drag checkboxes drive the grid's drag-and-drop state", async ({
   await expect(items(page).first()).toHaveAttribute("draggable", "true");
 });
 
+test("StyledGrid's wrap grid follows the NumberBoxes", async ({ page }) => {
+  await open(page);
+  const grid = page.locator('[data-x-name="StyledGrid"]');
+  const items = grid.locator("winui-list-view-item");
+  await expect(items).toHaveCount(8);
+  // ItemsWrapGrid with MaximumRowsOrColumns 3 and the ItemContainerStyle margin 5: the width
+  // fits three 110px item boxes, and the caption bar stands 40px over each image.
+  await expect(grid).toHaveCSS("width", "330px");
+  await expect(items.first()).toHaveCSS("margin-top", "5px");
+  await expect(items.first()).toHaveCSS("margin-left", "5px");
+  await expect(grid.locator(".x-grid-overlay .bar").first()).toHaveCSS("height", "40px");
+
+  // WrapItemCount rewrites MaximumRowsOrColumns; ColumnSpace rewrites the item margins.
+  const wrapCount = page.locator('[data-x-name="WrapItemCount"] input');
+  await wrapCount.fill("2");
+  await wrapCount.press("Enter");
+  await expect(grid).toHaveCSS("width", "220px");
+  const columnSpace = page.locator('[data-x-name="ColumnSpace"] input');
+  await columnSpace.fill("10");
+  await columnSpace.press("Enter");
+  await expect(grid).toHaveCSS("width", "240px");
+  await expect(items.first()).toHaveCSS("margin-left", "10px");
+  await expect(items.first()).toHaveCSS("margin-top", "5px");
+});
+
 test("the page's grids carry the eight published items and the options drive them", async ({
   page,
 }) => {
