@@ -26,3 +26,28 @@ test("the TableView page fills its flat tables and they behave", async ({ page }
   await rows.nth(1).click();
   await expect(basic.locator("winui-table-view-row[selected]")).toHaveCount(1);
 });
+
+test("CustomColumnsTable renders its template cells", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=TableView");
+  const custom = page.locator('[data-x-name="CustomColumnsTable"]');
+  const rows = custom.locator("winui-table-view-row");
+  await expect(rows).toHaveCount(5);
+
+  const first = rows.first();
+  // The Item column pairs a 32px PersonPicture -- initials from the name -- with the name
+  // over its category.
+  const picture = first.locator("winui-person-picture");
+  await expect(picture).toHaveAttribute("initials", "I1");
+  await expect(picture).toHaveCSS("width", "32px");
+  await expect(first).toContainText("Item 1");
+  await expect(first).toContainText("Alpha");
+  // Status is the subtle-fill badge, Value the progress bar beside its number, Rating the
+  // read-only stars -- Active for the odd first item, 25 of 100, one star.
+  await expect(first.locator("span", { hasText: /^Active$/ })).toBeVisible();
+  await expect(first.locator("winui-progress-bar")).toHaveJSProperty("value", 0.25);
+  await expect(first.locator("winui-rating-control")).toHaveJSProperty("value", 1);
+  await expect(first.locator("winui-rating-control")).toHaveAttribute("is-read-only", "");
+  // The second item is even: its badge reads Paused.
+  await expect(rows.nth(1).locator("span", { hasText: /^Paused$/ })).toBeVisible();
+});

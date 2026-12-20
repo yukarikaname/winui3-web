@@ -925,15 +925,18 @@ function control(node: XbfNode, name: string): HTMLElement | null {
           .filter(Boolean)
           .join(","),
       );
-      /* Each column's Binding names the item field its cells carry; the page's rows are
-         filled from that map once the items exist (demo/table-view-sample.ts). */
-      const paths = columns
-        .map((column: XbfNode) => {
-          const binding = (column.c || []).find((child) => child.t === "Binding");
-          return binding ? str(binding, "Path") : "";
-        })
-        .join(",");
-      if (paths) el.dataset.columnPaths = paths;
+      /* Each column's Binding names the item field its cells carry; template columns mark
+         themselves with a DataTemplate and sort by SortMemberPath. The page's rows are
+         filled from these descriptors once the items exist (demo/table-view-sample.ts). */
+      const descriptors = columns.map((column: XbfNode) => {
+        const binding = (column.c || []).find((child) => child.t === "Binding");
+        return {
+          path: binding ? str(binding, "Path") : "",
+          template: column.c.some((child) => child.t === "DataTemplate"),
+          sortMember: str(column, "SortMemberPath") ?? "",
+        };
+      });
+      if (descriptors.length) el.dataset.columnJson = JSON.stringify(descriptors);
     }
     for (const [property, attribute] of [
       ["CanUserSortColumns", "can-user-sort-columns"],

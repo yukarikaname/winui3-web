@@ -1,10 +1,17 @@
 // TableViewPage.xaml.cs: every table's ItemsSource is a code-behind collection --
 // TableViewSampleItem.CreateItems() for the flat tables and a thousand-item set for
 // Presentation -- and the dump keeps neither. The rows are filled from the generated data
-// along the Binding paths the renderer captured per column.
+// along the column descriptors the renderer captured: Binding paths for plain cells, the
+// template columns' SortMemberPath for the custom cells.
 import { tableViewSetItems } from "./table-view-data.generated.js";
 
 type Item = (typeof tableViewSetItems)[number];
+
+interface ColumnSpec {
+  path: string;
+  template: boolean;
+  sortMember: string;
+}
 
 /* The tables whose columns bind to plain TableViewSampleItem fields. FilteringGrouping,
    Hierarchy, Live and the templated CustomColumns carry other sources and stay as they are. */
@@ -15,11 +22,110 @@ const FLAT_TABLES: Array<[string, number]> = [
   ["PresentationTable", 1000],
 ];
 
+const readColumns = (table: HTMLElement): ColumnSpec[] => {
+  try {
+    return JSON.parse(table.dataset.columnJson ?? "[]") as ColumnSpec[];
+  } catch {
+    return [];
+  }
+};
+
+/** PersonPicture derives its initials from the display name, two words at most. */
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
+
+/* CustomColumnsTable's template columns, per TableViewPage.xaml: the Item column pairs a
+   32px PersonPicture with the name over its category, Status is a subtle-fill badge, Value
+   is a progress bar beside its number, and Rating is a read-only RatingControl. */
+function customCell(spec: ColumnSpec, item: Item): HTMLElement {
+  if (!spec.template) {
+    const cell = document.createElement("span");
+    cell.textContent = String((item as Record<string, unknown>)[spec.path] ?? "");
+    return cell;
+  }
+  switch (spec.sortMember) {
+    case "Name": {
+      const row = document.createElement("div");
+      Object.assign(row.style, {
+        display: "flex",
+        alignItems: "center",
+        gap: "12px",
+        padding: "6px 12px",
+      });
+      const picture = document.createElement("winui-person-picture");
+      picture.setAttribute("initials", initials(item.Name));
+      Object.assign(picture.style, { width: "32px", height: "32px", flexShrink: "0" });
+      const lines = document.createElement("div");
+      const name = document.createElement("span");
+      name.textContent = item.Name;
+      Object.assign(name.style, { display: "block", fontWeight: "600" });
+      const category = document.createElement("span");
+      category.textContent = item.Category;
+      Object.assign(category.style, {
+        display: "block",
+        fontSize: "var(--winui-text-caption)",
+        lineHeight: "var(--winui-leading-caption)",
+        color: "var(--winui-text-secondary)",
+      });
+      lines.append(name, category);
+      row.append(picture, lines);
+      return row;
+    }
+    case "Status": {
+      const badge = document.createElement("span");
+      badge.textContent = item.Status;
+      Object.assign(badge.style, {
+        display: "inline-block",
+        margin: "0 12px",
+        padding: "4px 8px",
+        background: "var(--winui-subtle-fill-secondary)",
+        borderRadius: "4px",
+        fontSize: "var(--winui-text-caption)",
+        lineHeight: "var(--winui-leading-caption)",
+      });
+      return badge;
+    }
+    case "Value": {
+      const row = document.createElement("div");
+      Object.assign(row.style, {
+        display: "flex",
+        alignItems: "center",
+        gap: "12px",
+        padding: "0 12px",
+      });
+      const bar = document.createElement("winui-progress-bar");
+      (bar as HTMLElement & { value: number }).value = item.Value / 100;
+      Object.assign(bar.style, { flex: "1" });
+      const text = document.createElement("span");
+      text.textContent = String(item.Value);
+      Object.assign(text.style, { minWidth: "32px", textAlign: "end" });
+      row.append(bar, text);
+      return row;
+    }
+    case "Rating": {
+      const rating = document.createElement("winui-rating-control");
+      rating.setAttribute("is-read-only", "");
+      (rating as HTMLElement & { value: number }).value = item.Rating;
+      Object.assign(rating.style, { margin: "0 12px" });
+      return rating;
+    }
+  }
+  return document.createElement("span");
+}
+
 export function bindTableViewSample(names: Map<string, HTMLElement>) {
   for (const [name, count] of FLAT_TABLES) {
     const table = names.get(name);
     if (!table) continue;
-    const paths = (table.dataset.columnPaths ?? "").split(",").filter(Boolean);
+    const paths = readColumns(table)
+      .map((column) => column.path)
+      .filter(Boolean);
     if (!paths.length) continue;
     const items: Item[] = tableViewSetItems.slice(0, count);
     const rows = items.map((item) => {
@@ -33,4 +139,15 @@ export function bindTableViewSample(names: Map<string, HTMLElement>) {
     });
     table.replaceChildren(...rows);
   }
+
+  const custom = names.get("CustomColumnsTable");
+  if (!custom) return;
+  const specs = readColumns(custom);
+  if (!specs.length) return;
+  const rows = tableViewSetItems.slice(0, 5).map((item) => {
+    const row = document.createElement("winui-table-view-row");
+    for (const spec of specs) row.append(customCell(spec, item));
+    return row;
+  });
+  custom.replaceChildren(...rows);
 }
