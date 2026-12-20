@@ -118,3 +118,52 @@ test("the ListView page fills its remaining lists and filters the contact one", 
   await expect(filtered).toHaveCount(1);
   await expect(filtered.first()).toHaveAttribute("value", "Victoria Burke");
 });
+
+test("the ScrollIntoView example scrolls the list to the chosen index", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=ListView");
+  const list = page.locator('[data-x-name="ScrollIntoViewListView"]');
+  await expect(list.locator("winui-list-view-item")).toHaveCount(270, { timeout: 10_000 });
+  // The button carries no x:Name, so the test finds it the way the binder does.
+  const clickScroll = () =>
+    page.evaluate(() => {
+      const list = document.querySelector('[data-x-name="ScrollIntoViewListView"]');
+      const button = [
+        ...(list?.closest(".x-example")?.querySelectorAll("winui-button") ?? []),
+      ].find((candidate) => candidate.textContent?.trim() === "Scroll into view");
+      (button as HTMLElement | undefined)?.click();
+    });
+
+  // The NumberBox opens at 10; Default centres the item in the list.
+  await clickScroll();
+  await expect
+    .poll(() =>
+      list.evaluate((el) => {
+        const item = el.querySelectorAll("winui-list-view-item")[10].getBoundingClientRect();
+        const host = el.getBoundingClientRect();
+        return Math.abs(item.top + item.height / 2 - (host.top + host.height / 2));
+      }),
+    )
+    .toBeLessThan(20);
+
+  // Leading aligns the item to the start edge.
+  await page.evaluate(() => {
+    const box = document.querySelector('[data-x-name="ScrollIndexNumberBox"]') as HTMLElement & {
+      value?: number;
+    };
+    box.value = 200;
+    const combo = document.querySelector(
+      '[data-x-name="ScrollAlignmentComboBox"]',
+    ) as HTMLElement & { selectedIndex?: number };
+    combo.selectedIndex = 1;
+  });
+  await clickScroll();
+  await expect
+    .poll(() =>
+      list.evaluate((el) => {
+        const item = el.querySelectorAll("winui-list-view-item")[200].getBoundingClientRect();
+        return Math.abs(item.top - el.getBoundingClientRect().top);
+      }),
+    )
+    .toBeLessThan(10);
+});

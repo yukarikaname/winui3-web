@@ -195,4 +195,26 @@ export function bindListViewSample(names: Map<string, HTMLElement>) {
     sticky.addEventListener("toggled", update);
     update();
   }
+
+  /* ScrollIntoViewButton_Click scrolls the list to the NumberBox's index with the
+     Alignment combo's choice -- Leading to the start edge, Default centred
+     (ListViewPage.xaml.cs:382-396). The button carries no x:Name, so its content locates
+     it inside the list's own example. */
+  const scrollList = names.get("ScrollIntoViewListView") as
+    | (HTMLElement & { scrollItemIntoView?: (index: number, alignment?: string) => void })
+    | undefined;
+  if (scrollList) {
+    const numberBox = names.get("ScrollIndexNumberBox") as
+      (HTMLElement & { value?: number }) | undefined;
+    const alignmentCombo = names.get("ScrollAlignmentComboBox") as
+      (HTMLElement & { selectedIndex?: number }) | undefined;
+    const button = [
+      ...(scrollList.closest(".x-example")?.querySelectorAll("winui-button") ?? []),
+    ].find((candidate) => candidate.textContent?.trim() === "Scroll into view");
+    button?.addEventListener("click", () => {
+      const index = Math.trunc(Number(numberBox?.value ?? -1));
+      const alignment = (alignmentCombo?.selectedIndex ?? 0) === 1 ? "leading" : "default";
+      scrollList.scrollItemIntoView?.(index, alignment);
+    });
+  }
 }

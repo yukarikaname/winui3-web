@@ -278,6 +278,17 @@ export class WinUIListView extends WinUIElement {
   }
 
   /**
+   * ListView.ScrollIntoView brings the item at the index into view. Leading aligns it to
+   * the start edge; Default centres it -- the sample's two alignments (ListViewPage.xaml.cs:
+   * 382-396). Named apart from the native Element.scrollIntoView it delegates to.
+   */
+  scrollItemIntoView(index: number, alignment: "default" | "leading" = "default") {
+    const item = this.items[index];
+    if (!item) return;
+    item.scrollIntoView({ block: alignment === "leading" ? "start" : "center" });
+  }
+
+  /**
    * Selects the rows between the anchor and `index`, dropping the rest when `clear` is set.
    * In Multiple mode `MakeRangeSelection` deselects the range while the anchor is unselected.
    */
