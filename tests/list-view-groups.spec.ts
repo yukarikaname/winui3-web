@@ -164,6 +164,26 @@ test("the context-menu list deletes the entry its menu names", async ({ page }) 
   await expect(items).toHaveCount(26);
 });
 
+test("the drag-and-drop lists move an item between them", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=ListView");
+  const source = page.locator('[data-x-name="DragDropListView"] winui-list-view-item');
+  const target = page.locator('[data-x-name="DragDropListView2"] winui-list-view-item');
+  await expect(source).toHaveCount(27, { timeout: 10_000 });
+  await expect(target).toHaveCount(3);
+
+  // Drag the first contact from the full list onto the second list's first item; the
+  // binder moves the row, landing it before the drop target.
+  await source.first().dragTo(target.first());
+  await expect(source).toHaveCount(26);
+  await expect(target).toHaveCount(4);
+  await expect(target.first()).toContainText("Kendall Collins");
+
+  // Dragging back within the source list still reorders through the component.
+  await source.nth(0).dragTo(source.nth(2));
+  await expect(source.nth(0)).not.toContainText("Kendall Collins");
+});
+
 test("the restore-scroll example saves and returns to the viewport's top item", async ({
   page,
 }) => {

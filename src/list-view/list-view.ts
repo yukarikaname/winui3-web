@@ -115,6 +115,7 @@ export class WinUIListView extends WinUIElement {
     this.addEventListener("dragstart", this.onDragStart);
     this.addEventListener("dragover", this.onDragOver);
     this.addEventListener("drop", this.onDrop);
+    this.addEventListener("dragend", this.onDragEnd);
   }
 
   override disconnectedCallback() {
@@ -261,6 +262,12 @@ export class WinUIListView extends WinUIElement {
         composed: true,
       }),
     );
+  };
+
+  /* dragend fires on the source list after every drag -- dropped here, moved to another
+     list, or cancelled -- so the drag state cannot go stale and hijack a later drop. */
+  private onDragEnd = () => {
+    this.dragged = null;
   };
 
   private syncSelection() {

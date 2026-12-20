@@ -336,6 +336,47 @@ export function bindListViewSample(names: Map<string, HTMLElement>) {
     buttonFor("Receive Message")?.addEventListener("click", () => addMessage("flex-start"));
   }
 
+  /* DragDropListView/DragDropListView2: drag reorders within a list -- the component's
+     own handlers -- and moves between lists (ListViewPage.xaml:188-224, ListViewPage.xaml.cs:
+     128-175). Both lists share the ContactListViewTemplate, so the binder moves the row
+     element itself: it tracks the dragstart element, accepts the drag on the other list,
+     and inserts at the drop position. */
+  const dragLists = [names.get("DragDropListView"), names.get("DragDropListView2")].filter(
+    (list): list is HTMLElement => list?.tagName === "WINUI-LIST-VIEW",
+  );
+  if (dragLists.length === 2) {
+    let dragged: HTMLElement | undefined;
+    for (const list of dragLists) {
+      list.addEventListener("dragstart", (event) => {
+        dragged = (event.target as HTMLElement).closest("winui-list-view-item") ?? undefined;
+        const data = (event as DragEvent).dataTransfer;
+        if (data && dragged) {
+          data.effectAllowed = "move";
+          data.setData("text/plain", dragged.textContent ?? "");
+        }
+      });
+      list.addEventListener("dragover", (event) => {
+        if (!dragged) return;
+        event.preventDefault();
+        const data = (event as DragEvent).dataTransfer;
+        if (data) data.dropEffect = "move";
+      });
+      list.addEventListener("drop", (event) => {
+        if (!dragged) return;
+        // Same-list reordering belongs to the component's own handlers.
+        if (list.contains(dragged)) return;
+        event.preventDefault();
+        const target = (event.target as HTMLElement).closest("winui-list-view-item");
+        if (target && target.parentElement === list) target.before(dragged);
+        else list.append(dragged);
+        dragged = undefined;
+      });
+      list.addEventListener("dragend", () => {
+        dragged = undefined;
+      });
+    }
+  }
+
   /* ContextMenuList: the item template's ContextFlyout offers a Delete item that removes
      that entry (ListViewPage.xaml:425-448, ListViewPage.xaml.cs:338-346). The dump loses
      the template's flyout, so the binder builds the menu, tracks the right-clicked row and

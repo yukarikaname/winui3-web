@@ -9648,6 +9648,11 @@
               "privacy": "private"
             },
             {
+              "kind": "field",
+              "name": "onDragEnd",
+              "privacy": "private"
+            },
+            {
               "kind": "method",
               "name": "syncSelection",
               "privacy": "private"
