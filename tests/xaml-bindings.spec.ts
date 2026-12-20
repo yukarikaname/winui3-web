@@ -92,6 +92,18 @@ test("RatingControl's clear and read-only options follow their checkboxes", asyn
   expect(await rate(0)).toBe(3);
 });
 
+test("the ComboBox page's font size combo drives its output", async ({ page }) => {
+  await open(page, "ComboBox");
+  const output = page.locator('[data-x-name="Control3Output"]');
+  const combo = page.locator('[data-x-name="Combo3"]');
+  // Combo3_Loaded selects index 2 -- the size 10 -- and the page's binding places it on the
+  // output text; choosing another size follows through the same binding.
+  await expect(output).toHaveCSS("font-size", "10px");
+  await combo.getByRole("button", { name: "Open options" }).click();
+  await page.getByRole("option", { name: "24", exact: true }).click();
+  await expect(output).toHaveCSS("font-size", "24px");
+});
+
 test("the XamlCompInterop font size and margin sliders drive their target", async ({ page }) => {
   await open(page, "XamlCompInterop");
   const size = () =>

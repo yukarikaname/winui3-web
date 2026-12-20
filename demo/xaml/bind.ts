@@ -41,6 +41,10 @@ const read = (target: unknown, property: string): unknown => {
         return target.textContent ?? "";
       case "Orientation":
         return target.getAttribute("orientation") ?? "";
+      case "SelectedValue":
+        // The combo's property is camelCase and carries no attribute; the generic lookup
+        // would miss both.
+        return (target as HTMLElement & { selectedValue?: unknown }).selectedValue;
       default: {
         const value = (target as unknown as Record<string, unknown>)[property];
         return value ?? target.getAttribute(property.toLowerCase()) ?? undefined;
