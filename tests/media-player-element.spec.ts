@@ -1,47 +1,11 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import { fileURLToPath } from "node:url";
+import { silenceMedia } from "./demo-nav.js";
 
 const ladybug = "/Assets/SampleMedia/ladybug.webm";
 const fishes = fileURLToPath(
   new URL("../demo/public/Assets/SampleMedia/fishes.webm", import.meta.url),
 );
-
-/**
- * Headless WebKit on macOS routes media audio to the system speakers -- Chromium launches
- * muted, WebKit has no mute flag. The page's AutoPlay player would otherwise play out loud
- * during the run. Volume goes to zero at load and on every added video; the tests' own volume
- * assertions set it afterwards, so nothing else changes.
- */
-async function silenceMedia(page: Page) {
-  await page.addInitScript(() => {
-    const silence = (video: HTMLVideoElement) => {
-      video.volume = 0;
-    };
-    const scan = (root: ParentNode) => {
-      if (root instanceof HTMLVideoElement) silence(root);
-      root.querySelectorAll("video").forEach((video) => silence(video as HTMLVideoElement));
-    };
-    const observe = () => {
-      if (!document.documentElement) return;
-      new MutationObserver((records) => {
-        for (const record of records) {
-          for (const node of record.addedNodes) {
-            if (node instanceof HTMLElement) scan(node);
-          }
-        }
-      }).observe(document.documentElement, { childList: true, subtree: true });
-    };
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", () => {
-        scan(document);
-        observe();
-      });
-    } else {
-      scan(document);
-      observe();
-    }
-  });
-}
 
 async function expectDuration(player: import("@playwright/test").Locator, source: number) {
   /* Opus priming adds 47-54ms to the WebM container, not to the Gallery's video stream. */

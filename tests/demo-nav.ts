@@ -1,11 +1,62 @@
 import type { Page } from "@playwright/test";
 
 /**
+ * Headless WebKit on macOS routes media audio to the system speakers -- Chromium launches
+ * muted, WebKit has no mute flag. Any spec that walks the pages can land on the AutoPlay
+ * media player and play out loud. The media player renders its <video> inside its shadow
+ * root, which a document-level observer never sees, so attachShadow is patched: every
+ * shadow root is observed the moment it exists and each added video drops to volume zero
+ * before playback can start. A test that asserts on volume sets it afterwards, so nothing
+ * else changes.
+ */
+export async function silenceMedia(page: Page) {
+  await page.addInitScript(() => {
+    const silence = (video: HTMLVideoElement) => {
+      video.volume = 0;
+    };
+    const scan = (root: Node) => {
+      if (root instanceof HTMLVideoElement) silence(root);
+      root.querySelectorAll("video").forEach((video) => silence(video as HTMLVideoElement));
+    };
+    const observe = (root: Node) => {
+      new MutationObserver((records) => {
+        for (const record of records) {
+          for (const node of record.addedNodes) {
+            if (node instanceof HTMLElement) {
+              scan(node);
+              /* A video can also arrive inside a nested shadow root. */
+              if (node.shadowRoot) observe(node.shadowRoot);
+            }
+          }
+        }
+      }).observe(root, { childList: true, subtree: true });
+    };
+    const attachShadow = Element.prototype.attachShadow;
+    Element.prototype.attachShadow = function (this: Element, init: ShadowRootInit) {
+      const root = attachShadow.call(this, init);
+      observe(root);
+      return root;
+    };
+    const start = () => {
+      scan(document);
+      observe(document);
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", start);
+    } else {
+      start();
+    }
+  });
+}
+
+/**
  * Open the demo on the All page. Navigation changes are animated, so every step waits for
  * the page that should be on screen instead of a fixed delay; CI machines are slower and the
  * leaving page stays hidden mid-transition.
  */
 export async function startAll(page: Page) {
+  /* Every item page becomes reachable from here, media player included -- silence first. */
+  await silenceMedia(page);
   await page.setViewportSize({ width: 1400, height: 900 });
   await page.goto("/index.html?w=1200&h=800&theme=light");
   await page.waitForFunction(() => customElements.get("winui-tile") !== undefined);
