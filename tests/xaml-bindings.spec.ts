@@ -84,11 +84,35 @@ test("RatingControl's clear and read-only options follow their checkboxes", asyn
   // Clearing is off, so clicking the rated star holds the value (SetRatingTo).
   expect(await rate(2)).toBe(3);
   await toggle("IsClearEnabled");
-  expect(await rate(2)).toBe(0);
+  // Clearing restores the no-value sentinel, -1 (c_noValueSetSentinel).
+  expect(await rate(2)).toBe(-1);
   expect(await rate(2)).toBe(3);
   await toggle("IsReadOnly");
   // Read-only gates the input: no star responds.
   expect(await rate(0)).toBe(3);
+});
+
+test("the RatingControl placeholder example follows its slider", async ({ page }) => {
+  await open(page, "RatingControl");
+  // Example2 carries no Value; the slider drives PlaceholderValue, and
+  // UpdateRatingItemsAppearance crops the foreground stars to the placeholder while no value
+  // is set -- 2.5 leaves two full stars and the third half cropped.
+  await setValue(page, "slider", 2.5);
+  const state = await page.evaluate(() => {
+    const rating = document.querySelectorAll("winui-rating-control")[1] as HTMLElement & {
+      renderRoot: ParentNode;
+      placeholderValue: number;
+    };
+    const fills = [...rating.renderRoot.querySelectorAll<HTMLElement>(".fill")];
+    return {
+      placeholder: rating.placeholderValue,
+      widths: fills.map((fill) => fill.style.width),
+      paintedAsPlaceholder: fills.every((fill) => fill.className.includes("placeholder")),
+    };
+  });
+  expect(state.placeholder).toBe(2.5);
+  expect(state.widths).toEqual(["100%", "100%", "50%"]);
+  expect(state.paintedAsPlaceholder).toBe(true);
 });
 
 test("toggle switches drive the popup's light dismiss and the table's read-only state", async ({

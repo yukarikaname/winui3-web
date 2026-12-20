@@ -15601,7 +15601,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-rating-control`: five stars that report a value.\n\nRatingControl_themeresources.xaml gives the glyphs and brushes: `MUX_RatingControlDefaultFontInfo`\nuses E735 for a set star and E734 for a clear one, `RatingControlSelectedForeground` is the\naccent, `RatingControlUnselectedForeground` is TextFillColorSecondary and\n`RatingControlPlaceholderForeground` is TextFillColorPrimary while the pointer is over the row.\nThe template's own comment fixes the item spacing at 8px; the glyph size comes from\nRatingItemFontInfo, which this checkout does not carry, so it is the `star-size` attribute.",
+          "description": "`winui-rating-control`: five stars that report a value.\n\nRatingControl_themeresources.xaml gives the glyphs and brushes: `MUX_RatingControlDefaultFontInfo`\nuses E735 for a set star and E734 for a clear one, `RatingControlSelectedForeground` is the\naccent, `RatingControlUnselectedForeground` is TextFillColorSecondary and\n`RatingControlPlaceholderForeground` is TextFillColorPrimary while the pointer is over the row.\nThe template's own comment fixes the item spacing at 8px; the glyph size comes from\nRatingItemFontInfo, which this checkout does not carry, so it is the `star-size` attribute.\n\nValue follows RatingControl.cpp: -1 (c_noValueSetSentinel) means no value is set, and\nPlaceholderValue is the display hint shown while no value is set -- UpdateRatingItemsAppearance\ncrops the foreground stars to the value, or to the placeholder when the value is unset, and\nthe Placeholder state paints them in RatingControlPlaceholderForeground. A fractional value\ncrops the last star to its fraction (the Gallery's slider steps by 0.5). The pointer-over\npercentage preview is not ported; hovering keeps the simpler brighten of the empty stars.",
           "name": "WinUIRatingControl",
           "members": [
             {
@@ -15620,8 +15620,19 @@
               "type": {
                 "text": "number"
               },
-              "default": "0",
+              "default": "-1",
+              "description": "RatingControl.Value: -1 (c_noValueSetSentinel) is \"no value set\".",
               "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "placeholderValue",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1",
+              "description": "RatingControl.PlaceholderValue: the hint shown while no value is set, -1 for none.",
+              "attribute": "placeholder-value"
             },
             {
               "kind": "field",
@@ -15721,8 +15732,18 @@
               "type": {
                 "text": "number"
               },
-              "default": "0",
+              "default": "-1",
+              "description": "RatingControl.Value: -1 (c_noValueSetSentinel) is \"no value set\".",
               "fieldName": "value"
+            },
+            {
+              "name": "placeholder-value",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1",
+              "description": "RatingControl.PlaceholderValue: the hint shown while no value is set, -1 for none.",
+              "fieldName": "placeholderValue"
             },
             {
               "name": "max",

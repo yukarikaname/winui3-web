@@ -216,12 +216,16 @@ function apply(el: HTMLElement, property: string, value: unknown): boolean {
       (el as HTMLElement & { lightDismiss?: boolean }).lightDismiss = Boolean(value);
       return true;
     case "SmallChange":
-    case "StepFrequency": {
+    case "StepFrequency":
+    case "PlaceholderValue": {
       const numeric = Number(value);
       if (Number.isNaN(numeric)) return false;
-      (el as unknown as Record<string, unknown>)[
-        property === "SmallChange" ? "smallChange" : "stepFrequency"
-      ] = numeric;
+      const names: Record<string, string> = {
+        SmallChange: "smallChange",
+        StepFrequency: "stepFrequency",
+        PlaceholderValue: "placeholderValue",
+      };
+      (el as unknown as Record<string, unknown>)[names[property]] = numeric;
       return true;
     }
     case "ColumnSpacing":

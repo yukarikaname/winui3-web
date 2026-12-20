@@ -13,6 +13,13 @@ import { iconMarkup } from "../internal/icons.js";
  * `RatingControlPlaceholderForeground` is TextFillColorPrimary while the pointer is over the row.
  * The template's own comment fixes the item spacing at 8px; the glyph size comes from
  * RatingItemFontInfo, which this checkout does not carry, so it is the `star-size` attribute.
+ *
+ * Value follows RatingControl.cpp: -1 (c_noValueSetSentinel) means no value is set, and
+ * PlaceholderValue is the display hint shown while no value is set -- UpdateRatingItemsAppearance
+ * crops the foreground stars to the value, or to the placeholder when the value is unset, and
+ * the Placeholder state paints them in RatingControlPlaceholderForeground. A fractional value
+ * crops the last star to its fraction (the Gallery's slider steps by 0.5). The pointer-over
+ * percentage preview is not ported; hovering keeps the simpler brighten of the empty stars.
  */
 @customElement("winui-rating-control")
 export class WinUIRatingControl extends WinUIElement {
@@ -25,6 +32,7 @@ export class WinUIRatingControl extends WinUIElement {
         gap: 8px;
       }
       button {
+        position: relative;
         display: grid;
         place-items: center;
         padding: 0;
@@ -35,18 +43,28 @@ export class WinUIRatingControl extends WinUIElement {
         line-height: 1;
         cursor: default;
       }
-      button[data-set="true"] {
+      /* The foreground star crops to its fraction of the cell, the way UpdateRatingItemsAppearance
+         clips each foreground item's rectangle. */
+      .fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        overflow: hidden;
         color: var(--winui-accent);
+      }
+      .fill.placeholder {
+        color: var(--winui-text-primary);
       }
       :host(:hover) button {
         color: var(--winui-text-primary);
       }
-      :host(:hover) button[data-set="true"] {
-        color: var(--winui-accent);
-      }
       :host([disabled]) button {
         color: var(--winui-text-disabled);
         pointer-events: none;
+      }
+      :host([disabled]) .fill {
+        color: var(--winui-text-disabled);
       }
       .caption {
         margin: 0 20px 0 4px;
@@ -59,7 +77,10 @@ export class WinUIRatingControl extends WinUIElement {
 
   /** CaptionTextBlockStyle beside the stars (12px, secondary foreground). */
   @property() caption = "";
-  @property({ type: Number }) value = 0;
+  /** RatingControl.Value: -1 (c_noValueSetSentinel) is "no value set". */
+  @property({ type: Number }) value = -1;
+  /** RatingControl.PlaceholderValue: the hint shown while no value is set, -1 for none. */
+  @property({ type: Number, attribute: "placeholder-value" }) placeholderValue = -1;
   @property({ type: Number }) max = 5;
   @property({ type: Number, attribute: "star-size" }) starSize = 32;
   @property({ type: Boolean, reflect: true }) disabled = false;
@@ -70,19 +91,32 @@ export class WinUIRatingControl extends WinUIElement {
   @property({ type: Boolean, attribute: "is-clear-enabled", reflect: true }) isClearEnabled = true;
 
   protected override render() {
+    const hasValue = this.value > -1;
+    // UpdateRatingItemsAppearance: the set value wins; the placeholder shows while no value is
+    // set; with neither, the foreground is cropped out entirely.
+    const hasPlaceholder = !hasValue && this.placeholderValue > -1;
+    const shown = hasValue ? this.value : hasPlaceholder ? this.placeholderValue : 0;
     return html`
       ${Array.from({ length: this.max }, (_, index) => {
-        const set = index < this.value;
+        const fill = Math.min(1, Math.max(0, shown - index));
         return html`
           <button
             type="button"
             part="star"
-            data-set=${String(set)}
             aria-label=${String(index + 1) + " star" + (index === 0 ? "" : "s")}
             style=${"--rating-star-size: " + this.starSize + "px"}
             @click=${() => this.rate(index + 1)}
           >
-            ${unsafeSVG(iconMarkup(set ? "FavoriteStarFill" : "FavoriteStar"))}
+            ${unsafeSVG(iconMarkup("FavoriteStar"))}
+            ${
+              fill > 0
+                ? html`<span
+                    class=${"fill" + (hasValue ? "" : " placeholder")}
+                    style="width: ${fill * 100}%"
+                    >${unsafeSVG(iconMarkup("FavoriteStarFill"))}</span
+                  >`
+                : null
+            }
           </button>
         `;
       })}
@@ -94,9 +128,10 @@ export class WinUIRatingControl extends WinUIElement {
     if (this.isReadOnly) return;
     if (next === this.value) {
       // Clicking the current value clears the rating only when clearing is enabled
-      // (SetRatingTo: with IsClearEnabled off the held value stands).
-      if (this.isClearEnabled && this.value > 0) {
-        this.value = 0;
+      // (SetRatingTo: with IsClearEnabled off the held value stands). Clearing restores the
+      // no-value sentinel.
+      if (this.isClearEnabled && this.value > -1) {
+        this.value = -1;
         this.dispatchValueChange();
       }
       return;
