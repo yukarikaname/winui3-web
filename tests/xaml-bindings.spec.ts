@@ -118,6 +118,30 @@ test("the ComboBox page's font combo drives the output's family", async ({ page 
   await expect(output).toHaveCSS("font-family", /Times New Roman/);
 });
 
+test("the Binding page's text boxes mirror through their bindings", async ({ page }) => {
+  await open(page, "Binding");
+  // OneWay: the source text lands in the target; editing the target does not run back.
+  await page.locator('[data-x-name="SourceTextBoxOneWay"] input').first().fill("hello oneway");
+  await expect(page.locator('[data-x-name="TargetTextBoxOneWay"] input').first()).toHaveValue(
+    "hello oneway",
+  );
+  await page.locator('[data-x-name="TargetTextBoxOneWay"] input').first().fill("edited target");
+  await expect(page.locator('[data-x-name="SourceTextBoxOneWay"] input').first()).toHaveValue(
+    "hello oneway",
+  );
+
+  // TwoWay: the source mirrors into the target and an edit on the target writes back
+  // (UpdateSourceTrigger PropertyChanged).
+  await page.locator('[data-x-name="SourceTextBoxTwoWay"] input').first().fill("two way source");
+  await expect(page.locator('[data-x-name="TargetTextBoxTwoWay"] input').first()).toHaveValue(
+    "two way source",
+  );
+  await page.locator('[data-x-name="TargetTextBoxTwoWay"] input').first().fill("edited target");
+  await expect(page.locator('[data-x-name="SourceTextBoxTwoWay"] input').first()).toHaveValue(
+    "edited target",
+  );
+});
+
 test("the XamlCompInterop font size and margin sliders drive their target", async ({ page }) => {
   await open(page, "XamlCompInterop");
   const size = () =>

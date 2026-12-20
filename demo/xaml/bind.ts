@@ -36,7 +36,11 @@ const read = (target: unknown, property: string): unknown => {
         const max = Number(host.max ?? target.getAttribute("max") ?? Number.POSITIVE_INFINITY);
         return Math.min(max, Math.max(min, numeric));
       }
-      case "Text":
+      case "Text": {
+        // A TextBox carries its text in the value property; a TextBlock in textContent.
+        const value = (target as HTMLElement & { value?: unknown }).value;
+        return typeof value === "string" ? value : (target.textContent ?? "");
+      }
       case "Content":
         return target.textContent ?? "";
       case "Orientation":
@@ -127,10 +131,15 @@ function apply(el: HTMLElement, property: string, value: unknown): boolean {
       el.hidden = value === false || value === 1;
       return true;
     case "Text":
-    case "Content":
+    case "Content": {
       if (value === undefined) return false;
-      el.textContent = String(value);
+      /* A TextBox renders its value property, not its text content; a TextBlock or a
+         button label takes the text. */
+      const host = el as HTMLElement & { value?: unknown };
+      if (typeof host.value === "string") host.value = String(value);
+      else el.textContent = String(value);
       return true;
+    }
     case "Maximum":
     case "Minimum": {
       const numeric = Number(value);
@@ -376,6 +385,23 @@ export function bindSample(nodes: XbfNode[], names: Map<string, HTMLElement>) {
   for (const source of new Set(live.flatMap((entry) => [...entry.sources]))) {
     for (const name of ["change", "input", "toggled", "selection-change"]) {
       source.addEventListener(name, () => refresh(source));
+    }
+  }
+
+  /* TwoWay bindings write the target's value back on edit -- the samples'
+     UpdateSourceTrigger is PropertyChanged, so every input round-trips. Writing the
+     source's value property does not fire its events, so the round trip cannot loop. */
+  for (const entry of live) {
+    for (const [property, binding] of entry.bindings) {
+      if (binding.mode !== "TwoWay") continue;
+      const source = names.get(sourceName(binding.path));
+      if (!source) continue;
+      entry.el.addEventListener("input", () => {
+        const value = read(entry.el, property);
+        const host = source as HTMLElement & { value?: unknown };
+        if (typeof host.value === "string") host.value = String(value ?? "");
+        else apply(source, property, value);
+      });
     }
   }
 }
