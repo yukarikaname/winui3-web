@@ -372,6 +372,48 @@ export function bindListViewSample(names: Map<string, HTMLElement>) {
     });
   }
 
+  /* SavePositionButton_Click stores the item at the top of the viewport plus its pixel
+     offset -- ListViewPersistenceHelper's contract (ListViewPage.xaml.cs:352-380) -- and
+     enables the restore button; restoring scrolls the list back to that item at the same
+     offset. The helper's implementation is not in the checkout; the page's comments define
+     the behavior the binder reproduces. */
+  const restoreList = names.get("RestoreScrollListView");
+  const saveButton = names.get("SavePositionButton") as
+    (HTMLElement & { disabled: boolean }) | undefined;
+  const restoreButton = names.get("RestorePositionButton") as
+    (HTMLElement & { disabled: boolean }) | undefined;
+  if (restoreList && restoreList.tagName === "WINUI-LIST-VIEW" && saveButton && restoreButton) {
+    restoreButton.disabled = true;
+    let saved: { key: string; offset: number } | null = null;
+    const scrollerOf = () =>
+      (
+        restoreList as unknown as HTMLElement & { renderRoot: ShadowRoot }
+      ).renderRoot.querySelector<HTMLElement>(".items");
+    saveButton.addEventListener("click", () => {
+      const scroller = scrollerOf();
+      const rows = [...restoreList.querySelectorAll<HTMLElement>("winui-list-view-item")];
+      if (!scroller || !rows.length) return;
+      const top = scroller.getBoundingClientRect().top;
+      // The item at the top of the viewport, plus how far it sits past the top edge.
+      const item =
+        rows.find((row) => row.getBoundingClientRect().bottom > top) ?? rows[rows.length - 1];
+      saved = {
+        key: item.textContent ?? "",
+        offset: item.getBoundingClientRect().top - top,
+      };
+      restoreButton.disabled = false;
+    });
+    restoreButton.addEventListener("click", () => {
+      const scroller = scrollerOf();
+      if (!scroller || !saved) return;
+      const rows = [...restoreList.querySelectorAll<HTMLElement>("winui-list-view-item")];
+      const item = rows.find((row) => (row.textContent ?? "") === saved!.key);
+      if (!item) return;
+      const delta = item.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+      scroller.scrollTop += delta - saved.offset;
+    });
+  }
+
   /* ScrollIntoViewButton_Click scrolls the list to the NumberBox's index with the
      Alignment combo's choice -- Leading to the start edge, Default centred
      (ListViewPage.xaml.cs:382-396). The button carries no x:Name, so its content locates

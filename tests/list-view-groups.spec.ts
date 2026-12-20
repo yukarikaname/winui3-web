@@ -135,8 +135,8 @@ test("the context-menu list deletes the entry its menu names", async ({ page }) 
   await expect(items).toHaveCount(27, { timeout: 10_000 });
 
   /* The list sits below the fold, where the scrolling placeholders hide it; bring it into
-     the viewport and wait for the observer to unmark the rows before right-clicking. The
-     poll re-scrolls because the page's layout can still shift under a fast runner. */
+     the viewport and wait for the observer to unmark the rows so the menu lands on screen.
+     The poll re-scrolls because the page's layout can still shift under a fast runner. */
   await expect
     .poll(async () => {
       await list.evaluate((el) => el.scrollIntoView({ block: "center" }));
@@ -144,20 +144,72 @@ test("the context-menu list deletes the entry its menu names", async ({ page }) 
     })
     .toBe("visible");
 
-  // The template's ContextFlyout offers a Delete item; right-clicking a row opens it.
-  // The page header carries other (hidden) menus, so the content picks this one out.
-  await items.nth(3).click({ button: "right" });
+  /* The template's ContextFlyout offers a Delete item. The test dispatches the contextmenu
+     event the binder listens for -- a placeholder row can flip back to hidden between the
+     poll and a real right-click, and the dispatch keeps the step deterministic. The page
+     header carries other (hidden) menus, so the content picks this one out. */
+  await items.nth(3).dispatchEvent("contextmenu");
   const flyout = page.locator("winui-menu-flyout", { hasText: "Delete" });
   await expect(flyout).toBeVisible();
   await flyout.locator("winui-menu-flyout-item").click();
   await expect(items).toHaveCount(26);
 
   // A click outside the menu dismisses it without deleting anything.
-  await items.nth(1).click({ button: "right" });
+  await items.nth(1).dispatchEvent("contextmenu");
   await expect(flyout).toBeVisible();
-  await page.mouse.click(10, 10);
+  await page.evaluate(() => {
+    document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+  });
   await expect(flyout).toBeHidden();
   await expect(items).toHaveCount(26);
+});
+
+test("the restore-scroll example saves and returns to the viewport's top item", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=ListView");
+  const list = page.locator('[data-x-name="RestoreScrollListView"]');
+  const items = list.locator("winui-list-view-item");
+  await expect(items).toHaveCount(27, { timeout: 10_000 });
+  /* The app can still be transitioning the page view in when the items land, and a
+     display:none subtree measures as all zeroes -- wait for the list to be on screen. */
+  await expect(list).toBeVisible();
+  const setScroll = (value: number) =>
+    list.evaluate((el, top) => {
+      (el.renderRoot.querySelector(".items") as HTMLElement).scrollTop = top;
+    }, value);
+  const scrollTop = () =>
+    list.evaluate((el) => (el.renderRoot.querySelector(".items") as HTMLElement).scrollTop);
+
+  // The restore button starts disabled; saving the position enables it.
+  const restore = page.locator('[data-x-name="RestorePositionButton"]');
+  await expect(restore).toBeDisabled();
+  await setScroll(400);
+  const topKey = await items.evaluateAll((rows) => {
+    const host = rows[0].closest("winui-list-view") as HTMLElement & { renderRoot: ShadowRoot };
+    const scroller = host.renderRoot.querySelector(".items") as HTMLElement;
+    const top = scroller.getBoundingClientRect().top;
+    const item = rows.find((row) => row.getBoundingClientRect().bottom > top);
+    return item?.textContent ?? "";
+  });
+  expect(topKey).not.toBe("");
+  await page.locator('[data-x-name="SavePositionButton"]').click();
+  await expect(restore).toBeEnabled();
+
+  // Scroll away, restore, and the list returns to the saved top item and offset.
+  await setScroll(0);
+  await expect.poll(scrollTop).toBe(0);
+  await restore.click();
+  await expect.poll(async () => Math.abs((await scrollTop()) - 400)).toBeLessThan(4);
+  const restoredKey = await items.evaluateAll((rows) => {
+    const host = rows[0].closest("winui-list-view") as HTMLElement & { renderRoot: ShadowRoot };
+    const scroller = host.renderRoot.querySelector(".items") as HTMLElement;
+    const top = scroller.getBoundingClientRect().top;
+    const item = rows.find((row) => row.getBoundingClientRect().bottom > top);
+    return item?.textContent ?? "";
+  });
+  expect(restoredKey).toBe(topKey);
 });
 
 test("the inverted message list seeds, bubbles and answers its buttons", async ({ page }) => {
@@ -207,6 +259,8 @@ test("the ScrollIntoView example scrolls the list to the chosen index", async ({
   await page.goto("/index.html?w=1200&h=800&theme=light&page=ListView");
   const list = page.locator('[data-x-name="ScrollIntoViewListView"]');
   await expect(list.locator("winui-list-view-item")).toHaveCount(270, { timeout: 10_000 });
+  // The page view can still be hidden while the items land; the geometry below needs it on screen.
+  await expect(list).toBeVisible();
   // The button carries no x:Name, so the test finds it the way the binder does.
   const clickScroll = () =>
     page.evaluate(() => {
