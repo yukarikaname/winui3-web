@@ -263,18 +263,18 @@ function bindSwappableLayouts(view: ItemsHost, names: Map<string, HTMLElement>) 
     view.scrollTop = 0;
     schedule();
   });
-  lineHeightInput?.addEventListener("value-changed", () => {
+  lineHeightInput?.addEventListener("change", () => {
     lineSpacing = lineHeightInput.value;
     view.scrollTop = 0;
     schedule();
   });
-  minItemInput?.addEventListener("value-changed", () => {
+  minItemInput?.addEventListener("change", () => {
     minItemSpacing = minItemInput.value;
     view.scrollTop = 0;
     schedule();
   });
   for (const input of [stackInput, columnInput, rowInput, maximumInput]) {
-    input?.addEventListener("value-changed", schedule);
+    input?.addEventListener("change", schedule);
   }
   observer.observe(view);
   schedule();

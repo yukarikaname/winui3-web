@@ -82,10 +82,9 @@ test("SwappableLayouts changes real item geometry and all option panels", async 
   await expect(view).toHaveAttribute("layout", "uniform-grid");
   await expect(view.locator(".items")).toHaveCSS("gap", "5px");
   await expect(page.locator('[data-x-name="spUniformGridLayoutOptions"]')).toBeVisible();
-  await page.locator('[data-x-name="nbMaximumRowsOrColumns"]').evaluate((el: any) => {
-    el.value = 4;
-    el.dispatchEvent(new Event("value-changed", { bubbles: true }));
-  });
+  // The real input drives the NumberBox: validate -> setValue -> "change" -> the binder.
+  await page.locator('[data-x-name="nbMaximumRowsOrColumns"] input').fill("4");
+  await page.locator('[data-x-name="nbMaximumRowsOrColumns"] input').press("Enter");
   expect(
     await view
       .locator(".items")
@@ -102,14 +101,10 @@ test("SwappableLayouts changes real item geometry and all option panels", async 
   await page.locator('[data-x-name="rbSmallLineHeight"]').locator("button").click();
   await expect(page.locator('[data-x-name="spLinedFlowLayoutOptions"]')).toBeVisible();
   await expect(items.first()).toHaveCSS("height", "80px");
-  await page.locator('[data-x-name="nbLineSpacing"]').evaluate((el: any) => {
-    el.value = 12;
-    el.dispatchEvent(new Event("value-changed", { bubbles: true }));
-  });
-  await page.locator('[data-x-name="nbMinItemSpacing"]').evaluate((el: any) => {
-    el.value = 9;
-    el.dispatchEvent(new Event("value-changed", { bubbles: true }));
-  });
+  await page.locator('[data-x-name="nbLineSpacing"] input').fill("12");
+  await page.locator('[data-x-name="nbLineSpacing"] input').press("Enter");
+  await page.locator('[data-x-name="nbMinItemSpacing"] input').fill("9");
+  await page.locator('[data-x-name="nbMinItemSpacing"] input').press("Enter");
   await expect
     .poll(async () =>
       items.evaluateAll((elements) => {

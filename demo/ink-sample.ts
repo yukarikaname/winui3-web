@@ -34,7 +34,7 @@ export function bindInkSample(root: HTMLElement, names: Map<string, HTMLElement>
     };
     color?.addEventListener("selection-change", applyAttributes);
     width?.addEventListener("input", applyAttributes);
-    width?.addEventListener("value-changed", applyAttributes);
+    width?.addEventListener("change", applyAttributes);
     applyAttributes();
 
     const enabled = names.get("inkingEnabled") as CheckHost | undefined;
