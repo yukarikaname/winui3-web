@@ -127,6 +127,48 @@ test("the ListView page fills its remaining lists and filters the contact one", 
   await expect(filtered.first()).toHaveAttribute("value", "Victoria Burke");
 });
 
+test("the inverted message list seeds, bubbles and answers its buttons", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=ListView");
+  const list = page.locator('[data-x-name="InvertedListView"]');
+  const items = list.locator("winui-list-view-item");
+  // The constructor seeds the first message so the list is not empty, and the panel
+  // aligns to the bottom.
+  await expect(items).toHaveCount(1, { timeout: 10_000 });
+  await expect(items.first()).toContainText("Message 1");
+  await expect(list).toHaveAttribute("panel-alignment", "end");
+
+  // The buttons carry no x:Name, so the test finds them by content the way the binder does.
+  const clickButton = (label: string) =>
+    page.evaluate((text) => {
+      const list = document.querySelector('[data-x-name="InvertedListView"]');
+      const button = [
+        ...(list?.closest(".x-example")?.querySelectorAll("winui-button") ?? []),
+      ].find((candidate) => candidate.textContent?.trim() === text);
+      (button as HTMLElement | undefined)?.click();
+    }, label);
+
+  // Send Message adds the next right-aligned message; Receive Message a left-aligned one.
+  await clickButton("Send Message");
+  await expect(items).toHaveCount(2);
+  await expect(items.last()).toContainText("Message 2");
+  await clickButton("Receive Message");
+  await expect(items).toHaveCount(3);
+  await expect(items.nth(2)).toContainText("Message 3");
+
+  // KeepLastItemInView: the newest message stays in view at the bottom of the list.
+  await expect
+    .poll(() =>
+      list.evaluate((el) => {
+        const scroller = el.renderRoot.querySelector(".items");
+        const last = el.querySelectorAll("winui-list-view-item");
+        const lastRect = last[last.length - 1].getBoundingClientRect();
+        return Math.abs(lastRect.bottom - scroller.getBoundingClientRect().bottom);
+      }),
+    )
+    .toBeLessThan(20);
+});
+
 test("the ScrollIntoView example scrolls the list to the chosen index", async ({ page }) => {
   await page.setViewportSize({ width: 1400, height: 900 });
   await page.goto("/index.html?w=1200&h=800&theme=light&page=ListView");

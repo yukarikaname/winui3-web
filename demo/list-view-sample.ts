@@ -278,6 +278,63 @@ export function bindListViewSample(names: Map<string, HTMLElement>) {
     update();
   }
 
+  /* ListViewPage.xaml's inverted example: InvertedListView aligns its ItemsStackPanel to
+     the bottom with KeepLastItemInView, the MessageViewTemplate bubbles each message in a
+     350px SystemColorHighlight panel -- the accent pair here, the legacy highlight resolves
+     to the theme accent -- and the Send/Receive buttons add right- and left-aligned
+     "Message N" rows (ListViewPage.xaml.cs:35-40, 307-320). The constructor seeds the
+     first message so the list is not empty. */
+  const inverted = names.get("InvertedListView") as
+    (HTMLElement & { panelAlignment: string }) | undefined;
+  if (inverted && inverted.tagName === "WINUI-LIST-VIEW") {
+    inverted.panelAlignment = "end";
+    const formatNow = () => {
+      const date = new Date();
+      const hours = date.getHours() % 12 || 12;
+      return `${date.getMonth() + 1}/${date.getDate()}/${date.getFullYear()} ${hours}:${String(date.getMinutes()).padStart(2, "0")}:${String(date.getSeconds()).padStart(2, "0")} ${date.getHours() < 12 ? "AM" : "PM"}`;
+    };
+    let messageNumber = 0;
+    const addMessage = (justify: "flex-start" | "flex-end") => {
+      messageNumber += 1;
+      const item = document.createElement("winui-list-view-item");
+      const grid = document.createElement("div");
+      Object.assign(grid.style, { margin: "4px", display: "flex", justifyContent: justify });
+      const bubble = document.createElement("div");
+      Object.assign(bubble.style, {
+        width: "350px",
+        minHeight: "75px",
+        padding: "0 0 10px 10px",
+        background: "var(--winui-accent)",
+        borderRadius: "4px",
+        color: "var(--winui-text-on-accent)",
+      });
+      const text = document.createElement("div");
+      text.textContent = `Message ${messageNumber}`;
+      Object.assign(text.style, { padding: "10px 0 0", fontSize: "20px" });
+      const date = document.createElement("div");
+      date.textContent = formatNow();
+      Object.assign(date.style, { padding: "0 0 10px", fontSize: "15px" });
+      bubble.append(text, date);
+      grid.append(bubble);
+      item.append(grid);
+      inverted.append(item);
+      /* KeepLastItemInView: the newest message stays in view. The bind-time seed runs
+         before the element's first update, so its render root does not exist yet -- the
+         bottom-aligned spacer already shows it, and later additions scroll for real. */
+      const renderRoot = (inverted as unknown as HTMLElement & { renderRoot?: ShadowRoot })
+        .renderRoot;
+      const scroller = renderRoot?.querySelector<HTMLElement>(".items");
+      if (scroller) scroller.scrollTop = scroller.scrollHeight;
+    };
+    addMessage("flex-end");
+    const buttonFor = (label: string) =>
+      [...(inverted.closest(".x-example")?.querySelectorAll("winui-button") ?? [])].find(
+        (candidate) => candidate.textContent?.trim() === label,
+      );
+    buttonFor("Send Message")?.addEventListener("click", () => addMessage("flex-end"));
+    buttonFor("Receive Message")?.addEventListener("click", () => addMessage("flex-start"));
+  }
+
   /* ScrollIntoViewButton_Click scrolls the list to the NumberBox's index with the
      Alignment combo's choice -- Leading to the start edge, Default centred
      (ListViewPage.xaml.cs:382-396). The button carries no x:Name, so its content locates

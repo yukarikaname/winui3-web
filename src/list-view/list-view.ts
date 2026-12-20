@@ -36,6 +36,12 @@ export class WinUIListView extends WinUIElement {
         overflow-y: auto;
         overscroll-behavior: contain;
       }
+      /* The bottom-aligned panel grows a spacer while the content is short; once the list
+         overflows the spacer collapses to zero and scrolling still starts at the top. */
+      :host([panel-alignment="end"]) .items::before {
+        content: "";
+        flex: 1 0 auto;
+      }
       :host([items-panel="horizontal" i]) .items {
         flex-direction: row;
         overflow-x: auto;
@@ -85,6 +91,10 @@ export class WinUIListView extends WinUIElement {
   @state() private items: HTMLElement[] = [];
   private chosen = new Set<number>();
   private anchor = -1;
+
+  /* ListViewPage.xaml's inverted example aligns its ItemsStackPanel to the bottom
+     (VerticalAlignment="Bottom"); "end" pushes the items down while the list is short. */
+  @property({ attribute: "panel-alignment", reflect: true }) panelAlignment = "start";
 
   protected override render() {
     return html`<div class="items" role="listbox"><slot></slot></div>`;

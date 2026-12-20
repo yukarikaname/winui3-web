@@ -9582,6 +9582,16 @@
               "default": "-1"
             },
             {
+              "kind": "field",
+              "name": "panelAlignment",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"start\"",
+              "attribute": "panel-alignment",
+              "reflects": true
+            },
+            {
               "kind": "method",
               "name": "readItems",
               "privacy": "private"
@@ -9869,6 +9879,14 @@
               },
               "default": "false",
               "fieldName": "showsScrollingPlaceholders"
+            },
+            {
+              "name": "panel-alignment",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"start\"",
+              "fieldName": "panelAlignment"
             }
           ],
           "superclass": {
