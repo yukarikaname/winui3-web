@@ -15749,7 +15749,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-rating-control`: five stars that report a value.\n\nRatingControl_themeresources.xaml gives the glyphs and brushes: `MUX_RatingControlDefaultFontInfo`\nuses E735 for a set star and E734 for a clear one, `RatingControlSelectedForeground` is the\naccent, `RatingControlUnselectedForeground` is TextFillColorSecondary and\n`RatingControlPlaceholderForeground` is TextFillColorPrimary while the pointer is over the row.\nThe template's own comment fixes the item spacing at 8px; the glyph size comes from\nRatingItemFontInfo, which this checkout does not carry, so it is the `star-size` attribute.\n\nValue follows RatingControl.cpp: -1 (c_noValueSetSentinel) means no value is set, and\nPlaceholderValue is the display hint shown while no value is set -- UpdateRatingItemsAppearance\ncrops the foreground stars to the value, or to the placeholder when the value is unset, and\nthe Placeholder state paints them in RatingControlPlaceholderForeground. A fractional value\ncrops the last star to its fraction (the Gallery's slider steps by 0.5). The pointer-over\npercentage preview is not ported; hovering keeps the simpler brighten of the empty stars.",
+          "description": "`winui-rating-control`: five stars that report a value.\n\nRatingControl_themeresources.xaml gives the glyphs and brushes: `MUX_RatingControlDefaultFontInfo`\nuses E735 for a set star and E734 for a clear one, `RatingControlSelectedForeground` is the\naccent, `RatingControlUnselectedForeground` is TextFillColorSecondary and\n`RatingControlPlaceholderForeground` is TextFillColorPrimary. The template's own comment fixes\nthe item spacing at 8px; the glyph size comes from RatingItemFontInfo, which this checkout does\nnot carry, so it is the `star-size` attribute.\n\nValue follows RatingControl.cpp: -1 (c_noValueSetSentinel) means no value is set, and\nPlaceholderValue is the display hint shown while no value is set -- UpdateRatingItemsAppearance\ncrops the foreground stars to the value, or to the placeholder when the value is unset, and\nthe Placeholder state paints them in RatingControlPlaceholderForeground. A fractional value\ncrops the last star to its fraction (the Gallery's slider steps by 0.5).\n\nThe pointer-over preview follows the same function: over the row, the foreground shows\nceil(mousePercentage * MaxRating()) stars -- in the accent when a value is set (PointerOverSet\nkeeps RatingControlSelectedForeground), in ControlAltFillColorTertiary when none is (the\nPointerOverPlaceholder/Unselected states) -- and the empty stars never brighten. The handlers\ngate on IsReadOnly (RatingControl.cpp:838,855).",
           "name": "WinUIRatingControl",
           "members": [
             {
@@ -15829,6 +15829,26 @@
               "default": "true",
               "attribute": "is-clear-enabled",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hoverFraction",
+              "type": {
+                "text": "number | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The pointer's position across the star row, 0..1; null when it stands off."
+            },
+            {
+              "kind": "field",
+              "name": "onPointerMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onPointerLeave",
+              "privacy": "private"
             },
             {
               "kind": "method",

@@ -1,6 +1,6 @@
 import { css, html } from "lit";
 import { unsafeSVG } from "lit/directives/unsafe-svg.js";
-import { customElement, property } from "lit/decorators.js";
+import { customElement, property, state } from "lit/decorators.js";
 import { WinUIElement, resetStyles } from "../internal/base.js";
 import { iconMarkup } from "../internal/icons.js";
 
@@ -10,16 +10,21 @@ import { iconMarkup } from "../internal/icons.js";
  * RatingControl_themeresources.xaml gives the glyphs and brushes: `MUX_RatingControlDefaultFontInfo`
  * uses E735 for a set star and E734 for a clear one, `RatingControlSelectedForeground` is the
  * accent, `RatingControlUnselectedForeground` is TextFillColorSecondary and
- * `RatingControlPlaceholderForeground` is TextFillColorPrimary while the pointer is over the row.
- * The template's own comment fixes the item spacing at 8px; the glyph size comes from
- * RatingItemFontInfo, which this checkout does not carry, so it is the `star-size` attribute.
+ * `RatingControlPlaceholderForeground` is TextFillColorPrimary. The template's own comment fixes
+ * the item spacing at 8px; the glyph size comes from RatingItemFontInfo, which this checkout does
+ * not carry, so it is the `star-size` attribute.
  *
  * Value follows RatingControl.cpp: -1 (c_noValueSetSentinel) means no value is set, and
  * PlaceholderValue is the display hint shown while no value is set -- UpdateRatingItemsAppearance
  * crops the foreground stars to the value, or to the placeholder when the value is unset, and
  * the Placeholder state paints them in RatingControlPlaceholderForeground. A fractional value
- * crops the last star to its fraction (the Gallery's slider steps by 0.5). The pointer-over
- * percentage preview is not ported; hovering keeps the simpler brighten of the empty stars.
+ * crops the last star to its fraction (the Gallery's slider steps by 0.5).
+ *
+ * The pointer-over preview follows the same function: over the row, the foreground shows
+ * ceil(mousePercentage * MaxRating()) stars -- in the accent when a value is set (PointerOverSet
+ * keeps RatingControlSelectedForeground), in ControlAltFillColorTertiary when none is (the
+ * PointerOverPlaceholder/Unselected states) -- and the empty stars never brighten. The handlers
+ * gate on IsReadOnly (RatingControl.cpp:838,855).
  */
 @customElement("winui-rating-control")
 export class WinUIRatingControl extends WinUIElement {
@@ -56,8 +61,11 @@ export class WinUIRatingControl extends WinUIElement {
       .fill.placeholder {
         color: var(--winui-text-primary);
       }
-      :host(:hover) button {
-        color: var(--winui-text-primary);
+      /* The pointer over an unset row previews in ControlAltFillColorTertiary; the empty
+         stars keep their secondary colour -- the template's states only repaint the
+         foreground presenter. */
+      .fill.hover-unset {
+        color: var(--winui-control-alt-fill-tertiary);
       }
       :host([disabled]) button {
         color: var(--winui-text-disabled);
@@ -90,12 +98,62 @@ export class WinUIRatingControl extends WinUIElement {
   @property({ type: Boolean, attribute: "is-read-only", reflect: true }) isReadOnly = false;
   @property({ type: Boolean, attribute: "is-clear-enabled", reflect: true }) isClearEnabled = true;
 
+  /** The pointer's position across the star row, 0..1; null when it stands off. */
+  @state() private hoverFraction: number | null = null;
+
+  protected override firstUpdated() {
+    this.addEventListener("pointermove", this.onPointerMove);
+    this.addEventListener("pointerleave", this.onPointerLeave);
+  }
+
+  override disconnectedCallback() {
+    this.removeEventListener("pointermove", this.onPointerMove);
+    this.removeEventListener("pointerleave", this.onPointerLeave);
+    super.disconnectedCallback();
+  }
+
+  private onPointerMove = (event: PointerEvent) => {
+    const buttons = this.renderRoot.querySelectorAll("button");
+    const first = buttons[0] as HTMLElement | undefined;
+    const last = buttons[buttons.length - 1] as HTMLElement | undefined;
+    if (!first || !last) return;
+    const left = first.getBoundingClientRect().left;
+    // CalculateActualRatingWidth: the star row without the caption; the percentage runs from
+    // the first item across the row (RatingControl.cpp:845). Past its edge the background
+    // stack panel sees no pointer, so the preview stands down.
+    const width = last.getBoundingClientRect().right - left;
+    if (width <= 0) return;
+    const x = event.clientX - left;
+    this.hoverFraction = x < 0 || x > width ? null : Math.min(1, Math.max(0, x / width));
+  };
+
+  private onPointerLeave = () => {
+    this.hoverFraction = null;
+  };
+
   protected override render() {
     const hasValue = this.value > -1;
     // UpdateRatingItemsAppearance: the set value wins; the placeholder shows while no value is
     // set; with neither, the foreground is cropped out entirely.
     const hasPlaceholder = !hasValue && this.placeholderValue > -1;
-    const shown = hasValue ? this.value : hasPlaceholder ? this.placeholderValue : 0;
+    // The hover handlers gate on IsReadOnly, and a disabled control takes no pointer.
+    const hovering = this.hoverFraction !== null && !this.isReadOnly && !this.disabled;
+    const shown = hovering
+      ? Math.ceil(this.hoverFraction! * this.max)
+      : hasValue
+        ? this.value
+        : hasPlaceholder
+          ? this.placeholderValue
+          : 0;
+    const fillKind = hovering
+      ? hasValue
+        ? ""
+        : " hover-unset"
+      : hasValue
+        ? ""
+        : hasPlaceholder
+          ? " placeholder"
+          : "";
     return html`
       ${Array.from({ length: this.max }, (_, index) => {
         const fill = Math.min(1, Math.max(0, shown - index));
@@ -110,9 +168,7 @@ export class WinUIRatingControl extends WinUIElement {
             ${unsafeSVG(iconMarkup("FavoriteStar"))}
             ${
               fill > 0
-                ? html`<span
-                    class=${"fill" + (hasValue ? "" : " placeholder")}
-                    style="width: ${fill * 100}%"
+                ? html`<span class=${"fill" + fillKind} style="width: ${fill * 100}%"
                     >${unsafeSVG(iconMarkup("FavoriteStarFill"))}</span
                   >`
                 : null
