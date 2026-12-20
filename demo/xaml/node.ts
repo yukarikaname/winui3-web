@@ -63,14 +63,35 @@ export function color(value: string): string {
   return "#" + value.slice(3) + value.slice(1, 3);
 }
 
-function thickness(node: XbfNode, name: string): number[] | undefined {
+function thicknessValues(node: XbfNode, name: string): number[] | undefined {
   const value = node.p[name] as { m?: number[] } | undefined;
   return value && Array.isArray(value.m) ? value.m : undefined;
 }
 
-/** Margin, Padding, BorderThickness and CornerRadius are all box values. */
+/**
+ * Margin, Padding and BorderThickness are Thickness. The dump keeps XAML's order: four values
+ * are left, top, right, bottom; two values are left/right and top/bottom; one value is used all
+ * around (StringConversions.cpp, ThicknessFromString). CSS writes the sides top, right, bottom,
+ * left, so expand to the four sides first and reorder -- joining the dump straight through
+ * rotated every asymmetric margin by 90 degrees.
+ */
+export function thicknessBox(node: XbfNode, name: string): string {
+  const parts = thicknessValues(node, name);
+  if (!parts?.length) {
+    const value = num(node, name);
+    return value === undefined ? "" : value + "px";
+  }
+  const [left, top = left, right = left, bottom = top] = parts;
+  return [top, right, bottom, left].map((part) => part + "px").join(" ");
+}
+
+/**
+ * CornerRadius is not a Thickness: four values are topLeft, topRight, bottomRight, bottomLeft
+ * (CornerRadius.cpp, CornerRadiusFromString), which is the CSS border-radius order, so the
+ * dump's order joins straight through.
+ */
 export function box(node: XbfNode, name: string): string {
-  const parts = thickness(node, name);
+  const parts = thicknessValues(node, name);
   if (parts) return parts.map((part) => part + "px").join(" ");
   const value = num(node, name);
   return value === undefined ? "" : value + "px";
@@ -168,9 +189,9 @@ export function frame(node: XbfNode, el: HTMLElement) {
     const value = num(node, name);
     if (value !== undefined) el.style[css] = value + "px";
   }
-  const margin = box(node, "Margin");
+  const margin = thicknessBox(node, "Margin");
   if (margin) el.style.margin = margin;
-  const padding = box(node, "Padding");
+  const padding = thicknessBox(node, "Padding");
   if (padding) el.style.padding = padding;
 
   const align = enumValue(node, "HorizontalAlignment");
@@ -185,7 +206,7 @@ export function frame(node: XbfNode, el: HTMLElement) {
   paint(node, el, "Background", "background");
   paint(node, el, "Foreground", "color");
   paint(node, el, "BorderBrush", "borderColor");
-  const border = box(node, "BorderThickness");
+  const border = thicknessBox(node, "BorderThickness");
   if (border) el.style.borderStyle = "solid";
   if (border) el.style.borderWidth = border;
   const radius = box(node, "CornerRadius");
