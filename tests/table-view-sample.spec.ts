@@ -1,0 +1,28 @@
+import { test, expect } from "@playwright/test";
+
+test("the TableView page fills its flat tables and they behave", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=TableView");
+  const basic = page.locator('[data-x-name="BasicTable"]');
+  const rows = basic.locator("winui-table-view-row");
+  // CreateItems() publishes five items; the columns bind Id, Name, Category and Value.
+  await expect(rows).toHaveCount(5);
+  await expect(rows.first().locator("span")).toHaveText(["1", "Item 1", "Alpha", "25"]);
+  await expect(page.locator('[data-x-name="PresentationTable"] winui-table-view-row')).toHaveCount(
+    1000,
+  );
+
+  // The headers sort, and rows select.
+  await basic.locator(".header button").nth(3).click();
+  await expect
+    .poll(() =>
+      basic.evaluate((table) =>
+        [...table.querySelectorAll("winui-table-view-row")].map(
+          (row) => (row as HTMLElement).children[3]?.textContent,
+        ),
+      ),
+    )
+    .toEqual(["10", "25", "50", "80", "100"]);
+  await rows.nth(1).click();
+  await expect(basic.locator("winui-table-view-row[selected]")).toHaveCount(1);
+});

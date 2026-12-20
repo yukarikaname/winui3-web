@@ -59,6 +59,7 @@ import { bindPopupSample } from "./popup-sample.js";
 import { bindComboBoxSample } from "./combo-box-sample.js";
 import { bindBreadcrumbBarSample } from "./breadcrumb-bar-sample.js";
 import { bindNotificationSamples } from "./notification-sample.js";
+import { bindTableViewSample } from "./table-view-sample.js";
 import { bindAnimatedIconSample } from "./animated-icon-sample.js";
 import { bindInkSample } from "./ink-sample.js";
 import { bindItemsViewSample } from "./items-view-sample.js";
@@ -924,6 +925,15 @@ function control(node: XbfNode, name: string): HTMLElement | null {
           .filter(Boolean)
           .join(","),
       );
+      /* Each column's Binding names the item field its cells carry; the page's rows are
+         filled from that map once the items exist (demo/table-view-sample.ts). */
+      const paths = columns
+        .map((column: XbfNode) => {
+          const binding = (column.c || []).find((child) => child.t === "Binding");
+          return binding ? str(binding, "Path") : "";
+        })
+        .join(",");
+      if (paths) el.dataset.columnPaths = paths;
     }
     for (const [property, attribute] of [
       ["CanUserSortColumns", "can-user-sort-columns"],
@@ -1602,6 +1612,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindComboBoxSample(context.names);
     bindBreadcrumbBarSample(context.names);
     bindNotificationSamples(context.names);
+    bindTableViewSample(context.names);
     bindAnimatedIconSample(context.names);
     bindInkSample(root, context.names);
     bindItemsViewSample(context.names);
