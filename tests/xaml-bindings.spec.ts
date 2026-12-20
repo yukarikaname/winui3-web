@@ -130,6 +130,8 @@ test("the XamlCompInterop font size and margin sliders drive their target", asyn
 test("the RatingControl pointer-over preview follows UpdateRatingItemsAppearance", async ({
   page,
 }) => {
+  // The page, its bindings and every hover poll add up on a loaded runner.
+  test.setTimeout(90_000);
   await open(page, "RatingControl");
   const rating = page.locator(".sample-frame winui-rating-control").first();
   const row = await rating.evaluate((el: any) => {
@@ -138,42 +140,41 @@ test("the RatingControl pointer-over preview follows UpdateRatingItemsAppearance
     const last = buttons[buttons.length - 1].getBoundingClientRect();
     return { left: first.left, right: last.right, midY: first.top + first.height / 2 };
   });
-  const hoverAt = async (fraction: number) => {
-    await page.mouse.move(row.left + (row.right - row.left) * fraction, row.midY);
-    await page.waitForTimeout(150);
-    return rating.evaluate((el: any) =>
+  const fills = () =>
+    rating.evaluate((el: any) =>
       [...el.renderRoot.querySelectorAll(".fill")].map((fill: any) => fill.className),
     );
+  const hoverAt = async (fraction: number, count: number) => {
+    await page.mouse.move(row.left + (row.right - row.left) * fraction, row.midY);
+    await expect.poll(async () => (await fills()).length).toBe(count);
+    return fills();
+  };
+  const leave = async (count: number) => {
+    await page.mouse.move(row.left - 40, row.midY);
+    await expect.poll(async () => (await fills()).length).toBe(count);
   };
   // The example has no value and no placeholder: the pointer previews ceil(fraction * max)
   // stars in the pointer-over tertiary; the empty stars keep their secondary colour.
-  const halfway = await hoverAt(0.5);
-  expect(halfway).toHaveLength(3);
+  const halfway = await hoverAt(0.5, 3);
   expect(halfway.every((name: string) => name.includes("hover-unset"))).toBe(true);
-  expect(await hoverAt(0.95)).toHaveLength(5);
-  await page.mouse.move(row.left - 40, row.midY);
-  await page.waitForTimeout(150);
-  expect(await rating.evaluate((el: any) => el.renderRoot.querySelectorAll(".fill").length)).toBe(
-    0,
-  );
+  await hoverAt(0.95, 5);
+  await leave(0);
 
   // With a value set, the preview keeps the accent (PointerOverSet) -- no hover-unset class.
   await rating.evaluate((el: any) => el.renderRoot.querySelectorAll("button")[2].click());
-  await page.waitForTimeout(150);
-  const overValue = await hoverAt(0.9);
-  expect(overValue).toHaveLength(5);
+  await expect.poll(async () => (await fills()).length).toBe(3);
+  const overValue = await hoverAt(0.9, 5);
   expect(overValue.some((name: string) => name.includes("hover-unset"))).toBe(false);
-  await page.mouse.move(row.left - 40, row.midY);
-  await page.waitForTimeout(150);
-  expect(await rating.evaluate((el: any) => el.renderRoot.querySelectorAll(".fill").length)).toBe(
-    3,
-  );
+  await leave(3);
 
   // The hover handlers gate on IsReadOnly (RatingControl.cpp:838,855): no preview moves.
   const example = page.locator(".x-example").filter({ has: rating }).first();
   await example.locator("winui-checkbox", { hasText: "IsReadOnly" }).click();
   await page.waitForTimeout(200);
-  expect(await hoverAt(0.5)).toHaveLength(3);
+  // Hovering at 90% would preview five stars if the gate were open; the value holds at three.
+  await page.mouse.move(row.left + (row.right - row.left) * 0.9, row.midY);
+  await page.waitForTimeout(250);
+  expect(await fills()).toHaveLength(3);
 });
 
 test("the RatingControl placeholder example follows its slider", async ({ page }) => {
