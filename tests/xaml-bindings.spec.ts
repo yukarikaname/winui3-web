@@ -168,11 +168,19 @@ test("the RatingControl pointer-over preview follows UpdateRatingItemsAppearance
   await leave(3);
 
   // The hover handlers gate on IsReadOnly (RatingControl.cpp:838,855): no preview moves.
-  const example = page.locator(".x-example").filter({ has: rating }).first();
-  await example.locator("winui-checkbox", { hasText: "IsReadOnly" }).click();
-  await page.waitForTimeout(200);
+  // The locator chain never resolved on the loaded runners, so the checkbox flips through
+  // the DOM the way the page's own binding sees it -- the host carries the click handler --
+  // and the poll proves the OneWay binding reached the control.
+  await page.evaluate(() => {
+    const checkbox = [...document.querySelectorAll("winui-checkbox")].find((candidate) =>
+      (candidate.textContent ?? "").includes("IsReadOnly"),
+    );
+    (checkbox as HTMLElement | undefined)?.click();
+  });
+  await expect.poll(() => rating.evaluate((el: any) => el.isReadOnly)).toBe(true);
   // Hovering at 90% would preview five stars if the gate were open; the value holds at three.
   await page.mouse.move(row.left + (row.right - row.left) * 0.9, row.midY);
+  await expect.poll(async () => (await fills()).length).toBe(3);
   await page.waitForTimeout(250);
   expect(await fills()).toHaveLength(3);
 });
