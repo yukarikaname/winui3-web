@@ -64,3 +64,34 @@ test("the samples carry PlaceholderText and Caption", async ({ page }) => {
   await page.goto("/index.html?w=1200&h=800&theme=light&page=RatingControl");
   await expect(page.locator(".sample-frame winui-rating-control .caption").first()).toBeVisible();
 });
+
+test("plain font size, weight and alignment reach the text block", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=AccessibilityColorContrast");
+  // The component manages its font styles from its attributes -- inline styles the renderer
+  // used to set were wiped by its updated() -- so the XAML values arrive as attributes.
+  const computed = (attribute: string, value: string, property: "fontSize" | "fontWeight") =>
+    page.evaluate(
+      ([name, wanted, prop]) => {
+        const block = [...document.querySelectorAll(".sample-frame winui-text-block")].find(
+          (el) => el.getAttribute(name) === wanted,
+        );
+        return block ? getComputedStyle(block)[prop] : null;
+      },
+      [attribute, value, property] as const,
+    );
+  await expect.poll(() => computed("font-size", "18", "fontSize")).toBe("18px");
+  expect(await computed("font-weight", "Bold", "fontWeight")).toBe("700");
+
+  // TextAlignment Center=0 (coretypes2.idl) renders centered.
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=ProgressBar");
+  await page.waitForSelector(".sample-frame");
+  await page.waitForTimeout(500);
+  const alignment = await page.evaluate(() => {
+    const block = [...document.querySelectorAll(".sample-frame winui-text-block")].find(
+      (el) => el.getAttribute("text-alignment") === "0",
+    );
+    return block ? getComputedStyle(block).textAlign : null;
+  });
+  expect(alignment).toBe("center");
+});

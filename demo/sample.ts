@@ -10,7 +10,6 @@ import { iconPaths } from "../src/internal/icons.generated.js";
 import { assetUrl } from "./base.js";
 import {
   RAMP,
-  WEIGHT,
   box,
   childNodes,
   color,
@@ -237,16 +236,23 @@ function textBlock(node: XbfNode): HTMLElement {
   el.textContent = str(node, "Text") || (typeof inline === "string" ? inline : "");
   // A plain TextBlock is Body; BaseTextBlockStyle is the SemiBold style samples name.
   el.setAttribute("size", RAMP[resourceKey(node, "Style")] ?? "body");
+  /* The component manages its own font styles from its properties -- inline styles set here
+     are wiped by its updated() -- so the XAML values go in as the attributes it reads. The
+     TextAlignment enum is Center=0, Left/Start=1, Right/End=2, Justify=3
+     (coretypes2.idl); the component's map already reads those numbers. */
   const weight = node.p.FontWeight;
-  if (typeof weight === "string") el.style.fontWeight = WEIGHT[weight] ?? weight;
+  if (typeof weight === "string") el.setAttribute("font-weight", weight);
   const size = num(node, "FontSize");
-  if (size !== undefined) el.style.fontSize = size + "px";
+  if (size !== undefined) el.setAttribute("font-size", String(size));
   const family = str(node, "FontFamily");
   if (family)
-    el.style.fontFamily = family === "Consolas" ? "Consolas, ui-monospace, monospace" : family;
+    el.setAttribute(
+      "font-family",
+      family === "Consolas" ? "Consolas, ui-monospace, monospace" : family,
+    );
   if (enumValue(node, "TextWrapping") !== undefined) el.setAttribute("wrap", "true");
   const align = enumValue(node, "TextAlignment");
-  if (align !== undefined) el.style.textAlign = ["left", "center", "right", "justify"][align] ?? "";
+  if (align !== undefined) el.setAttribute("text-alignment", String(align));
   frame(node, el);
   return el;
 }

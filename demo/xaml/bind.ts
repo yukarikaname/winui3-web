@@ -275,6 +275,17 @@ function apply(el: HTMLElement, property: string, value: unknown): boolean {
       ] = numeric;
       return true;
     }
+    case "FontSize": {
+      // TextBlock.FontSize from a slider or combo. winui-text-block manages its own font-size
+      // from its property and wipes inline styles, so the property is the way in when the
+      // element carries one; anything else takes the inline style.
+      const numeric = Number(value);
+      if (Number.isNaN(numeric)) return false;
+      const host = el as HTMLElement & { fontSize?: string };
+      if ("fontSize" in host) host.fontSize = numeric + "px";
+      else el.style.fontSize = numeric + "px";
+      return true;
+    }
     default:
       return false;
   }
@@ -340,7 +351,7 @@ export function bindSample(nodes: XbfNode[], names: Map<string, HTMLElement>) {
   };
 
   for (const source of new Set(live.flatMap((entry) => [...entry.sources]))) {
-    for (const name of ["change", "input", "toggled"]) {
+    for (const name of ["change", "input", "toggled", "selection-change"]) {
       source.addEventListener(name, () => refresh(source));
     }
   }
