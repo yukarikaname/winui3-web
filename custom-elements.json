@@ -6492,10 +6492,18 @@
         },
         {
           "kind": "js",
+          "name": "WinUITableViewGroup",
+          "declaration": {
+            "name": "WinUITableViewGroup",
+            "module": "./table-view/table-view-group.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "WinUITableViewRow",
           "declaration": {
             "name": "WinUITableViewRow",
-            "module": "./table-view/table-view.js"
+            "module": "./table-view/table-view-row.js"
           }
         },
         {
@@ -18270,11 +18278,269 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/table-view/table-view-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`winui-table-view-group`: the header band TableViewSource.GroupBy interleaves over its rows.\n\nTableView.xaml:575-749 owns the chrome and the chevron (PART_ExpanderGutter 12px wide,\nTableViewGroupExpanderSpacing 4, glyph E76C collapsed / E70D expanded at FontSize 12); the\ncontent is KeyText plus the ItemCountText \"(n)\" at spacing 8 (TableView.xaml:603-614). The\ndensity metrics come from TableView_themeresources.xaml:59-69 (min height 24/32/40, padding\n4,2,12,2 / 4,6,12,6 / 4,10,12,10, text padding 0,1,0,3 / 0,5,0,7 / 0,9,0,11) and the\nbrushes from TabularSurfaces_themeresources.xaml:86-95. The whole band is the toggle target --\nno inner Button (TableViewGroupHeader.h) -- and a focused band answers Enter/Space to toggle\nand Right/Left to expand or collapse, matching TreeViewItem.",
+          "name": "WinUITableViewGroup",
+          "members": [
+            {
+              "kind": "field",
+              "name": "groupId",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The identity rows reference through their data-group.",
+              "attribute": "group-id"
+            },
+            {
+              "kind": "field",
+              "name": "key",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The group key as TableViewGroupInfo.KeyText publishes it.",
+              "attribute": "key"
+            },
+            {
+              "kind": "field",
+              "name": "itemCount",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "item-count"
+            },
+            {
+              "kind": "field",
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "expanded",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "syncAria",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "toggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onKeyDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "group-id",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The identity rows reference through their data-group.",
+              "fieldName": "groupId"
+            },
+            {
+              "name": "key",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The group key as TableViewGroupInfo.KeyText publishes it.",
+              "fieldName": "key"
+            },
+            {
+              "name": "item-count",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "itemCount"
+            },
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "expanded"
+            }
+          ],
+          "superclass": {
+            "name": "WinUIElement",
+            "module": "/src/internal/base.js"
+          },
+          "tagName": "winui-table-view-group",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-table-view-group",
+          "declaration": {
+            "name": "WinUITableViewGroup",
+            "module": "src/table-view/table-view-group.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUITableViewGroup",
+          "declaration": {
+            "name": "WinUITableViewGroup",
+            "module": "src/table-view/table-view-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/table-view/table-view-row.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One row: the slot holds the cells, which share the view's column template.",
+          "name": "WinUITableViewRow",
+          "members": [
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "expandable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "expandable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "expanded",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "depth",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "depth"
+            },
+            {
+              "kind": "field",
+              "name": "toggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "selected"
+            },
+            {
+              "name": "expandable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "expandable"
+            },
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "expanded"
+            },
+            {
+              "name": "depth",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "depth"
+            }
+          ],
+          "superclass": {
+            "name": "WinUIElement",
+            "module": "/src/internal/base.js"
+          },
+          "tagName": "winui-table-view-row",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-table-view-row",
+          "declaration": {
+            "name": "WinUITableViewRow",
+            "module": "src/table-view/table-view-row.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUITableViewRow",
+          "declaration": {
+            "name": "WinUITableViewRow",
+            "module": "src/table-view/table-view-row.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/table-view/table-view.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A header row over slotted TableViewRow elements.",
+          "description": "A header row over slotted TableViewRow and TableViewGroup elements.",
           "name": "WinUITableView",
           "members": [
             {
@@ -18424,12 +18690,22 @@
             },
             {
               "kind": "method",
+              "name": "groups",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "WinUITableViewGroup[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "syncRows",
               "privacy": "private"
             },
             {
               "kind": "method",
-              "name": "syncHierarchy",
+              "name": "syncVisibility",
               "privacy": "private",
               "parameters": [
                 {
@@ -18439,7 +18715,51 @@
                   }
                 }
               ],
-              "description": "A hierarchical row shows only while every ancestor is expanded -- TableViewSource.ParentBy\nlinks the rows by data-id/data-parent, and rows without a parent are flat and always show."
+              "description": "A row shows only while every ancestor in its hierarchy is expanded --\nTableViewSource.ParentBy links rows by data-id/data-parent -- and while its group band\n(data-group -> group-id) is expanded. Rows without either link are flat and always show."
+            },
+            {
+              "kind": "method",
+              "name": "expandAllGroups",
+              "description": "TableView.ExpandAllGroups/CollapseAllGroups: the group headers only, hierarchy untouched."
+            },
+            {
+              "kind": "method",
+              "name": "collapseAllGroups"
+            },
+            {
+              "kind": "method",
+              "name": "expandAllRows",
+              "description": "TableView.ExpandAllRows/CollapseAllRows: the hierarchy rows; group headers stay as they are."
+            },
+            {
+              "kind": "method",
+              "name": "collapseAllRows"
+            },
+            {
+              "kind": "method",
+              "name": "setGroupsExpanded",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "expanded",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "setRowsExpanded",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "expanded",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
             },
             {
               "kind": "method",
@@ -18600,105 +18920,6 @@
           },
           "tagName": "winui-table-view",
           "customElement": true
-        },
-        {
-          "kind": "class",
-          "description": "One row: the slot holds the cells, which share the view's column template.",
-          "name": "WinUITableViewRow",
-          "members": [
-            {
-              "kind": "field",
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "expandable",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "expandable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "expanded",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "expanded",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "depth",
-              "type": {
-                "text": "number"
-              },
-              "default": "0",
-              "attribute": "depth"
-            },
-            {
-              "kind": "field",
-              "name": "toggle",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "syncAppearance",
-              "inheritedFrom": {
-                "name": "WinUIElement",
-                "module": "src/internal/base.ts"
-              }
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "selected"
-            },
-            {
-              "name": "expandable",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "expandable"
-            },
-            {
-              "name": "expanded",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "expanded"
-            },
-            {
-              "name": "depth",
-              "type": {
-                "text": "number"
-              },
-              "default": "0",
-              "fieldName": "depth"
-            }
-          ],
-          "superclass": {
-            "name": "WinUIElement",
-            "module": "/src/internal/base.js"
-          },
-          "tagName": "winui-table-view-row",
-          "customElement": true
         }
       ],
       "exports": [
@@ -18711,26 +18932,10 @@
           }
         },
         {
-          "kind": "custom-element-definition",
-          "name": "winui-table-view-row",
-          "declaration": {
-            "name": "WinUITableViewRow",
-            "module": "src/table-view/table-view.ts"
-          }
-        },
-        {
           "kind": "js",
           "name": "WinUITableView",
           "declaration": {
             "name": "WinUITableView",
-            "module": "src/table-view/table-view.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "WinUITableViewRow",
-          "declaration": {
-            "name": "WinUITableViewRow",
             "module": "src/table-view/table-view.ts"
           }
         }

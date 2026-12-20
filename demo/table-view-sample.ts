@@ -19,7 +19,8 @@ interface ColumnSpec {
 }
 
 /* The tables whose columns bind to plain TableViewSampleItem fields. FilteringGrouping,
-   Hierarchy, Live and the templated CustomColumns carry other sources and stay as they are. */
+   Hierarchy, Live and the templated CustomColumns carry other sources and get their own
+   fillers below. */
 const FLAT_TABLES: Array<[string, number]> = [
   ["BasicTable", 5],
   ["ContextMenuTable", 5],
@@ -209,6 +210,101 @@ function fillHierarchyTable(table: HTMLElement) {
   table.replaceChildren(...rows);
 }
 
+/* FilteringGroupingTable: one TableViewSource filters and groups the same collection.
+   FilterBox_TextChanged trims the text and keeps items whose Name or Category contains it,
+   case-insensitively; ApplyGrouping groups by Category while the combo sits at index 1, the
+   gallery's default. Buckets keep first-appearance order (ShapingHelpers BucketizeToGroups)
+   and start expanded (RowExpansionModel m_defaultExpanded true). */
+type TableViewHost = HTMLElement & {
+  emptyTemplate: HTMLElement | null;
+  expandAllGroups(): void;
+  collapseAllGroups(): void;
+  expandAllRows(): void;
+  collapseAllRows(): void;
+};
+
+function fillFilteringGroupingTable(table: TableViewHost, names: Map<string, HTMLElement>) {
+  const specs = readColumns(table);
+  if (!specs.length) return;
+  const items = tableViewSetItems.slice(0, 12);
+
+  /* TableViewPage.xaml:162-169 -- the EmptyTemplate text shows when the filter keeps nothing. */
+  const empty = document.createElement("span");
+  empty.textContent = "No items match the filter.";
+  Object.assign(empty.style, { display: "block", margin: "24px", textAlign: "center" });
+  table.emptyTemplate = empty;
+
+  const rowOf = (item: Item, groupId?: string) => {
+    const row = document.createElement("winui-table-view-row");
+    if (groupId !== undefined) row.dataset.group = groupId;
+    for (const spec of specs) {
+      const cell = document.createElement("span");
+      cell.textContent = String((item as Record<string, unknown>)[spec.path] ?? "");
+      row.append(cell);
+    }
+    return row;
+  };
+
+  const rebuild = (filter: string, grouped: boolean) => {
+    const text = filter.trim().toLowerCase();
+    const kept = text
+      ? items.filter(
+          (item) =>
+            item.Name.toLowerCase().includes(text) || item.Category.toLowerCase().includes(text),
+        )
+      : items;
+    const nodes: HTMLElement[] = [];
+    if (grouped) {
+      const buckets = new Map<string, Item[]>();
+      for (const item of kept) {
+        const bucket = buckets.get(item.Category) ?? [];
+        bucket.push(item);
+        buckets.set(item.Category, bucket);
+      }
+      let groupId = 0;
+      for (const [category, bucketItems] of buckets) {
+        const header = document.createElement("winui-table-view-group") as HTMLElement & {
+          groupId: string;
+          key: string;
+          itemCount: number;
+        };
+        header.groupId = String(groupId);
+        header.key = category;
+        header.itemCount = bucketItems.length;
+        nodes.push(header);
+        for (const item of bucketItems) nodes.push(rowOf(item, String(groupId)));
+        groupId += 1;
+      }
+    } else {
+      for (const item of kept) nodes.push(rowOf(item));
+    }
+    table.replaceChildren(...nodes);
+  };
+
+  const box = names.get("FilterBox") as (HTMLElement & { value?: string }) | undefined;
+  const combo = names.get("GroupByComboBox");
+  /* ApplyGrouping reads SelectedIndex; the dump's 1 is Category, the gallery default. */
+  let grouped = combo ? Number(combo.getAttribute("selected-index") ?? "1") === 1 : true;
+  rebuild(box?.value ?? "", grouped);
+
+  box?.addEventListener("input", () => rebuild(box.value ?? "", grouped));
+  combo?.addEventListener("selection-change", (event) => {
+    grouped = (event as CustomEvent).detail !== "None";
+    rebuild(box?.value ?? "", grouped);
+  });
+
+  /* TableViewPage.xaml:190-201 wires the page's two group buttons to
+     TableView.ExpandAllGroups/CollapseAllGroups. The dump carries them without an x:Name, so
+     the aria-label the renderer took from their Name is what locates them. */
+  const example = table.closest(".x-example");
+  example
+    ?.querySelector('winui-button[aria-label="Expand all groups"]')
+    ?.addEventListener("click", () => table.expandAllGroups());
+  example
+    ?.querySelector('winui-button[aria-label="Collapse all groups"]')
+    ?.addEventListener("click", () => table.collapseAllGroups());
+}
+
 export function bindTableViewSample(names: Map<string, HTMLElement>) {
   for (const [name, count] of FLAT_TABLES) {
     const table = names.get(name);
@@ -247,5 +343,20 @@ export function bindTableViewSample(names: Map<string, HTMLElement>) {
   if (live) fillLiveTable(live);
 
   const hierarchy = names.get("HierarchyTable");
-  if (hierarchy) fillHierarchyTable(hierarchy);
+  if (hierarchy) {
+    fillHierarchyTable(hierarchy as TableViewHost);
+    /* The dump's Expand all rows / Collapse all rows buttons call TableView.ExpandAllRows and
+       CollapseAllRows (TableViewPage.xaml.cs:222-230); like the group buttons they carry no
+       x:Name, so the aria-label the renderer took from Name locates them. */
+    const example = hierarchy.closest(".x-example");
+    example
+      ?.querySelector('winui-button[aria-label="Expand all rows"]')
+      ?.addEventListener("click", () => (hierarchy as TableViewHost).expandAllRows());
+    example
+      ?.querySelector('winui-button[aria-label="Collapse all rows"]')
+      ?.addEventListener("click", () => (hierarchy as TableViewHost).collapseAllRows());
+  }
+
+  const filtering = names.get("FilteringGroupingTable");
+  if (filtering) fillFilteringGroupingTable(filtering as TableViewHost, names);
 }

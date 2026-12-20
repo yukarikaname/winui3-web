@@ -90,6 +90,76 @@ test("HierarchyTable nests its rows and the keys expand them", async ({ page }) 
       "Music",
       "Readme.md",
     ]);
+
+  // The page's buttons drive TableView.ExpandAllRows/CollapseAllRows.
+  await page.locator('winui-button[aria-label="Expand all rows"]').click();
+  await expect.poll(async () => (await visibleNames()).length).toBe(13);
+  await page.locator('winui-button[aria-label="Collapse all rows"]').click();
+  await expect.poll(async () => (await visibleNames()).length).toBe(4);
+});
+
+test("FilteringGroupingTable filters, groups and answers its buttons", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=TableView");
+  const table = page.locator('[data-x-name="FilteringGroupingTable"]');
+  const read = () =>
+    table.evaluate((el: any) => {
+      const kids = [...el.children];
+      const empty = el.renderRoot.querySelector(".empty");
+      return {
+        headers: kids
+          .filter((k: any) => k.tagName === "WINUI-TABLE-VIEW-GROUP")
+          .map((g: any) => `${g.key}(${g.itemCount})`),
+        visibleRows: kids.filter(
+          (k: any) => k.tagName === "WINUI-TABLE-VIEW-ROW" && !k.hasAttribute("hidden"),
+        ).length,
+        empty: empty && !empty.hidden ? (empty.textContent ?? "").trim() : null,
+      };
+    });
+  // ApplyGrouping groups by Category while the combo stays at its default index 1: the three
+  // categories in first-appearance order, every group open (m_defaultExpanded true).
+  await expect
+    .poll(read)
+    .toEqual({ headers: ["Alpha(4)", "Beta(4)", "Gamma(4)"], visibleRows: 12, empty: null });
+
+  // The page's buttons drive TableView.ExpandAllGroups/CollapseAllGroups.
+  await page.locator('winui-button[aria-label="Collapse all groups"]').click();
+  await expect.poll(async () => (await read()).visibleRows).toBe(0);
+  await page.locator('winui-button[aria-label="Expand all groups"]').click();
+  await expect.poll(async () => (await read()).visibleRows).toBe(12);
+
+  // The whole band is the toggle target: clicking Alpha hides its four rows and back.
+  await table.locator("winui-table-view-group").first().click();
+  await expect.poll(async () => (await read()).visibleRows).toBe(8);
+  await table.locator("winui-table-view-group").first().click();
+  await expect.poll(async () => (await read()).visibleRows).toBe(12);
+
+  // FilterBox_TextChanged keeps the items whose Name or Category contains the text.
+  await page.locator('[data-x-name="FilterBox"] input').first().click();
+  await page.keyboard.type("alpha");
+  await expect.poll(read).toEqual({ headers: ["Alpha(4)"], visibleRows: 4, empty: null });
+
+  // ...and the EmptyTemplate text shows when nothing matches. Backspace clears one character
+  // at a time: WebKit on macOS takes Meta+A for select-all, not Control+A.
+  for (let i = 0; i < 5; i++) await page.keyboard.press("Backspace");
+  await page.keyboard.type("zzz");
+  await expect
+    .poll(read)
+    .toEqual({ headers: [], visibleRows: 0, empty: "No items match the filter." });
+
+  // Switching the combo to None clears the grouping; the filter still applies. The combo is
+  // not editable, so its whole face is the combobox button (no separate chevron).
+  const combo = page.locator('[data-x-name="GroupByComboBox"]');
+  await combo.getByRole("combobox").click();
+  await page.getByRole("option", { name: "None", exact: true }).click();
+  await expect
+    .poll(read)
+    .toEqual({ headers: [], visibleRows: 0, empty: "No items match the filter." });
+
+  // Clearing the filter brings all twelve rows back, flat.
+  await page.locator('[data-x-name="FilterBox"] input').first().click();
+  for (let i = 0; i < 3; i++) await page.keyboard.press("Backspace");
+  await expect.poll(read).toEqual({ headers: [], visibleRows: 12, empty: null });
 });
 
 test("CustomColumnsTable renders its template cells", async ({ page }) => {

@@ -47,6 +47,9 @@
   --winui-text-on-accent: rgba(255, 255, 255, 1.000);
   --winui-card-stroke: rgba(0, 0, 0, 0.059);
   --winui-divider: rgba(0, 0, 0, 0.059);
+  /* TabularSurfaceGroupHeaderCountOpacity is not in the flattened palette; the values come from
+     Tabular's own surface dictionary (TabularSurfaces_themeresources.xaml:151 light, :93 dark). */
+  --winui-tabular-group-count-opacity: 0.70;
   --winui-tooltip-background: rgba(242, 242, 242, 1.000);
   --winui-solid-tertiary: rgba(249, 249, 249, 1.000);
   --winui-surface-stroke: rgba(117, 117, 117, 0.400);
@@ -138,6 +141,9 @@
     --winui-text-on-accent: rgba(0, 0, 0, 1.000);
     --winui-card-stroke: rgba(0, 0, 0, 0.098);
     --winui-divider: rgba(255, 255, 255, 0.082);
+    /* TabularSurfaces_themeresources.xaml:93 -- the count text sits at TextFillColorSecondary
+       over TextFillColorPrimary, which the source spells as an opacity. */
+    --winui-tabular-group-count-opacity: 0.77;
     --winui-tooltip-background: rgba(43, 43, 43, 1.000);
     --winui-solid-tertiary: rgba(40, 40, 40, 1.000);
     --winui-surface-stroke: rgba(117, 117, 117, 0.400);
@@ -228,6 +234,9 @@
   --winui-text-on-accent: rgba(0, 0, 0, 1.000);
   --winui-card-stroke: rgba(0, 0, 0, 0.098);
   --winui-divider: rgba(255, 255, 255, 0.082);
+  /* TabularSurfaces_themeresources.xaml:93 -- the count text sits at TextFillColorSecondary
+     over TextFillColorPrimary, which the source spells as an opacity. */
+  --winui-tabular-group-count-opacity: 0.77;
   --winui-tooltip-background: rgba(43, 43, 43, 1.000);
   --winui-solid-tertiary: rgba(40, 40, 40, 1.000);
   --winui-surface-stroke: rgba(117, 117, 117, 0.400);
