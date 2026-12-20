@@ -56,6 +56,7 @@ import { bindRichTextSample } from "./rich-text-sample.js";
 import { bindAnimatedIconSample } from "./animated-icon-sample.js";
 import { bindInkSample } from "./ink-sample.js";
 import { bindItemsViewSample } from "./items-view-sample.js";
+import { bindItemsRepeaterSample } from "./items-repeater-sample.js";
 import { bindButtonSample } from "./button-sample.js";
 import { typescriptSamples } from "./typescript-samples.generated.js";
 import { samplePages } from "./sample-pages.generated.js";
@@ -1546,6 +1547,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindAnimatedIconSample(context.names);
     bindInkSample(root, context.names);
     bindItemsViewSample(context.names);
+    bindItemsRepeaterSample(context.names);
     bindButtonSample(context.names);
     bindColorContrast(context.names);
     bindSystemBackdrop(context.names);

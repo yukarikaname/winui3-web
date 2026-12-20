@@ -5755,7 +5755,7 @@
           "name": "WinUIItemsRepeater",
           "declaration": {
             "name": "WinUIItemsRepeater",
-            "module": "./items/items.js"
+            "module": "./items/items-repeater.js"
           }
         },
         {
@@ -8065,11 +8065,11 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/items/items.ts",
+      "path": "src/items/items-repeater.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-items-repeater`: a layout container with measured virtualization and item templates.",
+          "description": "`winui-items-repeater`: fixed-extent StackLayout, UniformGridLayout, FlowLayout and the\nGallery's ActivityFeedLayout. This is not a general variable-size virtualizing layout.\nViewportManager.cpp inflates the visible window by the two cache lengths on each side.",
           "name": "WinUIItemsRepeater",
           "members": [
             {
@@ -8102,6 +8102,72 @@
             },
             {
               "kind": "field",
+              "name": "minItemWidth",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "min-item-width"
+            },
+            {
+              "kind": "field",
+              "name": "minItemHeight",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "min-item-height"
+            },
+            {
+              "kind": "field",
+              "name": "itemWidth",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "item-width"
+            },
+            {
+              "kind": "field",
+              "name": "itemHeight",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "item-height"
+            },
+            {
+              "kind": "field",
+              "name": "lineSpacing",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "line-spacing"
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Horizontal\"",
+              "description": "FlowLayout.Orientation: Horizontal flows in rows and scrolls vertically.",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lineAlignment",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Start\"",
+              "description": "FlowLayout.LineAlignment, applied to complete and partial lines alike.",
+              "attribute": "line-alignment"
+            },
+            {
+              "kind": "field",
               "name": "items",
               "type": {
                 "text": "unknown[]"
@@ -8112,10 +8178,19 @@
               "kind": "field",
               "name": "itemTemplate",
               "type": {
-                "text": "string | ((data: unknown) => unknown)"
+                "text": "string | ((data: unknown, index: number) => unknown)"
               },
               "default": "\"\"",
               "attribute": "item-template"
+            },
+            {
+              "kind": "field",
+              "name": "viewport",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null",
+              "description": "Web adaptation: the HTMLElement that supplies ScrollViewer's viewport."
             },
             {
               "kind": "field",
@@ -8140,7 +8215,7 @@
               "kind": "field",
               "name": "range",
               "type": {
-                "text": "object"
+                "text": "Range"
               },
               "privacy": "private",
               "default": "{ start: 0, end: 1 }"
@@ -8156,11 +8231,149 @@
             },
             {
               "kind": "field",
+              "name": "measuredWidth",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "measuredHeight",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
               "name": "resizeObserver",
               "type": {
                 "text": "ResizeObserver | undefined"
               },
               "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "listenedViewport",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "scrollFrame",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "realized",
+              "privacy": "private",
+              "default": "new Map<number, HTMLElement>()"
+            },
+            {
+              "kind": "method",
+              "name": "getElementIndex",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "element",
+                  "type": {
+                    "text": "Element"
+                  }
+                }
+              ],
+              "description": "ItemsRepeater.GetElementIndex for an element inside a realized item template."
+            },
+            {
+              "kind": "method",
+              "name": "tryGetElement",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "ItemsRepeater.TryGetElement; null means that the index is outside the realized range."
+            },
+            {
+              "kind": "field",
+              "name": "realizedElementCount",
+              "type": {
+                "text": "number"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "onScroll",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "syncViewport",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "constrained",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "visibleWindow",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "horizontal",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "measure",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "setRange",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "start",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "end",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
             },
             {
               "kind": "method",
@@ -8169,10 +8382,82 @@
             },
             {
               "kind": "method",
+              "name": "lineMetrics",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "realizeLines",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "alignedOffset",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "count",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "available",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "metrics",
+                  "type": {
+                    "text": "Rect & {\n      itemGap: number;\n    }"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "rect",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Rect"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "notifyRealizedElements",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
               "name": "syncAppearance",
               "inheritedFrom": {
                 "name": "WinUIElement",
                 "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "element-clearing",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "element-prepared",
+              "type": {
+                "text": "CustomEvent"
               }
             }
           ],
@@ -8202,9 +8487,67 @@
               "fieldName": "columns"
             },
             {
+              "name": "min-item-width",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "minItemWidth"
+            },
+            {
+              "name": "min-item-height",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "minItemHeight"
+            },
+            {
+              "name": "item-width",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "itemWidth"
+            },
+            {
+              "name": "item-height",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "itemHeight"
+            },
+            {
+              "name": "line-spacing",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "lineSpacing"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Horizontal\"",
+              "description": "FlowLayout.Orientation: Horizontal flows in rows and scrolls vertically.",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "line-alignment",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Start\"",
+              "description": "FlowLayout.LineAlignment, applied to complete and partial lines alike.",
+              "fieldName": "lineAlignment"
+            },
+            {
               "name": "item-template",
               "type": {
-                "text": "string | ((data: unknown) => unknown)"
+                "text": "string | ((data: unknown, index: number) => unknown)"
               },
               "default": "\"\"",
               "fieldName": "itemTemplate"
@@ -8233,7 +8576,31 @@
           },
           "tagName": "winui-items-repeater",
           "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-items-repeater",
+          "declaration": {
+            "name": "WinUIItemsRepeater",
+            "module": "src/items/items-repeater.ts"
+          }
         },
+        {
+          "kind": "js",
+          "name": "WinUIItemsRepeater",
+          "declaration": {
+            "name": "WinUIItemsRepeater",
+            "module": "src/items/items-repeater.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/items/items.ts",
+      "declarations": [
         {
           "kind": "class",
           "description": "`winui-items-view`: ItemsView selection, invocation and keyboard navigation over its items.",
@@ -8560,25 +8927,9 @@
       "exports": [
         {
           "kind": "custom-element-definition",
-          "name": "winui-items-repeater",
-          "declaration": {
-            "name": "WinUIItemsRepeater",
-            "module": "src/items/items.ts"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
           "name": "winui-items-view",
           "declaration": {
             "name": "WinUIItemsView",
-            "module": "src/items/items.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "WinUIItemsRepeater",
-          "declaration": {
-            "name": "WinUIItemsRepeater",
             "module": "src/items/items.ts"
           }
         },

@@ -2,6 +2,7 @@
 export const typescriptSamples: Record<string, string> = {
   Button: "button-sample.ts.txt",
   ItemsView: "items-view-sample.ts.txt",
+  ItemsRepeater: "items-repeater-sample.ts.txt",
   InkCanvas: "ink-sample.ts.txt",
   AnimatedIcon: "animated-icon-sample.ts.txt",
   NavigationView: "navigation-view-sample.ts.txt",

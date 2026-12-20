@@ -8,6 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sources = {
   Button: "button-sample.ts",
   ItemsView: "items-view-sample.ts",
+  ItemsRepeater: "items-repeater-sample.ts",
   InkCanvas: "ink-sample.ts",
   AnimatedIcon: "animated-icon-sample.ts",
   NavigationView: "navigation-view-sample.ts",
