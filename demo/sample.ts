@@ -1220,11 +1220,9 @@ function control(node: XbfNode, name: string): HTMLElement | null {
           .join(" "),
       );
     }
-    const child = node.p.Child;
-    if (isNode(child)) {
-      const content = render(child);
-      if (content) el.append(content);
-    }
+    /* The content comes from the generic tail alone: childNodes takes the resolved list,
+       or falls back to Child, so rendering p.Child here as well doubled the popup's
+       content whenever the dump carried both. */
   }
   if (name === "Flyout" || name === "MenuFlyout") {
     const key = str(node, "Key");
