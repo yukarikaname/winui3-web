@@ -132,21 +132,17 @@ function customCell(spec: ColumnSpec, item: Item): HTMLElement {
   return document.createElement("span");
 }
 
-/* LiveDataTable: TableViewPage.xaml.cs ticks a one-second timer and moves three random
-   items by Random.Shared.Next(-15, 16); Update clamps to 0..100 and reports the applied
-   change as ▲/▼/– in ChangeText. The timer stands down once the page is gone. */
-function fillLiveTable(table: HTMLElement) {
+/* LiveDataTable: TableViewPage.xaml.cs ticks a one-second timer and moves three random items
+   by Random.Shared.Next(-15, 16); Update clamps to 0..100 and reports the applied change as
+   ▲/▼/– in ChangeText, and Trend follows the change's sign. The source carries IsLiveShaping,
+   so a change re-applies the sort (the Value column descending, set once at Loaded), the
+   Value >= 50 filter, the Trend grouping and the ParentId hierarchy -- rows move as values
+   change. The combo picks the shaping mode, the Updates toggle pauses the timer, and the Live
+   shaping toggle stops the reshaping while the cells keep updating (TableViewPage.xaml.cs:
+   388-489). The timer stands down once the page is gone. */
+function fillLiveTable(table: TableViewHost, names: Map<string, HTMLElement>) {
   const specs = readColumns(table);
   if (!specs.length) return;
-  const rows = tableViewLiveItems.map(() => {
-    const row = document.createElement("winui-table-view-row");
-    for (const spec of specs) {
-      const cell = document.createElement("span");
-      cell.textContent = spec.sortMember === "ChangeText" || spec.path === "ChangeText" ? "–" : "";
-      row.append(cell);
-    }
-    return row;
-  });
   const valueIndex = specs.findIndex(
     (spec) => spec.path === "Value" || spec.sortMember === "Value",
   );
@@ -154,31 +150,217 @@ function fillLiveTable(table: HTMLElement) {
     (spec) => spec.path === "ChangeText" || spec.sortMember === "ChangeText",
   );
   const nameIndex = specs.findIndex((spec) => spec.path === "Name" || spec.sortMember === "Name");
-  rows.forEach((row, index) => {
-    if (nameIndex >= 0) row.children[nameIndex].textContent = tableViewLiveItems[index].Name;
-    if (valueIndex >= 0)
-      row.children[valueIndex].textContent = String(tableViewLiveItems[index].Value);
-  });
-  table.replaceChildren(...rows);
 
-  const values = tableViewLiveItems.map((item) => item.Value);
+  interface LiveItem {
+    id: number;
+    parentId: number;
+    name: string;
+    value: number;
+    change: number;
+  }
+  const items: LiveItem[] = tableViewLiveItems.map((item) => ({
+    id: item.Id,
+    parentId: item.ParentId,
+    name: item.Name,
+    value: item.Value,
+    change: 0,
+  }));
+  const changeText = (change: number) =>
+    change > 0 ? `▲ ${change}` : change < 0 ? `▼ ${-change}` : "–";
+  const trendOf = (item: LiveItem) =>
+    item.change > 0 ? "Rising" : item.change < 0 ? "Falling" : "Steady";
+  const byId = new Map(items.map((item) => [item.id, item]));
+  const childrenOf = new Map<number, LiveItem[]>();
+  for (const item of items) {
+    if (!item.parentId) continue;
+    const siblings = childrenOf.get(item.parentId) ?? [];
+    siblings.push(item);
+    childrenOf.set(item.parentId, siblings);
+  }
+
+  type LiveRow = HTMLElement & { expanded: boolean; depth: number; expandable: boolean };
+  const rows = new Map<number, LiveRow>();
+  for (const item of items) {
+    const row = document.createElement("winui-table-view-row") as LiveRow;
+    row.dataset.id = String(item.id);
+    for (const _spec of specs) row.append(document.createElement("span"));
+    rows.set(item.id, row);
+  }
+  type LiveHeader = HTMLElement & {
+    groupId: string;
+    key: string;
+    itemCount: number;
+    expanded: boolean;
+  };
+  const headers = new Map<string, LiveHeader>();
+  let groupSeq = 0;
+
+  const modeCombo = names.get("LiveShapingModeComboBox");
+  const updatesToggle = names.get("LiveUpdatesToggle") as
+    (HTMLElement & { checked: boolean }) | undefined;
+  const shapingToggle = names.get("LiveShapingToggle") as
+    (HTMLElement & { checked: boolean }) | undefined;
+  const filterToggle = names.get("LiveFilterToggle") as
+    (HTMLElement & { checked: boolean }) | undefined;
+  /* The combo's items carry the modes as their values (Flat, Grouped, Hierarchy,
+     GroupedHierarchy); the dump opens on index 0. */
+  const modeAt = (index: number) =>
+    ["Flat", "Grouped", "Hierarchy", "GroupedHierarchy"][index] ?? "Flat";
+  let mode = modeCombo
+    ? (modeCombo.getAttribute("selected") ??
+      modeAt(Number(modeCombo.getAttribute("selected-index") ?? "0")))
+    : "Flat";
+
+  const paint = (item: LiveItem) => {
+    const row = rows.get(item.id);
+    if (!row) return;
+    if (nameIndex >= 0) row.children[nameIndex].textContent = item.name;
+    if (valueIndex >= 0) row.children[valueIndex].textContent = String(item.value);
+    if (changeIndex >= 0) row.children[changeIndex].textContent = changeText(item.change);
+  };
+
+  const render = () => {
+    const nested = mode === "Hierarchy" || mode === "GroupedHierarchy";
+    const grouped = mode === "Grouped" || mode === "GroupedHierarchy";
+
+    /* TableViewSource.Filter keeps the values of 50 or more; nested, the matching rows keep
+       their ancestors so the tree stays navigable. */
+    const alive = items.filter((item) => !filterToggle?.checked || item.value >= 50);
+    // The Loaded handler sorts the Value column descending once; live shaping re-applies it.
+    const byValueDescending = (left: LiveItem, right: LiveItem) => right.value - left.value;
+    let ordered: LiveItem[];
+    if (nested) {
+      const keep = new Set<number>();
+      for (const item of alive) {
+        let current: LiveItem | undefined = item;
+        while (current && !keep.has(current.id)) {
+          keep.add(current.id);
+          current = current.parentId ? byId.get(current.parentId) : undefined;
+        }
+      }
+      ordered = [];
+      const walk = (item: LiveItem) => {
+        ordered.push(item);
+        for (const child of (childrenOf.get(item.id) ?? [])
+          .filter((sibling) => keep.has(sibling.id))
+          .sort(byValueDescending)) {
+          walk(child);
+        }
+      };
+      // Every sibling set re-sorts; roots come first in the same descending order.
+      for (const root of items
+        .filter((item) => !item.parentId && keep.has(item.id))
+        .sort(byValueDescending)) {
+        walk(root);
+      }
+    } else {
+      ordered = alive.slice().sort(byValueDescending);
+    }
+    const kept = new Set(ordered.map((item) => item.id));
+    // Rows that leave the projection drop out of the DOM; their elements wait for reuse so
+    // the expansion intent survives.
+    for (const [id, row] of rows) if (!kept.has(id)) row.remove();
+
+    const depthOf = new Map<number, number>();
+    for (const item of ordered) {
+      let depth = 0;
+      if (nested) {
+        let current = item;
+        while (current.parentId) {
+          depth += 1;
+          current = byId.get(current.parentId)!;
+        }
+      }
+      depthOf.set(item.id, depth);
+      const row = rows.get(item.id)!;
+      paint(item);
+      if (nested) {
+        if (item.parentId) row.dataset.parent = String(item.parentId);
+        else delete row.dataset.parent;
+        row.depth = depthOf.get(item.id) ?? 0;
+        row.expandable = (childrenOf.get(item.id) ?? []).some((child) => kept.has(child.id));
+      } else {
+        delete row.dataset.parent;
+        row.depth = 0;
+        row.expandable = false;
+      }
+      if (!grouped) delete row.dataset.group;
+    }
+
+    const nodes: HTMLElement[] = [];
+    if (grouped) {
+      /* Grouping buckets the top-level rows by their Trend; each keeps its nested rows when
+         the trend changes. Bucket order is first appearance in the sorted list, and the
+         header counts the bucket's top-level rows (TableViewPage.xaml.cs:444-452). */
+      const rootOf = (item: LiveItem): LiveItem => {
+        let current = item;
+        while (nested && current.parentId) current = byId.get(current.parentId)!;
+        return current;
+      };
+      const buckets = new Map<string, { roots: number; rows: LiveItem[] }>();
+      for (const item of ordered) {
+        const trend = trendOf(rootOf(item));
+        const bucket = buckets.get(trend) ?? { roots: 0, rows: [] };
+        if (item.parentId === 0 || !nested) bucket.roots += 1;
+        bucket.rows.push(item);
+        buckets.set(trend, bucket);
+      }
+      for (const [trend, bucket] of buckets) {
+        let header = headers.get(trend);
+        if (!header) {
+          header = document.createElement("winui-table-view-group") as LiveHeader;
+          header.groupId = String(groupSeq++);
+          headers.set(trend, header);
+        }
+        header.key = trend;
+        header.itemCount = bucket.roots;
+        nodes.push(header);
+        for (const item of bucket.rows) {
+          const row = rows.get(item.id)!;
+          row.dataset.group = header.groupId;
+          nodes.push(row);
+        }
+      }
+    } else {
+      for (const item of ordered) nodes.push(rows.get(item.id)!);
+    }
+    /* replaceChildren also drops the header bands whose trend bucket emptied -- appending
+       alone would leave them on the table. */
+    table.replaceChildren(...nodes);
+  };
+
+  modeCombo?.addEventListener("selection-change", (event) => {
+    mode = String((event as CustomEvent).detail ?? "Flat");
+    /* ApplyLiveShaping expands everything when the mode nests; later reshapes keep the
+       expansion intent. */
+    if (mode === "Hierarchy" || mode === "GroupedHierarchy") table.expandAllRows();
+    render();
+  });
+  // The filter reshapes the projection the moment it changes (TableViewPage.xaml.cs:477-489).
+  filterToggle?.addEventListener("toggled", () => render());
+
+  render();
   const timer = window.setInterval(() => {
     if (!table.isConnected) {
       window.clearInterval(timer);
       return;
     }
+    if (updatesToggle && !updatesToggle.checked) return;
+    const touched: LiveItem[] = [];
     for (let tick = 0; tick < 3; tick++) {
-      const index = Math.floor(Math.random() * values.length);
+      const item = items[Math.floor(Math.random() * items.length)];
       const delta = Math.floor(Math.random() * 31) - 15;
-      const next = Math.min(100, Math.max(0, values[index] + delta));
-      const change = next - values[index];
-      values[index] = next;
-      if (valueIndex >= 0) rows[index].children[valueIndex].textContent = String(next);
-      if (changeIndex >= 0) {
-        rows[index].children[changeIndex].textContent =
-          change > 0 ? `▲ ${change}` : change < 0 ? `▼ ${-change}` : "–";
-      }
+      const next = Math.min(100, Math.max(0, item.value + delta));
+      item.change = next - item.value;
+      item.value = next;
+      touched.push(item);
     }
+    if (shapingToggle && !shapingToggle.checked) {
+      // Off: cells still update, but rows keep their place until the next reshaping.
+      for (const item of touched) paint(item);
+      return;
+    }
+    render();
   }, 1000);
 }
 
@@ -393,7 +575,7 @@ export function bindTableViewSample(names: Map<string, HTMLElement>) {
   }
 
   const live = names.get("LiveDataTable");
-  if (live) fillLiveTable(live);
+  if (live) fillLiveTable(live as TableViewHost, names);
 
   const hierarchy = names.get("HierarchyTable");
   if (hierarchy) {

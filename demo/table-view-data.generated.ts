@@ -1004,15 +1004,15 @@ export const tableViewSetItems = [
   { Id: 1000, Name: "Item 1000", Category: "Alpha", Value: 10, Status: "Paused", Rating: 5 },
 ];
 export const tableViewLiveItems = [
-  { Id: 1, Name: "Alpha", Value: 72 },
-  { Id: 2, Name: "Alpha 1", Value: 45 },
-  { Id: 3, Name: "Alpha 2", Value: 88 },
-  { Id: 4, Name: "Bravo", Value: 31 },
-  { Id: 5, Name: "Bravo 1", Value: 60 },
-  { Id: 6, Name: "Bravo 2", Value: 12 },
-  { Id: 7, Name: "Charlie", Value: 54 },
-  { Id: 8, Name: "Charlie 1", Value: 27 },
-  { Id: 9, Name: "Charlie 2", Value: 66 },
+  { Id: 1, ParentId: 0, Name: "Alpha", Value: 72 },
+  { Id: 2, ParentId: 1, Name: "Alpha 1", Value: 45 },
+  { Id: 3, ParentId: 1, Name: "Alpha 2", Value: 88 },
+  { Id: 4, ParentId: 0, Name: "Bravo", Value: 31 },
+  { Id: 5, ParentId: 4, Name: "Bravo 1", Value: 60 },
+  { Id: 6, ParentId: 4, Name: "Bravo 2", Value: 12 },
+  { Id: 7, ParentId: 0, Name: "Charlie", Value: 54 },
+  { Id: 8, ParentId: 7, Name: "Charlie 1", Value: 27 },
+  { Id: 9, ParentId: 7, Name: "Charlie 2", Value: 66 },
 ];
 export const tableViewHierarchyItems = [
   { Id: 1, ParentId: 0, Name: "Documents", Kind: "Folder", Size: "" },

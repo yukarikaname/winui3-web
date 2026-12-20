@@ -59,7 +59,9 @@ def main():
     output += '];\n'
 
     # TableViewLiveItem.CreateItems is a literal list; the Update clamp and the ChangeText
-    # switch are the shapes the binder reproduces at runtime.
+    # switch are the shapes the binder reproduces at runtime. A null ParentId makes a
+    # top-level row, published as 0 because ids start at 1 -- the hierarchy shaping modes
+    # need the relation the page's ParentBy reads.
     with open(live_path, encoding='utf-8-sig') as source:
         live_text = source.read()
     if 'Math.Clamp(value, 0, 100)' not in live_text:
@@ -67,15 +69,23 @@ def main():
     if '> 0 => $"▲ {Change}"' not in live_text or '< 0 => $"▼ {-Change}"' not in live_text:
         raise ValueError('TableViewLiveItem ChangeText changed')
     live_items = [
-        {'Id': int(match[0]), 'Name': match[1], 'Value': int(match[2])}
-        for match in re.findall(r'new\((\d+),\s*(?:null|\d+),\s*"([^"]+)",\s*(\d+)\)', live_text)
+        {
+            'Id': int(match[0]),
+            'ParentId': 0 if match[1] == 'null' else int(match[1]),
+            'Name': match[2],
+            'Value': int(match[3]),
+        }
+        for match in re.findall(
+            r'new\((\d+),\s*(null|\d+),\s*"([^"]+)",\s*(\d+)\)', live_text
+        )
     ]
     if len(live_items) != 9:
         raise ValueError('TableViewLiveItem list shape changed')
     output += 'export const tableViewLiveItems = [\n'
     for item in live_items:
-        output += '  { Id: %d, Name: "%s", Value: %d },\n' % (
+        output += '  { Id: %d, ParentId: %d, Name: "%s", Value: %d },\n' % (
             item['Id'],
+            item['ParentId'],
             item['Name'],
             item['Value'],
         )

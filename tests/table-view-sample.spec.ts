@@ -31,10 +31,41 @@ test("LiveDataTable fills its rows and the one-second timer moves them", async (
   await page.setViewportSize({ width: 1400, height: 900 });
   await page.goto("/index.html?w=1200&h=800&theme=light&page=TableView");
   const live = page.locator('[data-x-name="LiveDataTable"] winui-table-view-row');
+  // The Updates toggle pauses the timer; hold it off to inspect the initial shape.
+  const setUpdates = (on: boolean) =>
+    page
+      .locator('[data-x-name="LiveUpdatesToggle"]')
+      .evaluate((toggle: HTMLElement & { checked: boolean }, value) => {
+        toggle.checked = value;
+      }, on);
+  await setUpdates(false);
   await expect(live).toHaveCount(9);
-  await expect(live.first()).toHaveText("Alpha72–");
+  // The Loaded handler sorts the Value column descending once: 88 leads.
+  await expect(live.first()).toHaveText("Alpha 288–");
+
+  // The shaping combo re-shapes the projection: grouped buckets the rows by Trend, and the
+  // hierarchy nests them under their parents, expanded.
+  const combo = page.locator('[data-x-name="LiveShapingModeComboBox"]');
+  await combo.getByRole("combobox").click();
+  await page.getByRole("option", { name: "Grouped by trend", exact: true }).click();
+  await expect
+    .poll(() => page.locator('[data-x-name="LiveDataTable"] winui-table-view-group').count())
+    .toBeGreaterThan(0);
+  await combo.getByRole("combobox").click();
+  await page.getByRole("option", { name: "Hierarchy", exact: true }).click();
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('[data-x-name="LiveDataTable"] winui-table-view-row')].some(
+          (row) => row.dataset.parent !== undefined && !row.hasAttribute("hidden"),
+        ),
+      ),
+    )
+    .toBe(true);
+
   // The timer moves three random items a second; Update clamps to 0..100 and reports the
   // applied change as ▲/▼ in ChangeText.
+  await setUpdates(true);
   const readRows = () =>
     page.evaluate(() =>
       [...document.querySelectorAll('[data-x-name="LiveDataTable"] winui-table-view-row')]
