@@ -15932,7 +15932,7 @@
               }
             }
           ],
-          "description": "Flows the master's blocks across its overflow chain. Call once the master's content and the\nOverflowContentTarget links are in place and the containers are laid out."
+          "description": "Flows the master's blocks across its overflow chain. Call once the master's content and the\nOverflowContentTarget links are in place and the containers are laid out; from then on the\nchain watches itself and re-flows on resize."
         }
       ],
       "exports": [

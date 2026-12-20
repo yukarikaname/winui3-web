@@ -134,13 +134,33 @@ function splitToFit(
   return splitAt(content, best);
 }
 
+/* The flow re-runs when a container's box changes -- BlockLayoutEngine re-flows the blocks on
+   resize -- so each master watches its chain. observe() fires once immediately; the size key
+   recorded by the last flow makes that first notification a no-op. */
+const observers = new WeakMap<HTMLElement, ResizeObserver>();
+const flowedSizes = new WeakMap<HTMLElement, string>();
+
+function containerSizes(links: Link[]): string {
+  return links
+    .map((link) => link.container.clientWidth + "x" + link.container.clientHeight)
+    .join(",");
+}
+
 /**
  * Flows the master's blocks across its overflow chain. Call once the master's content and the
- * OverflowContentTarget links are in place and the containers are laid out.
+ * OverflowContentTarget links are in place and the containers are laid out; from then on the
+ * chain watches itself and re-flows on resize.
  */
 export function flowRichTextOverflow(master: HTMLElement): void {
   const links = chainFrom(master);
   if (links.length < 2) return;
+  observers.get(master)?.disconnect();
+  const observer = new ResizeObserver(() => {
+    if (containerSizes(chainFrom(master)) === flowedSizes.get(master)) return;
+    flowRichTextOverflow(master);
+  });
+  observers.set(master, observer);
+  for (const link of links) observer.observe(link.container);
   // Reveal the slice container before measuring: it is display:none until the master flows, so
   // reading its width first would always be zero and the flow would never start.
   master.toggleAttribute("overflow-flowing", true);
@@ -177,4 +197,5 @@ export function flowRichTextOverflow(master: HTMLElement): void {
   } finally {
     measurer.remove();
   }
+  flowedSizes.set(master, containerSizes(links));
 }

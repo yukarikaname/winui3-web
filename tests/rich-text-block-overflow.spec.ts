@@ -80,3 +80,61 @@ test("the master flows its text across the chain and trims the last container", 
   expect(state.concatenatedLength).toBeLessThan(state.originalLength);
   expect(state.trimmed).toEqual([false, false, true]);
 });
+
+test("narrowing the chain re-flows the text from the same source", async ({ page }) => {
+  await open(page);
+  await waitForFlow(page);
+  const read = () =>
+    page.evaluate(() => {
+      const example = [...document.querySelectorAll(".x-example")].find((candidate) =>
+        candidate.querySelector("winui-rich-text-block-overflow"),
+      ) as HTMLElement;
+      const master = example.querySelector("winui-rich-text-block") as FlowElement;
+      const containers = [
+        master,
+        ...[...example.querySelectorAll("winui-rich-text-block-overflow")],
+      ] as FlowElement[];
+      const normalize = (value: string) => value.replace(/\s+/g, " ").trim();
+      const slices = containers.map((element) =>
+        normalize(element.renderRoot.querySelector(".overflow-content")?.textContent ?? ""),
+      );
+      return {
+        width: containers[0].clientWidth,
+        sliceLengths: slices.map((text) => text.length),
+        concatenatedLength: slices.join(" ").length,
+        isPrefix: normalize(master.textContent ?? "").startsWith(slices.join(" ")),
+        trimmed: containers.map((element) => element.hasAttribute("is-text-trmed")),
+      };
+    });
+  const before = await read();
+  // BlockLayoutEngine re-flows on resize: narrowing the grid must redistribute the same text.
+  await page.evaluate(() => {
+    const example = [...document.querySelectorAll(".x-example")].find((candidate) =>
+      candidate.querySelector("winui-rich-text-block-overflow"),
+    ) as HTMLElement;
+    example.querySelector<HTMLElement>(".x-grid")!.style.width = "480px";
+  });
+  // The narrower containers hold less text, so the re-flow changes what the chain carries.
+  await page.waitForFunction((previous) => {
+    const example = [...document.querySelectorAll(".x-example")].find((candidate) =>
+      candidate.querySelector("winui-rich-text-block-overflow"),
+    ) as HTMLElement;
+    const master = example.querySelector("winui-rich-text-block") as FlowElement;
+    const containers = [
+      master,
+      ...[...example.querySelectorAll("winui-rich-text-block-overflow")],
+    ] as FlowElement[];
+    const total = containers
+      .map((element) =>
+        (element.renderRoot.querySelector(".overflow-content")?.textContent ?? "").trim(),
+      )
+      .join(" ").length;
+    return total !== previous;
+  }, before.concatenatedLength);
+  const after = await read();
+  expect(after.width).toBeLessThan(before.width);
+  expect(after.sliceLengths).not.toEqual(before.sliceLengths);
+  expect(after.sliceLengths.every((length) => length > 0)).toBe(true);
+  expect(after.isPrefix).toBe(true);
+  expect(after.trimmed).toEqual([false, false, true]);
+});
