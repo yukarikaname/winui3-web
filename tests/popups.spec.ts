@@ -95,3 +95,24 @@ test("popups stay inside the viewport and keep their surface radius", async ({ p
   const list = await box(page, ".list");
   expect(list && inside(list, viewport.width, viewport.height)).toBe(true);
 });
+
+test("the Gallery's popup page opens, offsets and closes its popup", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=Popup");
+  const popup = page.locator('[data-x-name="StandardPopup"]');
+  // The page's NumberBox seeds HorizontalOffset; the element places itself there.
+  await expect(popup).toHaveJSProperty("horizontalOffset", 200);
+  await expect(popup).toBeHidden();
+
+  const example = page.locator(".x-example").filter({ has: popup }).first();
+  await example.locator("winui-button", { hasText: "Show Popup" }).click();
+  await expect(popup).toBeVisible();
+
+  const horizontal = page.locator('[data-x-name="HorizontalOffset"] input');
+  await horizontal.fill("320");
+  await horizontal.press("Enter");
+  await expect(popup).toHaveCSS("left", "320px");
+
+  await popup.locator("winui-button", { hasText: "Close" }).click();
+  await expect(popup).toBeHidden();
+});

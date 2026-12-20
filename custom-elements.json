@@ -14729,6 +14729,24 @@
             },
             {
               "kind": "field",
+              "name": "horizontalOffset",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "horizontal-offset"
+            },
+            {
+              "kind": "field",
+              "name": "verticalOffset",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "vertical-offset"
+            },
+            {
+              "kind": "field",
               "name": "dismiss",
               "privacy": "private"
             },
@@ -14779,6 +14797,22 @@
               "default": "true",
               "description": "Light dismiss: a click outside closes the popup.",
               "fieldName": "lightDismiss"
+            },
+            {
+              "name": "horizontal-offset",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "horizontalOffset"
+            },
+            {
+              "name": "vertical-offset",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "verticalOffset"
             }
           ],
           "superclass": {

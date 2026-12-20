@@ -56,6 +56,7 @@ import { bindRichTextSample } from "./rich-text-sample.js";
 import { bindColorPickerSample } from "./color-picker-sample.js";
 import { bindSplitViewSample } from "./split-view-sample.js";
 import { bindGridViewSample } from "./grid-view-sample.js";
+import { bindPopupSample } from "./popup-sample.js";
 import { bindAnimatedIconSample } from "./animated-icon-sample.js";
 import { bindInkSample } from "./ink-sample.js";
 import { bindItemsViewSample } from "./items-view-sample.js";
@@ -1590,6 +1591,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindColorPickerSample(context.names);
     bindSplitViewSample(context.names);
     bindGridViewSample(context.names);
+    bindPopupSample(context.names);
     bindAnimatedIconSample(context.names);
     bindInkSample(root, context.names);
     bindItemsViewSample(context.names);

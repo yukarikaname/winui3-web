@@ -37,12 +37,24 @@ export class WinUIPopup extends WinUIElement {
   @property({ type: Boolean, reflect: true }) override hidden = true;
   /** Light dismiss: a click outside closes the popup. */
   @property({ type: Boolean, attribute: "light-dismiss" }) lightDismiss = true;
+  /* Popup.HorizontalOffset/VerticalOffset: the placement offsets in pixels. The element is
+     absolutely positioned inside its host, so a non-zero offset places it there -- WinUI
+     measures from the window root, which this host stands in for. At 0/0 the owner keeps
+     placing the popup itself. */
+  @property({ type: Number, attribute: "horizontal-offset" }) horizontalOffset = 0;
+  @property({ type: Number, attribute: "vertical-offset" }) verticalOffset = 0;
 
   protected override render() {
     return html`<slot></slot>`;
   }
 
   protected override updated(changed: Map<string, unknown>) {
+    if (changed.has("horizontalOffset") || changed.has("verticalOffset")) {
+      if (this.horizontalOffset !== 0 || this.verticalOffset !== 0) {
+        this.style.left = this.horizontalOffset + "px";
+        this.style.top = this.verticalOffset + "px";
+      }
+    }
     if (!changed.has("hidden")) return;
     if (this.hidden || !this.childTransitions.includes("PopupThemeTransition")) return;
 

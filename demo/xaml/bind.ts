@@ -265,6 +265,16 @@ function apply(el: HTMLElement, property: string, value: unknown): boolean {
       );
       return true;
     }
+    case "HorizontalOffset":
+    case "VerticalOffset": {
+      // Popup's placement offsets are the element's own properties.
+      const numeric = Number(value);
+      if (Number.isNaN(numeric)) return false;
+      (el as unknown as Record<string, unknown>)[
+        property === "HorizontalOffset" ? "horizontalOffset" : "verticalOffset"
+      ] = numeric;
+      return true;
+    }
     default:
       return false;
   }
