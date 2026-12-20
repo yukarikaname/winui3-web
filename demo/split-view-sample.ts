@@ -77,4 +77,21 @@ export function bindSplitViewSample(names: Map<string, HTMLElement>) {
   button.addEventListener("toggled", apply);
   button.addEventListener("change", apply);
   apply();
+
+  /* The pane lengths bind OneWay from the two sliders; a loaded runner can run the bindings
+     before the sliders have settled on their dumped values, and a skipped OneWay binding
+     never re-runs on its own. Once each slider's property has caught up with its attribute,
+     nudge it once -- the way the ComboBox page's refresh does. */
+  const settle = (name: string, tries: number) => {
+    const slider = names.get(name) as (HTMLElement & { value?: unknown }) | undefined;
+    if (!slider) return;
+    const attribute = Number(slider.getAttribute("value") ?? Number.NaN);
+    if (slider.value !== attribute && tries > 0) {
+      setTimeout(() => settle(name, tries - 1), 30);
+      return;
+    }
+    slider.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+  settle("openPaneLengthSlider", 20);
+  settle("compactPaneLengthSlider", 20);
 }

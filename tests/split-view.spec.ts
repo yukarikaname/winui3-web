@@ -24,7 +24,8 @@ test("the page's button opens the pane and its sliders set the lengths", async (
   // page's slider seeds at 256.
   const initial = await state(page);
   expect(initial.paneOpen).toBe(true);
-  expect(initial.width).toBe(256);
+  // The pane-length bindings settle with the sliders; a loaded runner needs a poll.
+  await expect.poll(async () => (await state(page)).width).toBe(256);
 
   await page.evaluate(() => {
     const button = document.querySelector('[data-x-name="togglePaneButton"]') as HTMLElement & {
@@ -37,7 +38,7 @@ test("the page's button opens the pane and its sliders set the lengths", async (
   const closed = await state(page);
   expect(closed.paneOpen).toBe(false);
   // Closed, the pane rests at CompactPaneLength -- the other slider seeds 48.
-  expect(closed.width).toBe(48);
+  await expect.poll(async () => (await state(page)).width).toBe(48);
 
   await page.evaluate(() => {
     const slider = document.querySelector(
@@ -47,8 +48,7 @@ test("the page's button opens the pane and its sliders set the lengths", async (
     slider.dispatchEvent(new Event("input", { bubbles: true }));
     slider.dispatchEvent(new Event("change", { bubbles: true }));
   });
-  await page.waitForTimeout(250);
-  expect((await state(page)).width).toBe(96);
+  await expect.poll(async () => (await state(page)).width).toBe(96);
 
   await page.evaluate(() => {
     const button = document.querySelector('[data-x-name="togglePaneButton"]') as HTMLElement & {
@@ -57,8 +57,7 @@ test("the page's button opens the pane and its sliders set the lengths", async (
     button.checked = true;
     button.dispatchEvent(new Event("toggled", { bubbles: true }));
   });
-  await page.waitForTimeout(250);
-  expect(await state(page)).toEqual({ paneOpen: true, width: 256 });
+  await expect.poll(() => state(page)).toEqual({ paneOpen: true, width: 256 });
 });
 
 test("the pane overlays the content and carries the chrome background", async ({ page }) => {
