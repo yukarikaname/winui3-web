@@ -104,6 +104,20 @@ test("the ComboBox page's font size combo drives its output", async ({ page }) =
   await expect(output).toHaveCSS("font-size", "24px");
 });
 
+test("the ComboBox page's font combo drives the output's family", async ({ page }) => {
+  await open(page, "ComboBox");
+  const output = page.locator('[data-x-name="Control2Output"]');
+  // Combo2 lists FontHelper.Fonts and the dump's SelectedIndex 2 is Courier New; the page's
+  // cast binding puts the selected family on the output text.
+  await expect(output).toHaveAttribute("font-family", "Courier New");
+  await expect(output).toHaveCSS("font-family", /Courier New/);
+  const combo = page.locator('[data-x-name="Combo2"]');
+  await combo.getByRole("combobox").click();
+  await page.getByRole("option", { name: "Times New Roman", exact: true }).click();
+  await expect(output).toHaveAttribute("font-family", "Times New Roman");
+  await expect(output).toHaveCSS("font-family", /Times New Roman/);
+});
+
 test("the XamlCompInterop font size and margin sliders drive their target", async ({ page }) => {
   await open(page, "XamlCompInterop");
   const size = () =>
