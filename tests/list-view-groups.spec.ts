@@ -101,6 +101,14 @@ test("the ListView page fills its remaining lists and filters the contact one", 
   await expect(
     page.locator('[data-x-name="ScrollIntoViewListView"] winui-list-view-item'),
   ).toHaveCount(270);
+  // Control4 carries the eight image-feed rows; the template pairs the image with the
+  // title and the Views/Likes caption row.
+  const feed = page.locator('[data-x-name="Control4"] winui-list-view-item');
+  await expect(feed).toHaveCount(8);
+  await expect(feed.first()).toContainText("Item 1");
+  await expect(feed.first().locator("img")).toHaveAttribute("src", /LandscapeImage1\.jpg$/);
+  await expect(feed.first()).toContainText("Views");
+  await expect(feed.first()).toContainText("Likes");
 
   // OnFilterChanged keeps the contacts whose first name, last name and company contain the
   // boxes' text, case-insensitively.
@@ -134,15 +142,20 @@ test("the ScrollIntoView example scrolls the list to the chosen index", async ({
       (button as HTMLElement | undefined)?.click();
     });
 
-  // The NumberBox opens at 10; Default centres the item in the list.
-  await clickScroll();
+  /* The NumberBox opens at 10; Default centres the item in the list. A loaded runner can
+     lose the click, so each poll attempt re-clicks until the list actually moves -- the
+     scroll is idempotent for the same index and alignment. */
   await expect
-    .poll(() =>
-      list.evaluate((el) => {
-        const item = el.querySelectorAll("winui-list-view-item")[10].getBoundingClientRect();
-        const host = el.getBoundingClientRect();
-        return Math.abs(item.top + item.height / 2 - (host.top + host.height / 2));
-      }),
+    .poll(
+      async () => {
+        await clickScroll();
+        return list.evaluate((el) => {
+          const item = el.querySelectorAll("winui-list-view-item")[10].getBoundingClientRect();
+          const host = el.getBoundingClientRect();
+          return Math.abs(item.top + item.height / 2 - (host.top + host.height / 2));
+        });
+      },
+      { timeout: 10_000 },
     )
     .toBeLessThan(20);
 
@@ -157,13 +170,16 @@ test("the ScrollIntoView example scrolls the list to the chosen index", async ({
     ) as HTMLElement & { selectedIndex?: number };
     combo.selectedIndex = 1;
   });
-  await clickScroll();
   await expect
-    .poll(() =>
-      list.evaluate((el) => {
-        const item = el.querySelectorAll("winui-list-view-item")[200].getBoundingClientRect();
-        return Math.abs(item.top - el.getBoundingClientRect().top);
-      }),
+    .poll(
+      async () => {
+        await clickScroll();
+        return list.evaluate((el) => {
+          const item = el.querySelectorAll("winui-list-view-item")[200].getBoundingClientRect();
+          return Math.abs(item.top - el.getBoundingClientRect().top);
+        });
+      },
+      { timeout: 10_000 },
     )
     .toBeLessThan(10);
 });

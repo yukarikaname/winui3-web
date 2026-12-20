@@ -1,4 +1,5 @@
 import { assetUrl } from "./base.js";
+import { imageFeedItems } from "./image-feed-data.generated.js";
 
 type Contact = {
   firstName: string;
@@ -145,6 +146,87 @@ export function bindListViewSample(names: Map<string, HTMLElement>) {
       };
       populateStrings("RestoreScrollListView", 1);
       populateStrings("ScrollIntoViewListView", 10);
+
+      /* Control4 -- the ListviewImages example -- carries the eight image-feed rows
+         CustomDataObject.GetDataObjects() builds (ConnectedAnimationPage.xaml.cs:83-106).
+         The ItemTemplate pairs the max-100px Fill image with the title, the trimmed
+         description and the Views/Likes caption row (ListViewPage.xaml:366-415). */
+      const feed = names.get("Control4");
+      if (feed && feed.tagName === "WINUI-LIST-VIEW") {
+        feed.replaceChildren(
+          ...imageFeedItems.map((item) => {
+            const row = document.createElement("winui-list-view-item");
+            row.setAttribute("value", item.Title);
+            const grid = document.createElement("div");
+            Object.assign(grid.style, {
+              display: "grid",
+              gridTemplateColumns: "minmax(150px, auto) minmax(0, 1fr)",
+              margin: "0 12px",
+            });
+            grid.setAttribute("aria-label", item.Title);
+            const image = document.createElement("img");
+            image.src = assetUrl(item.ImageLocation);
+            image.alt = "";
+            Object.assign(image.style, {
+              width: "100%",
+              maxHeight: "100px",
+              objectFit: "fill",
+            });
+            const lines = document.createElement("div");
+            Object.assign(lines.style, {
+              display: "flex",
+              flexDirection: "column",
+              margin: "0 0 0 12px",
+              minWidth: "0",
+            });
+            const title = document.createElement("span");
+            title.textContent = item.Title;
+            Object.assign(title.style, {
+              margin: "0 0 6px",
+              fontSize: "14px",
+              fontWeight: "600",
+              lineHeight: "20px",
+            });
+            const description = document.createElement("span");
+            description.textContent = item.Description;
+            Object.assign(description.style, {
+              width: "350px",
+              maxHeight: "60px",
+              margin: "0 0 10px",
+              lineHeight: "20px",
+              overflow: "hidden",
+              display: "-webkit-box",
+              WebkitLineClamp: "3",
+              WebkitBoxOrient: "vertical",
+            });
+            const stats = document.createElement("div");
+            Object.assign(stats.style, { display: "flex", alignItems: "baseline" });
+            const caption = (text: string, marginLeft?: string) => {
+              const span = document.createElement("span");
+              span.textContent = text;
+              Object.assign(span.style, {
+                fontSize: "var(--winui-text-caption)",
+                lineHeight: "var(--winui-leading-caption)",
+                color: "var(--winui-text-secondary)",
+                whiteSpace: "pre",
+              });
+              if (marginLeft) span.style.marginLeft = marginLeft;
+              return span;
+            };
+            stats.append(
+              caption(String(item.Views)),
+              caption(" Views "),
+              caption(" · "),
+              caption(String(item.Likes), "5px"),
+              caption(" Likes"),
+            );
+            lines.append(title, description, stats);
+            grid.append(image, lines);
+            row.append(grid);
+            return row;
+          }),
+        );
+      }
 
       // OnFilterChanged keeps the contacts whose first name, last name and company all
       // contain the three boxes' text, case-insensitively (ListViewPage.xaml.cs:283-303);
