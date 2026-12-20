@@ -5352,6 +5352,14 @@
         },
         {
           "kind": "js",
+          "name": "flowRichTextOverflow",
+          "declaration": {
+            "name": "flowRichTextOverflow",
+            "module": "./rich-text-block-overflow/overflow.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "iconMarkup",
           "declaration": {
             "name": "iconMarkup",
@@ -6012,6 +6020,14 @@
           "declaration": {
             "name": "WinUIRichTextBlock",
             "module": "./rich-text-block/rich-text-block.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIRichTextBlockOverflow",
+          "declaration": {
+            "name": "WinUIRichTextBlockOverflow",
+            "module": "./rich-text-block-overflow/rich-text-block-overflow.js"
           }
         },
         {
@@ -15898,6 +15914,94 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/rich-text-block-overflow/overflow.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "flowRichTextOverflow",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "master",
+              "type": {
+                "text": "HTMLElement"
+              }
+            }
+          ],
+          "description": "Flows the master's blocks across its overflow chain. Call once the master's content and the\nOverflowContentTarget links are in place and the containers are laid out."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "flowRichTextOverflow",
+          "declaration": {
+            "name": "flowRichTextOverflow",
+            "module": "src/rich-text-block-overflow/overflow.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/rich-text-block-overflow/rich-text-block-overflow.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`winui-rich-text-block-overflow`: one container of a linked-text overflow chain.\n\nRichTextBlockOverflow.cpp keeps no content of its own: the master RichTextBlock's BlockLayoutEngine\nlays the blocks out across the chain, and each container renders the slice that fits its height.\nOverflowContentTarget points at the next container; the last one trims whatever is left. The\nelement therefore only owns the slice it is given and the link to the container after it.",
+          "name": "WinUIRichTextBlockOverflow",
+          "members": [
+            {
+              "kind": "field",
+              "name": "overflowContentTarget",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null",
+              "description": "The next container in the chain; null on the last container."
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "WinUIElement",
+            "module": "/src/internal/base.js"
+          },
+          "tagName": "winui-rich-text-block-overflow",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-rich-text-block-overflow",
+          "declaration": {
+            "name": "WinUIRichTextBlockOverflow",
+            "module": "src/rich-text-block-overflow/rich-text-block-overflow.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUIRichTextBlockOverflow",
+          "declaration": {
+            "name": "WinUIRichTextBlockOverflow",
+            "module": "src/rich-text-block-overflow/rich-text-block-overflow.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/rich-text-block/rich-text-block.ts",
       "declarations": [
         {
@@ -15914,6 +16018,15 @@
               "default": "\"\"",
               "description": "The sample's Blocks become the slot content; the property keeps the name readable.",
               "attribute": "blocks"
+            },
+            {
+              "kind": "field",
+              "name": "overflowContentTarget",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null",
+              "description": "RichTextBlock.OverflowContentTarget: the first container the blocks may flow into."
             },
             {
               "kind": "field",

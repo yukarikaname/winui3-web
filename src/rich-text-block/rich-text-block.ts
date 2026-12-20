@@ -31,11 +31,39 @@ export class WinUIRichTextBlock extends WinUIElement {
       :host::selection {
         background: var(--winui-selection, Highlight);
       }
+      /* OverflowContentTarget: the slice that fits is rendered here and the original blocks are
+         hidden while the chain flows, so a resize can re-run the flow from the same source. */
+      .overflow-content {
+        display: none;
+      }
+      .overflow-content p {
+        margin: 0;
+      }
+      .overflow-content strong {
+        font-weight: 600;
+      }
+      :host([overflow-flowing]) .overflow-content {
+        display: block;
+      }
+      :host([overflow-flowing]) ::slotted(*) {
+        display: none;
+      }
+      .overflow-measure {
+        position: absolute;
+        visibility: hidden;
+        top: 0;
+        left: 0;
+      }
+      .overflow-measure p {
+        margin: 0;
+      }
     `,
   ];
 
   /** The sample's Blocks become the slot content; the property keeps the name readable. */
   @property() blocks = "";
+  /** RichTextBlock.OverflowContentTarget: the first container the blocks may flow into. */
+  @property({ attribute: false }) overflowContentTarget: HTMLElement | null = null;
   @property({ attribute: "is-text-selection-enabled", type: Boolean, reflect: true })
   isTextSelectionEnabled = false;
   @property({ attribute: "selection-highlight-color", reflect: true })
@@ -44,7 +72,8 @@ export class WinUIRichTextBlock extends WinUIElement {
   @property({ attribute: "text-wrapping", reflect: true }) textWrapping = "";
 
   protected override render() {
-    return html`<slot></slot>`;
+    return html`<div class="overflow-content" part="content"></div>
+      <slot></slot>`;
   }
 
   protected override updated() {

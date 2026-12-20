@@ -1,5 +1,6 @@
 import { richTextBlocks } from "./rich-text-content.generated.js";
 import { renderParagraph } from "./inline-text.js";
+import { flowRichTextOverflow } from "../src/rich-text-block-overflow/overflow.js";
 
 const COLORS: Record<string, string> = {
   Yellow: "yellow",
@@ -23,18 +24,37 @@ function highlight(block: HTMLElement, color: string) {
 }
 
 export function bindRichTextSample(root: HTMLElement, names: Map<string, HTMLElement>) {
-  const named = names.get("TextHighlightingRichTextBlock");
-  if (!named) return;
   const blocks = [...root.querySelectorAll<HTMLElement>("winui-rich-text-block")];
   for (const [index, block] of blocks.entries()) {
     const source = richTextBlocks[index];
     if (source) block.replaceChildren(...source.map(renderParagraph));
   }
-  highlight(named, COLORS.Yellow);
-  const combo = named.closest(".x-example")?.querySelector("winui-combo-box");
-  combo?.addEventListener("selection-change", (event) => {
-    const value = String((event as CustomEvent<string>).detail);
-    const color = COLORS[value];
-    if (color) highlight(named, color);
-  });
+  const named = names.get("TextHighlightingRichTextBlock");
+  if (named) {
+    highlight(named, COLORS.Yellow);
+    const combo = named.closest(".x-example")?.querySelector("winui-combo-box");
+    combo?.addEventListener("selection-change", (event) => {
+      const value = String((event as CustomEvent<string>).detail);
+      const color = COLORS[value];
+      if (color) highlight(named, color);
+    });
+  }
+  // The dump's connection table only records bindings for named elements, and the master
+  // RichTextBlock is unnamed, so its OverflowContentTarget is lost. Link it structurally: the
+  // master flows into the first overflow container in document order.
+  const wired = new Set<HTMLElement>();
+  for (const overflow of root.querySelectorAll("winui-rich-text-block-overflow")) {
+    const example = overflow.closest<HTMLElement>(".x-example");
+    if (!example || wired.has(example)) continue;
+    wired.add(example);
+    const master = example.querySelector("winui-rich-text-block");
+    const first = example.querySelector("winui-rich-text-block-overflow");
+    if (master && first && !master.overflowContentTarget) master.overflowContentTarget = first;
+  }
+  // OverflowContentTarget links are set by the binding pass; flow once the blocks are laid out.
+  for (const block of blocks) {
+    if ((block as HTMLElement & { overflowContentTarget?: unknown }).overflowContentTarget) {
+      requestAnimationFrame(() => flowRichTextOverflow(block));
+    }
+  }
 }

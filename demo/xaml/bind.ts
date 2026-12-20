@@ -180,6 +180,11 @@ function apply(el: HTMLElement, property: string, value: unknown): boolean {
       el.setAttribute("is-active", String(active));
       return true;
     }
+    case "OverflowContentTarget":
+      // A reference to another named element, not a value: link the overflow chain.
+      (el as HTMLElement & { overflowContentTarget?: unknown }).overflowContentTarget =
+        value as HTMLElement | null;
+      return true;
     default:
       return false;
   }

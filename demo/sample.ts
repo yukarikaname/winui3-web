@@ -125,7 +125,12 @@ function grid(node: XbfNode): HTMLElement {
   const el = div("x-grid");
   const rows = nodeList(node.p.RowDefinitions);
   const columns = nodeList(node.p.ColumnDefinitions);
-  el.style.gridTemplateRows = rows.map((row) => gridSize(row, "Height")).join(" ") || "auto";
+  /* A Grid with a fixed Height and no RowDefinitions gets one implicit star row in WinUI, so the
+     row fills the height instead of sizing to its content. RichTextBlock's overflow model depends
+     on that: its containers must keep the row height or the content would drive it. Auto-height
+     grids keep the content-sized row. */
+  const implicitRow = num(node, "Height") !== undefined ? "minmax(0, 1fr)" : "auto";
+  el.style.gridTemplateRows = rows.map((row) => gridSize(row, "Height")).join(" ") || implicitRow;
   el.style.gridTemplateColumns =
     columns.map((column) => gridSize(column, "Width")).join(" ") || "minmax(0, auto)";
   const rowGap = num(node, "RowSpacing");

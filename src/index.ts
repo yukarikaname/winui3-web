@@ -46,6 +46,8 @@ export { WinUIPersonPicture } from "./person-picture/person-picture.js";
 export { WinUIToggleSplitButton } from "./toggle-split-button/toggle-split-button.js";
 export { WinUIPasswordBox } from "./password-box/password-box.js";
 export { WinUIRichTextBlock } from "./rich-text-block/rich-text-block.js";
+export { WinUIRichTextBlockOverflow } from "./rich-text-block-overflow/rich-text-block-overflow.js";
+export { flowRichTextOverflow } from "./rich-text-block-overflow/overflow.js";
 export { WinUIFlyout } from "./flyout/flyout.js";
 export { WinUIContentDialog } from "./content-dialog/content-dialog.js";
 export { WinUIBreadcrumbBar, WinUIBreadcrumbBarItem } from "./breadcrumb-bar/breadcrumb-bar.js";
