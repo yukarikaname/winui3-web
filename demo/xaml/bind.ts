@@ -202,10 +202,11 @@ function apply(el: HTMLElement, property: string, value: unknown): boolean {
     case "IsMoreButtonVisible":
     case "IsItemClickEnabled":
     case "IsReadOnly":
-    case "IsClearEnabled": {
-      // Boolean part switches -- ColorPicker's, GridView.IsItemClickEnabled, TableView's and
-      // RatingControl's IsReadOnly/IsClearEnabled -- arrive as checkbox booleans and the
-      // element carries the same names in camelCase.
+    case "IsClearEnabled":
+    case "CanUserResizeColumns": {
+      // Boolean part switches -- ColorPicker's, GridView.IsItemClickEnabled, TableView's
+      // IsReadOnly/CanUserResizeColumns and RatingControl's IsClearEnabled -- arrive as
+      // checkbox or toggle booleans and the element carries the same names in camelCase.
       const name = property.charAt(0).toLowerCase() + property.slice(1);
       (el as unknown as Record<string, unknown>)[name] = Boolean(value);
       return true;

@@ -119,6 +119,31 @@ test("toggle switches drive the popup's light dismiss and the table's read-only 
   expect(popupAfter).toBe(false);
 
   await open(page, "TableView");
+  // BasicTable's CanUserResizeColumns starts from the toggle's IsOn=true; the other tables
+  // carry the plain XAML property instead and keep their own value.
+  const resizeBefore = await page.evaluate(() => {
+    const table = document.querySelector('[data-x-name="BasicTable"]') as HTMLElement & {
+      canUserResizeColumns: boolean;
+    };
+    return table.canUserResizeColumns;
+  });
+  expect(resizeBefore).toBe(true);
+  await page.evaluate(() => {
+    const toggleSwitch = document.querySelector(
+      '[data-x-name="ResizeColumnsToggle"]',
+    ) as HTMLElement & { checked: boolean };
+    toggleSwitch.checked = false;
+    toggleSwitch.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await page.waitForTimeout(250);
+  const resizeAfter = await page.evaluate(() => {
+    const table = document.querySelector('[data-x-name="BasicTable"]') as HTMLElement & {
+      canUserResizeColumns: boolean;
+    };
+    return table.canUserResizeColumns;
+  });
+  expect(resizeAfter).toBe(false);
+
   const tableBefore = await page.evaluate(() => {
     const table = document.querySelector('[data-x-name="EditingTable"]') as HTMLElement & {
       isReadOnly: boolean;
