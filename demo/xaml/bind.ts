@@ -297,6 +297,12 @@ function apply(el: HTMLElement, property: string, value: unknown): boolean {
       else el.style.fontSize = numeric + "px";
       return true;
     }
+    case "CalendarIdentifier": {
+      // CalendarView's identifier combo binds the Windows.Globalization calendar name; the
+      // element carries the property even though the Gregorian grid renders for all of them.
+      (el as HTMLElement & { calendarIdentifier?: string }).calendarIdentifier = String(value);
+      return true;
+    }
     default:
       return false;
   }

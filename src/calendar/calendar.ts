@@ -121,6 +121,15 @@ export class WinUICalendarView extends WinUIElement {
   isOutOfScopeEnabled = true;
   /** ISO month to show, e.g. 2026-11. Defaults to the value's month. */
   @property() month = "";
+  /* CalendarViewPage.xaml.cs fills the identifier combo from Windows.Globalization's
+     CalendarIdentifiers and the page binds the selection to CalendarIdentifier; the Gallery's
+     Language combo binds the selected LanguageList code to Language. The port renders the
+     Gregorian grid only -- the per-calendar date math (Hebrew, Hijri, Japanese, Korean,
+     Persian, Thai and UmAlQura month lengths and era labels) is not carried yet -- so both
+     properties are stored and reflected for the binding, and the Gregorian month follows the
+     platform locale's language until the calendar rendering lands. */
+  @property({ attribute: "calendar-identifier", reflect: true }) calendarIdentifier = "Gregorian";
+  @property({ reflect: true }) language = "";
   @state() private offset = 0;
   private displayMonth = "";
 

@@ -140,3 +140,30 @@ test("the Gallery's CalendarView options drive the calendar", async ({ page }) =
   });
   await expect(calendar).toHaveAttribute("selection-mode", "multiple");
 });
+
+test("the Gallery's CalendarView identifier and language combos drive the calendar", async ({
+  page,
+}) => {
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=CalendarView");
+  const calendar = page.locator(".sample-frame winui-calendar-view").first();
+  // CalendarViewPage.xaml.cs fills the identifier combo from the CalendarIdentifiers and
+  // selects Gregorian; the Language combo carries LanguageList's Name/Code pairs and its
+  // first selection (English) reaches the calendar the way the handler does.
+  const identifierCombo = page.locator('[data-x-name="calendarIdentifier"]');
+  await expect(identifierCombo.locator("winui-combo-box-item")).toHaveCount(10);
+  await expect(calendar).toHaveAttribute("calendar-identifier", "Gregorian");
+  const languageCombo = page.locator('[data-x-name="calendarLanguages"]');
+  await expect(languageCombo.locator("winui-combo-box-item")).toHaveCount(86);
+  await expect(languageCombo.locator("winui-combo-box-item").first()).toHaveText("English");
+  await expect(calendar).toHaveAttribute("language", "en");
+
+  // The dump's OneWay binding carries a later identifier selection onto the calendar.
+  await identifierCombo.getByRole("combobox").click();
+  await page.getByRole("option", { name: "Hebrew", exact: true }).click();
+  await expect(calendar).toHaveAttribute("calendar-identifier", "Hebrew");
+
+  // The Language handler binds the selected code.
+  await languageCombo.getByRole("combobox").click();
+  await page.getByRole("option", { name: "Arabic", exact: true }).click();
+  await expect(calendar).toHaveAttribute("language", "ar");
+});

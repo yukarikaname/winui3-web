@@ -60,6 +60,7 @@ import { bindComboBoxSample } from "./combo-box-sample.js";
 import { bindBreadcrumbBarSample } from "./breadcrumb-bar-sample.js";
 import { bindNotificationSamples } from "./notification-sample.js";
 import { bindTableViewSample } from "./table-view-sample.js";
+import { bindCalendarViewSample } from "./calendar-view-sample.js";
 import { bindAnimatedIconSample } from "./animated-icon-sample.js";
 import { bindInkSample } from "./ink-sample.js";
 import { bindItemsViewSample } from "./items-view-sample.js";
@@ -1616,6 +1617,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindBreadcrumbBarSample(context.names);
     bindNotificationSamples(context.names);
     bindTableViewSample(context.names);
+    bindCalendarViewSample(context.names);
     bindAnimatedIconSample(context.names);
     bindInkSample(root, context.names);
     bindItemsViewSample(context.names);

@@ -2117,6 +2117,26 @@
             },
             {
               "kind": "field",
+              "name": "calendarIdentifier",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Gregorian\"",
+              "attribute": "calendar-identifier",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "language",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "language",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "offset",
               "type": {
                 "text": "number"
@@ -2271,6 +2291,22 @@
               "default": "\"\"",
               "description": "ISO month to show, e.g. 2026-11. Defaults to the value's month.",
               "fieldName": "month"
+            },
+            {
+              "name": "calendar-identifier",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Gregorian\"",
+              "fieldName": "calendarIdentifier"
+            },
+            {
+              "name": "language",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "language"
             }
           ],
           "superclass": {
