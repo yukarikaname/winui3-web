@@ -25,6 +25,11 @@ const MODES: Record<string, SelectionMode> = {
  *
  * GridView's keyboard model comes from ListViewBase.cpp: arrows move by one cell, Space toggles
  * in Multiple, Shift extends in Extended, Enter raises the item click.
+ *
+ * Drag and drop follows the ItemsControl contract the Gallery's GridView page exercises:
+ * CanDragItems makes the items draggable and raises drag-items-starting, AllowDrop accepts the
+ * drop, CanReorderItems moves the dragged item to the target's place and raises
+ * drag-items-completed.
  */
 @customElement("winui-grid-view")
 export class WinUIGridView extends WinUIElement {
@@ -51,6 +56,10 @@ export class WinUIGridView extends WinUIElement {
     `,
   ];
 
+  @property({ type: Boolean, attribute: "allow-drop", reflect: true }) allowDrop = false;
+  @property({ type: Boolean, attribute: "can-drag-items", reflect: true }) canDragItems = false;
+  @property({ type: Boolean, attribute: "can-reorder-items", reflect: true })
+  canReorderItems = false;
   @property({ attribute: "flow-direction", reflect: true }) flowDirection = "left-to-right";
   @property({ attribute: "group-style", reflect: true }) groupStyle = "";
   @property({ attribute: "is-horizontal-scroll-chaining-enabled", type: Boolean, reflect: true })
@@ -64,6 +73,7 @@ export class WinUIGridView extends WinUIElement {
   @state() private items: HTMLElement[] = [];
   private chosen = new Set<number>();
   private anchor = -1;
+  private dragged: HTMLElement | null = null;
 
   protected override render() {
     return html`<div class="items" role="listbox"><slot></slot></div>`;
@@ -74,6 +84,13 @@ export class WinUIGridView extends WinUIElement {
     onChildrenChange(this, () => this.readItems());
     this.addEventListener("click", this.onClick);
     this.addEventListener("keydown", this.onKeyDown);
+    /* The drag pipeline follows WinUIItemsRepeater's: CanDragItems makes the items
+       draggable and raises DragItemsStarting, AllowDrop accepts the drop, and
+       CanReorderItems moves the item to the drop target's place. */
+    this.addEventListener("dragstart", this.onDragStart);
+    this.addEventListener("dragover", this.onDragOver);
+    this.addEventListener("drop", this.onDrop);
+    this.addEventListener("dragend", () => (this.dragged = null));
   }
 
   private mode(): SelectionMode {
@@ -83,6 +100,7 @@ export class WinUIGridView extends WinUIElement {
   private readItems() {
     this.items = [...this.querySelectorAll("winui-list-view-item")];
     if (this.anchor >= this.items.length) this.anchor = -1;
+    for (const item of this.items) item.draggable = this.canDragItems;
     this.syncSelection();
   }
 
@@ -263,11 +281,63 @@ export class WinUIGridView extends WinUIElement {
     this.navigate(next, event);
   };
 
-  protected override updated() {
+  protected override updated(changed: Map<PropertyKey, unknown>) {
+    if (changed.has("canDragItems")) {
+      for (const item of this.items) item.draggable = this.canDragItems;
+    }
     const rtl = /^(right|right-to-left|1)$/.test(this.flowDirection.toLowerCase());
     this.style.direction = rtl ? "rtl" : "ltr";
     this.syncSelection();
   }
+
+  private onDragStart = (event: DragEvent) => {
+    const item = (event.target as HTMLElement).closest("winui-list-view-item");
+    if (!this.canDragItems || !item) {
+      event.preventDefault();
+      return;
+    }
+    const starting = new CustomEvent("drag-items-starting", {
+      detail: { items: [item] },
+      bubbles: true,
+      composed: true,
+      cancelable: true,
+    });
+    if (!this.dispatchEvent(starting)) {
+      event.preventDefault();
+      return;
+    }
+    this.dragged = item as HTMLElement;
+    event.dataTransfer?.setData("text/plain", (item as HTMLElement).textContent ?? "");
+    if (event.dataTransfer) event.dataTransfer.effectAllowed = "move";
+  };
+
+  private onDragOver = (event: DragEvent) => {
+    const target = (event.target as HTMLElement).closest("winui-list-view-item");
+    if (!this.allowDrop || !this.dragged || !target || target === this.dragged) return;
+    event.preventDefault();
+    if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
+  };
+
+  private onDrop = (event: DragEvent) => {
+    const target = (event.target as HTMLElement).closest("winui-list-view-item");
+    const dragged = this.dragged;
+    if (!this.allowDrop || !dragged || !target || target === dragged) return;
+    event.preventDefault();
+    if (this.canReorderItems) {
+      // The dragged item takes the target's place and the rest shift along, the way
+      // ItemsControl's reorder-on-drop rewrites the item view.
+      target.parentElement?.insertBefore(dragged, target);
+      this.readItems();
+    }
+    this.dragged = null;
+    this.dispatchEvent(
+      new CustomEvent("drag-items-completed", {
+        detail: { items: [dragged] },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  };
 }
 
 declare global {

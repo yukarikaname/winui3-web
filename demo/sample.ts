@@ -55,6 +55,7 @@ import { renderInline, renderParagraph } from "./inline-text.js";
 import { bindRichTextSample } from "./rich-text-sample.js";
 import { bindColorPickerSample } from "./color-picker-sample.js";
 import { bindSplitViewSample } from "./split-view-sample.js";
+import { bindGridViewSample } from "./grid-view-sample.js";
 import { bindAnimatedIconSample } from "./animated-icon-sample.js";
 import { bindInkSample } from "./ink-sample.js";
 import { bindItemsViewSample } from "./items-view-sample.js";
@@ -781,6 +782,23 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     if (selection) el.setAttribute("selection-mode", selection);
     const template = resourceKey(node, "ItemTemplate");
     if (template) el.setAttribute("item-template", template);
+  }
+  if (name === "GridView") {
+    for (const [property, attribute] of [
+      ["AllowDrop", "allow-drop"],
+      ["CanDragItems", "can-drag-items"],
+      ["CanReorderItems", "can-reorder-items"],
+      ["IsItemClickEnabled", "is-item-click-enabled"],
+    ] as const) {
+      if (flag(node, property)) el.setAttribute(attribute, "");
+    }
+    const selection = enumValue(node, "SelectionMode");
+    if (selection !== undefined) {
+      el.setAttribute(
+        "selection-mode",
+        ["none", "single", "multiple", "extended"][selection] ?? "single",
+      );
+    }
   }
   if (name === "FlipView") {
     el.setAttribute(
@@ -1571,6 +1589,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindRichTextSample(root, context.names);
     bindColorPickerSample(context.names);
     bindSplitViewSample(context.names);
+    bindGridViewSample(context.names);
     bindAnimatedIconSample(context.names);
     bindInkSample(root, context.names);
     bindItemsViewSample(context.names);

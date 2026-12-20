@@ -5019,9 +5019,39 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-grid-view`: the wrapping grid a GridView lays its items out in.\n\nGridView uses the same item presenter as ListView, with `GridViewItem`'s own margin\n(`GridViewItemMargin` 0,0,4,4 in the default style; the gallery overrides it per page), so this\nelement only supplies the wrap layout and reuses `winui-list-view-item` for the rows.\n\nGridView's keyboard model comes from ListViewBase.cpp: arrows move by one cell, Space toggles\nin Multiple, Shift extends in Extended, Enter raises the item click.",
+          "description": "`winui-grid-view`: the wrapping grid a GridView lays its items out in.\n\nGridView uses the same item presenter as ListView, with `GridViewItem`'s own margin\n(`GridViewItemMargin` 0,0,4,4 in the default style; the gallery overrides it per page), so this\nelement only supplies the wrap layout and reuses `winui-list-view-item` for the rows.\n\nGridView's keyboard model comes from ListViewBase.cpp: arrows move by one cell, Space toggles\nin Multiple, Shift extends in Extended, Enter raises the item click.\n\nDrag and drop follows the ItemsControl contract the Gallery's GridView page exercises:\nCanDragItems makes the items draggable and raises drag-items-starting, AllowDrop accepts the\ndrop, CanReorderItems moves the dragged item to the target's place and raises\ndrag-items-completed.",
           "name": "WinUIGridView",
           "members": [
+            {
+              "kind": "field",
+              "name": "allowDrop",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "allow-drop",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "canDragItems",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "can-drag-items",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "canReorderItems",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "can-reorder-items",
+              "reflects": true
+            },
             {
               "kind": "field",
               "name": "flowDirection",
@@ -5125,6 +5155,15 @@
               },
               "privacy": "private",
               "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "dragged",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
             },
             {
               "kind": "method",
@@ -5249,6 +5288,21 @@
               "privacy": "private"
             },
             {
+              "kind": "field",
+              "name": "onDragStart",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onDragOver",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onDrop",
+              "privacy": "private"
+            },
+            {
               "kind": "method",
               "name": "syncAppearance",
               "inheritedFrom": {
@@ -5266,6 +5320,30 @@
             }
           ],
           "attributes": [
+            {
+              "name": "allow-drop",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "allowDrop"
+            },
+            {
+              "name": "can-drag-items",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "canDragItems"
+            },
+            {
+              "name": "can-reorder-items",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "canReorderItems"
+            },
             {
               "name": "flow-direction",
               "type": {
