@@ -248,24 +248,22 @@ test("recipe masonry filters, sorts and virtualizes measured variable-height ite
   expect(descending).toEqual([...descending].sort((left, right) => right - left));
 
   const scroller = repeater.locator("xpath=..");
-  /* VariedImageSizeLayout grows its extent as new heights are measured; scroll in real steps.
-     A loaded runner can assign scrollTop before the surface is tall enough, and WebKit clamps
-     the assignment to the extent known at that moment -- so each step retries until the
-     scroller actually reached min(target, the largest offset the extent allows). */
-  for (const top of [600, 1200, 2000]) {
-    await expect
-      .poll(async () =>
-        scroller.evaluate((element, value) => {
-          element.scrollTop = value;
-          element.dispatchEvent(new Event("scroll"));
-          const max = Math.max(0, element.scrollHeight - element.clientHeight);
-          return element.scrollTop >= Math.min(value, max) - 1;
-        }, top),
-      )
-      .toBe(true);
-  }
+  /* VariedImageSizeLayout grows its extent as new heights are measured, and a loaded runner
+     measures slowly: scrolling once can land before the surface is tall enough, and WebKit
+     clamps the assignment to the extent known at that moment. Keep scrolling to the deepest
+     offset until the virtualization window starts past the first item. */
   await expect
-    .poll(async () => Number(await items.first().getAttribute("data-index")))
+    .poll(
+      async () => {
+        await scroller.evaluate((element) => {
+          element.scrollTop = 2000;
+          element.dispatchEvent(new Event("scroll"));
+        });
+        if ((await items.count()) === 0) return 0;
+        return Number(await items.first().getAttribute("data-index"));
+      },
+      { timeout: 20_000 },
+    )
     .toBeGreaterThan(0);
   expect(await items.count()).toBeLessThan(100);
 });
