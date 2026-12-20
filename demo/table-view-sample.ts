@@ -312,6 +312,52 @@ function fillFilteringGroupingTable(table: TableViewHost, names: Map<string, HTM
     ?.addEventListener("click", () => table.collapseAllGroups());
 }
 
+/* HierarchyFilterBox_TextChanged keeps the rows whose Name contains the text, case-insensitively,
+   plus the ancestors that keep them reachable; the ancestors stay expanded while the filter is
+   active, and clearing restores the expansion state the rows had before it (TableViewPage.xaml.cs:
+   203-217). Filtering the source removes rows from the projection, so the non-matching rows leave
+   the table's DOM and return when the filter clears. */
+function wireHierarchyFilter(table: TableViewHost, names: Map<string, HTMLElement>) {
+  const box = names.get("HierarchyFilterBox") as (HTMLElement & { value?: string }) | undefined;
+  if (!box) return;
+  type Row = HTMLElement & { expanded: boolean };
+  const specs = readColumns(table);
+  const nameIndex = Math.max(
+    0,
+    specs.findIndex((spec) => spec.path === "Name"),
+  );
+  const rows = [...table.querySelectorAll<Row>("winui-table-view-row")];
+  const byId = new Map(rows.map((row) => [row.dataset.id ?? "", row]));
+  let snapshot: Map<Row, boolean> | null = null;
+
+  const apply = () => {
+    const query = (box.value ?? "").trim().toLowerCase();
+    if (!query) {
+      if (snapshot) {
+        for (const [row, expanded] of snapshot) row.expanded = expanded;
+        snapshot = null;
+      }
+      table.replaceChildren(...rows);
+      return;
+    }
+    if (!snapshot) snapshot = new Map(rows.map((row) => [row, row.expanded]));
+    const keep = new Set<Row>();
+    for (const row of rows) {
+      if (!(row.children[nameIndex]?.textContent ?? "").toLowerCase().includes(query)) continue;
+      // The row and every ancestor above it stay in the projection.
+      let current: Row | undefined = row;
+      while (current && !keep.has(current)) {
+        keep.add(current);
+        current = byId.get(current.dataset.parent ?? "");
+      }
+    }
+    for (const row of keep) row.expanded = true;
+    table.replaceChildren(...rows.filter((row) => keep.has(row)));
+  };
+
+  box.addEventListener("input", apply);
+}
+
 export function bindTableViewSample(names: Map<string, HTMLElement>) {
   for (const [name, count] of FLAT_TABLES) {
     const table = names.get(name);
@@ -352,6 +398,7 @@ export function bindTableViewSample(names: Map<string, HTMLElement>) {
   const hierarchy = names.get("HierarchyTable");
   if (hierarchy) {
     fillHierarchyTable(hierarchy as TableViewHost);
+    wireHierarchyFilter(hierarchy as TableViewHost, names);
     /* The dump's Expand all rows / Collapse all rows buttons call TableView.ExpandAllRows and
        CollapseAllRows (TableViewPage.xaml.cs:222-230); like the group buttons they carry no
        x:Name, so the aria-label the renderer took from Name locates them. */

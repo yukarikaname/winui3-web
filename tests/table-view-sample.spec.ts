@@ -98,6 +98,36 @@ test("HierarchyTable nests its rows and the keys expand them", async ({ page }) 
   await expect.poll(async () => (await visibleNames()).length).toBe(4);
 });
 
+test("the HierarchyFilterBox keeps matching rows with their ancestors", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=TableView");
+  const table = page.locator('[data-x-name="HierarchyTable"]');
+  const visibleNames = () =>
+    table.evaluate((el) =>
+      [...el.querySelectorAll("winui-table-view-row")]
+        .filter((row) => !row.hasAttribute("hidden"))
+        .map((row) => row.children[0]?.textContent),
+    );
+  // The rows start collapsed: only the four top-level items show.
+  await expect.poll(visibleNames).toEqual(["Documents", "Pictures", "Music", "Readme.md"]);
+
+  // "jpg" keeps Beach.jpg and Sunset.jpg plus the folders that lead to them, and the
+  // ancestors stay expanded while the filter is active.
+  await page.locator('[data-x-name="HierarchyFilterBox"] input').first().click();
+  await page.keyboard.type("jpg");
+  await expect.poll(visibleNames).toEqual(["Pictures", "Vacation", "Beach.jpg", "Sunset.jpg"]);
+
+  // Clearing the box restores the pre-filter state: the four top-level rows, collapsed.
+  for (let i = 0; i < 3; i++) await page.keyboard.press("Backspace");
+  await expect.poll(visibleNames).toEqual(["Documents", "Pictures", "Music", "Readme.md"]);
+
+  // A different word swaps the kept rows; Notes.txt hangs off Documents, not Projects.
+  await page.keyboard.type("notes");
+  await expect.poll(visibleNames).toEqual(["Documents", "Notes.txt"]);
+  for (let i = 0; i < 5; i++) await page.keyboard.press("Backspace");
+  await expect.poll(visibleNames).toEqual(["Documents", "Pictures", "Music", "Readme.md"]);
+});
+
 test("FilteringGroupingTable filters, groups and answers its buttons", async ({ page }) => {
   await page.setViewportSize({ width: 1400, height: 900 });
   await page.goto("/index.html?w=1200&h=800&theme=light&page=TableView");
