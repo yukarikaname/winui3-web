@@ -110,6 +110,15 @@ export class WinUICalendarView extends WinUIElement {
   @property({ type: Array }) selectedDates: string[] = [];
   /** CalendarViewSelectionMode: None, Single or Multiple. */
   @property({ attribute: "selection-mode" }) selectionMode = "single";
+  /* The Gallery's page binds both from checkboxes that start checked; the framework's
+     dependency-property registration is not in this checkout, so the element starts at the
+     sample's initial state. IsGroupLabelVisible names the month header the way the multi-month
+     view names its groups; IsOutOfScopeEnabled marks the neighbouring months' days out of scope
+     (CalendarView_Partial.cpp: UpdateItemsScopeState) -- off, they render in scope. */
+  @property({ type: Boolean, reflect: true, attribute: "is-group-label-visible" })
+  isGroupLabelVisible = true;
+  @property({ type: Boolean, reflect: true, attribute: "is-out-of-scope-enabled" })
+  isOutOfScopeEnabled = true;
   /** ISO month to show, e.g. 2026-11. Defaults to the value's month. */
   @property() month = "";
   @state() private offset = 0;
@@ -174,7 +183,8 @@ export class WinUICalendarView extends WinUIElement {
       return {
         iso: iso(date),
         label: date.getDate(),
-        outside: date.getMonth() !== month,
+        // With the out-of-scope marking off, neighbouring months' days render in scope.
+        outside: this.isOutOfScopeEnabled && date.getMonth() !== month,
         today: iso(date) === today,
         selected: selected.includes(iso(date)),
       };
@@ -202,7 +212,7 @@ export class WinUICalendarView extends WinUIElement {
         >
           ${unsafeSVG(iconMarkup("ChevronLeft"))}
         </button>
-        <span class="title">${title}</span>
+        ${this.isGroupLabelVisible ? html`<span class="title">${title}</span>` : null}
         <button class="nav flip" part="next" aria-label="Next month" @click=${() => this.step(1)}>
           ${unsafeSVG(iconMarkup("ChevronRight"))}
         </button>

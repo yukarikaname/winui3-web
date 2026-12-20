@@ -206,11 +206,13 @@ function apply(el: HTMLElement, property: string, value: unknown): boolean {
     case "CanUserResizeColumns":
     case "AllowDrop":
     case "CanDragItems":
-    case "CanReorderItems": {
+    case "CanReorderItems":
+    case "IsGroupLabelVisible":
+    case "IsOutOfScopeEnabled": {
       // Boolean part switches -- ColorPicker's, GridView's IsItemClickEnabled and its drag
-      // trio, TableView's IsReadOnly/CanUserResizeColumns and RatingControl's IsClearEnabled
-      // -- arrive as checkbox or toggle booleans and the element carries the same names in
-      // camelCase.
+      // trio, CalendarView's group label and out-of-scope marking, TableView's
+      // IsReadOnly/CanUserResizeColumns and RatingControl's IsClearEnabled -- arrive as
+      // checkbox or toggle booleans and the element carries the same names in camelCase.
       const name = property.charAt(0).toLowerCase() + property.slice(1);
       (el as unknown as Record<string, unknown>)[name] = Boolean(value);
       return true;

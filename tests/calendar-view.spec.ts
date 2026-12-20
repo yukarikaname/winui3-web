@@ -99,3 +99,44 @@ test("the Gallery maps SelectionMode=Single", async ({ page }) => {
     page.locator('.sample-frame winui-calendar-view[selection-mode="single"]').first(),
   ).toBeVisible();
 });
+
+test("the group label and out-of-scope marking follow their switches", async ({ page }) => {
+  await mount(page, "winui-calendar-view", { value: "2026-11-15", "selection-mode": "Single" });
+  await expect(page.locator("#probe .title")).toHaveText("November 2026");
+  expect(await page.locator('#probe .day[data-outside="true"]').count()).toBeGreaterThan(0);
+  await page.locator("#probe").evaluate(async (el: any) => {
+    el.isGroupLabelVisible = false;
+    el.isOutOfScopeEnabled = false;
+    await el.updateComplete;
+  });
+  // The month header is the group label, and with the marking off every day renders in scope.
+  await expect(page.locator("#probe .title")).toHaveCount(0);
+  await expect(page.locator('#probe .day[data-outside="true"]')).toHaveCount(0);
+  await expect(page.locator('#probe .day[data-outside="false"]')).toHaveCount(42);
+});
+
+test("the Gallery's CalendarView options drive the calendar", async ({ page }) => {
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=CalendarView");
+  const calendar = page.locator(".sample-frame winui-calendar-view").first();
+  // Both checkboxes start checked, so the page binds the switches on.
+  await expect(calendar).toHaveAttribute("is-group-label-visible", "");
+  await expect(calendar).toHaveAttribute("is-out-of-scope-enabled", "");
+  await expect(calendar.locator(".title")).toBeVisible();
+  await expect(calendar.locator('.day[data-outside="true"]')).not.toHaveCount(0);
+
+  const example = page
+    .locator(".x-example")
+    .filter({ has: page.locator("winui-calendar-view") })
+    .first();
+  await example.locator("winui-checkbox", { hasText: "IsGroupLabelVisible" }).click();
+  await expect(calendar.locator(".title")).toHaveCount(0);
+  await example.locator("winui-checkbox", { hasText: "IsOutOfScopeEnabled" }).click();
+  await expect(calendar.locator('.day[data-outside="true"]')).toHaveCount(0);
+
+  // SelectionMode_SelectionChanged sets the calendar's mode from the combo.
+  await example.locator('[data-x-name="selectionMode"]').evaluate((combo: any) => {
+    combo.selectedIndex = 2;
+    combo.dispatchEvent(new Event("selection-change", { bubbles: true }));
+  });
+  await expect(calendar).toHaveAttribute("selection-mode", "multiple");
+});

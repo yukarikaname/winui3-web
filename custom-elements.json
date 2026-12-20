@@ -2087,6 +2087,26 @@
             },
             {
               "kind": "field",
+              "name": "isGroupLabelVisible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "is-group-label-visible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "isOutOfScopeEnabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "is-out-of-scope-enabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "month",
               "type": {
                 "text": "string"
@@ -2226,6 +2246,22 @@
               "default": "\"single\"",
               "description": "CalendarViewSelectionMode: None, Single or Multiple.",
               "fieldName": "selectionMode"
+            },
+            {
+              "name": "is-group-label-visible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "isGroupLabelVisible"
+            },
+            {
+              "name": "is-out-of-scope-enabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "isOutOfScopeEnabled"
             },
             {
               "name": "month",

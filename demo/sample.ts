@@ -1612,6 +1612,16 @@ export function renderSample(file: XbfFile): HTMLElement {
         applyVariableGridOrientation(variableGrid, selected.getAttribute("tag") === "Horizontal");
       });
     }
+    /* CalendarViewPage.xaml.cs: the SelectionMode combo sets the calendar's mode. */
+    const calendarMode = context.names.get("selectionMode");
+    const calendarView = context.names.get("Control1");
+    if (calendarMode && calendarView?.tagName.toLowerCase() === "winui-calendar-view") {
+      calendarMode.addEventListener("selection-change", () => {
+        const modes = ["none", "single", "multiple"];
+        const index = (calendarMode as HTMLElement & { selectedIndex: number }).selectedIndex;
+        if (modes[index]) calendarView.setAttribute("selection-mode", modes[index]);
+      });
+    }
     /* IconElementPage.xaml.cs: Checked and Unchecked both reapply the bitmap mask. */
     const monochrome = context.names.get("MonochromeButton");
     const slices = context.names.get("SlicesIcon");
