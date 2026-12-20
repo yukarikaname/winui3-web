@@ -9,10 +9,10 @@ element reads, with CI failing on a regression.
 
 | status | count |
 | --- | --- |
-| ported | 62 |
+| ported | 64 |
 | todo | 0 |
 | covered | 30 |
-| blocked | 13 |
+| blocked | 11 |
 | doc | 22 |
 | total | 127 |
 
@@ -154,7 +154,7 @@ element reads, with CI failing on a regression.
 | Capture Element / Camera Preview | covered | getUserMedia() |
 | Chart | blocked | WinUI Charts is a separate library with its own renderer |
 | Image | covered | <img> |
-| InkCanvas / InkToolbar | blocked | depends on the Windows Ink stroke pipeline |
+| InkCanvas / InkToolbar | ported | `winui-ink-canvas` |
 | MapControl | blocked | needs a map provider behind it |
 | MediaPlayerElement | covered | <video> |
 | PersonPicture | ported | `winui-person-picture` |
@@ -165,7 +165,7 @@ element reads, with CI failing on a regression.
 | control | status | note |
 | --- | --- | --- |
 | AcrylicBrush | covered | src/materials.css |
-| AnimatedIcon | blocked | same: the animation lives in an AnimatedVisuals Lottie asset |
+| AnimatedIcon | ported | `winui-animated-icon` |
 | Compact Sizing | covered | tokens in src/tokens.css |
 | IconElement | covered | src/internal/icons.ts (Segoe Fluent Icons names) |
 | Line | covered | SVG |
@@ -274,7 +274,8 @@ element reads, with CI failing on a regression.
   do not exist here; if drag arrives, those are the durations to use.
 - ProgressRing reads its Lottie-generated geometry and keyframes from AnimatedVisuals;
   AnimatedVisualPlayer uses lottie-web with the verified Bodymovin JSON and the native
-  playback clock. AnimatedIcon remains blocked because its source is not ported.
+  playback clock. AnimatedIcon is ported too: tools/animated-visuals.py generates
+  each source's geometry and keyframes from the framework's AnimatedVisuals assets.
 
 
 ## Sample pages

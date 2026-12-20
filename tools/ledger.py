@@ -24,9 +24,7 @@ import status  # noqa: E402  (same folder)
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 
 BLOCKED = {
-    'AnimatedIcon': 'same: the animation lives in an AnimatedVisuals Lottie asset',
     'AnimatedVisualPlayer': 'plays Lottie or composition sources; it has no visual of its own',
-    'InkCanvas / InkToolbar': 'depends on the Windows Ink stroke pipeline',
     'MapControl': 'needs a map provider behind it',
     'Chart': 'WinUI Charts is a separate library with its own renderer',
     'ContentIsland': 'an OS compositor surface',
@@ -159,11 +157,9 @@ def main():
                 '| ParallaxView | ported | `winui-parallax-view` |',
             )
             notes = notes.replace(
-                '- ProgressRing, AnimatedIcon and AnimatedVisualPlayer animate through Lottie assets, which\n'
-                '  is why they are blocked above instead of half-ported.',
-                '- ProgressRing reads its Lottie-generated geometry and keyframes from AnimatedVisuals;\n'
-                '  AnimatedVisualPlayer uses lottie-web with the verified Bodymovin JSON and the native\n'
-                '  playback clock. AnimatedIcon remains blocked because its source is not ported.',
+                'playback clock. AnimatedIcon remains blocked because its source is not ported.',
+                "playback clock. AnimatedIcon is ported too: tools/animated-visuals.py generates\n"
+                "  each source's geometry and keyframes from the framework's AnimatedVisuals assets.",
             )
     if notes:
         sys.stdout.write(notes)
@@ -178,7 +174,8 @@ def main():
     print('  do not exist here; if drag arrives, those are the durations to use.')
     print('- ProgressRing reads its Lottie-generated geometry and keyframes from AnimatedVisuals;')
     print('  AnimatedVisualPlayer uses lottie-web with the verified Bodymovin JSON and the native')
-    print('  playback clock. AnimatedIcon remains blocked because its source is not ported.')
+    print("  playback clock. AnimatedIcon is ported too: tools/animated-visuals.py generates")
+    print("  each source's geometry and keyframes from the framework's AnimatedVisuals assets.")
 
 
 if __name__ == '__main__':

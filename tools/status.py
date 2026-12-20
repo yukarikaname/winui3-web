@@ -33,6 +33,8 @@ COMPONENTS = {
     'ProgressBar': 'winui-progress-bar',
     'ProgressRing': 'winui-progress-ring',
     'AnimatedVisualPlayer': 'winui-animated-visual-player',
+    'AnimatedIcon': 'winui-animated-icon',
+    'InkCanvas / InkToolbar': 'winui-ink-canvas',
     'ParallaxView': 'winui-parallax-view',
     'MenuFlyout': 'winui-menu-flyout',
     'RadioButton': 'winui-radio-button',
