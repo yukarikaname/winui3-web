@@ -68,6 +68,7 @@ import { bindPullToRefreshSample } from "./pull-to-refresh-sample.js";
 import { bindSwipeControlSample } from "./swipe-control-sample.js";
 import { bindThemeTransitionSample } from "./theme-transition-sample.js";
 import { bindStandardUICommandSample } from "./standard-ui-command-sample.js";
+import { bindFlipViewSample } from "./flip-view-sample.js";
 import { bindAnimatedIconSample } from "./animated-icon-sample.js";
 import { bindInkSample } from "./ink-sample.js";
 import { bindItemsViewSample } from "./items-view-sample.js";
@@ -1632,6 +1633,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindSwipeControlSample(context.names);
     bindThemeTransitionSample(context.names);
     bindStandardUICommandSample(context.names);
+    bindFlipViewSample(root);
     bindAnimatedIconSample(context.names);
     bindInkSample(root, context.names);
     bindItemsViewSample(context.names);
