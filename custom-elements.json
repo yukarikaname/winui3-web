@@ -9663,6 +9663,26 @@
             },
             {
               "kind": "method",
+              "name": "scrollItemIntoView",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "alignment",
+                  "default": "\"default\"",
+                  "type": {
+                    "text": "\"default\" | \"leading\""
+                  }
+                }
+              ],
+              "description": "ListView.ScrollIntoView brings the item at the index into view. Leading aligns it to\nthe start edge; Default centres it -- the sample's two alignments (ListViewPage.xaml.cs:\n382-396). Named apart from the native Element.scrollIntoView it delegates to."
+            },
+            {
+              "kind": "method",
               "name": "range",
               "privacy": "private",
               "parameters": [
