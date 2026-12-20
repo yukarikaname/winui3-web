@@ -57,6 +57,7 @@ import { bindSplitViewSample } from "./split-view-sample.js";
 import { bindGridViewSample } from "./grid-view-sample.js";
 import { bindPopupSample } from "./popup-sample.js";
 import { bindComboBoxSample } from "./combo-box-sample.js";
+import { bindBreadcrumbBarSample } from "./breadcrumb-bar-sample.js";
 import { bindAnimatedIconSample } from "./animated-icon-sample.js";
 import { bindInkSample } from "./ink-sample.js";
 import { bindItemsViewSample } from "./items-view-sample.js";
@@ -1598,6 +1599,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindGridViewSample(context.names);
     bindPopupSample(context.names);
     bindComboBoxSample(context.names);
+    bindBreadcrumbBarSample(context.names);
     bindAnimatedIconSample(context.names);
     bindInkSample(root, context.names);
     bindItemsViewSample(context.names);
