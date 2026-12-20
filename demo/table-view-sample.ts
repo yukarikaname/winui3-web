@@ -3,7 +3,7 @@
 // Presentation -- and the dump keeps neither. The rows are filled from the generated data
 // along the column descriptors the renderer captured: Binding paths for plain cells, the
 // template columns' SortMemberPath for the custom cells.
-import { tableViewSetItems } from "./table-view-data.generated.js";
+import { tableViewLiveItems, tableViewSetItems } from "./table-view-data.generated.js";
 
 type Item = (typeof tableViewSetItems)[number];
 
@@ -119,6 +119,56 @@ function customCell(spec: ColumnSpec, item: Item): HTMLElement {
   return document.createElement("span");
 }
 
+/* LiveDataTable: TableViewPage.xaml.cs ticks a one-second timer and moves three random
+   items by Random.Shared.Next(-15, 16); Update clamps to 0..100 and reports the applied
+   change as ▲/▼/– in ChangeText. The timer stands down once the page is gone. */
+function fillLiveTable(table: HTMLElement) {
+  const specs = readColumns(table);
+  if (!specs.length) return;
+  const rows = tableViewLiveItems.map(() => {
+    const row = document.createElement("winui-table-view-row");
+    for (const spec of specs) {
+      const cell = document.createElement("span");
+      cell.textContent = spec.sortMember === "ChangeText" || spec.path === "ChangeText" ? "–" : "";
+      row.append(cell);
+    }
+    return row;
+  });
+  const valueIndex = specs.findIndex(
+    (spec) => spec.path === "Value" || spec.sortMember === "Value",
+  );
+  const changeIndex = specs.findIndex(
+    (spec) => spec.path === "ChangeText" || spec.sortMember === "ChangeText",
+  );
+  const nameIndex = specs.findIndex((spec) => spec.path === "Name" || spec.sortMember === "Name");
+  rows.forEach((row, index) => {
+    if (nameIndex >= 0) row.children[nameIndex].textContent = tableViewLiveItems[index].Name;
+    if (valueIndex >= 0)
+      row.children[valueIndex].textContent = String(tableViewLiveItems[index].Value);
+  });
+  table.replaceChildren(...rows);
+
+  const values = tableViewLiveItems.map((item) => item.Value);
+  const timer = window.setInterval(() => {
+    if (!table.isConnected) {
+      window.clearInterval(timer);
+      return;
+    }
+    for (let tick = 0; tick < 3; tick++) {
+      const index = Math.floor(Math.random() * values.length);
+      const delta = Math.floor(Math.random() * 31) - 15;
+      const next = Math.min(100, Math.max(0, values[index] + delta));
+      const change = next - values[index];
+      values[index] = next;
+      if (valueIndex >= 0) rows[index].children[valueIndex].textContent = String(next);
+      if (changeIndex >= 0) {
+        rows[index].children[changeIndex].textContent =
+          change > 0 ? `▲ ${change}` : change < 0 ? `▼ ${-change}` : "–";
+      }
+    }
+  }, 1000);
+}
+
 export function bindTableViewSample(names: Map<string, HTMLElement>) {
   for (const [name, count] of FLAT_TABLES) {
     const table = names.get(name);
@@ -141,13 +191,18 @@ export function bindTableViewSample(names: Map<string, HTMLElement>) {
   }
 
   const custom = names.get("CustomColumnsTable");
-  if (!custom) return;
-  const specs = readColumns(custom);
-  if (!specs.length) return;
-  const rows = tableViewSetItems.slice(0, 5).map((item) => {
-    const row = document.createElement("winui-table-view-row");
-    for (const spec of specs) row.append(customCell(spec, item));
-    return row;
-  });
-  custom.replaceChildren(...rows);
+  if (custom) {
+    const specs = readColumns(custom);
+    if (specs.length) {
+      const rows = tableViewSetItems.slice(0, 5).map((item) => {
+        const row = document.createElement("winui-table-view-row");
+        for (const spec of specs) row.append(customCell(spec, item));
+        return row;
+      });
+      custom.replaceChildren(...rows);
+    }
+  }
+
+  const live = names.get("LiveDataTable");
+  if (live) fillLiveTable(live);
 }

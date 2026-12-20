@@ -27,6 +27,23 @@ test("the TableView page fills its flat tables and they behave", async ({ page }
   await expect(basic.locator("winui-table-view-row[selected]")).toHaveCount(1);
 });
 
+test("LiveDataTable fills its rows and the one-second timer moves them", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/index.html?w=1200&h=800&theme=light&page=TableView");
+  const live = page.locator('[data-x-name="LiveDataTable"] winui-table-view-row');
+  await expect(live).toHaveCount(9);
+  await expect(live.first()).toHaveText("Alpha72–");
+  // The timer moves three random items a second; Update clamps to 0..100 and reports the
+  // applied change as ▲/▼ in ChangeText.
+  const readRows = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('[data-x-name="LiveDataTable"] winui-table-view-row')]
+        .map((row) => [...row.children].map((cell) => cell.textContent).join("|"))
+        .join("\n"),
+    );
+  await expect.poll(async () => /▲|▼/.test(await readRows()), { timeout: 20_000 }).toBe(true);
+});
+
 test("CustomColumnsTable renders its template cells", async ({ page }) => {
   await page.setViewportSize({ width: 1400, height: 900 });
   await page.goto("/index.html?w=1200&h=800&theme=light&page=TableView");

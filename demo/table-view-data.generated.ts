@@ -1003,3 +1003,14 @@ export const tableViewSetItems = [
   { Id: 999, Name: "Item 999", Category: "Gamma", Value: 100, Status: "Active", Rating: 4 },
   { Id: 1000, Name: "Item 1000", Category: "Alpha", Value: 10, Status: "Paused", Rating: 5 },
 ];
+export const tableViewLiveItems = [
+  { Id: 1, Name: "Alpha", Value: 72 },
+  { Id: 2, Name: "Alpha 1", Value: 45 },
+  { Id: 3, Name: "Alpha 2", Value: 88 },
+  { Id: 4, Name: "Bravo", Value: 31 },
+  { Id: 5, Name: "Bravo 1", Value: 60 },
+  { Id: 6, Name: "Bravo 2", Value: 12 },
+  { Id: 7, Name: "Charlie", Value: 54 },
+  { Id: 8, Name: "Charlie 1", Value: 27 },
+  { Id: 9, Name: "Charlie 2", Value: 66 },
+];

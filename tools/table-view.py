@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""Generate TableViewSampleItem values for the Gallery's TableView page.
+"""Generate TableViewSampleItem and TableViewLiveItem values for the Gallery's TableView page.
 
 The C# source is deterministic -- CreateItems walks index+1, the three-category cycle and the
 five-value cycle -- so the generated list needs no seed. Status and Rating are the item's own
 derived properties (Id % 2 and (Id - 1) % 5 + 1). The thousand-item superset covers every
-table on the page; the five-item tables slice the head.
+table on the page; the five-item tables slice the head. The live table's items are a literal
+list in TableViewLiveItem.cs; their Value moves at runtime, so only the seed values are
+generated.
 """
 import os
+import re
 import sys
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 
 
 def main():
-    source_path = sys.argv[1]
+    source_path, live_path = sys.argv[1], sys.argv[2]
     with open(source_path, encoding='utf-8-sig') as source:
         text = source.read()
     # The shapes the generator reproduces; any edit to the C# fails the run instead of
@@ -54,9 +57,33 @@ def main():
                item['Rating'])
         )
     output += '];\n'
+
+    # TableViewLiveItem.CreateItems is a literal list; the Update clamp and the ChangeText
+    # switch are the shapes the binder reproduces at runtime.
+    with open(live_path, encoding='utf-8-sig') as source:
+        live_text = source.read()
+    if 'Math.Clamp(value, 0, 100)' not in live_text:
+        raise ValueError('TableViewLiveItem clamp changed')
+    if '> 0 => $"▲ {Change}"' not in live_text or '< 0 => $"▼ {-Change}"' not in live_text:
+        raise ValueError('TableViewLiveItem ChangeText changed')
+    live_items = [
+        {'Id': int(match[0]), 'Name': match[1], 'Value': int(match[2])}
+        for match in re.findall(r'new\((\d+),\s*(?:null|\d+),\s*"([^"]+)",\s*(\d+)\)', live_text)
+    ]
+    if len(live_items) != 9:
+        raise ValueError('TableViewLiveItem list shape changed')
+    output += 'export const tableViewLiveItems = [\n'
+    for item in live_items:
+        output += '  { Id: %d, Name: "%s", Value: %d },\n' % (
+            item['Id'],
+            item['Name'],
+            item['Value'],
+        )
+    output += '];\n'
+
     with open(os.path.join(ROOT, 'demo', 'table-view-data.generated.ts'), 'w', encoding='utf-8') as out:
         out.write(output)
-    print('TableView: %d sample items generated' % len(items))
+    print('TableView: %d sample items and %d live items generated' % (len(items), len(live_items)))
 
 
 if __name__ == '__main__':
