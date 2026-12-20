@@ -117,6 +117,13 @@ function customCell(spec: ColumnSpec, item: Item): HTMLElement {
     case "Rating": {
       const rating = document.createElement("winui-rating-control");
       rating.setAttribute("is-read-only", "");
+      /* The gallery's 180px column fits the real control: CalculateActualRatingWidth
+         (RatingControl.cpp:963-969) is MaxRating*ActualRatingFontSize + (MaxRating-1)*
+         ItemSpacing = 5*16 + 4*8 = 112px, the actual item size being half the 32px rendering
+         size (RatingControl.cpp:51-54). The page default's 32px stars lay out 192px wide and
+         overflow this narrow column, so the cell renders the stars at the source's actual item
+         size -- 112px with the template's attested 8px spacing (RatingControl.xaml:62). */
+      rating.setAttribute("star-size", "16");
       (rating as HTMLElement & { value: number }).value = item.Rating;
       Object.assign(rating.style, { margin: "0 12px" });
       return rating;
