@@ -54,6 +54,7 @@ import { bindMediaPlayerSample } from "./media-player-sample.js";
 import { renderInline, renderParagraph } from "./inline-text.js";
 import { bindRichTextSample } from "./rich-text-sample.js";
 import { bindColorPickerSample } from "./color-picker-sample.js";
+import { bindSplitViewSample } from "./split-view-sample.js";
 import { bindAnimatedIconSample } from "./animated-icon-sample.js";
 import { bindInkSample } from "./ink-sample.js";
 import { bindItemsViewSample } from "./items-view-sample.js";
@@ -1361,7 +1362,6 @@ function renderNode(node: XbfNode): HTMLElement | null {
     case "ItemsPageBase":
     case "UserControl":
     case "Frame":
-    case "SplitView":
     case "SemanticZoom":
     case "Viewbox":
     case "RelativePanel":
@@ -1370,6 +1370,25 @@ function renderNode(node: XbfNode): HTMLElement | null {
       const el = div("x-page");
       frame(node, el);
       return slot(el, childNodes(node));
+    }
+    case "SplitView": {
+      /* CompactOverlay (SplitViewDisplayMode 2, controls2.idl): the content fills the area
+         while the pane overlays it at the inline start, closed at CompactPaneLength and open
+         at OpenPaneLength. The dump carries the two as the SplitView's named properties; the
+         page's bindings write pane-open and the lengths the CSS reads. */
+      const el = div("x-splitview");
+      frame(node, el);
+      const pane = isNode(node.p.Pane) ? render(node.p.Pane as XbfNode) : undefined;
+      const content = isNode(node.p.Content) ? render(node.p.Content as XbfNode) : undefined;
+      if (pane) {
+        pane.classList.add("pane");
+        el.append(pane);
+      }
+      if (content) {
+        content.classList.add("content");
+        el.append(content);
+      }
+      return el;
     }
     case "StackPanel":
       return stack(node);
@@ -1551,6 +1570,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindListViewSample(context.names);
     bindRichTextSample(root, context.names);
     bindColorPickerSample(context.names);
+    bindSplitViewSample(context.names);
     bindAnimatedIconSample(context.names);
     bindInkSample(root, context.names);
     bindItemsViewSample(context.names);

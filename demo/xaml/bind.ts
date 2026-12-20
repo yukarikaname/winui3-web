@@ -244,6 +244,17 @@ function apply(el: HTMLElement, property: string, value: unknown): boolean {
       else el.style.gridRow = String(numeric + 1);
       return true;
     }
+    case "CompactPaneLength":
+    case "OpenPaneLength": {
+      // SplitView's pane widths live as the custom properties the .x-splitview CSS reads.
+      const numeric = Number(value);
+      if (Number.isNaN(numeric)) return false;
+      el.style.setProperty(
+        property === "CompactPaneLength" ? "--compact-pane-length" : "--open-pane-length",
+        numeric + "px",
+      );
+      return true;
+    }
     default:
       return false;
   }
