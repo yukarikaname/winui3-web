@@ -185,6 +185,19 @@ function apply(el: HTMLElement, property: string, value: unknown): boolean {
       (el as HTMLElement & { overflowContentTarget?: unknown }).overflowContentTarget =
         value as HTMLElement | null;
       return true;
+    case "IsAlphaEnabled":
+    case "IsAlphaSliderVisible":
+    case "IsAlphaTextInputVisible":
+    case "IsColorChannelTextInputVisible":
+    case "IsColorSliderVisible":
+    case "IsHexInputVisible":
+    case "IsMoreButtonVisible": {
+      // ColorPicker's part switches arrive as checkbox booleans; the element carries the same
+      // names in camelCase (ColorPicker.idl).
+      const name = property.charAt(0).toLowerCase() + property.slice(1);
+      (el as unknown as Record<string, unknown>)[name] = Boolean(value);
+      return true;
+    }
     default:
       return false;
   }

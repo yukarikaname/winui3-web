@@ -53,6 +53,7 @@ import { bindTreeViewSample } from "./tree-view-sample.js";
 import { bindMediaPlayerSample } from "./media-player-sample.js";
 import { renderInline, renderParagraph } from "./inline-text.js";
 import { bindRichTextSample } from "./rich-text-sample.js";
+import { bindColorPickerSample } from "./color-picker-sample.js";
 import { bindAnimatedIconSample } from "./animated-icon-sample.js";
 import { bindInkSample } from "./ink-sample.js";
 import { bindItemsViewSample } from "./items-view-sample.js";
@@ -1549,6 +1550,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindShapeSample(context.names);
     bindListViewSample(context.names);
     bindRichTextSample(root, context.names);
+    bindColorPickerSample(context.names);
     bindAnimatedIconSample(context.names);
     bindInkSample(root, context.names);
     bindItemsViewSample(context.names);

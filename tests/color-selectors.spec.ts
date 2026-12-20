@@ -40,8 +40,8 @@ test("ColorSelector opens its flyout and applies the picked color", async ({ pag
   await selector.locator(".secondary").click();
   const picker = page.locator("body > winui-flyout:not([hidden]) winui-color-picker");
   await expect(picker).toHaveCount(1);
-  await picker.locator("input").fill("#112233");
-  await picker.locator("input").press("Enter");
+  await picker.locator("input.hex").fill("#112233");
+  await picker.locator("input.hex").press("Enter");
   await expect(selector).toHaveAttribute("data-color", "#FF112233");
   await expect(selector.locator("span").first()).toHaveCSS("background-color", "rgb(17, 34, 51)");
   await expect(page.locator('.sample-frame [data-type="ColorSelector"]')).toHaveCount(0);

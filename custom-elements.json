@@ -2673,7 +2673,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-color-picker`: the spectrum, the value and alpha sliders and the hex field.\n\nColorPicker_themeresources.xaml sizes the vertical form between\n`ColorPickerVerticalOrientationMinWidth` 312 and `...MaxWidth` 392 (the same for the height),\nand each slider is a 12px bar with a 10px inner thumb\n(`ColorPickerSliderInnerThumbWidth`/`Height`).",
+          "description": "`winui-color-picker`: the spectrum, the value and alpha sliders and the text entries.\n\nColorPicker_themeresources.xaml sizes the vertical form between\n`ColorPickerVerticalOrientationMinWidth` 312 and `...MaxWidth` 392 (the same for the height),\nand each slider is a 12px bar with a 10px inner thumb\n(`ColorPickerSliderInnerThumbWidth`/`Height`).\n\nThe part switches follow ColorPicker.cpp's UpdateVisualState: the value slider is the\nThirdDimensionSlider (IsColorSliderVisible), the alpha slider shows when alpha is enabled and\nvisible, the More button collapses the text entries until it is opened, and the alpha text\ninput needs alpha enabled as well. The defaults come from ColorPicker.properties.cpp: alpha\nand the More button start off, every other part starts on. The hex box is #AARRGGBB with alpha\n(RgbaToHex, MaxLength 9) and #RRGGBB without (RgbToHex, MaxLength 7).",
           "name": "WinUIColorPicker",
           "members": [
             {
@@ -2683,27 +2683,155 @@
                 "text": "string"
               },
               "default": "\"#FF0067C0\"",
-              "description": "#AARRGGBB, the shape WinUI's Color is written in.",
+              "description": "#AARRGGBB, the shape WinUI's Color is written in (RgbaToHex).",
               "attribute": "color"
             },
             {
+              "kind": "field",
+              "name": "isAlphaEnabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "is-alpha-enabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "isColorSliderVisible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "is-color-slider-visible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "isAlphaSliderVisible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "is-alpha-slider-visible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "isAlphaTextInputVisible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "is-alpha-text-input-visible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "isColorChannelTextInputVisible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "is-color-channel-text-input-visible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "isHexInputVisible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "is-hex-input-visible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "isMoreButtonVisible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "is-more-button-visible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "textEntryGridOpened",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "m_textEntryGridOpened: the More button's expand toggle (ColorPicker.cpp:766)."
+            },
+            {
               "kind": "method",
-              "name": "rgb",
+              "name": "bytes",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Rgb"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "pair",
               "privacy": "private",
               "return": {
                 "type": {
                   "text": "string"
                 }
-              }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
             },
             {
-              "kind": "field",
-              "name": "pickSpectrum",
-              "privacy": "private"
+              "kind": "method",
+              "name": "hexText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "RgbaToHex writes #AARRGGBB, RgbToHex writes #RRGGBB (ColorConversion.cpp:256-307)."
             },
             {
-              "kind": "field",
-              "name": "pickAlpha",
+              "kind": "method",
+              "name": "channelRow",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "\"r\" | \"g\" | \"b\""
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "toggleEntries",
               "privacy": "private"
             },
             {
@@ -2718,6 +2846,104 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "onChannel",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onAlphaText",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "emitRgb",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "{ r, g, b, a }",
+                  "type": {
+                    "text": "Rgb"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "setHsv",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "h",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "s",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "v",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "drag",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                },
+                {
+                  "name": "apply",
+                  "type": {
+                    "text": "(x: number, y: number) => void"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "pickSpectrum",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "pickValue",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "pickAlpha",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -2756,8 +2982,64 @@
                 "text": "string"
               },
               "default": "\"#FF0067C0\"",
-              "description": "#AARRGGBB, the shape WinUI's Color is written in.",
+              "description": "#AARRGGBB, the shape WinUI's Color is written in (RgbaToHex).",
               "fieldName": "color"
+            },
+            {
+              "name": "is-alpha-enabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isAlphaEnabled"
+            },
+            {
+              "name": "is-color-slider-visible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "isColorSliderVisible"
+            },
+            {
+              "name": "is-alpha-slider-visible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "isAlphaSliderVisible"
+            },
+            {
+              "name": "is-alpha-text-input-visible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "isAlphaTextInputVisible"
+            },
+            {
+              "name": "is-color-channel-text-input-visible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "isColorChannelTextInputVisible"
+            },
+            {
+              "name": "is-hex-input-visible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "isHexInputVisible"
+            },
+            {
+              "name": "is-more-button-visible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isMoreButtonVisible"
             }
           ],
           "superclass": {
