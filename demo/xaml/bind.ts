@@ -78,9 +78,17 @@ function segments(path: string): string[] {
   return out.filter(Boolean);
 }
 
+/**
+ * The source of a binding path: "(x:Int32)ColumnSpacingSlider.Value" starts at the named
+ * slider -- the cast is a type, not part of the name.
+ */
+function sourceName(path: string): string {
+  return segments(path)[0].replace(/^\((?:x:)?[A-Za-z0-9_.:]+\)/, "");
+}
+
 function evaluate(path: string, names: Map<string, HTMLElement>): unknown {
-  const [first, ...rest] = segments(path);
-  let value: unknown = names.get(first) ?? undefined;
+  const [, ...rest] = segments(path);
+  let value: unknown = names.get(sourceName(path)) ?? undefined;
   if (value === undefined) return undefined;
 
   for (const segment of rest) {
@@ -191,11 +199,48 @@ function apply(el: HTMLElement, property: string, value: unknown): boolean {
     case "IsColorChannelTextInputVisible":
     case "IsColorSliderVisible":
     case "IsHexInputVisible":
-    case "IsMoreButtonVisible": {
-      // ColorPicker's part switches arrive as checkbox booleans; the element carries the same
-      // names in camelCase (ColorPicker.idl).
+    case "IsMoreButtonVisible":
+    case "IsItemClickEnabled":
+    case "IsReadOnly":
+    case "IsClearEnabled": {
+      // Boolean part switches -- ColorPicker's, GridView.IsItemClickEnabled, TableView's and
+      // RatingControl's IsReadOnly/IsClearEnabled -- arrive as checkbox booleans and the
+      // element carries the same names in camelCase.
       const name = property.charAt(0).toLowerCase() + property.slice(1);
       (el as unknown as Record<string, unknown>)[name] = Boolean(value);
+      return true;
+    }
+    case "IsLightDismissEnabled":
+      // Popup's switch; the element calls it light-dismiss (Popup.lightDismiss).
+      (el as HTMLElement & { lightDismiss?: boolean }).lightDismiss = Boolean(value);
+      return true;
+    case "SmallChange":
+    case "StepFrequency": {
+      const numeric = Number(value);
+      if (Number.isNaN(numeric)) return false;
+      (el as unknown as Record<string, unknown>)[
+        property === "SmallChange" ? "smallChange" : "stepFrequency"
+      ] = numeric;
+      return true;
+    }
+    case "ColumnSpacing":
+    case "RowSpacing":
+    case "Spacing": {
+      // Panel spacing arrives from a slider; the panels are demo containers styled with gap.
+      const numeric = Number(value);
+      if (Number.isNaN(numeric)) return false;
+      if (property === "ColumnSpacing") el.style.columnGap = numeric + "px";
+      else if (property === "RowSpacing") el.style.rowGap = numeric + "px";
+      else el.style.gap = numeric + "px";
+      return true;
+    }
+    case "Column":
+    case "Row": {
+      // Grid.Column/Grid.Row are 0-based attached properties; CSS grid lines are 1-based.
+      const numeric = Number(value);
+      if (Number.isNaN(numeric)) return false;
+      if (property === "Column") el.style.gridColumn = String(numeric + 1);
+      else el.style.gridRow = String(numeric + 1);
       return true;
     }
     default:
@@ -246,7 +291,7 @@ export function bindSample(nodes: XbfNode[], names: Map<string, HTMLElement>) {
       if (value === undefined) continue;
       if (!apply(entry.el, property, value)) continue;
       if (binding.mode === "OneTime") continue;
-      const source = names.get(segments(binding.path)[0]);
+      const source = names.get(sourceName(binding.path));
       if (source) sources.add(source);
     }
     if (sources.size) live.push({ el: entry.el, sources, bindings });

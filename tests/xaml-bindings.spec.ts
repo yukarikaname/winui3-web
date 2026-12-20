@@ -1,0 +1,144 @@
+import { test, expect, type Page } from "@playwright/test";
+
+async function open(page: Page, name: string) {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto(`/index.html?w=1200&h=800&theme=light&page=${name}`);
+  await page.waitForSelector(".sample-frame");
+  await page.waitForTimeout(500);
+}
+
+/** Sets a named control's value the way a user drag would: value plus the input/change pair. */
+async function setValue(page: Page, name: string, value: number) {
+  await page.evaluate(
+    ([target, next]) => {
+      const slider = document.querySelector(`[data-x-name="${target}"]`) as HTMLElement & {
+        value: number;
+      };
+      slider.value = next;
+      slider.dispatchEvent(new Event("input", { bubbles: true }));
+      slider.dispatchEvent(new Event("change", { bubbles: true }));
+    },
+    [name, value] as const,
+  );
+  await page.waitForTimeout(250);
+}
+
+test("the Grid page's sliders drive spacing and the rectangle's cell", async ({ page }) => {
+  await open(page, "Grid");
+  const state = () =>
+    page.evaluate(() => {
+      const grid = document.querySelector('[data-x-name="Control1"]') as HTMLElement;
+      const rect = document.querySelector('[data-x-name="Rectangle1"]') as HTMLElement;
+      return {
+        columnGap: grid.style.columnGap,
+        rowGap: grid.style.rowGap,
+        gridColumn: rect.style.gridColumn,
+        gridRow: rect.style.gridRow,
+      };
+    });
+  const before = await state();
+  // ColumnSpacingSlider tops out at 16, so the binding carries the clamped value through.
+  await setValue(page, "ColumnSpacingSlider", 40);
+  await setValue(page, "RowSpacingSlider", 12);
+  await setValue(page, "ColumnSlider", 2);
+  await setValue(page, "RowSlider", 1);
+  const after = await state();
+  expect(after.columnGap).toBe("16px");
+  expect(after.rowGap).toBe("12px");
+  // Grid.Column/Grid.Row are 0-based; CSS grid lines are 1-based.
+  expect(after.gridColumn).toBe("3");
+  expect(after.gridRow).toBe("2");
+  expect(before.columnGap).not.toBe(after.columnGap);
+});
+
+test("RatingControl's clear and read-only options follow their checkboxes", async ({ page }) => {
+  await open(page, "RatingControl");
+  const rate = async (star: number) => {
+    await page.evaluate((index) => {
+      const rating = document.querySelector(".sample-frame winui-rating-control") as HTMLElement & {
+        renderRoot: ParentNode;
+      };
+      rating.renderRoot
+        .querySelectorAll("button")
+        [index]?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    }, star);
+    await page.waitForTimeout(150);
+    return page.evaluate(() => {
+      const rating = document.querySelector(".sample-frame winui-rating-control") as HTMLElement & {
+        value: number;
+      };
+      return rating.value;
+    });
+  };
+  const toggle = async (label: string) => {
+    await page.evaluate((text) => {
+      const checkbox = [...document.querySelectorAll("winui-checkbox")].find((candidate) =>
+        (candidate.textContent ?? "").includes(text),
+      ) as HTMLElement | undefined;
+      checkbox?.click();
+    }, label);
+    await page.waitForTimeout(200);
+  };
+  // The page starts with both checkboxes unchecked: IsClearEnabled=false, IsReadOnly=false.
+  expect(await rate(2)).toBe(3);
+  // Clearing is off, so clicking the rated star holds the value (SetRatingTo).
+  expect(await rate(2)).toBe(3);
+  await toggle("IsClearEnabled");
+  expect(await rate(2)).toBe(0);
+  expect(await rate(2)).toBe(3);
+  await toggle("IsReadOnly");
+  // Read-only gates the input: no star responds.
+  expect(await rate(0)).toBe(3);
+});
+
+test("toggle switches drive the popup's light dismiss and the table's read-only state", async ({
+  page,
+}) => {
+  await open(page, "Popup");
+  const popupBefore = await page.evaluate(() => {
+    const popup = document.querySelector('[data-x-name="StandardPopup"]') as HTMLElement & {
+      lightDismiss: boolean;
+    };
+    return popup.lightDismiss;
+  });
+  await page.evaluate(() => {
+    const toggleSwitch = document.querySelector(
+      '[data-x-name="IsLightDismissEnabledToggleSwitch"]',
+    ) as HTMLElement & { checked: boolean };
+    toggleSwitch.checked = false;
+    toggleSwitch.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await page.waitForTimeout(250);
+  const popupAfter = await page.evaluate(() => {
+    const popup = document.querySelector('[data-x-name="StandardPopup"]') as HTMLElement & {
+      lightDismiss: boolean;
+    };
+    return popup.lightDismiss;
+  });
+  expect(popupBefore).toBe(true);
+  expect(popupAfter).toBe(false);
+
+  await open(page, "TableView");
+  const tableBefore = await page.evaluate(() => {
+    const table = document.querySelector('[data-x-name="EditingTable"]') as HTMLElement & {
+      isReadOnly: boolean;
+    };
+    return table.isReadOnly;
+  });
+  await page.evaluate(() => {
+    const toggleSwitch = document.querySelector('[data-x-name="ReadOnlyToggle"]') as HTMLElement & {
+      checked: boolean;
+    };
+    toggleSwitch.checked = true;
+    toggleSwitch.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await page.waitForTimeout(250);
+  const tableAfter = await page.evaluate(() => {
+    const table = document.querySelector('[data-x-name="EditingTable"]') as HTMLElement & {
+      isReadOnly: boolean;
+    };
+    return table.isReadOnly;
+  });
+  expect(tableBefore).toBe(false);
+  expect(tableAfter).toBe(true);
+});

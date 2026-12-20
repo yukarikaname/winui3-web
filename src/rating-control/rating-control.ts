@@ -63,6 +63,11 @@ export class WinUIRatingControl extends WinUIElement {
   @property({ type: Number }) max = 5;
   @property({ type: Number, attribute: "star-size" }) starSize = 32;
   @property({ type: Boolean, reflect: true }) disabled = false;
+  /* RatingControl.cpp: the input handlers gate on IsReadOnly (lines 838/855/906), and
+     SetRatingTo clears only when IsClearEnabled. The defaults are RatingControl.properties.cpp's:
+     clearing on, read-only off. */
+  @property({ type: Boolean, attribute: "is-read-only", reflect: true }) isReadOnly = false;
+  @property({ type: Boolean, attribute: "is-clear-enabled", reflect: true }) isClearEnabled = true;
 
   protected override render() {
     return html`
@@ -86,7 +91,21 @@ export class WinUIRatingControl extends WinUIElement {
   }
 
   private rate(next: number) {
-    this.value = next === this.value ? 0 : next;
+    if (this.isReadOnly) return;
+    if (next === this.value) {
+      // Clicking the current value clears the rating only when clearing is enabled
+      // (SetRatingTo: with IsClearEnabled off the held value stands).
+      if (this.isClearEnabled && this.value > 0) {
+        this.value = 0;
+        this.dispatchValueChange();
+      }
+      return;
+    }
+    this.value = next;
+    this.dispatchValueChange();
+  }
+
+  private dispatchValueChange() {
     this.dispatchEvent(
       new CustomEvent("value-change", { detail: this.value, bubbles: true, composed: true }),
     );

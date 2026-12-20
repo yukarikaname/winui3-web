@@ -15652,6 +15652,26 @@
               "reflects": true
             },
             {
+              "kind": "field",
+              "name": "isReadOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "is-read-only",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "isClearEnabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "is-clear-enabled",
+              "reflects": true
+            },
+            {
               "kind": "method",
               "name": "rate",
               "privacy": "private",
@@ -15663,6 +15683,11 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "dispatchValueChange",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -15722,6 +15747,22 @@
               },
               "default": "false",
               "fieldName": "disabled"
+            },
+            {
+              "name": "is-read-only",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isReadOnly"
+            },
+            {
+              "name": "is-clear-enabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "isClearEnabled"
             }
           ],
           "superclass": {
