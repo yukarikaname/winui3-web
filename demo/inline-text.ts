@@ -60,6 +60,11 @@ export function renderParagraph(node: XbfNode): HTMLParagraphElement {
   const paragraph = document.createElement("p");
   const text = str(node, "Text");
   if (text) paragraph.append(document.createTextNode(text));
-  for (const child of inlineNodes(node)) paragraph.append(renderInline(child));
+  const inlines = inlineNodes(node);
+  /* The dump strips a paragraph's raw text and the text of plain inline elements -- the
+     ItemsView page's first paragraph arrives empty -- so every rendered paragraph is
+     marked for the mixed-text patcher, which compares fingerprints before touching it. */
+  paragraph.dataset.mixedText = "1";
+  for (const child of inlines) paragraph.append(renderInline(child));
   return paragraph;
 }

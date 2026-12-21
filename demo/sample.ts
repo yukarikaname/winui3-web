@@ -76,6 +76,7 @@ import { bindItemsViewSample } from "./items-view-sample.js";
 import { bindItemsRepeaterSample } from "./items-repeater-sample.js";
 import { bindTemplatesSample } from "./templates-sample.js";
 import { bindAutoSuggestSample } from "./auto-suggest-sample.js";
+import { bindMixedTextSample } from "./mixed-text-sample.js";
 import { bindButtonSample } from "./button-sample.js";
 import { typescriptSamples } from "./typescript-samples.generated.js";
 import { samplePages } from "./sample-pages.generated.js";
@@ -253,7 +254,9 @@ function textBlock(node: XbfNode): HTMLElement {
   if (inlineNodes.length) {
     /* The TextBlock page's inline example carries Run, LineBreak and Span children; the
        component slots light content (its inlines property documents the same), and
-       renderInline recurses into the Span. */
+       renderInline recurses into the Span. The dump strips the text of everything but
+       attributed Runs, so the block is marked for the mixed-text patcher. */
+    el.dataset.mixedText = "1";
     for (const child of inlineNodes) el.append(renderInline(child));
   } else {
     el.textContent = str(node, "Text") || (typeof inline === "string" ? inline : "");
@@ -1192,6 +1195,15 @@ function control(node: XbfNode, name: string): HTMLElement | null {
       ),
     );
   }
+  if (name === "RichTextBlock") {
+    /* A RichTextBlock's content lives in Blocks, which childNodes() does not know; the
+       ItemsView example's paragraphs reach the dump (minus their stripped text) and the
+       mixed-text patcher restores it. */
+    for (const block of nodeList(node.p.Blocks)) {
+      const rendered = render(block);
+      if (rendered) el.append(rendered);
+    }
+  }
   /* SelectorBar keeps its items in the Items collection, not as children; each item is a
      SelectorBarItem with Text, Icon and IsSelected. */
   if (name === "TeachingTip") {
@@ -1657,6 +1669,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindItemsRepeaterSample(context.names);
     bindTemplatesSample(root);
     bindAutoSuggestSample(context.names);
+    bindMixedTextSample(root);
     bindButtonSample(context.names);
     bindColorContrast(context.names);
     bindSystemBackdrop(context.names);
