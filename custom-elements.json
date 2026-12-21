@@ -2056,7 +2056,7 @@
         },
         {
           "kind": "class",
-          "description": "`winui-calendar-view`: the month grid.\n\ngeneric.xaml's CalendarViewDayItem is at least 40x40 with a 1px margin; the selected day takes\nthe accent, today keeps a 1px accent outline and days outside the month use the secondary\ntext colour. The week starts on the locale's first day when the platform reports one.",
+          "description": "`winui-calendar-view`: the month grid.\n\ngeneric.xaml's CalendarViewDayItem is at least 40x40 with a 1px margin. Today fills with the\naccent and reads in the on-accent colour; the selection alone only recolors the text, and a\nday that is both keeps the fill behind a one-pixel inner ring. Days outside the month use the\nsecondary text colour. The week starts on the locale's first day when the platform reports one.",
           "name": "WinUICalendarView",
           "members": [
             {
