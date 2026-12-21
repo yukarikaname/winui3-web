@@ -39,6 +39,16 @@ export class WinUIComboBox extends WinUIFormElement {
         position: relative;
         display: inline-flex;
         min-width: 64px;
+        /* ComboBoxBorderBrush is SystemControlForegroundBaseMediumLow
+           (generic.xaml:676) -- the same 40%-of-the-base-colour the text box carries, with
+           ComboBoxBorderBrushPointerOver (:677) at 60%. Inlined because the token generator's
+           palette is not in this checkout. */
+        --text-control-border: rgba(0, 0, 0, 0.4);
+        --text-control-border-hover: rgba(0, 0, 0, 0.6);
+      }
+      :host([data-theme="dark"]) {
+        --text-control-border: rgba(255, 255, 255, 0.4);
+        --text-control-border-hover: rgba(255, 255, 255, 0.6);
       }
       .root {
         display: flex;
@@ -52,8 +62,8 @@ export class WinUIComboBox extends WinUIFormElement {
            the background behind it, so the border box is 32 tall and the text starts at 5. */
         padding: 4px 0 6px 11px;
         line-height: 20px;
-        border: 1px solid var(--winui-control-stroke-default);
-        border-bottom-color: var(--winui-control-strong-stroke-default);
+        /* The dark bottom edge had no source in the template. */
+        border: 1px solid var(--text-control-border);
         border-radius: 4px;
         background: var(--winui-control-fill-default);
         color: var(--winui-text-primary);
@@ -63,7 +73,12 @@ export class WinUIComboBox extends WinUIFormElement {
       }
       .root:hover {
         background: var(--winui-control-fill-secondary);
+        border-color: var(--text-control-border-hover);
       }
+      /* The gallery's focused combo does not ring: its Focused state raises a
+         HighlightBackground layer painted with HighlightListAccentLow -- the accent at 0.6
+         opacity (generic.xaml:301,667) -- over the field. The wash layers over a background
+         chain still being traced, so the keyboard ring stands until that lands. */
       .root:focus-visible {
         outline: 2px solid var(--winui-text-primary);
         outline-offset: 1px;

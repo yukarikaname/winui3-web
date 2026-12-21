@@ -9,6 +9,17 @@ const panel = css`
   :host {
     position: relative;
     display: inline-flex;
+    /* The picker fields wear the TextControl border: DatePickerButtonBorderBrush
+       (generic.xaml:814) and TimePickerButtonBorderBrush (:838) are both
+       SystemControlForegroundBaseMediumLow -- 40% of the theme's base colour, 60% on
+       PointerOver (:815, :839). The dark bottom edge had no source. Inlined because the
+       token generator's palette is not in this checkout. */
+    --text-control-border: rgba(0, 0, 0, 0.4);
+    --text-control-border-hover: rgba(0, 0, 0, 0.6);
+  }
+  :host([data-theme="dark"]) {
+    --text-control-border: rgba(255, 255, 255, 0.4);
+    --text-control-border-hover: rgba(255, 255, 255, 0.6);
   }
   .field {
     display: flex;
@@ -18,8 +29,7 @@ const panel = css`
     width: 100%;
     min-height: 32px;
     padding: 5px 0 7px 12px;
-    border: 1px solid var(--winui-control-stroke-default);
-    border-bottom-color: var(--winui-control-strong-stroke-default);
+    border: 1px solid var(--text-control-border);
     border-radius: 4px;
     background: var(--winui-control-fill-default);
     color: var(--winui-text-primary);
@@ -29,6 +39,7 @@ const panel = css`
   }
   .field:hover {
     background: var(--winui-control-fill-secondary);
+    border-color: var(--text-control-border-hover);
   }
   .glyph {
     margin-inline-end: 12px;

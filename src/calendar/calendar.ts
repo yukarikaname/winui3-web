@@ -376,8 +376,12 @@ export class WinUICalendarDatePicker extends WinUIElement {
         width: 100%;
         min-height: 32px;
         padding: 5px 0 7px 12px;
+        /* CalendarDatePickerBorderBrush is ControlElevationBorderBrush
+           (CalendarDatePicker_themeresources.xaml:24) -- a three-pixel gradient into
+           ControlStrokeColorDefault that covers the rest of a 32px edge, and its PointerOver
+           state names the same brush (:25), so the hover changes no border colour. The dark
+           bottom edge had no source. */
         border: 1px solid var(--winui-control-stroke-default);
-        border-bottom-color: var(--winui-control-strong-stroke-default);
         border-radius: 4px;
         background: var(--winui-control-fill-default);
         color: var(--winui-text-primary);

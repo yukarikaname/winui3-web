@@ -75,6 +75,15 @@ export class WinUIColorPicker extends WinUIElement {
         min-height: 312px;
         max-height: 392px;
         padding: 0 4px;
+        /* The text entries are TextBoxes, so they wear the TextControl border: 40% of the
+           theme's base colour, 60% hovered, the accent focused. Inlined because the token
+           generator's palette is not in this checkout. */
+        --text-control-border: rgba(0, 0, 0, 0.4);
+        --text-control-border-hover: rgba(0, 0, 0, 0.6);
+      }
+      :host([data-theme="dark"]) {
+        --text-control-border: rgba(255, 255, 255, 0.4);
+        --text-control-border-hover: rgba(255, 255, 255, 0.6);
       }
       /* ColorSpectrumGrid: 12px of gap before the 44px preview and 16px below the row
          (ColorPicker.xaml:213,217). */
@@ -250,12 +259,17 @@ export class WinUIColorPicker extends WinUIElement {
         min-width: 0;
         min-height: 32px;
         padding: 3px 6px 6px 10px;
-        border: 1px solid var(--winui-control-stroke-default);
-        border-bottom-color: var(--winui-control-strong-stroke-default);
+        border: 1px solid var(--text-control-border);
         border-radius: 4px;
         background: var(--winui-control-fill-default);
         color: var(--winui-text-primary);
         font: inherit;
+      }
+      input:hover {
+        border-color: var(--text-control-border-hover);
+      }
+      input:focus {
+        border-color: var(--winui-accent);
       }
       .channel-row input,
       .alpha-row input,
