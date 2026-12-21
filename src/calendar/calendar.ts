@@ -56,10 +56,14 @@ const grid = css`
     font-size: 12px;
     color: var(--winui-text-secondary);
   }
-  /* CalendarViewDayItem: MinWidth and MinHeight 40 with a 1px margin. */
+  /* CalendarViewDayItem: MinWidth and MinHeight 40 with a 1px margin
+     (CalendarView_themeresources.xaml:244-246); the number sits centered in the cell
+     (CalendarView.cpp:104-105, the item's own Padding 0,0,0,4 (:247) and the text's 0,3,0,0
+     margin cancel to half a pixel, inside snapping). */
   .day {
     display: grid;
     place-items: center;
+    position: relative;
     width: 40px;
     height: 40px;
     margin: 1px;
@@ -70,19 +74,41 @@ const grid = css`
     font: inherit;
     cursor: default;
   }
+  /* A plain day hovered takes SubtleFillColorSecondary (CalendarViewCalendarItemHoverBackground,
+     CalendarView_themeresources.xaml:42). Today's hover would take AccentFillColorSecondary
+     (:49), a brush XCP derives from the system accent at runtime with no published value, so a
+     hovered today simply keeps the accent fill. */
   .day:hover {
     background: var(--winui-subtle-fill-secondary);
   }
   .day[data-outside="true"] {
     color: var(--winui-text-secondary);
   }
+  /* Today fills with the accent and reads in the on-accent colour (TodayBackground :46,
+     TodayForeground :11; the rounded chrome on in every dictionary, :62,141,220, paints the
+     fill). The selection alone only recolors the text -- GetItemBackgroundBrush has no selected
+     branch (CalendarViewBaseItemChrome.cpp:1446) -- with SelectedForeground
+     AccentTextFillColorPrimaryBrush (:13), the accent the way hyperlink-button uses it. */
   .day[data-today="true"] {
-    border-color: var(--winui-accent);
+    background: var(--winui-accent);
+    color: var(--winui-text-on-accent);
   }
   .day[data-selected="true"] {
-    background: var(--winui-accent);
-    border-color: var(--winui-accent);
-    color: var(--winui-accent-button-foreground);
+    color: var(--winui-accent);
+  }
+  /* A day that is both keeps the fill and gains the one-pixel inner ring that tells the two
+     states apart (TodaySelectedInnerBorderBrush :35, a pixel thick per the template's
+     CalendarItemBorderThickness :311 and inset by the same, the chrome's margin). */
+  .day[data-today="true"][data-selected="true"] {
+    color: var(--winui-text-on-accent);
+  }
+  .day[data-today="true"][data-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--winui-text-on-accent);
+    border-radius: 19px;
+    pointer-events: none;
   }
 `;
 
@@ -105,9 +131,10 @@ function iso(date: Date): string {
 /**
  * `winui-calendar-view`: the month grid.
  *
- * generic.xaml's CalendarViewDayItem is at least 40x40 with a 1px margin; the selected day takes
- * the accent, today keeps a 1px accent outline and days outside the month use the secondary
- * text colour. The week starts on the locale's first day when the platform reports one.
+ * generic.xaml's CalendarViewDayItem is at least 40x40 with a 1px margin. Today fills with the
+ * accent and reads in the on-accent colour; the selection alone only recolors the text, and a
+ * day that is both keeps the fill behind a one-pixel inner ring. Days outside the month use the
+ * secondary text colour. The week starts on the locale's first day when the platform reports one.
  */
 @customElement("winui-calendar-view")
 export class WinUICalendarView extends WinUIElement {

@@ -221,6 +221,13 @@ element reads, with CI failing on a regression.
   `ControlItemTemplate`, so a card is one per row, 120px tall with a 12px bottom margin and
   16px page padding. `Window[data-nav-mode]` carries the mode the same way NavigationView
   switches pane modes at 641 and 1008.
+- CalendarView keeps the month grid but not the header's view switching: the month/year title
+  is a Button that steps to the year and decade views while the control has more views
+  (CalendarView_themeresources.xaml:681, IsEnabled bound to HasMoreViews), and the port's
+  title is static text. Its day cells follow the rounded chrome that every theme dictionary
+  turns on (:62,141,220): today fills with the accent and reads on-accent, the selection only
+  recolors the text, and a day that is both keeps a one-pixel inner ring
+  (:11,13,35,46; CalendarViewBaseItemChrome.cpp:1446,1543,1831).
 
 ## Motion
 
