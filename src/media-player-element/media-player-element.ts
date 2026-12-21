@@ -65,6 +65,11 @@ export class WinUIMediaPlayerElement extends WinUIElement {
         margin-inline: auto;
         border: 1px solid var(--winui-surface-stroke-flyout);
         border-radius: 8px;
+        /* MediaTransportControlsPanelBackground is AcrylicInAppFillColorDefault
+           (MediaTransportControls_themeresources.xaml:6) -- the full in-app acrylic recipe
+           the NavigationView's compact flyout carries. The panel sits over a <video>, where
+           the recipe's blur is the part left out, so the port paints the fallback colour;
+           the volume flyout below does the same. */
         background: var(--winui-acrylic-inapp-fallback);
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
         opacity: 0;
