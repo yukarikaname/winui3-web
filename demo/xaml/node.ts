@@ -63,6 +63,52 @@ export function color(value: string): string {
   return "#" + value.slice(3) + value.slice(1, 3);
 }
 
+/** "0.5,.25" -- the bounding-box fraction pairs StartPoint/Center carry. */
+function point(value: unknown): [number, number] | null {
+  if (typeof value !== "string") return null;
+  const parts = value.split(",").map(Number);
+  return parts.length >= 2 && parts.every(Number.isFinite) ? [parts[0], parts[1]] : null;
+}
+
+/** The stops' CSS list: colors through color(), a theme-resource stop through its token. */
+function gradientStops(brush: XbfNode): string {
+  return nodeList(brush.p.GradientStops)
+    .map((stop) => {
+      const offset = Number(((num(stop, "Offset") ?? 0) * 100).toFixed(2)) || 0;
+      const value = stop.p.Color;
+      let stopColor: string;
+      if (typeof value === "string") stopColor = color(value);
+      else {
+        const token = resourceKey(stop, "Color") ? BRUSH[resourceKey(stop, "Color")] : undefined;
+        stopColor = token ? `var(${token})` : "transparent";
+      }
+      return `${stopColor} ${offset}%`;
+    })
+    .join(", ");
+}
+
+/** A gradient brush node becomes the CSS gradient: the RadialGradientBrush page's
+    rectangle fills with one, the ImplicitTransition page's with another. */
+export function gradientCss(brush: XbfNode): string {
+  const stops = gradientStops(brush);
+  if (!stops) return "";
+  if (brush.t === "LinearGradientBrush") {
+    /* StartPoint/EndPoint are bounding-box fractions; a CSS angle runs clockwise from
+       "to top", so the direction vector maps through atan2(dx, -dy). */
+    const start = point(brush.p.StartPoint) ?? [0, 0];
+    const end = point(brush.p.EndPoint) ?? [1, 1];
+    const angle = (Math.atan2(end[0] - start[0], -(end[1] - start[1])) * 180) / Math.PI;
+    return `linear-gradient(${(((angle % 360) + 360) % 360).toFixed(1)}deg, ${stops})`;
+  }
+  /* RadialGradientBrush: CSS keeps one focus point, XAML keeps Center and
+     GradientOrigin -- the gradient visibly radiates from GradientOrigin, so that is
+     the position, with the brush's radii as the ellipse sizes. */
+  const origin = point(brush.p.GradientOrigin) ?? point(brush.p.Center) ?? [0.5, 0.5];
+  const rx = (num(brush, "RadiusX") ?? 0.5) * 100;
+  const ry = (num(brush, "RadiusY") ?? 0.5) * 100;
+  return `radial-gradient(${rx.toFixed(1)}% ${ry.toFixed(1)}% at ${(origin[0] * 100).toFixed(1)}% ${(origin[1] * 100).toFixed(1)}%, ${stops})`;
+}
+
 function thicknessValues(node: XbfNode, name: string): number[] | undefined {
   const value = node.p[name] as { m?: number[] } | undefined;
   return value && Array.isArray(value.m) ? value.m : undefined;
@@ -171,6 +217,13 @@ export function paint(
   const value = node.p[property];
   if (typeof value === "string") {
     el.style[cssProperty] = color(value);
+    return;
+  }
+  /* A brush property can hold a gradient brush node -- the dump keeps the brush
+     object with its stops, and CSS draws both kinds. */
+  if (isNode(value) && (value.t === "LinearGradientBrush" || value.t === "RadialGradientBrush")) {
+    const css = gradientCss(value);
+    if (css) el.style[cssProperty] = css;
     return;
   }
   const key = resourceKey(node, property);
