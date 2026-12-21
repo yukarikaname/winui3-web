@@ -46,9 +46,21 @@ export class WinUIInfoBadge extends WinUIElement {
         border-radius: 8px;
         font-size: 11px;
       }
+      /* InfoBadgeIconHeight is 9 in the Light dictionary (InfoBadge_themeresources.xaml:25)
+         and 8 in Default (:11), which dark falls back to. The padding is the font icon's
+         4,0,4,2 margin (:14) -- the port draws glyph-shaped SVGs. */
       .badge[data-icon="true"] svg {
         width: 12px;
         height: 9px;
+      }
+      :host([data-theme="dark"]) .badge[data-icon="true"] svg {
+        height: 8px;
+      }
+      /* HighContrast puts the height back at 9 (:39), whatever the theme. */
+      @media (forced-colors: active) {
+        .badge[data-icon="true"] svg {
+          height: 9px;
+        }
       }
       :host([severity="informational"]) {
         background: var(--winui-attention-background);
