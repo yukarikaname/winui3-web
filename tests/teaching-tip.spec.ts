@@ -97,6 +97,13 @@ test("light dismiss closes only when enabled and clicking outside", async ({ pag
 test("the Gallery maps icon, buttons and hero content", async ({ page }) => {
   await page.goto("/index.html?w=1200&h=800&theme=light&page=TeachingTip");
   const tips = page.locator(".sample-frame winui-teaching-tip");
+  await expect(tips).toHaveCount(3);
+  /* No tip is open on load -- the gallery opens each one from its own button
+     (TeachingTipPage.xaml.cs:16-29) -- so open them the same way before checking
+     what they carry. */
+  for (let index = 0; index < 3; index += 1) {
+    await tips.nth(index).evaluate((tip) => (tip.previousElementSibling as HTMLElement).click());
+  }
   await expect(tips.nth(0).locator(".tip-icon svg")).toBeVisible();
   await expect(
     tips.nth(1).locator("winui-button").filter({ hasText: "Action button" }),

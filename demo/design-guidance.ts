@@ -74,7 +74,9 @@ function openTip(tip: TeachingTip, anchor: Element | undefined) {
   else tip.isOpen = true;
 }
 
-/** Geometry/Typography buttons toggle their targeted tips; the TeachingTip samples open on load. */
+/** Geometry/Typography buttons toggle their targeted tips; the TeachingTip page's
+    buttons open theirs, as the gallery's code-behind does (TeachingTipPage.xaml.cs:16-29
+    sets IsOpen = true on click, and no tip is open on load). */
 function bindTips(names: Map<string, HTMLElement>) {
   for (const [family, count] of [
     ["Typography", 5],
@@ -99,7 +101,6 @@ function bindTips(names: Map<string, HTMLElement>) {
       names.get(`TestButton${index}`) ??
       (index === 2 && previous?.tagName === "WINUI-BUTTON" ? (previous as HTMLElement) : undefined);
     const target = index === 2 ? undefined : button;
-    openTip(tip, target);
     button?.addEventListener("click", () => openTip(tip, target));
   }
 }
