@@ -117,6 +117,12 @@ export class WinUITextBlock extends WinUIElement {
     style.letterSpacing = this.characterSpacing ? characterSpacing(this.characterSpacing) : "";
     style.fontFamily = this.fontFamily;
     style.fontSize = this.fontSize ? fontSize(this.fontSize) : "";
+    /* A XAML TextBlock carrying FontSize and no LineHeight uses the font's
+       natural line spacing. A body-sized block with an explicit FontSize
+       would otherwise keep the 20px body leading and crowd the glyphs --
+       the ParallaxView list header at 28px clipped its own descenders.
+       The named size presets carry their own leading and keep it. */
+    style.lineHeight = this.fontSize && this.size === "body" ? "normal" : "";
     style.fontStyle = this.fontStyle ? fontStyle(this.fontStyle) : "";
     style.fontWeight = this.fontWeight ? fontWeight(this.fontWeight) : "";
     style.textAlign = this.textAlignment ? textAlign(this.textAlignment) : "";

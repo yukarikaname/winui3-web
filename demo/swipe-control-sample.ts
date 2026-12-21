@@ -158,7 +158,10 @@ function listRow(text: string): HTMLElement {
   swipe.style.borderTop = "1px solid var(--winui-button-background)";
   const block = document.createElement("winui-text-block");
   block.textContent = text;
-  block.style.setProperty("--text-size", "24px");
+  /* The font-size attribute, not the raw --text-size variable: the component
+     pairs an explicit size with the font's natural leading, while the bare
+     variable keeps the 20px body leading and clips the 24px glyphs. */
+  block.setAttribute("font-size", "24");
   block.style.margin = "12px";
   block.style.alignSelf = "center";
   swipe.append(block);
