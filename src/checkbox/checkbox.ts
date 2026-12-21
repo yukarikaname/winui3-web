@@ -22,8 +22,14 @@ export class WinUICheckBox extends WinUIFormElement {
       .box {
         width: 20px;
         height: 20px;
-        border: 1px solid;
-        /* CheckBoxSize 20 on ControlCornerRadius 4. */
+        /* CheckBoxBorderThemeThickness is 2 in every dictionary (generic.xaml:30,2812,3955),
+           the stroke of the 20px NormalRectangle (:7115). Its stroke centres on the edge, so
+           the gallery's ring also bleeds a pixel outside the 20px slot and leaves an 18px
+           fill; the port keeps the 20px box and the centred placement, trading those two
+           pixels of fill for a layout nothing else shifts. Checked, the stroke animates to
+           CheckBoxCheckedStrokeThickness -- 0 outside HighContrast, 2 inside (:31,2813,3956)
+           -- which the forced-colors border below carries. */
+        border: 2px solid;
         border-radius: 4px;
         display: grid;
         place-items: center;

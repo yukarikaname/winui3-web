@@ -85,10 +85,16 @@ export class WinUITableViewGroup extends WinUIElement {
         white-space: nowrap;
       }
       /* The count text sits at TextFillColorSecondary over TextFillColorPrimary, which the
-         surface dictionary spells as an opacity (TabularSurfaces_themeresources.xaml:93,151). */
+         surface dictionary spells as an opacity (TabularSurfaces_themeresources.xaml:93,151).
+         HighContrast puts it back at full strength (:206). */
       .count {
         flex: none;
         opacity: var(--winui-tabular-group-count-opacity, 0.7);
+      }
+      @media (forced-colors: active) {
+        .count {
+          opacity: 1;
+        }
       }
     `,
   ];
