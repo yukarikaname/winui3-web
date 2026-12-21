@@ -15,6 +15,17 @@ export class WinUINumberBox extends WinUIElement {
         display: inline-flex;
         flex-direction: column;
         min-width: 120px;
+        /* The TextControl border as the text box carries it: NumberBox's template sets
+           TextControlBorderBrush (NumberBox.xaml:10) -- 40% of the theme's base colour, 60%
+           on PointerOver (:285) and the accent when Focused (:307) -- one uniform border with
+           no bottom edge. Inlined because the token generator's palette is not in this
+           checkout. */
+        --text-control-border: rgba(0, 0, 0, 0.4);
+        --text-control-border-hover: rgba(0, 0, 0, 0.6);
+      }
+      :host([data-theme="dark"]) {
+        --text-control-border: rgba(255, 255, 255, 0.4);
+        --text-control-border-hover: rgba(255, 255, 255, 0.6);
       }
       .header {
         margin-bottom: 4px;
@@ -27,12 +38,19 @@ export class WinUINumberBox extends WinUIElement {
         align-items: stretch;
         width: 100%;
         min-height: 32px;
-        border: 1px solid var(--winui-control-stroke-default);
-        border-bottom-color: var(--winui-control-strong-stroke-default);
+        border: 1px solid var(--text-control-border);
         border-radius: 4px;
         background: var(--winui-control-fill-default);
         color: var(--winui-text-primary);
         box-sizing: border-box;
+      }
+      .root:hover {
+        background: var(--winui-control-fill-secondary);
+        border-color: var(--text-control-border-hover);
+      }
+      :host(:focus-within) .root {
+        background: var(--winui-control-fill-default);
+        border-color: var(--winui-accent);
       }
       input {
         flex: 1;

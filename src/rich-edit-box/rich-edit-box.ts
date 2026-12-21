@@ -18,12 +18,21 @@ export class WinUIRichEditBox extends WinUIElement {
     css`
       :host {
         display: block;
+        /* The TextControl border as the text box carries it: RichEditBox's template sets
+           TextControlBorderBrush -- 40% of the theme's base colour, 60% on PointerOver and
+           the accent when Focused, on one uniform border with no bottom edge. Inlined
+           because the token generator's palette is not in this checkout. */
+        --text-control-border: rgba(0, 0, 0, 0.4);
+        --text-control-border-hover: rgba(0, 0, 0, 0.6);
+      }
+      :host([data-theme="dark"]) {
+        --text-control-border: rgba(255, 255, 255, 0.4);
+        --text-control-border-hover: rgba(255, 255, 255, 0.6);
       }
       .root {
         min-height: 32px;
         padding: 3px 6px 6px 10px;
-        border: 1px solid var(--winui-control-stroke-default);
-        border-bottom-color: var(--winui-control-strong-stroke-default);
+        border: 1px solid var(--text-control-border);
         border-radius: 4px;
         background: var(--winui-control-fill-default);
         color: var(--winui-text-primary);
@@ -33,9 +42,10 @@ export class WinUIRichEditBox extends WinUIElement {
       }
       .root:hover {
         background: var(--winui-control-fill-secondary);
+        border-color: var(--text-control-border-hover);
       }
       :host(:focus-within) .root {
-        border-bottom: 2px solid var(--winui-accent);
+        border-color: var(--winui-accent);
       }
       .root:empty::before {
         content: attr(data-placeholder);

@@ -22,6 +22,17 @@ export class WinUIPasswordBox extends WinUIFormElement {
         display: inline-flex;
         flex-direction: column;
         min-width: 64px;
+        /* The same TextControl border as the text box: PasswordBox's template sets
+           TextControlBorderBrush (generic.xaml:20271) -- SystemBaseMediumLowColor at 40%,
+           60% on the PointerOver state and the accent when focused, on one uniform
+           BorderElement with no bottom line. Inlined because the token generator's palette
+           is not in this checkout. */
+        --text-control-border: rgba(0, 0, 0, 0.4);
+        --text-control-border-hover: rgba(0, 0, 0, 0.6);
+      }
+      :host([data-theme="dark"]) {
+        --text-control-border: rgba(255, 255, 255, 0.4);
+        --text-control-border-hover: rgba(255, 255, 255, 0.6);
       }
       .header {
         margin-bottom: 8px;
@@ -38,17 +49,17 @@ export class WinUIPasswordBox extends WinUIFormElement {
         align-items: center;
         width: 100%;
         min-height: 32px;
-        border: 1px solid var(--winui-control-stroke-default);
-        border-bottom-color: var(--winui-control-strong-stroke-default);
+        border: 1px solid var(--text-control-border);
         border-radius: 4px;
         background: var(--winui-control-fill-default);
         color: var(--winui-text-primary);
       }
       .root:hover {
         background: var(--winui-control-fill-secondary);
+        border-color: var(--text-control-border-hover);
       }
       :host(:focus-within) .root {
-        border-bottom: 2px solid var(--winui-accent);
+        border-color: var(--winui-accent);
       }
       .input-wrap {
         position: relative;

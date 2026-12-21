@@ -26,6 +26,17 @@ export class WinUIAutoSuggestBox extends WinUIElement {
         display: block;
         position: relative;
         min-width: 64px;
+        /* The TextControl border as the text box carries it: AutoSuggestBox's inner text box
+           is styled by AutoSuggestBoxTextBoxStyle, which sets TextControlBorderBrush
+           (generic.xaml:21677) -- 40% of the theme's base colour, 60% on PointerOver and the
+           accent when Focused, on one uniform border with no bottom edge. Inlined because the
+           token generator's palette is not in this checkout. */
+        --text-control-border: rgba(0, 0, 0, 0.4);
+        --text-control-border-hover: rgba(0, 0, 0, 0.6);
+      }
+      :host([data-theme="dark"]) {
+        --text-control-border: rgba(255, 255, 255, 0.4);
+        --text-control-border-hover: rgba(255, 255, 255, 0.6);
       }
       .field {
         display: flex;
@@ -33,11 +44,18 @@ export class WinUIAutoSuggestBox extends WinUIElement {
         gap: 8px;
         min-height: 32px;
         padding: 3px 6px 6px 10px;
-        border: 1px solid var(--winui-control-stroke-default);
-        border-bottom-color: var(--winui-control-strong-stroke-default);
+        border: 1px solid var(--text-control-border);
         border-radius: 4px;
         background: var(--winui-control-fill-default);
         box-sizing: border-box;
+      }
+      .field:hover {
+        background: var(--winui-control-fill-secondary);
+        border-color: var(--text-control-border-hover);
+      }
+      :host(:focus-within) .field {
+        background: var(--winui-control-fill-default);
+        border-color: var(--winui-accent);
       }
       input {
         flex: 1;
