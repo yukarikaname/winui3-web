@@ -1,5 +1,10 @@
 import { test, expect } from "@playwright/test";
 
+/* The layout's values are integer device-independent pixels -- spacing 8, the measured
+   heights 92/80/88/96, the pair widths 263 -- but webkit under a loaded runner drifted
+   a row offset by 0.127px once, so the geometry assertions keep half a pixel of room
+   (toBeCloseTo precision 0) instead of a thousandth. */
+
 test("FeaturedTileLayout spans the first item and arranges four measured pairs", async ({
   page,
 }) => {
@@ -17,8 +22,8 @@ test("FeaturedTileLayout spans the first item and arranges four measured pairs",
     }),
   );
   expect(boxes).toHaveLength(9);
-  expect(boxes[0].width).toBeCloseTo(534, 3);
-  expect(boxes[0].height).toBeCloseTo(96, 3);
+  expect(boxes[0].width).toBeCloseTo(534, 0);
+  expect(boxes[0].height).toBeCloseTo(96, 0);
   const rows = [
     { y: 104, height: 92 },
     { y: 204, height: 80 },
@@ -29,15 +34,15 @@ test("FeaturedTileLayout spans the first item and arranges four measured pairs",
   for (let pair = 0; pair < rows.length; pair += 1) {
     const left = boxes[pair * 2 + 1];
     const right = boxes[pair * 2 + 2];
-    expect(left.y - origin).toBeCloseTo(rows[pair].y, 3);
-    expect(right.y - origin).toBeCloseTo(rows[pair].y, 3);
-    expect(left.height).toBeCloseTo(rows[pair].height, 3);
-    expect(right.height).toBeCloseTo(rows[pair].height, 3);
-    expect(left.width).toBeCloseTo(263, 3);
-    expect(right.width).toBeCloseTo(263, 3);
-    expect(right.x - left.x).toBeCloseTo(271, 3);
+    expect(left.y - origin).toBeCloseTo(rows[pair].y, 0);
+    expect(right.y - origin).toBeCloseTo(rows[pair].y, 0);
+    expect(left.height).toBeCloseTo(rows[pair].height, 0);
+    expect(right.height).toBeCloseTo(rows[pair].height, 0);
+    expect(left.width).toBeCloseTo(263, 0);
+    expect(right.width).toBeCloseTo(263, 0);
+    expect(right.x - left.x).toBeCloseTo(271, 0);
   }
-  expect(await panel.evaluate((el) => el.getBoundingClientRect().height)).toBeCloseTo(510, 3);
+  expect(await panel.evaluate((el) => el.getBoundingClientRect().height)).toBeCloseTo(510, 0);
   await expect(page.locator('.sample-frame [data-type="LayoutPanel"]')).toHaveCount(0);
   await expect(page.locator('.sample-frame [data-type="FeaturedTileLayout"]')).toHaveCount(0);
 });
@@ -58,12 +63,12 @@ test("RadioButtons switch to StackLayout and the slider changes both layouts' sp
       return { y: rect.y, width: rect.width, height: rect.height };
     }),
   );
-  expect(boxes[0].width).toBeCloseTo(534, 3);
-  expect(boxes[1].y - boxes[0].y).toBeCloseTo(104, 3);
-  expect(boxes[1].height).toBeCloseTo(72, 3);
-  expect(boxes[2].y - boxes[0].y).toBeCloseTo(184, 3);
-  expect(boxes[2].height).toBeCloseTo(92, 3);
-  expect(await panel.evaluate((el) => el.getBoundingClientRect().height)).toBeCloseTo(822, 3);
+  expect(boxes[0].width).toBeCloseTo(534, 0);
+  expect(boxes[1].y - boxes[0].y).toBeCloseTo(104, 0);
+  expect(boxes[1].height).toBeCloseTo(72, 0);
+  expect(boxes[2].y - boxes[0].y).toBeCloseTo(184, 0);
+  expect(boxes[2].height).toBeCloseTo(92, 0);
+  expect(await panel.evaluate((el) => el.getBoundingClientRect().height)).toBeCloseTo(822, 0);
 
   await page.locator('winui-radio-button[data-tag="Featured"]').click();
   await expect(panel).toHaveAttribute("data-layout", "featured");
@@ -77,10 +82,10 @@ test("RadioButtons switch to StackLayout and the slider changes both layouts' sp
       return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
     }),
   );
-  expect(boxes[1].y - boxes[0].y).toBeCloseTo(106, 3);
-  expect(boxes[1].width).toBeCloseTo(262, 3);
-  expect(boxes[2].x - boxes[1].x).toBeCloseTo(272, 3);
+  expect(boxes[1].y - boxes[0].y).toBeCloseTo(106, 0);
+  expect(boxes[1].width).toBeCloseTo(262, 0);
+  expect(boxes[2].x - boxes[1].x).toBeCloseTo(272, 0);
   await stack.click();
   await expect(panel).toHaveAttribute("data-layout", "stack");
-  expect(boxes[0].width).toBeCloseTo(534, 3);
+  expect(boxes[0].width).toBeCloseTo(534, 0);
 });
