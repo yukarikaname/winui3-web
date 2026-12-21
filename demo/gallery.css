@@ -921,7 +921,12 @@ winui-button .icon {
 }
 
 .x-example-options {
-  flex: 0 1 auto;
+  /* The gallery's options column is Auto with MaxWidth 320 (ControlExample.xaml:135):
+     it sizes to its content and never shrinks below it -- a shrinkable panel squeezed
+     the NavigationView page's pane-position radios to 68px, and their 120px buttons
+     overflowed. The card beside it (min-width 0) takes up the slack, as the * column
+     does. */
+  flex: 0 0 auto;
   max-width: 320px;
   padding: 16px;
   border-radius: 0 8px 0 0;
