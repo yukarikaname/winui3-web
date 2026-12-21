@@ -10,9 +10,12 @@ import { iconMarkup } from "../internal/icons.js";
  * RatingControl_themeresources.xaml gives the glyphs and brushes: `MUX_RatingControlDefaultFontInfo`
  * uses E735 for a set star and E734 for a clear one, `RatingControlSelectedForeground` is the
  * accent, `RatingControlUnselectedForeground` is TextFillColorSecondary and
- * `RatingControlPlaceholderForeground` is TextFillColorPrimary. The template's own comment fixes
- * the item spacing at 8px; the glyph size comes from RatingItemFontInfo, which this checkout does
- * not carry, so it is the `star-size` attribute.
+ * `RatingControlPlaceholderForeground` is TextFillColorPrimary. `RatingControlItemSpacing`
+ * fixes the spacing at 8px and `RatingControlFontSizeForRendering` the glyph at 32
+ * (RatingControl_themeresources.xaml:39-40) -- the theme's own comment notes the 32 is twice
+ * the default size, rendered double and scaled down -- so `star-size` defaults to 32. The
+ * caption keeps the template's own 4,0,20,0 margin (RatingControl.xaml:61), 12px past the
+ * last star per c_captionSpacing (RatingControl.cpp:17).
  *
  * Value follows RatingControl.cpp: -1 (c_noValueSetSentinel) means no value is set, and
  * PlaceholderValue is the display hint shown while no value is set -- UpdateRatingItemsAppearance
