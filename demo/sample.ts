@@ -571,11 +571,8 @@ const iconsetSvgs = new Map<string, string>();
 function fillPendingGlyphs(root: HTMLElement) {
   for (const el of root.querySelectorAll<HTMLElement>("[data-pending-glyph]")) {
     const code =
-      (el.dataset.pendingGlyph ?? "")
-        .codePointAt(0)
-        ?.toString(16)
-        .toUpperCase()
-        .padStart(4, "0") ?? "";
+      (el.dataset.pendingGlyph ?? "").codePointAt(0)?.toString(16).toUpperCase().padStart(4, "0") ??
+      "";
     if (!code) continue;
     const cached = iconsetSvgs.get(code);
     const pending: Promise<string> =
