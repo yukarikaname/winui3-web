@@ -1764,6 +1764,8 @@ function renderNode(node: XbfNode): HTMLElement | null {
     case "XamlUICommand":
     case "ExplorerItemTemplateSelector":
     case "MenuItemTemplateSelector":
+    case "MyDataTemplateSelector":
+    case "StringOrIntTemplateSelector":
       return null;
     case "CollectionViewSource":
     case "EmptyCollectionToObjectConverter":
@@ -1774,11 +1776,22 @@ function renderNode(node: XbfNode): HTMLElement | null {
     case "ItemsPanelTemplate":
     case "UniformGridLayout":
     case "StackLayout":
+    /* The ItemsRepeater layouts the samples name -- the page's binders configure the
+       component's own layouts instead, and these nodes drew zero-height holes. */
+    case "FlowLayout":
+    case "VariedImageSizeLayout":
+    case "ActivityFeedLayout":
+    case "LinedFlowLayout":
     case "TransitionCollection":
     case "NavigationThemeTransition":
     case "SolidColorBrush":
     case "TranslateTransform":
     case "Color":
+      return null;
+    case "AnnotatedScrollBar":
+      /* The ledger covers this control with the platform scroll affordance: the page's
+         scroll container shows the native scrollbar, and the dump node drew an empty
+         230x500 block beside the colored tiles (AnnotatedScrollBarPage.xaml:47-53). */
       return null;
     default: {
       const fallback = control(node, name);

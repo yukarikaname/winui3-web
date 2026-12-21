@@ -423,6 +423,17 @@ lists render their items with the component's default template; the pages that
 carry hand-built sample binders (ListView's contact rows, ItemsRepeater's
 recipes) rebuild their own item content from the gallery source instead.
 
+Also not resolved: the ItemsRepeater page's FlowLayout, VariedImageSizeLayout and
+ActivityFeedLayout example areas render their scroll hosts empty. The component
+carries uniform-grid, flow and activity-feed layout modes and the page's binder
+configures the bar and recipe examples (ItemsRepeaterPage.xaml.cs:154-234), but
+those three areas are left unconfigured; wiring them up is future work. The dump's
+layout nodes themselves are now suppressed -- they are property objects, and they
+were drawing zero-height holes. The AnnotatedScrollBar page's dump node is
+suppressed for the same reason it is ledgered above as covered: it drew an empty
+230x500 block beside the colored tiles, and the page's scroll container shows the
+native scrollbar the ledger names.
+
 Also not resolved: the Acrylic page's two custom tints -- CustomAcrylicInAppBrush
 (TintColor Black, TintOpacity 0.8) and CustomAcrylicInAppLuminosity
 (AcrylicPage.xaml:14-23). Acrylic keys all become the standard acrylic material
