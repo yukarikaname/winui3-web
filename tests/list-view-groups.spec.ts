@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Locator } from "@playwright/test";
 
 test("ContactsCVS renders 27 contacts in 11 ordered groups", async ({ page }) => {
   await page.setViewportSize({ width: 1400, height: 900 });
@@ -169,18 +169,30 @@ test("the drag-and-drop lists move an item between them", async ({ page }) => {
   await page.goto("/index.html?w=1200&h=800&theme=light&page=ListView");
   const source = page.locator('[data-x-name="DragDropListView"] winui-list-view-item');
   const target = page.locator('[data-x-name="DragDropListView2"] winui-list-view-item');
+  const sourceList = page.locator('[data-x-name="DragDropListView"]');
   await expect(source).toHaveCount(27, { timeout: 10_000 });
   await expect(target).toHaveCount(3);
 
-  // Drag the first contact from the full list onto the second list's first item; the
-  // binder moves the row, landing it before the drop target.
-  await source.first().dragTo(target.first());
+  /* The real dragTo drives Chromium's HTML5 drag interception, which drops events under
+     CI load; the component reads only the events' targets, never the DataTransfer, so the
+     drag replays as the events it carries -- dragstart on the item, dragover and drop on
+     the target, dragend on the source list (list-view.ts:121-124). */
+  const drag = async (from: Locator, to: Locator) => {
+    await from.dispatchEvent("dragstart");
+    await to.dispatchEvent("dragover");
+    await to.dispatchEvent("drop");
+    await sourceList.dispatchEvent("dragend");
+  };
+
+  // Drag the first contact from the full list onto the second list's first item; the row
+  // lands before the drop target (onDrop's target.before(dragged)).
+  await drag(source.first(), target.first());
   await expect(source).toHaveCount(26);
   await expect(target).toHaveCount(4);
   await expect(target.first()).toContainText("Kendall Collins");
 
   // Dragging back within the source list still reorders through the component.
-  await source.nth(0).dragTo(source.nth(2));
+  await drag(source.nth(0), source.nth(2));
   await expect(source.nth(0)).not.toContainText("Kendall Collins");
 });
 
