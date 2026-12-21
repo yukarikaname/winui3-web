@@ -54,7 +54,10 @@
   --winui-solid-tertiary: rgba(249, 249, 249, 1.000);
   --winui-surface-stroke: rgba(117, 117, 117, 0.400);
   --winui-surface-stroke-flyout: rgba(0, 0, 0, 0.059);
-  --winui-control-alt-fill-quarternary: rgba(243, 243, 243, 0.761);
+  /* ControlAltFillColorQuarternary is #18000000 in Light (Common_themeresources_any.xaml:236);
+     the flattened palette carried a different value. PersonPicture's ellipse paints it
+     (PersonPicture_themeresources.xaml:9,22). */
+  --winui-control-alt-fill-quarternary: rgba(0, 0, 0, 0.094);
   /* ControlAltFillColorTertiaryBrush is not in the flattened palette; the values come from
      the framework's own theme dictionary (Common_themeresources_any.xaml:31,235). */
   --winui-control-alt-fill-tertiary: rgba(0, 0, 0, 0.059);
@@ -148,7 +151,8 @@
     --winui-solid-tertiary: rgba(40, 40, 40, 1.000);
     --winui-surface-stroke: rgba(117, 117, 117, 0.400);
     --winui-surface-stroke-flyout: rgba(0, 0, 0, 0.200);
-    --winui-control-alt-fill-quarternary: rgba(255, 255, 255, 0.059);
+    /* ControlAltFillColorQuarternary is #12FFFFFF in Default (Common_themeresources_any.xaml:32). */
+    --winui-control-alt-fill-quarternary: rgba(255, 255, 255, 0.071);
     --winui-control-alt-fill-tertiary: rgba(255, 255, 255, 0.043);
     --winui-caution: rgba(252, 225, 0, 1.000);
     --winui-caution-background: rgba(67, 53, 25, 1.000);
@@ -241,7 +245,8 @@
   --winui-solid-tertiary: rgba(40, 40, 40, 1.000);
   --winui-surface-stroke: rgba(117, 117, 117, 0.400);
   --winui-surface-stroke-flyout: rgba(0, 0, 0, 0.200);
-  --winui-control-alt-fill-quarternary: rgba(255, 255, 255, 0.059);
+  /* ControlAltFillColorQuarternary is #12FFFFFF in Default (Common_themeresources_any.xaml:32). */
+  --winui-control-alt-fill-quarternary: rgba(255, 255, 255, 0.071);
   --winui-control-alt-fill-tertiary: rgba(255, 255, 255, 0.043);
   --winui-caution: rgba(252, 225, 0, 1.000);
   --winui-caution-background: rgba(67, 53, 25, 1.000);

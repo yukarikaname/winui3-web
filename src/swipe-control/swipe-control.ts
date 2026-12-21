@@ -33,7 +33,9 @@ export class WinUISwipeControl extends WinUIElement {
       .content {
         position: relative;
         min-height: 40px;
-        background: var(--winui-solid-base);
+        /* SwipeItemBackground is ControlFillColorTertiaryBrush
+           (SwipeControl_themeresources.xaml:5), the translucent fill the row slides over. */
+        background: var(--winui-control-fill-tertiary);
         transform: translateX(var(--swipe-offset, 0px));
         touch-action: pan-y;
       }

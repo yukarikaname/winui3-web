@@ -32,6 +32,10 @@ const hooks = new Set([
   "--winui-expander-content",
   "--winui-flip-button",
   "--winui-selection",
+  /* The calendar date picker's flyout rounds the calendar it houses to OverlayCornerRadius 8
+     (CalendarDatePicker_themeresources.xaml:203); the inline calendar keeps the style's
+     ControlCornerRadius 4 (CalendarView_themeresources.xaml:319). */
+  "--winui-calendar-corner-radius",
 ]);
 
 const used = new Map();
