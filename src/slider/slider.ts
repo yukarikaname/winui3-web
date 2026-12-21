@@ -166,6 +166,14 @@ export class WinUISlider extends WinUIFormElement {
           forced-color-adjust: none;
           background: Highlight;
         }
+        /* SliderTrackThemeHeight is 2 in the HighContrast dictionary
+           (Slider_themeresources.xaml:81) against the 4 the other two carry (:6,110); the
+           2px bar keeps the row's centre, so it rides a pixel lower. */
+        .track,
+        .value {
+          top: 15px;
+          height: 2px;
+        }
       }
     `,
   ];
