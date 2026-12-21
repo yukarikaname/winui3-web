@@ -30,6 +30,30 @@ const NEEDLES: Record<string, string[]> = {
   MapControl: ["to obtain your MapServiceToken."],
   AnimatedVisualPlayer: ["This AnimatedVisualPlayer consumes an animation created using"],
   AppWindowTitleBar: ["For the default title bar and basic scenarios, use the"],
+  AccessibilityKeyboard: ["Accessibility is about building experiences that make your Windows app"],
+  AccessibilityColorContrast: ["Accessibility is about building experiences"],
+  ListView: ["You can enable four different selection modes on the right."],
+  Binding: ["Key concepts"],
+  NavigationView: ["NavigationView supports hierarchy in Left, LeftCompact"],
+  RichEditBox: ["Math mode enables users to have input automatically recognized"],
+  Typography: ["Typography helps provide structure and hierarchy to UI."],
+  Spacing: ["The use of consistently sized spacing and gutters"],
+  Geometry: ["Geometry describes the shape, size and position of UI elements"],
+  Acrylic: ["Acrylic Brush might fall back to SolidColor"],
+  AppNotification: ["If Do Not Disturb mode is enabled in system settings"],
+  CompactSizing: ["Controls that support compact styling"],
+  TitleBar: ["For full title bar customization without using the TitleBar"],
+  XamlResources: [
+    "XAML Resources are defined using the ResourceDictionary element.",
+    "App-level: Resources are defined globally",
+    "Naming: descriptive keys",
+  ],
+  /* The gallery's own typo stays: fidelity means copying the source, not fixing it. */
+  XamlStyles: ["The definition of styles is similiar to other resources"],
+  CustomUserControls: ["A custom control is a reusable component that derives from"],
+  EasingFunction: ["Use the Standard easing function for animating general"],
+  AppWindow: ["For an AppWindow with OverlappedPresenter"],
+  Templates: ["Placement of Templates"],
 };
 
 for (const [page, needles] of Object.entries(NEEDLES)) {

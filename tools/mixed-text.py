@@ -94,7 +94,12 @@ def segments(element, preserve=False, at_start=True, at_end=True):
                 if (index == len(pieces) - 1 and at_end) or (nxt is not None and is_break(nxt)):
                     value = value.rstrip(' ')
             if value:
-                out.append(('node', {'t': 'Run', 'p': {'Text': value}, 'c': []}))
+                # Restored marks the Run as rebuilt from a raw text node: the dump never
+                # carried it, so the patcher's fingerprint must not expect it on the block.
+                # Explicit Run elements keep their Text attribute and are not marked.
+                out.append(
+                    ('node', {'t': 'Run', 'p': {'Text': value, 'Restored': '1'}, 'c': []})
+                )
     return out
 
 

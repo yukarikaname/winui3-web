@@ -22,20 +22,12 @@ const TAG_OF: Record<string, string> = {
   LineBreak: "br",
 };
 
-/* The structural fingerprint skips the plain Runs the generator adds back: the dump's
-   skeleton never carried them, so only attributed Runs, Span, Bold, Italic, Underline,
-   Hyperlink and LineBreak appear on both sides of the comparison. */
+/* The structural fingerprint skips the Runs the generator restored from raw text nodes
+   (Restored marks them): the dump never carried those, while the explicit Runs it kept --
+   attributed or bare -- render on both sides of the comparison. */
 function fingerprint(nodes: XbfNode[] | undefined): string {
   return (nodes ?? [])
-    .filter(
-      (node) =>
-        node.t !== "Run" ||
-        node.p?.FontFamily ||
-        node.p?.FontWeight ||
-        node.p?.FontStyle ||
-        node.p?.FontSize ||
-        node.p?.Foreground,
-    )
+    .filter((node) => node.p?.Restored !== "1")
     .map((node) => TAG_OF[node.t] ?? "?")
     .join(",");
 }
