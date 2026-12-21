@@ -150,14 +150,10 @@ test("an explicit close and a compact pane opening survive later updates", async
 });
 
 test("the Gallery XBF maps navigation enums, collections and pane content", async ({ page }) => {
-  await page.goto("/index.html?w=704&h=511&theme=light");
-  await page.waitForFunction(() => customElements.get("winui-tile") !== undefined);
-  await page.evaluate(() => {
-    const card = [...document.querySelectorAll("#recent-row .sample")].find((element) =>
-      element.textContent?.startsWith("NavigationView"),
-    ) as HTMLElement;
-    card.click();
-  });
+  /* The recent row carries the persisted visit history, not a fixed list, so the
+     page opens by its deep link -- the XBF mapping is what this test is about, not
+     the route that reaches it. */
+  await page.goto("/index.html?w=704&h=511&theme=light&page=NavigationView");
   await page.waitForFunction(
     () => document.querySelectorAll(".sample-frame winui-navigation-view").length > 0,
   );

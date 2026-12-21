@@ -7,10 +7,12 @@ import { iconMarkup } from "../src/internal/icons.js";
 import { assetUrl } from "./base.js";
 import { setGalleryTheme } from "./theme.js";
 import {
+  addToRecent,
   card,
   favourites,
   itemPage,
   listPage,
+  recentlyVisited,
   searchPage,
   settingsPage,
   wire,
@@ -18,8 +20,6 @@ import {
   type CatalogueItem,
 } from "./pages.js";
 import type { WinUIAutoSuggestBox } from "../src/auto-suggest-box/auto-suggest-box.js";
-
-const RECENT_TITLES = ["Button", "CheckBox", "ComboBox", "NavigationView", "Slider", "TeachingTip"];
 
 const root = document.documentElement;
 const params = new URLSearchParams(location.search);
@@ -65,6 +65,7 @@ function setPane(value: string) {
 }
 
 function openItem(item: CatalogueItem) {
+  // navigate records the visit (MainWindow.xaml.cs:202) on the "item:<id>" arrival.
   navigate("item:" + item.id, () => itemPage(item));
 }
 
@@ -164,6 +165,15 @@ function navigate(value: string, make?: () => HTMLElement, back = false) {
     if (target) main.append(target);
   }
   if (!target || target === current) return;
+  // MainWindow.xaml.cs:202 records every arrival at an item page at the head of the
+  // visit history. The card and search routes come through openItem's "item:<id>";
+  // a deep link carries the bare catalogue id. Going back is not a new visit.
+  if (!back) {
+    const id = value.startsWith("item:")
+      ? value.slice("item:".length)
+      : catalogue.flatMap((group) => group.items).find((entry) => entry.id === value)?.id;
+    if (id) addToRecent(id);
+  }
   if (!back && currentValue !== value) history.push(currentValue);
   currentValue = value;
   syncBack();
@@ -321,6 +331,24 @@ function renderFavourites() {
 
 document.addEventListener("favorites-change", renderFavourites);
 
+/** The Recent switch lists the persisted visit history (MainWindow.xaml.cs:202);
+    an empty history hides the section, the way HomePage.xaml's NoRecent state does. */
+function renderRecents() {
+  const row = document.getElementById("recent-row") as HTMLElement | null;
+  if (!row) return;
+  const section = row.closest(".section") as HTMLElement | null;
+  const every = catalogue.flatMap((group) => group.items);
+  const recent = recentlyVisited()
+    .map((id) => every.find((item) => item.id === id))
+    .filter(Boolean) as CatalogueItem[];
+  if (section) section.hidden = recent.length === 0;
+  if (!recent.length) return;
+  row.replaceChildren(...recent.map(card));
+  wireScroller(row);
+}
+
+document.addEventListener("recents-change", renderRecents);
+
 // MainWindow.xaml binds Ctrl+F to the search box.
 document.addEventListener("keydown", (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "f") {
@@ -404,14 +432,9 @@ async function start() {
   new MutationObserver(syncColumn).observe(nav, { attributes: true, attributeFilter: ["open"] });
 
   const every = catalogue.flatMap((group) => group.items);
-  const recent = RECENT_TITLES.map((title) => every.find((item) => item.title === title)).filter(
-    Boolean,
-  ) as CatalogueItem[];
   // HomePage.xaml puts the visited samples in a single horizontally scrolling row and lists
   // the recently added or updated ones in a wrapped grid under it.
-  const row = document.getElementById("recent-row") as HTMLElement;
-  row.replaceChildren(...recent.map(card));
-  wireScroller(row);
+  renderRecents();
   const fresh = every.filter((item) => item.isNew);
   const added = document.getElementById("recent-new") as HTMLElement;
   added.replaceChildren(...fresh.map(card));

@@ -69,6 +69,34 @@ export function clearFavourites() {
   document.dispatchEvent(new CustomEvent("favorites-change"));
 }
 
+/* MainWindow.xaml.cs:202 records each visited sample at the head of a list capped by
+   SettingsHelper.MaxRecentlyVisitedSamples (7); HomePage.xaml.cs:34-38 shows that
+   history in the home page's "Recently visited" row and hides the section when the
+   list is empty -- the demo used to carry a fixed placeholder list instead. */
+const RECENT_KEY = "winui-gallery:recent";
+const MAX_RECENT = 7;
+
+export function recentlyVisited(): string[] {
+  try {
+    const stored = JSON.parse(localStorage.getItem(RECENT_KEY) ?? "[]");
+    return Array.isArray(stored) ? stored : [];
+  } catch {
+    return [];
+  }
+}
+
+export function addToRecent(id: string): void {
+  const list = recentlyVisited().filter((x) => x !== id);
+  list.unshift(id);
+  localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, MAX_RECENT)));
+  document.dispatchEvent(new CustomEvent("recents-change"));
+}
+
+export function clearRecents(): void {
+  localStorage.removeItem(RECENT_KEY);
+  document.dispatchEvent(new CustomEvent("recents-change"));
+}
+
 let onOpen: (item: CatalogueItem) => void = () => {};
 let onNavigate: Navigate = () => {};
 
@@ -489,9 +517,9 @@ export function settingsPage(
     setPane((event as CustomEvent<string>).detail),
   );
 
-  const clear = button("Clear recents", () => {
-    document.querySelector("#recent .grid")?.replaceChildren();
-  });
+  /* SettingsPage.xaml.cs:197 clears the persisted recently-visited list -- not the
+     "recently added" grid, which the old selector (#recent .grid) was hitting. */
+  const clear = button("Clear recents", () => clearRecents());
   clear.classList.add("wide");
   const unfavorite = button("Remove favorites", () => clearFavourites());
   unfavorite.classList.add("wide");

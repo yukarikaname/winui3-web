@@ -28,6 +28,17 @@ async function openItem(page: Page, title: string) {
 
 test.beforeEach(async ({ page }) => {
   await page.goto(demo);
+  /* The recently-visited row shows the persisted visit history (MainWindow.xaml.cs:202)
+     and stays empty on a fresh profile -- the gallery's NoRecent state. These tests
+     open items from the home cards, so seed the history a returning visitor would
+     have carried. */
+  await page.evaluate(() =>
+    localStorage.setItem(
+      "winui-gallery:recent",
+      JSON.stringify(["Button", "CheckBox", "ComboBox", "NavigationView", "Slider", "TeachingTip"]),
+    ),
+  );
+  await page.reload();
   await page.waitForFunction(() => customElements.get("winui-tile") !== undefined);
   await page.waitForTimeout(600);
 });
@@ -365,7 +376,10 @@ test("home cards use the theme's translucent fills", async ({ page }) => {
   const look = await page.evaluate(() => {
     const tile = document.querySelector("winui-tile") as HTMLElement & { shadowRoot: ShadowRoot };
     const acrylic = getComputedStyle(tile.shadowRoot.querySelector("a")!, "::before");
-    const card = document.querySelector("#recent-row .sample") as HTMLElement;
+    /* The recent row reflects the persisted visit history and is empty on a fresh
+       profile (HomePage's NoRecent state); the recently-added grid is always
+       populated, and card() gives every home card the same fill. */
+    const card = document.querySelector("#recent-new .sample") as HTMLElement;
     const style = getComputedStyle(card);
     return {
       backdrop: acrylic.backdropFilter,
