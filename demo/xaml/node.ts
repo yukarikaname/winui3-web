@@ -147,7 +147,7 @@ const BRUSH: Record<string, string> = {
   SystemFillColorCriticalBackgroundBrush: "--winui-critical-background",
   SystemFillColorSuccess: "--winui-success",
   SystemFillColorSuccessBrush: "--winui-success",
-  TextControlBorderBrush: "--winui-control-stroke-default",
+  TextControlBorderBrush: "--winui-text-control-border",
   TextFillColorPrimaryBrush: "--winui-text-primary",
   TextFillColorSecondaryBrush: "--winui-text-secondary",
   TextOnAccentFillColorPrimaryBrush: "--winui-text-on-accent",

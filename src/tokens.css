@@ -41,6 +41,15 @@
   --winui-control-stroke-default: rgba(0, 0, 0, 0.059);
   --winui-control-stroke-secondary: rgba(0, 0, 0, 0.161);
   --winui-control-strong-stroke-default: rgba(0, 0, 0, 0.447);
+  /* TextControlBorderBrush is the elevation gradient in both theme dictionaries
+     (TextBox_themeresources.xaml:27,134): a 1px edge runs from the strong stroke at the top
+     to ControlStrokeColorDefault at the bottom (the stops at :48-57 and :92-101, inverted
+     over a 2-unit span), so the single colour here takes their 50/50 midpoint blend. */
+  --winui-text-control-border: color-mix(
+    in srgb,
+    var(--winui-control-strong-stroke-default) 50%,
+    var(--winui-control-stroke-default)
+  );
   --winui-text-primary: rgba(0, 0, 0, 0.894);
   --winui-text-secondary: rgba(0, 0, 0, 0.620);
   --winui-text-disabled: rgba(0, 0, 0, 0.361);
@@ -138,6 +147,12 @@
     --winui-control-stroke-default: rgba(255, 255, 255, 0.071);
     --winui-control-stroke-secondary: rgba(255, 255, 255, 0.094);
     --winui-control-strong-stroke-default: rgba(255, 255, 255, 0.545);
+    /* The elevation gradient's midpoint blend; the Light block cites the sources. */
+    --winui-text-control-border: color-mix(
+      in srgb,
+      var(--winui-control-strong-stroke-default) 50%,
+      var(--winui-control-stroke-default)
+    );
     --winui-text-primary: rgba(255, 255, 255, 1.000);
     --winui-text-secondary: rgba(255, 255, 255, 0.773);
     --winui-text-disabled: rgba(255, 255, 255, 0.365);
@@ -232,6 +247,12 @@
   --winui-control-stroke-default: rgba(255, 255, 255, 0.071);
   --winui-control-stroke-secondary: rgba(255, 255, 255, 0.094);
   --winui-control-strong-stroke-default: rgba(255, 255, 255, 0.545);
+  /* The elevation gradient's midpoint blend; the Light block cites the sources. */
+  --winui-text-control-border: color-mix(
+    in srgb,
+    var(--winui-control-strong-stroke-default) 50%,
+    var(--winui-control-stroke-default)
+  );
   --winui-text-primary: rgba(255, 255, 255, 1.000);
   --winui-text-secondary: rgba(255, 255, 255, 0.773);
   --winui-text-disabled: rgba(255, 255, 255, 0.365);
