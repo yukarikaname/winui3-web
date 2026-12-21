@@ -36,6 +36,14 @@ export class WinUIListView extends WinUIElement {
         overflow-y: auto;
         overscroll-behavior: contain;
       }
+      /* WinUI's scroll viewer keeps items and the header at their natural heights and
+         scrolls the overflow; a flex column instead shrinks its children first, and a
+         header text block (overflow hidden, so a zero minimum) collapsed to nothing --
+         the ParallaxView list lost its "Scroll the list" header entirely. Slotted
+         children keep their height; the container scrolls. */
+      .items ::slotted(*) {
+        flex-shrink: 0;
+      }
       /* The bottom-aligned panel grows a spacer while the content is short; once the list
          overflows the spacer collapses to zero and scrolling still starts at the top. */
       :host([panel-alignment="end"]) .items::before {
