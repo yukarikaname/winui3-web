@@ -383,3 +383,28 @@ its options where the XAML says so and does nothing where only code-behind would
 - The extractor cannot recover durations the framework generates internally (the popup
   transition's own timing, for example); those stay marked as not in the checkout rather
   than being invented.
+
+## Resource references the dump keeps
+
+The XBF dump drops ResourceDictionary values but keeps the references into them.
+What the demo resolves today, and where the value comes from:
+
+- Brush references: `paint()` maps the keys it knows to tokens; the rest are tagged
+  and the resource-refs binder resolves the page-local ones (Spacing's
+  CardsImage/DialogImage, XamlResources' ThemeString/ImageSource/BackgroundBrush/
+  TextBrush) per theme.
+- CornerRadius references: the two keys the samples use carry the framework's
+  values in every theme dictionary (4px control, 8px overlay).
+- Dimension references: frame() tags them; the binder applies SwatchSize (32px)
+  to the SplitButton page's colour swatch.
+- Mixed-content text: tools/mixed-text.py rebuilds the 137 blocks across the 30
+  pages whose raw text nodes and plain inline elements the dump strips.
+
+Not resolved: `Style` references (~145 across a dozen pages -- the Spacing page's
+VisualBorderStyle bars, the XamlStyles page's CustomButtonStyle, TitleBar's
+AccentButtonStyle, and the design-row cards on Geometry/Spacing). Those setters
+reach past a colour into an accent acrylic material, a grid attachment applied
+through the style, and a button variant the component does not expose, so those
+elements render with the component's default styling and their content intact.
+Resolving them means a style engine, and every value cited above stays one the
+gallery itself defines.
