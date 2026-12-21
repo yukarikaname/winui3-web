@@ -23,3 +23,12 @@ without `iconset/`.
 The Gallery's `LottieLogo1.json` is the Bodymovin original verified against Microsoft's
 generated `LottieLogo1.cs`; `tools/lottie-logo.mjs` records its pinned source and checks
 the canvas, duration and every generated shape-layer name before publishing it.
+
+## Gallery sample media
+
+The photographs and drawings under `demo/public/Assets` -- `grapes.jpg`,
+`CoffeeCup.png`, the `LandscapeImage*.jpg` set, `Slices*.png`, `MapExample.png`,
+`MirrorPCConsent.svg` and the rest -- are copied from the WinUI Gallery,
+Copyright (c) Microsoft Corporation, used under its MIT licence. They stand in
+for the gallery's own `Assets/SampleMedia` files so the demo pages show the
+same pictures the Windows app does.
