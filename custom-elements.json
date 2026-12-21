@@ -10441,6 +10441,12 @@
             },
             {
               "kind": "method",
+              "name": "ensureFlyout",
+              "privacy": "private",
+              "description": "MenuBarItem.cpp:55-62 builds a MenuBarItemFlyout from the item's Items and places\nit Bottom -- MenuFlyoutItems written directly under a MenuBarItem, the pattern the\ngallery's own XAML uses (MenuBarPage.xaml:14-31), get the flyout the framework\ncreates for them. Without it the item opens an empty drop: the gallery's MenuBar\npage rendered its items bare and no menu ever appeared."
+            },
+            {
+              "kind": "method",
               "name": "focusButton"
             },
             {
