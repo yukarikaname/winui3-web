@@ -46,6 +46,24 @@ export class WinUIProgressBar extends WinUIElement {
         background: var(--bar-fill);
         transition: width var(--winui-duration-fast) var(--winui-ease-standard);
       }
+      /* WinUI's HighContrast dictionary repaints the bar per state: running goes
+         SystemColorHighlightColor, paused SystemColorWindowTextColor, error
+         SystemColorHotlightColor (ProgressBar_themeresources.xaml:14-18). Without
+         this the browser flattens every fill to Canvas and the bar reads as empty.
+         CSS has no Hotlight keyword, so the error fill keeps the critical token --
+         visible, and still red. */
+      @media (forced-colors: active) {
+        .done {
+          forced-color-adjust: none;
+          background: Highlight;
+        }
+        :host([state="paused"]) .done {
+          background: CanvasText;
+        }
+        :host([state="error"]) .done {
+          background: var(--winui-critical);
+        }
+      }
       .pill {
         display: none;
         position: absolute;

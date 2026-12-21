@@ -64,6 +64,17 @@ export class WinUINavigationItem extends WinUIElement {
       :host([child-selected]:not([expanded])) .indicator {
         opacity: 1;
       }
+      /* WinUI's HighContrast dictionary keeps the selection pill visible
+         (NavigationViewSelectionIndicatorForeground -> SystemColorHighlightTextColor,
+         NavigationView_themeresources.xaml:180). Without this the browser flattens the
+         accent to Canvas and the white pill vanishes on the white selected row. */
+      @media (forced-colors: active) {
+        :host([selected]) .indicator,
+        :host([child-selected]:not([expanded])) .indicator {
+          forced-color-adjust: none;
+          background: Highlight;
+        }
+      }
       :host([top]) .indicator {
         display: none;
       }
