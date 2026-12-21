@@ -88,7 +88,14 @@ export function recentlyVisited(): string[] {
 export function addToRecent(id: string): void {
   const list = recentlyVisited().filter((x) => x !== id);
   list.unshift(id);
-  localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, MAX_RECENT)));
+  /* The navigate hook calls this on every arrival at an item page, so a throwing
+     write -- private browsing, a full storage quota -- would break the navigation
+     itself. The visit simply goes unremembered; the page still opens. */
+  try {
+    localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, MAX_RECENT)));
+  } catch {
+    /* storage unavailable -- the row keeps whatever it had */
+  }
   document.dispatchEvent(new CustomEvent("recents-change"));
 }
 
