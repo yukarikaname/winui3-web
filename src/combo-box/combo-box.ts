@@ -197,6 +197,16 @@ export class WinUIComboBox extends WinUIFormElement {
       .option[aria-selected="true"]::before {
         opacity: 1;
       }
+      /* WinUI's HighContrast keeps the selected item's accent identity
+         (ComboBoxItemBackgroundSelected -> SystemControlHighlightListAccentLowBrush,
+         ComboBox_themeresources.xaml:123); left to the browser the pill flattens to
+         white on the white option and the selection reads as none. */
+      @media (forced-colors: active) {
+        .option[aria-selected="true"]::before {
+          forced-color-adjust: none;
+          background: Highlight;
+        }
+      }
       .option[aria-selected="true"]:hover {
         background: var(--winui-subtle-fill-tertiary);
       }
