@@ -234,12 +234,14 @@ element reads, with CI failing on a regression.
   accent focused (generic.xaml:878-880, 676-677, 814-815, 838-839) -- and the port carries
   that pair in the text box, password box, number box, rich edit box, auto-suggest box,
   combo box, both pickers, the calendar's field and the color picker's entries. The
-  background chain behind them is traced but not yet applied: the base is
-  SystemControlBackgroundAltMediumLow (:874, 663, 818), the hover AltMedium (:875), and the
-  focus differs by family -- the text-control family names ChromeWhite behind ChromeBlackHigh
-  text (:871-872, 876), while the combo and the pickers raise an accent-at-0.6
-  HighlightListAccentLow wash (:667, 822, 301). The port keeps ControlFillColorDefault until
-  that lands. CalendarDatePicker is the border exception: ControlElevationBorderBrush
+  background behind them now walks the same chain in its base and hover states --
+  SystemControlBackgroundAltMediumLow under SystemControlBackgroundAltMedium (:874-875,
+  663-664, 818-819), 40% and 60% of the theme's base colour -- while the focused
+  background is still pending: the text-control family names ChromeWhite behind
+  ChromeBlackHigh text (:876, :872), and the combo and the pickers raise an accent-at-0.6
+  HighlightListAccentLow wash (:667, 822, 301), both waiting on a look against a running
+  gallery; the focus keeps the base fill and the accent edge until then. CalendarDatePicker
+  is the border exception: ControlElevationBorderBrush
   (CalendarDatePicker_themeresources.xaml:24) over a ControlFillColorDefault background it
   already carries (:19).
 

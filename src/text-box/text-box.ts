@@ -25,14 +25,24 @@ export class WinUITextBox extends WinUIFormElement {
            uniform border (:21598-21608) whose Focused state recolours the whole brush to the
            accent (:21492+, TextControlBorderBrushFocused :880, 4806); the port's faint sides,
            dark bottom edge and 2px accent bottom line match no part of that template. The
-           percentages are inlined because the token generator's palette is not in this
-           checkout. */
+           background walks the same chain: TextControlBackground is
+           SystemControlBackgroundAltMediumLow (:874) -- SystemAltMediumLowColor, 40% white in
+           Light (:4131) and 40% black in Default (:206) -- and the hover,
+           TextControlBackgroundPointerOver (:875), is SystemAltMediumColor at 60% (:4129,
+           :204). The focused background -- ChromeWhite behind ChromeBlackHigh text (:876,
+           :872) -- waits for a look against a running gallery; the focus keeps the base fill
+           and the accent edge until then. The percentages are inlined because the token
+           generator's palette is not in this checkout. */
         --text-control-border: rgba(0, 0, 0, 0.4);
         --text-control-border-hover: rgba(0, 0, 0, 0.6);
+        --text-control-bg: rgba(255, 255, 255, 0.4);
+        --text-control-bg-hover: rgba(255, 255, 255, 0.6);
       }
       :host([data-theme="dark"]) {
         --text-control-border: rgba(255, 255, 255, 0.4);
         --text-control-border-hover: rgba(255, 255, 255, 0.6);
+        --text-control-bg: rgba(0, 0, 0, 0.4);
+        --text-control-bg-hover: rgba(0, 0, 0, 0.6);
       }
       .header {
         margin-bottom: 4px;
@@ -50,16 +60,15 @@ export class WinUITextBox extends WinUIFormElement {
         padding: 3px 6px 6px 10px;
         border: 1px solid var(--text-control-border);
         border-radius: 4px;
-        background: var(--winui-control-fill-default);
+        background: var(--text-control-bg);
         color: var(--winui-text-primary);
         box-sizing: border-box;
       }
       .root:hover {
-        background: var(--winui-control-fill-secondary);
+        background: var(--text-control-bg-hover);
         border-color: var(--text-control-border-hover);
       }
       :host(:focus-within) .root {
-        background: var(--winui-control-fill-default);
         border-color: var(--winui-accent);
       }
       .leading {

@@ -16,10 +16,14 @@ const panel = css`
        token generator's palette is not in this checkout. */
     --text-control-border: rgba(0, 0, 0, 0.4);
     --text-control-border-hover: rgba(0, 0, 0, 0.6);
+    --text-control-bg: rgba(255, 255, 255, 0.4);
+    --text-control-bg-hover: rgba(255, 255, 255, 0.6);
   }
   :host([data-theme="dark"]) {
     --text-control-border: rgba(255, 255, 255, 0.4);
     --text-control-border-hover: rgba(255, 255, 255, 0.6);
+    --text-control-bg: rgba(0, 0, 0, 0.4);
+    --text-control-bg-hover: rgba(0, 0, 0, 0.6);
   }
   .field {
     display: flex;
@@ -31,14 +35,14 @@ const panel = css`
     padding: 5px 0 7px 12px;
     border: 1px solid var(--text-control-border);
     border-radius: 4px;
-    background: var(--winui-control-fill-default);
+    background: var(--text-control-bg);
     color: var(--winui-text-primary);
     font: inherit;
     text-align: start;
     cursor: default;
   }
   .field:hover {
-    background: var(--winui-control-fill-secondary);
+    background: var(--text-control-bg-hover);
     border-color: var(--text-control-border-hover);
   }
   .glyph {

@@ -33,10 +33,14 @@ export class WinUIAutoSuggestBox extends WinUIElement {
            token generator's palette is not in this checkout. */
         --text-control-border: rgba(0, 0, 0, 0.4);
         --text-control-border-hover: rgba(0, 0, 0, 0.6);
+        --text-control-bg: rgba(255, 255, 255, 0.4);
+        --text-control-bg-hover: rgba(255, 255, 255, 0.6);
       }
       :host([data-theme="dark"]) {
         --text-control-border: rgba(255, 255, 255, 0.4);
         --text-control-border-hover: rgba(255, 255, 255, 0.6);
+        --text-control-bg: rgba(0, 0, 0, 0.4);
+        --text-control-bg-hover: rgba(0, 0, 0, 0.6);
       }
       .field {
         display: flex;
@@ -46,15 +50,14 @@ export class WinUIAutoSuggestBox extends WinUIElement {
         padding: 3px 6px 6px 10px;
         border: 1px solid var(--text-control-border);
         border-radius: 4px;
-        background: var(--winui-control-fill-default);
+        background: var(--text-control-bg);
         box-sizing: border-box;
       }
       .field:hover {
-        background: var(--winui-control-fill-secondary);
+        background: var(--text-control-bg-hover);
         border-color: var(--text-control-border-hover);
       }
       :host(:focus-within) .field {
-        background: var(--winui-control-fill-default);
         border-color: var(--winui-accent);
       }
       input {
