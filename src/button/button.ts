@@ -109,6 +109,11 @@ export class WinUIButton extends WinUIElement {
       :host([appearance="subtle"]:active) {
         background: var(--winui-control-fill-tertiary);
       }
+      /* WinUI's focus visual is a double ring -- a 2px FocusStrokeColorOuter outside a 1px
+         FocusStrokeColorInner (Common_themeresources_any.xaml:54-55,258-259), the colours
+         inverted between the themes. --winui-text-primary carries the outer colour exactly in
+         both, so the port draws that ring alone; the inner ring is contrast redundancy the
+         sources place at an inset only the running gallery can read, so it stays out. */
       :host(:focus-visible) {
         outline: 2px solid var(--winui-text-primary);
         outline-offset: 1px;
