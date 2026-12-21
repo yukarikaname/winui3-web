@@ -20,7 +20,9 @@ test("ExplorerItemTemplateSelector renders folders, files and their expanded chi
   await expect(documents.locator('[value="ProjectProposal"]')).toContainText("ProjectProposal");
   await expect(documents.locator('[value="BudgetReport"]')).toContainText("BudgetReport");
   await expect(projects.locator('[value="Project Plan"]')).toContainText("Project Plan");
-  await expect(documents.locator(".x-glyph").first()).toHaveText("\uE8A5");
+  /* E8A5 draws as a committed icon-set outline, not a font glyph -- the Segoe font the
+     gallery relies on does not exist outside Windows. */
+  await expect(documents.locator(".x-glyph").first().locator("svg")).toHaveCount(1);
   await documents.locator(".chevron").first().click();
   await expect(documents).not.toHaveAttribute("expanded", "");
   await expect(documents.locator('[value="ProjectProposal"]')).toBeHidden();

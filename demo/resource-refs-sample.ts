@@ -8,6 +8,13 @@ import { assetUrl } from "./base.js";
 
 type Themed = { light: string; dark: string };
 
+/* Numeric resources the dump keeps as dimension references, applied to the width and
+   height the builder tagged: SwatchSize, SplitButtonPage.xaml:11 -- the square colour
+   swatch inside the "Font color" button. */
+const PAGE_DIMENSIONS: Record<string, Record<string, string>> = {
+  SplitButton: { SwatchSize: "32px" },
+};
+
 const PAGE_RESOURCES: Record<string, Record<string, Themed>> = {
   Spacing: {
     CardsImage: {
@@ -39,8 +46,24 @@ function isDark(): boolean {
 export function bindResourceRefsSample(root: HTMLElement) {
   const page = new URLSearchParams(location.search).get("page") ?? "";
   const resources = PAGE_RESOURCES[page];
-  if (!resources) return;
+  const dimensions = PAGE_DIMENSIONS[page];
+  if (!resources && !dimensions) return;
   const update = () => {
+    /* Dimension references are theme-invariant; the builder tagged the width and height
+       the dump kept as a resource reference. */
+    for (const el of root.querySelectorAll<HTMLElement>(
+      "[data-resource-width], [data-resource-height]",
+    )) {
+      for (const [key, style] of [
+        ["resourceWidth", "width"],
+        ["resourceHeight", "height"],
+      ] as const) {
+        const ref = el.dataset[key];
+        const dim = ref ? dimensions?.[ref] : undefined;
+        if (dim) el.style[style] = dim;
+      }
+    }
+    if (!resources) return;
     const side = isDark() ? "dark" : "light";
     for (const el of root.querySelectorAll<HTMLElement>(
       "[data-resource-ref], [data-resource-brush]",

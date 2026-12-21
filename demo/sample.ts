@@ -7,6 +7,7 @@
 
 import { symbols } from "../src/internal/symbols.js";
 import { iconPaths } from "../src/internal/icons.generated.js";
+import { iconMarkup } from "../src/internal/icons.js";
 import { assetUrl } from "./base.js";
 import {
   RAMP,
@@ -528,19 +529,72 @@ function controlExample(node: XbfNode): HTMLElement {
 
 /* ---- icons and shapes --------------------------------------------------- */
 
-/* SymbolIcon resolves its enum through the framework's table, then paints the glyph in
-   Segoe Fluent Icons; FontIcon names a glyph directly. */
+/* SymbolIcon resolves its enum through the framework's table; FontIcon names a glyph
+   directly. The Segoe Fluent Icons font the gallery paints these with exists only on
+   Windows, so a private-use codepoint draws from the committed icon set's outlines
+   instead -- the same source the Iconography page's tiles use. A codepoint outside the
+   private use area (the Typography page's math Σ) is a real character the fallback font
+   renders, and stays text; the two PUA codepoints the generated set does not carry
+   (E725, F89A) are filled from the icon set after the render. */
+const GLYPH_BY_CODE = new Map<string, string>(
+  Object.entries(iconPaths).map(([name, icon]) => [icon.code, name] as [string, string]),
+);
+
 function glyphIcon(glyph: string, node: XbfNode): HTMLElement {
   const el = document.createElement("span");
   el.className = "x-glyph";
-  el.textContent = glyph;
   el.setAttribute("aria-hidden", "true");
+  const code = glyph.codePointAt(0);
+  const name =
+    code === undefined
+      ? undefined
+      : GLYPH_BY_CODE.get(code.toString(16).toUpperCase().padStart(4, "0"));
+  if (name) {
+    el.innerHTML = iconMarkup(name);
+  } else if (code !== undefined && code >= 0xe000 && code <= 0xf8ff) {
+    /* A dedicated attribute: the Iconography page's tiles carry data-glyph for their own
+       lazy loader, and this fill must not eagerly fetch all 1574 of them. */
+    el.dataset.pendingGlyph = glyph;
+  } else {
+    el.textContent = glyph;
+  }
   const size = num(node, "FontSize");
   if (size !== undefined) el.style.fontSize = size + "px";
   const foreground = node.p.Foreground;
   if (typeof foreground === "string") el.style.color = color(foreground);
   frame(node, el);
   return el;
+}
+
+const iconsetSvgs = new Map<string, string>();
+
+function fillPendingGlyphs(root: HTMLElement) {
+  for (const el of root.querySelectorAll<HTMLElement>("[data-pending-glyph]")) {
+    const code =
+      (el.dataset.pendingGlyph ?? "")
+        .codePointAt(0)
+        ?.toString(16)
+        .toUpperCase()
+        .padStart(4, "0") ?? "";
+    if (!code) continue;
+    const cached = iconsetSvgs.get(code);
+    const pending: Promise<string> =
+      cached !== undefined
+        ? Promise.resolve(cached)
+        : fetch(assetUrl(`iconset/svg/u${code}.svg`))
+            .then((response) => (response.ok ? response.text() : ""))
+            .then((svg) => {
+              const sized = svg.replace("<svg ", '<svg width="1em" height="1em" ');
+              iconsetSvgs.set(code, sized);
+              return sized;
+            })
+            .catch(() => "");
+    void pending.then((svg: string) => {
+      if (svg && el.isConnected && !el.textContent && !el.querySelector("svg")) {
+        el.innerHTML = svg;
+      }
+    });
+  }
 }
 
 function icon(node: XbfNode, name: "FontIcon" | "SymbolIcon"): HTMLElement {
@@ -1877,5 +1931,6 @@ export function renderSample(file: XbfFile): HTMLElement {
   } finally {
     context = null;
   }
+  fillPendingGlyphs(root);
   return root;
 }

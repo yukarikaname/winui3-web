@@ -201,7 +201,14 @@ export function frame(node: XbfNode, el: HTMLElement) {
     ["MaxHeight", "maxHeight"],
   ] as const) {
     const value = num(node, name);
-    if (value !== undefined) el.style[css] = value + "px";
+    if (value !== undefined) {
+      el.style[css] = value + "px";
+    } else {
+      /* A dimension the dump keeps as a resource reference -- the SplitButton page's
+         SwatchSize -- is tagged for the resource-refs binder, which knows the value. */
+      const ref = resourceKey(node, name);
+      if (ref) el.dataset["resource" + name] = ref;
+    }
   }
   const margin = thicknessBox(node, "Margin");
   if (margin) el.style.margin = margin;
