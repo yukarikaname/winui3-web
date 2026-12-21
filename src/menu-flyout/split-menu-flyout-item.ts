@@ -52,7 +52,16 @@ export class WinUISplitMenuFlyoutItem extends WinUIMenuFlyoutItem {
         padding: 2px 0;
         border: 1px solid var(--winui-surface-stroke-flyout);
         border-radius: 8px;
-        background: var(--winui-card-fill);
+        /* The submenu is a menu flyout of its own, so its presenter is the acrylic the
+           menu flyout asks for (MenuFlyoutPresenterBackground, MenuFlyout_themeresources.xaml:40)
+           -- the in-app tint recipe menu-flyout.ts already uses for the same reason. */
+        background: color-mix(
+          in srgb,
+          var(--winui-acrylic-inapp-tint) calc(var(--winui-acrylic-inapp-luminosity) * 100%),
+          transparent
+        );
+        -webkit-backdrop-filter: blur(var(--winui-acrylic-blur)) saturate(1.1);
+        backdrop-filter: blur(var(--winui-acrylic-blur)) saturate(1.1);
         box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
       }
     `,

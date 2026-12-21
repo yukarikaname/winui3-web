@@ -333,7 +333,16 @@ export class WinUICalendarDatePicker extends WinUIElement {
         padding: 12px;
         border: 1px solid var(--winui-surface-stroke-flyout);
         border-radius: 8px;
-        background: var(--winui-card-fill);
+        /* CalendarDatePicker's flyout presenter binds its Background through, and the
+           presenter default is FlyoutPresenterBackground = AcrylicInAppFillColorDefaultBrush
+           (FlyoutPresenter_themeresources.xaml:5,15; CalendarDatePicker_themeresources.xaml:196). */
+        background: color-mix(
+          in srgb,
+          var(--winui-acrylic-inapp-tint) calc(var(--winui-acrylic-inapp-luminosity) * 100%),
+          transparent
+        );
+        -webkit-backdrop-filter: blur(var(--winui-acrylic-blur)) saturate(1.1);
+        backdrop-filter: blur(var(--winui-acrylic-blur)) saturate(1.1);
         box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
       }
       .flyout[hidden] {
