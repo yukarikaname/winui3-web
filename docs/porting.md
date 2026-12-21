@@ -408,3 +408,22 @@ through the style, and a button variant the component does not expose, so those
 elements render with the component's default styling and their content intact.
 Resolving them means a style engine, and every value cited above stays one the
 gallery itself defines.
+
+## Frames the code-behind navigates
+
+The XAML dump carries a Frame as an empty element; the gallery fills it at
+runtime with `Frame.Navigate(...)` calls the dump cannot see. Those cards render
+as empty `x-page` hosts -- the card's own description text and option controls
+are intact, only the navigated content is missing:
+
+- ConnectedAnimation: `CollectionContentFrame` -> CollectionPage,
+  `CardFrame` -> CardPage, `ContentFrame` -> SamplePage1
+  (ConnectedAnimationPage.xaml.cs:20-26). The image-feed rows CollectionPage
+  shows already exist for the ListView page's ListviewImages example
+  (tools/image-feed.py); wiring the Frame navigation to them is future work.
+- CompactSizing: `ContentFrame` -> SampleStandardSizingPage /
+  SampleCompactSizingPage, switched by the Standard/Compact radio buttons
+  (CompactSizingPage.xaml.cs:21-31). The radios render and toggle; the frame
+  stays empty.
+- PageTransition: `ContentFrame` with the Navigate Forward/Backward buttons
+  (PageTransitionPage.xaml:62-79) -- the buttons render, the frame does not.

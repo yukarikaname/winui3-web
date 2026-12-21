@@ -76,6 +76,10 @@ for (const [page, needles] of Object.entries(NEEDLES)) {
 }
 
 test("no marked block is left as a skeleton", async ({ page }) => {
+  /* Twenty pages loaded one after another: webkit on a loaded CI runner took 29.8s
+     against the default 30s cap, so the loop gets room to breathe instead of
+     racing the clock on every run. */
+  test.setTimeout(180_000);
   await page.setViewportSize({ width: 1400, height: 900 });
   for (const name of Object.keys(NEEDLES)) {
     await page.goto(`/index.html?w=1200&h=800&theme=light&page=${name}`);
