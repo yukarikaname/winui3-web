@@ -44,7 +44,11 @@ CONTROL = {
     'solid-tertiary': ['SolidBackgroundFillColorTertiary'],
     'surface-stroke': ['SurfaceStrokeColorDefault'],
     'surface-stroke-flyout': ['SurfaceStrokeColorFlyoutBrush'],
-    'control-alt-fill-quarternary': ['ControlFillColorQuarternaryBrush'],
+    # The Alt key, not ControlFillColorQuarternaryBrush: PersonPicture's ellipse reads
+    # ControlAltFillColorQuarternary (PersonPicture_themeresources.xaml:9,22), and the two are
+    # different colours -- #18000000/#12FFFFFF against #C2F3F3F3/#0FFFFFFF
+    # (Common_themeresources_any.xaml:236,32 and 222,18).
+    'control-alt-fill-quarternary': ['ControlAltFillColorQuarternaryBrush'],
     'caution': ['SystemFillColorCaution'],
     'caution-background': ['SystemFillColorCautionBackground'],
     'success': ['SystemFillColorSuccess'],
