@@ -35,9 +35,11 @@ test("ContentPresenter toggles Blue and Yellow with the 150ms linear BrushTransi
   });
   await button.click();
   await expect(presenter).toHaveAttribute("data-brush", "yellow");
-  expect((await timing(presenter)).map(({ frames, ...rest }) => rest)).toEqual([
-    { duration: 150, easing: "linear" },
-  ]);
+  /* The transition registers after the click's property write; under load a single
+     read can land before it exists, so the poll waits for the timing. */
+  await expect
+    .poll(async () => (await timing(presenter)).map(({ frames, ...rest }) => rest))
+    .toEqual([{ duration: 150, easing: "linear" }]);
   await finish(presenter);
   await expect(presenter).toHaveCSS("background-color", "rgb(255, 255, 0)");
 
@@ -56,9 +58,11 @@ test("Opacity applies from NumberBox Enter and the button with ScalarTransition 
   await number.locator("input").fill("0.8");
   await number.locator("input").press("Enter");
   expect(await rectangle.evaluate((el) => el.style.opacity)).toBe("0.8");
-  expect((await timing(rectangle)).map(({ frames, ...rest }) => rest)).toEqual([
-    { duration: 300, easing: "cubic-bezier(0.8, 0, 0.2, 1)" },
-  ]);
+  /* The transition registers after the click's property write; under load a single
+     read can land before it exists, so the poll waits for the timing. */
+  await expect
+    .poll(async () => (await timing(rectangle)).map(({ frames, ...rest }) => rest))
+    .toEqual([{ duration: 300, easing: "cubic-bezier(0.8, 0, 0.2, 1)" }]);
   await finish(rectangle);
   await expect(rectangle).toHaveCSS("opacity", "0.8");
 
@@ -79,9 +83,11 @@ test("Rotation uses a centred scalar rotation", async ({ page }) => {
     /^25px 25px/,
   );
   expect(await rectangle.evaluate((el) => el.style.rotate)).toBe("90deg");
-  expect((await timing(rectangle)).map(({ frames, ...rest }) => rest)).toEqual([
-    { duration: 300, easing: "cubic-bezier(0.8, 0, 0.2, 1)" },
-  ]);
+  /* The transition registers after the click's property write; under load a single
+     read can land before it exists, so the poll waits for the timing. */
+  await expect
+    .poll(async () => (await timing(rectangle)).map(({ frames, ...rest }) => rest))
+    .toEqual([{ duration: 300, easing: "cubic-bezier(0.8, 0, 0.2, 1)" }]);
   await finish(rectangle);
   expect(await rectangle.evaluate((el) => getComputedStyle(el).rotate)).toBe("90deg");
 });
@@ -95,15 +101,18 @@ test("Scale presets and Vector3Transition components snap disabled axes", async 
     /^0px 0px/,
   );
   expect(await rectangle.evaluate((el) => el.style.scale)).toBe("2 2 2");
-  expect((await timing(rectangle)).map(({ frames, ...rest }) => rest)).toEqual([
-    { duration: 300, easing: "cubic-bezier(0.8, 0, 0.2, 1)" },
-  ]);
+  /* The transition registers after the click's property write; under load a single
+     read can land before it exists, so the poll waits for the timing. */
+  await expect
+    .poll(async () => (await timing(rectangle)).map(({ frames, ...rest }) => rest))
+    .toEqual([{ duration: 300, easing: "cubic-bezier(0.8, 0, 0.2, 1)" }]);
   await finish(rectangle);
 
   const options = number.locator("..");
   await options.locator("winui-checkbox").filter({ hasText: "Animate X" }).click();
   await number.locator("input").fill("0.5");
   await options.locator("winui-button").filter({ hasText: "Set custom scale" }).click();
+  await expect.poll(async () => (await timing(rectangle)).length).toBeGreaterThan(0);
   const frames = (await timing(rectangle))[0].frames;
   expect(frames[0].scale).toBe("0.5 2 2");
   expect(frames[1].scale).toBe("0.5 0.5 0.5");
@@ -126,9 +135,11 @@ test("Translation uses pixel vectors and honours disabled components", async ({ 
   );
   await page.locator('.sample-frame winui-button[tag="100"]').click();
   expect(await rectangle.evaluate((el) => el.style.translate)).toBe("100px 100px 100px");
-  expect((await timing(rectangle)).map(({ frames, ...rest }) => rest)).toEqual([
-    { duration: 300, easing: "cubic-bezier(0.8, 0, 0.2, 1)" },
-  ]);
+  /* The transition registers after the click's property write; under load a single
+     read can land before it exists, so the poll waits for the timing. */
+  await expect
+    .poll(async () => (await timing(rectangle)).map(({ frames, ...rest }) => rest))
+    .toEqual([{ duration: 300, easing: "cubic-bezier(0.8, 0, 0.2, 1)" }]);
   await finish(rectangle);
 
   const options = number.locator("..");
