@@ -50,7 +50,11 @@ const clamp255 = (value: number) => Math.min(255, Math.max(0, Math.round(value))
  * ColorPicker_themeresources.xaml sizes the vertical form between
  * `ColorPickerVerticalOrientationMinWidth` 312 and `...MaxWidth` 392 (the same for the height),
  * and each slider is a 12px bar whose thumb is an 18px circle around a 10px dot
- * (`SliderHorizontalThumbWidth`/`Height`; `ColorPickerSliderInnerThumbWidth`/`Height`).
+ * (`SliderHorizontalThumbWidth`/`Height`; `ColorPickerSliderInnerThumbWidth`/`Height`). The
+ * spectrum is the default HueSaturation box -- hue left to right, saturation top to bottom,
+ * the value laid over as a black overlay (ColorPicker.properties.cpp:64; ColorSpectrum.cpp:
+ * 1108-1125) -- and its selection ring flips white or black on the luminance of the colour
+ * beneath it (ColorSpectrum.cpp:1538-1577).
  *
  * The part switches follow ColorPicker.cpp's UpdateVisualState: the value slider is the
  * ThirdDimensionSlider (IsColorSliderVisible), the alpha slider shows when alpha is enabled and
@@ -72,30 +76,59 @@ export class WinUIColorPicker extends WinUIElement {
         max-height: 392px;
         padding: 0 4px;
       }
+      /* ColorSpectrumGrid: 12px of gap before the 44px preview and 16px below the row
+         (ColorPicker.xaml:213,217). */
       .spectrum-row {
         display: flex;
         gap: 12px;
         margin-bottom: 16px;
       }
+      /* The HueSaturation box -- the control's default components (ColorPicker.properties.
+         cpp:64). FillPixelForBox maps the reversed Box loop to screen coordinates so the
+         top-left pixel is (hMin, sMin): hue runs left to right and saturation top to
+         bottom (ColorSpectrum.cpp:969-984,1108-1125), and the value dimension blends a
+         black bitmap under the full-value one (:950-966). HSV value scales the RGB
+         channels exactly, so the blend is a black overlay at 1-value over a white-to-
+         clear saturation wash over the hue rainbow -- the 60deg stops interpolate in
+         exact agreement with the per-pixel HsvToRgb. The square is ColorSpectrum's
+         MinWidth/MinHeight 256 to MaxWidth/MaxHeight 336 (ColorPicker.xaml:218); at the
+         form's narrowest the flex row lands a few pixels under the floor, as the source
+         does at its own minimum. */
       .spectrum {
         position: relative;
         flex: 1;
-        height: 220px;
+        aspect-ratio: 1;
         border-radius: 4px;
         background:
-          linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent),
-          hsl(var(--hue, 0) 100% 50%);
+          linear-gradient(rgba(0, 0, 0, var(--dim, 0)), rgba(0, 0, 0, var(--dim, 0))),
+          linear-gradient(to bottom, #fff, transparent),
+          linear-gradient(
+            to right,
+            hsl(0 100% 50%),
+            hsl(60 100% 50%),
+            hsl(120 100% 50%),
+            hsl(180 100% 50%),
+            hsl(240 100% 50%),
+            hsl(300 100% 50%),
+            hsl(360 100% 50%)
+          );
         cursor: default;
       }
+      /* The selection ring: a 16px panel with a 2px stroke, white on light backdrops and
+         black on dark (ColorSpectrum.xaml:67-69,30-31; IsHitTestVisible False, :69). The
+         focus state's extra ring is not carried -- the port has no spectrum focus. */
       .marker {
         position: absolute;
-        width: 12px;
-        height: 12px;
-        margin: -6px 0 0 -6px;
+        width: 16px;
+        height: 16px;
+        margin: -8px 0 0 -8px;
         border: 2px solid #fff;
         border-radius: 50%;
-        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
         box-sizing: border-box;
+        pointer-events: none;
+      }
+      .marker.dark {
+        border-color: #000;
       }
       /* ColorPreviewRectangleGrid: 44px wide, checkered behind the picked color. */
       .preview {
@@ -259,16 +292,26 @@ export class WinUIColorPicker extends WinUIElement {
     const { r, g, b, a } = this.bytes();
     const hsv = rgbToHsv(r, g, b);
     const full = hsvToRgb(hsv.h, hsv.s, 1);
+    /* SelectionEllipseShouldBeLight judges the field's full-value colour and paints the
+       ring white while its relative luminance sits at or below 0.5 (ColorSpectrum.cpp:
+       1538-1577): sRGB channels linearised, weighted, compared. */
+    const linear = (channel: number) =>
+      channel <= 10 ? channel / 3294 : Math.pow(channel / 269 + 0.0513, 2.4);
+    const ringDark =
+      0.2126 * linear(full.r) + 0.7152 * linear(full.g) + 0.0722 * linear(full.b) > 0.5;
     const entriesOpen = !this.isMoreButtonVisible || this.textEntryGridOpened;
     return html`
       <div class="spectrum-row">
         <div
           class="spectrum"
           part="spectrum"
-          style=${`--hue: ${hsv.h}`}
+          style=${`--dim: ${1 - hsv.v}`}
           @pointerdown=${this.pickSpectrum}
         >
-          <span class="marker" style="left: ${hsv.s * 100}%; top: ${(1 - hsv.v) * 100}%"></span>
+          <span
+            class=${"marker" + (ringDark ? " dark" : "")}
+            style="left: ${(hsv.h / 360) * 100}%; top: ${hsv.s * 100}%"
+          ></span>
         </div>
         <div class="preview" part="preview">
           <span class="swatch" style=${`background: rgba(${r}, ${g}, ${b}, ${a / 255})`}></span>
@@ -452,13 +495,14 @@ export class WinUIColorPicker extends WinUIElement {
     target.addEventListener("pointercancel", up);
   }
 
-  /* The spectrum is the saturation/value square: x is saturation, y is value (top is bright),
-     matching its white-to-hue and black-to-hue gradients. */
+  /* The spectrum is the hue/saturation box: x is hue across the wheel and y is saturation
+     (top is pale), per FillPixelForBox's HueSaturation mapping (ColorSpectrum.cpp:
+     1108-1125); the value slider carries the third dimension, so the pick keeps it. */
   private pickSpectrum = (event: PointerEvent) =>
     this.drag(event, (x, y) => {
       const { r, g, b } = this.bytes();
       const hsv = rgbToHsv(r, g, b);
-      this.setHsv(hsv.h, clamp01(x), clamp01(1 - y));
+      this.setHsv(clamp01(x) * 360, clamp01(y), hsv.v);
     });
 
   private pickValue = (event: PointerEvent) =>
