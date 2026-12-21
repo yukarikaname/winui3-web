@@ -97,6 +97,13 @@ export function box(node: XbfNode, name: string): string {
   return value === undefined ? "" : value + "px";
 }
 
+/* CornerRadius resources the dump keeps as references; the values are the framework's,
+   identical in every theme dictionary (CornerRadius_themeresources.xaml:5-6). */
+const RADIUS: Record<string, string> = {
+  ControlCornerRadius: "4px",
+  OverlayCornerRadius: "8px",
+};
+
 /** TextBlock styles come from the type ramp; the ramp is what winui-text-block models. */
 export const RAMP: Record<string, string> = {
   CaptionTextBlockStyle: "caption",
@@ -216,7 +223,7 @@ export function frame(node: XbfNode, el: HTMLElement) {
   const border = thicknessBox(node, "BorderThickness");
   if (border) el.style.borderStyle = "solid";
   if (border) el.style.borderWidth = border;
-  const radius = box(node, "CornerRadius");
+  const radius = box(node, "CornerRadius") || RADIUS[resourceKey(node, "CornerRadius")];
   if (radius) el.style.borderRadius = radius;
   const zIndex = num(node, "ZIndex");
   if (zIndex !== undefined) {
