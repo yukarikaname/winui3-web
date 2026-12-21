@@ -1,6 +1,6 @@
 {
   "name": "winui3-web-components",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "WinUI 3 controls, materials and motion for the web, ported from Microsoft's own sources",
   "license": "MIT",
   "publishConfig": {
