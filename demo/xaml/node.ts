@@ -173,7 +173,14 @@ export function paint(
     return;
   }
   const token = BRUSH[key];
-  if (token) el.style[cssProperty] = "var(" + token + ")";
+  if (token) {
+    el.style[cssProperty] = "var(" + token + ")";
+  } else {
+    /* A brush key the map does not carry -- a page-local resource like XamlResources'
+       BackgroundBrush -- is tagged for the resource-refs binder instead of guessed. */
+    el.dataset.resourceBrush = key;
+    el.dataset.resourceBrushProp = cssProperty;
+  }
 }
 
 /** The framework properties every element carries. */
@@ -222,10 +229,14 @@ export function frame(node: XbfNode, el: HTMLElement) {
 /**
  * Children live either in the node's resolved list or under a named property
  * (Children/Child/Content). The dump fills both for content controls, so the resolved
- * list wins when it exists; otherwise the same subtree would render twice.
+ * list wins when it exists; otherwise the same subtree would render twice. A node whose
+ * resolved list holds only its Resources' ResourceDictionary -- the RichEditBox panel and
+ * the XamlResources grid -- falls through to the declared children, which are the ones
+ * that exist on screen; a ResourceDictionary is never a visual child.
  */
 export function childNodes(node: XbfNode): XbfNode[] {
-  if (node.c.length) return node.c;
+  const resolved = node.c.filter((child) => child.t !== "ResourceDictionary");
+  if (resolved.length) return resolved;
   const out: XbfNode[] = [];
   for (const name of ["Children", "Child", "Content"]) {
     out.push(...nodeList(node.p[name]));

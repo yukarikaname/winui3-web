@@ -77,6 +77,7 @@ import { bindItemsRepeaterSample } from "./items-repeater-sample.js";
 import { bindTemplatesSample } from "./templates-sample.js";
 import { bindAutoSuggestSample } from "./auto-suggest-sample.js";
 import { bindMixedTextSample } from "./mixed-text-sample.js";
+import { bindResourceRefsSample } from "./resource-refs-sample.js";
 import { bindButtonSample } from "./button-sample.js";
 import { typescriptSamples } from "./typescript-samples.generated.js";
 import { samplePages } from "./sample-pages.generated.js";
@@ -342,6 +343,10 @@ function textBlock(node: XbfNode): HTMLElement {
     for (const child of inlineNodes) el.append(renderInline(child));
   } else {
     el.textContent = str(node, "Text") || (typeof inline === "string" ? inline : "");
+    /* A Text the dump keeps only as a reference -- XamlResources' ThemeString -- is tagged
+       for the resource-refs binder. */
+    const textRef = resourceKey(node, "Text");
+    if (textRef) el.dataset.resourceRef = textRef;
   }
   // A plain TextBlock is Body; BaseTextBlockStyle is the SemiBold style samples name.
   el.setAttribute("size", RAMP[resourceKey(node, "Style")] ?? "body");
@@ -370,6 +375,10 @@ function image(node: XbfNode, property = "Source"): HTMLImageElement {
   const el = document.createElement("img");
   const source = str(node, property);
   if (source) el.src = assetUrl(source.replace(/^ms-appx:\/\/\//, ""));
+  /* A reference the dump carries no value for -- the Spacing page's CardsImage/DialogImage,
+     XamlResources' ImageSource -- is tagged for the resource-refs binder, which resolves
+     it per theme from the gallery's own definitions. */
+  else if (resourceKey(node, property)) el.dataset.resourceRef = resourceKey(node, property);
   if (resourceKey(node, property) === "HeaderImage") el.dataset.designHeader = "";
   el.alt = property === "Source" ? str(node, "Name") : "";
   frame(node, el);
@@ -1753,6 +1762,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindTemplatesSample(root);
     bindAutoSuggestSample(context.names);
     bindMixedTextSample(root);
+    bindResourceRefsSample(root);
     bindButtonSample(context.names);
     bindColorContrast(context.names);
     bindSystemBackdrop(context.names);
