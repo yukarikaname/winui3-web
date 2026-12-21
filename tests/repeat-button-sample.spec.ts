@@ -20,11 +20,15 @@ test("the repeat button counts every click and repetition into the output", asyn
   await expect(output).toHaveText("Number of clicks: 1");
 
   /* RepeatButton_Partial.cpp's UpdateRepeatState: holding the button fires again,
-     and each repetition is a Click the handler counts. */
+     and each repetition is a Click the handler counts. The hold outlasts the first
+     two repetitions (Delay 500 + Interval 33) several times over: a loaded runner
+     can push the pointerdown handler hundreds of milliseconds past the wall clock,
+     and a 700ms hold left only one repetition's worth of slack -- which is exactly
+     how it failed on CI. */
   const box = (await button.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(1500);
   await page.mouse.up();
   await expect
     .poll(async () => Number((await output.textContent())?.match(/\d+/)?.[0]))

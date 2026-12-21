@@ -79,13 +79,21 @@ test("the browser runs the cross-fade animation", async ({ page }) => {
   });
   // The cross-fade snapshots the old frame, so the attribute lands on the update callback.
   await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
-  const running = await page.evaluate(() => ({
-    calls: (window as any).__vt,
-    pseudos: document
-      .getAnimations({ subtree: true })
-      .map((animation) => (animation.effect as KeyframeEffect | null)?.pseudoElement ?? "")
-      .filter((name) => name.startsWith("::view-transition")),
-  }));
-  expect(running.calls).toBe(1);
-  expect(running.pseudos.length).toBeGreaterThan(0);
+  expect(await page.evaluate(() => (window as any).__vt)).toBe(1);
+  /* The snapshot that carries the cross-fade trails the attribute by a frame or
+     three, so on a loaded runner a single read can land before the pseudo-element
+     animations exist; waiting for them is the assertion, not a race to read. */
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        document
+          .getAnimations({ subtree: true })
+          .some((animation) =>
+            (animation.effect as KeyframeEffect | null)?.pseudoElement?.startsWith(
+              "::view-transition",
+            ),
+          ),
+      ),
+    )
+    .toBe(true);
 });
