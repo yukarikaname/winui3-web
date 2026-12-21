@@ -89,6 +89,7 @@ import {
   renderTemperatureConverter,
   renderValidatedPasswordBox,
 } from "./custom-user-controls.js";
+import { bindContentDialogSample } from "./content-dialog-sample.js";
 import { renderSvgShape } from "./shapes.js";
 import { acceleratorName, bindXamlCommands, collectXamlCommands } from "./xaml-command.js";
 
@@ -1817,6 +1818,7 @@ export function renderSample(file: XbfFile, page = ""): HTMLElement {
     // x:Bind is applied once the page exists, then kept live by the source controls.
     bindSample(file.roots, context.names);
     bindCustomUserControls(context.names);
+    bindContentDialogSample(root, context.names);
     bindDesignGuidance(context.names);
     bindIconography(context.names);
     bindThemeShadow(context.names);
