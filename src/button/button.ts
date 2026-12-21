@@ -9,9 +9,11 @@ export type ButtonAppearance = "standard" | "accent" | "subtle";
 /**
  * `winui-button`: the WinUI 3 button.
  *
- * Metrics are the framework's: `ButtonPadding` 11,5,11,6, `ControlCornerRadius` 4, a 32px
- * minimum height, and the three fills come from the palette (`ControlFillColorDefault`,
- * `…Secondary`, `…Tertiary`). Transitions use the framework's 167ms and its standard curve.
+ * Metrics are the framework's: `ButtonPadding` 11,5,11,6, `ControlCornerRadius` 4, and the
+ * three fills come from the palette (`ControlFillColorDefault`, `…Secondary`, `…Tertiary`).
+ * Button_themeresources.xaml publishes no MinHeight -- the 32px floor is the control height
+ * the port carries over, not a cited value. Transitions use the framework's 83ms
+ * BrushTransition (Button_themeresources.xaml:174) and its standard curve.
  */
 @customElement("winui-button")
 export class WinUIButton extends WinUIElement {

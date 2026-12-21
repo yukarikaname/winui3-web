@@ -1800,7 +1800,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-button`: the WinUI 3 button.\n\nMetrics are the framework's: `ButtonPadding` 11,5,11,6, `ControlCornerRadius` 4, a 32px\nminimum height, and the three fills come from the palette (`ControlFillColorDefault`,\n`…Secondary`, `…Tertiary`). Transitions use the framework's 167ms and its standard curve.",
+          "description": "`winui-button`: the WinUI 3 button.\n\nMetrics are the framework's: `ButtonPadding` 11,5,11,6, `ControlCornerRadius` 4, and the\nthree fills come from the palette (`ControlFillColorDefault`, `…Secondary`, `…Tertiary`).\nButton_themeresources.xaml publishes no MinHeight -- the 32px floor is the control height\nthe port carries over, not a cited value. Transitions use the framework's 83ms\nBrushTransition (Button_themeresources.xaml:174) and its standard curve.",
           "name": "WinUIButton",
           "members": [
             {
