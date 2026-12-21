@@ -397,8 +397,12 @@ its options where the XAML says so and does nothing where only code-behind would
   themeresources.xaml:758-759), and RevealBorderLight ramps its LightIntensity over
   250ms (RevealBorderLight.cpp:175) -- the soft glow that follows the pointer across a
   menu item. The port carries the flat hover fill (menu-flyout.ts:184-188) but not the
-  spotlight; approximating it with a pointer-tracked gradient would invent a look the
-  framework does not publish in a theme file, so it stays out rather than guessed.
+  spotlight. Re-checked against the source: the glow is a compositor spot light
+  (`compositor.CreateSpotLight()`, RevealBorderLight.cpp:90) with inner/outer cone
+  colors and a height falloff (:30-45, :96) -- a lighting primitive, not a gradient any
+  theme file publishes. A pointer-tracked CSS radial gradient would be an invented
+  approximation of cone geometry the web cannot express, so it stays out rather than
+  guessed.
 
 ## Resource references the dump keeps
 
