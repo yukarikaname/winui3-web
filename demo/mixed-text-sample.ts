@@ -47,9 +47,11 @@ function textOf(nodes: XbfNode[] | undefined): string {
 
 const normalize = (value: string) => value.replace(/\s+/g, " ").trim();
 
-export function bindMixedTextSample(root: HTMLElement) {
-  const page = new URLSearchParams(location.search).get("page") ?? "";
-  const entries = mixedTextPages[page];
+export function bindMixedTextSample(root: HTMLElement, page = "") {
+  /* The page name comes from the caller -- the demo navigates in-app and the URL keeps
+     no ?page= once the shell has loaded, so the query string is only the fallback. */
+  const pageName = page || (new URLSearchParams(location.search).get("page") ?? "");
+  const entries = mixedTextPages[pageName];
   const blocks = [...root.querySelectorAll<HTMLElement>("[data-mixed-text]")];
   if (!entries || blocks.length === 0) return;
 

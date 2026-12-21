@@ -1825,7 +1825,7 @@ export function renderSample(file: XbfFile, page = ""): HTMLElement {
     bindMediaPlayerSample(context.names);
     bindShapeSample(context.names);
     bindListViewSample(context.names);
-    bindRichTextSample(root, context.names);
+    bindRichTextSample(root, context.names, page);
     bindColorPickerSample(context.names);
     bindSplitViewSample(context.names);
     bindGridViewSample(context.names);
@@ -1850,7 +1850,7 @@ export function renderSample(file: XbfFile, page = ""): HTMLElement {
     bindItemsRepeaterSample(context.names);
     bindTemplatesSample(root);
     bindAutoSuggestSample(context.names);
-    bindMixedTextSample(root);
+    bindMixedTextSample(root, page);
     bindResourceRefsSample(root, page);
     bindButtonSample(context.names);
     bindColorContrast(context.names);

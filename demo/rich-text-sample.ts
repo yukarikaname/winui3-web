@@ -23,12 +23,15 @@ function highlight(block: HTMLElement, color: string) {
   paragraph.replaceChildren(document.createTextNode(before), mark, document.createTextNode(after));
 }
 
-export function bindRichTextSample(root: HTMLElement, names: Map<string, HTMLElement>) {
+export function bindRichTextSample(root: HTMLElement, names: Map<string, HTMLElement>, page = "") {
   const blocks = [...root.querySelectorAll<HTMLElement>("winui-rich-text-block")];
   /* The generated paragraphs belong to the RichTextBlock page, whose dump loses its
      Blocks' text; other pages' RichTextBlocks (the ItemsView example) render their own
-     dump Blocks and keep them, the mixed-text patcher restoring their text. */
-  if (new URLSearchParams(location.search).get("page") === "RichTextBlock") {
+     dump Blocks and keep them, the mixed-text patcher restoring their text. The page
+     name comes from the caller -- the demo navigates in-app and the URL keeps no
+     ?page= once the shell has loaded. */
+  const pageName = page || (new URLSearchParams(location.search).get("page") ?? "");
+  if (pageName === "RichTextBlock") {
     for (const [index, block] of blocks.entries()) {
       const source = richTextBlocks[index];
       if (source) block.replaceChildren(...source.map(renderParagraph));
