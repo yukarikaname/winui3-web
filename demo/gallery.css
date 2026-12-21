@@ -698,6 +698,15 @@ winui-button .icon {
   display: block;
 }
 
+/* RelativePanel: Below/Above bands stack; each band is a flex row the builder orders by a
+   stable topological sort of RightOf/LeftOf chains, children sizing to content like the
+   panel does. A grid would couple column widths across bands -- the RichEditBox editor's
+   300px would push the toolbar's buttons apart. */
+.x-relative-band {
+  display: flex;
+  align-items: flex-start;
+}
+
 /* StackPanel: the default orientation is vertical; samples set Spacing themselves. */
 .x-stack {
   display: flex;

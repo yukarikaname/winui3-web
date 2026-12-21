@@ -60,13 +60,9 @@ export function bindAutoSuggestSample(names: Map<string, HTMLElement>) {
   const subtitle = names.get("ControlSubtitle");
   if (!combo || !details || !title || !subtitle) return;
 
-  /* RelativePanel positions (AutoSuggestBoxPage.xaml:41-59): the image spans the two text
-     rows on the left, the title sits beside it, the subtitle below the title. */
-  details.style.display = "grid";
-  details.style.gridTemplateColumns = "auto 1fr";
-  if (image) image.style.gridRow = "1 / span 2";
-  title.style.gridColumn = "2";
-  subtitle.style.gridColumn = "2";
+  /* The panel's placement is the builder's RelativePanel resolver: the title's RightOf
+     puts it beside the image, the subtitle's Below + AlignLeftWith line it up under the
+     title's column (AutoSuggestBoxPage.xaml:41-59). */
 
   void fetch(assetUrl("controls.json"))
     .then((response) => response.json())

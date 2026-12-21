@@ -190,6 +190,88 @@ function canvas(node: XbfNode): HTMLElement {
   return el;
 }
 
+/* RelativePanel places children relative to named siblings. Below/Above group them into
+   bands that stack; within a band a stable topological order puts RightOf anchors first
+   and LeftOf children before their anchors, with document order breaking ties -- which
+   is what lines the RichEditBox toolbar's Bold < Italic < FontColor chain up behind the
+   open/save pair. Each band is a flex row sizing children to content the way the panel
+   does; a grid would couple column widths across bands (the editor's 300px would push
+   the toolbar apart), and cross-band AlignLeftWith pins (the AutoSuggestBox subtitle
+   under the title) have no column to pin to here -- that subtitle sits at the band's
+   edge instead. */
+function relativePanel(node: XbfNode): HTMLElement {
+  const el = div("x-relative-panel");
+  frame(node, el);
+  /* The RichEditBox panel's resolved list carries its Resources' ResourceDictionary, not
+     the children; the declared Children win here the way stack() lets them win. */
+  const declared = nodeList(node.p.Children).filter(isNode);
+  const children = (declared.length ? declared : childNodes(node)).filter(isNode);
+  const named = new Map<string, XbfNode>();
+  for (const child of children) if (child.n) named.set(child.n, child);
+
+  const band = new Map<XbfNode, number>();
+  for (const child of children) band.set(child, 0);
+  for (let pass = 0; pass < children.length + 1; pass++) {
+    let moved = false;
+    for (const child of children) {
+      const below = str(child, "Below");
+      const anchor = named.get(below ?? "") ?? named.get(str(child, "Above") ?? "");
+      if (!anchor || anchor === child) continue;
+      /* Below pushes the child after the anchor; Above pushes the anchor below the child. */
+      const target = below ? child : anchor;
+      const other = below ? anchor : child;
+      if ((band.get(target) ?? 0) <= (band.get(other) ?? 0)) {
+        band.set(target, (band.get(other) ?? 0) + 1);
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+
+  for (const bandIndex of [...new Set(children.map((child) => band.get(child)))].sort(
+    (a, b) => (a ?? 0) - (b ?? 0),
+  )) {
+    const row = div("x-relative-band");
+    const inBand = children.filter((child) => band.get(child) === bandIndex);
+    const pos = new Map(inBand.map((child, index) => [child, index]));
+    const dependents = new Map<XbfNode, XbfNode[]>();
+    const indegree = new Map(inBand.map((child) => [child, 0]));
+    const edge = (from: XbfNode, to: XbfNode) => {
+      dependents.set(from, [...(dependents.get(from) ?? []), to]);
+      indegree.set(to, (indegree.get(to) ?? 0) + 1);
+    };
+    for (const child of inBand) {
+      const right = named.get(str(child, "RightOf") ?? "");
+      if (right && pos.has(right)) edge(right, child);
+      const left = named.get(str(child, "LeftOf") ?? "");
+      if (left && pos.has(left)) edge(child, left);
+    }
+    const ready = inBand.filter((child) => (indegree.get(child) ?? 0) === 0);
+    const ordered: XbfNode[] = [];
+    while (ready.length) {
+      ready.sort((a, b) => (pos.get(a) ?? 0) - (pos.get(b) ?? 0));
+      const next = ready.shift() as XbfNode;
+      ordered.push(next);
+      for (const dependent of dependents.get(next) ?? []) {
+        indegree.set(dependent, (indegree.get(dependent) ?? 1) - 1);
+        if ((indegree.get(dependent) ?? 0) === 0) ready.push(dependent);
+      }
+    }
+    /* A cycle's leftovers keep document order at the row's end. */
+    for (const child of inBand) if (!ordered.includes(child)) ordered.push(child);
+    for (const child of ordered) {
+      const rendered = render(child);
+      if (!rendered) continue;
+      /* frame() defaults every element to align-self:stretch, which in a flex row would
+         equalise the children's heights; the panel sizes them to content. */
+      if (enumValue(child, "VerticalAlignment") === undefined) rendered.style.alignSelf = "";
+      row.append(rendered);
+    }
+    el.append(row);
+  }
+  return el;
+}
+
 function border(node: XbfNode): HTMLElement {
   const el = div("x-border");
   frame(node, el);
@@ -1440,13 +1522,14 @@ function renderNode(node: XbfNode): HTMLElement | null {
     case "Frame":
     case "SemanticZoom":
     case "Viewbox":
-    case "RelativePanel":
     case "ItemsControl":
     case "ContentPresenter": {
       const el = div("x-page");
       frame(node, el);
       return slot(el, childNodes(node));
     }
+    case "RelativePanel":
+      return relativePanel(node);
     case "SplitView": {
       /* CompactOverlay (SplitViewDisplayMode 2, controls2.idl): the content fills the area
          while the pane overlays it at the inline start, closed at CompactPaneLength and open
