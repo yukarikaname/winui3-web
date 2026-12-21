@@ -46,6 +46,12 @@ export class WinUIListView extends WinUIElement {
         flex-direction: row;
         overflow-x: auto;
       }
+      /* The ItemsPanel example's WrapGrid flows items into rows that wrap, unlike the
+         single scrolling row above (TemplatesPage.xaml:130-133). */
+      :host([items-panel="wrap" i]) .items {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
       .group-header {
         font-weight: 600;
       }

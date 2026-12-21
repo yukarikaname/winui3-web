@@ -106,6 +106,14 @@ export class WinUIComboBox extends WinUIFormElement {
         border-radius: 50%;
         background: var(--winui-accent);
       }
+      .template-star {
+        display: inline-block;
+        margin-inline-end: 8px;
+      }
+      .template-star svg {
+        width: 1em;
+        height: 1em;
+      }
       .swatch {
         border-radius: 2px;
         background: var(--swatch-color, transparent);
@@ -329,6 +337,13 @@ export class WinUIComboBox extends WinUIFormElement {
     if (typeof this.itemTemplate === "function") return this.itemTemplate(option.data);
     if (this.itemTemplate === "CustomComboBoxItemTemplate") {
       return html`<span class="template-dot"></span>${option.label}`;
+    }
+    if (this.itemTemplate === "CodeTemplate") {
+      /* TemplatesPage.xaml.cs:18-29 builds this template in code: a FontIcon over E734 --
+         the star outline the icon set lists under both Favorite and OutlineStar -- at the
+         row's own 14px, 8px of spacing before the bound text. */
+      return html`<span class="template-star">${unsafeSVG(iconMarkup("OutlineStar"))}</span
+        >${option.label}`;
     }
     if (this.itemTemplate === "ColorTemplate") {
       return html`<span class="swatch" style="--swatch-color:${option.value}"></span

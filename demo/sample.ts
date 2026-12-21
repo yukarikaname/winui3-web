@@ -74,6 +74,7 @@ import { bindAnimatedIconSample } from "./animated-icon-sample.js";
 import { bindInkSample } from "./ink-sample.js";
 import { bindItemsViewSample } from "./items-view-sample.js";
 import { bindItemsRepeaterSample } from "./items-repeater-sample.js";
+import { bindTemplatesSample } from "./templates-sample.js";
 import { bindButtonSample } from "./button-sample.js";
 import { typescriptSamples } from "./typescript-samples.generated.js";
 import { samplePages } from "./sample-pages.generated.js";
@@ -1162,6 +1163,10 @@ function control(node: XbfNode, name: string): HTMLElement | null {
     const label = document.createElement("span");
     label.textContent = content;
     el.append(label);
+  } else if (typeof content === "string" && name === "ListViewItem") {
+    /* A ListViewItem's Content is the row's text -- the Templates page's ItemsPanel example
+       carries twenty of them as plain strings, and the row renders its own text. */
+    el.textContent = content;
   }
   const flyoutType = isNode(node.p.Flyout) ? node.p.Flyout.t : "";
   if (!TEXT_CONTROLS.has(name)) {
@@ -1641,6 +1646,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindInkSample(root, context.names);
     bindItemsViewSample(context.names);
     bindItemsRepeaterSample(context.names);
+    bindTemplatesSample(root);
     bindButtonSample(context.names);
     bindColorContrast(context.names);
     bindSystemBackdrop(context.names);
