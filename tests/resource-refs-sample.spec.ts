@@ -27,6 +27,32 @@ test("the Spacing page resolves its themed design images", async ({ page }) => {
   await expect.poll(async () => loaded(page, ".sample-frame img[data-resource-ref]")).toBe(true);
 });
 
+test("a page opened in-app resolves its references too", async ({ page }) => {
+  /* Every other test here deep-links with ?page=; the demo navigates in-app, and the
+     URL keeps no ?page= once the shell has loaded. The binders take the page name from
+     the render, not the query -- XamlResources reached through the nav must resolve the
+     same way, or the Spacing images and mixed-text sentences stay stripped. */
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/index.html?w=1200&h=800&theme=light");
+  await page.waitForSelector("winui-navigation-item");
+  await page.evaluate(() => {
+    const item = [...document.querySelectorAll("winui-navigation-item")].find(
+      (node) => (node as HTMLElement & { value: string }).value === "XamlResources",
+    ) as HTMLElement & { shadowRoot: ShadowRoot };
+    item.shadowRoot.querySelector<HTMLButtonElement>("button")!.click();
+  });
+  await page.waitForSelector(".sample-frame");
+  const card = page.locator(".sample-frame .x-example-card").nth(2);
+  const text = card.locator('[data-resource-ref="ThemeString"]');
+  await expect(text).toHaveText("Light theme");
+  const panelBg = () =>
+    card.evaluate((el) => {
+      const t = el.querySelector('[data-resource-ref="ThemeString"]');
+      return t?.parentElement ? getComputedStyle(t.parentElement).backgroundColor : "";
+    });
+  await expect.poll(panelBg).toBe("rgb(238, 238, 238)");
+});
+
 test("the XamlResources theme-resource example follows the theme switch", async ({ page }) => {
   await open(page, "XamlResources");
   const card = page.locator(".sample-frame .x-example-card").nth(2);
