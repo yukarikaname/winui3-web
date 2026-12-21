@@ -75,6 +75,7 @@ import { bindInkSample } from "./ink-sample.js";
 import { bindItemsViewSample } from "./items-view-sample.js";
 import { bindItemsRepeaterSample } from "./items-repeater-sample.js";
 import { bindTemplatesSample } from "./templates-sample.js";
+import { bindAutoSuggestSample } from "./auto-suggest-sample.js";
 import { bindButtonSample } from "./button-sample.js";
 import { typescriptSamples } from "./typescript-samples.generated.js";
 import { samplePages } from "./sample-pages.generated.js";
@@ -247,8 +248,16 @@ function variableSizedWrapGrid(node: XbfNode): HTMLElement {
 
 function textBlock(node: XbfNode): HTMLElement {
   const el = document.createElement("winui-text-block") as HTMLElement;
-  const inline = node.p.Inlines as string | undefined;
-  el.textContent = str(node, "Text") || (typeof inline === "string" ? inline : "");
+  const inline = node.p.Inlines;
+  const inlineNodes = nodeList(inline);
+  if (inlineNodes.length) {
+    /* The TextBlock page's inline example carries Run, LineBreak and Span children; the
+       component slots light content (its inlines property documents the same), and
+       renderInline recurses into the Span. */
+    for (const child of inlineNodes) el.append(renderInline(child));
+  } else {
+    el.textContent = str(node, "Text") || (typeof inline === "string" ? inline : "");
+  }
   // A plain TextBlock is Body; BaseTextBlockStyle is the SemiBold style samples name.
   el.setAttribute("size", RAMP[resourceKey(node, "Style")] ?? "body");
   /* The component manages its own font styles from its properties -- inline styles set here
@@ -1647,6 +1656,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindItemsViewSample(context.names);
     bindItemsRepeaterSample(context.names);
     bindTemplatesSample(root);
+    bindAutoSuggestSample(context.names);
     bindButtonSample(context.names);
     bindColorContrast(context.names);
     bindSystemBackdrop(context.names);
