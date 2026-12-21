@@ -1,4 +1,5 @@
 import { div, frame, num, str, type XbfNode } from "./xaml/node.js";
+import { iconMarkup, iconNameForGlyph } from "../src/internal/icons.js";
 
 function text(value: string, className = ""): HTMLElement {
   const el = document.createElement("winui-text-block");
@@ -86,7 +87,10 @@ function validationLine(glyph: string, message: string, critical: boolean): HTML
   icon.className = "x-glyph";
   icon.setAttribute("aria-hidden", "true");
   icon.style.fontSize = "14px";
-  icon.textContent = glyph;
+  /* The validation glyphs (ValidatedPasswordBox.cs:92,96 -- E930 completed, EA39 error)
+     draw from the committed icon set's outlines; the Segoe font the gallery paints them
+     with exists only on Windows. */
+  icon.innerHTML = iconMarkup(iconNameForGlyph(glyph));
   line.append(icon, document.createTextNode(" " + message));
   return line;
 }

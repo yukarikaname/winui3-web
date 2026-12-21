@@ -1,4 +1,5 @@
 import { assetUrl } from "./base.js";
+import { iconMarkup } from "../src/internal/icons.js";
 import { explorerItems, workItems } from "./tree-view-data.generated.js";
 
 interface ExplorerNode {
@@ -46,7 +47,10 @@ function explorerTemplate(item: ExplorerNode): HTMLElement {
     const glyph = document.createElement("span");
     glyph.className = "x-glyph";
     glyph.setAttribute("aria-hidden", "true");
-    glyph.textContent = "\uE8A5";
+    /* The template's FontIcon glyph (E8A5 document, TreeViewPage.xaml:29) draws from the
+       committed icon set's outlines; the Segoe font the gallery paints it with exists
+       only on Windows. */
+    glyph.innerHTML = iconMarkup("Document");
     row.append(glyph);
   }
   const spacing = document.createElement("span");
