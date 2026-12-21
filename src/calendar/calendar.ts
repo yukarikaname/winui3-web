@@ -8,6 +8,15 @@ import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 const grid = css`
   :host {
     display: inline-block;
+    /* CalendarView's default style paints its own surface: Background =
+       CalendarViewBackground = ControlFillColorInputActiveBrush, a 1px
+       ControlStrokeColorDefaultBrush edge and ControlCornerRadius 4
+       (CalendarView_themeresources.xaml:296,312,319; the template's Border binds all three,
+       :323). The calendar date picker's flyout rounds the same surface to OverlayCornerRadius
+       8 instead, so the radius stays overridable. */
+    background: var(--winui-control-fill-input-active);
+    border: 1px solid var(--winui-control-stroke-default);
+    border-radius: var(--winui-calendar-corner-radius, 4px);
   }
   .head {
     display: flex;
@@ -330,12 +339,15 @@ export class WinUICalendarDatePicker extends WinUIElement {
         top: calc(100% + 4px);
         inset-inline-start: 0;
         z-index: 30;
-        padding: 12px;
-        border: 1px solid var(--winui-surface-stroke-flyout);
+        /* The picker's flyout presenter is stripped to the calendar itself: Padding 0,
+           BorderThickness 0, OverlayCornerRadius 8 (CalendarDatePicker_themeresources.xaml:190-193);
+           the visible edge and rounding belong to the CalendarView inside, which the template
+           rounds to OverlayCornerRadius 8 as well (:203). */
+        --winui-calendar-corner-radius: 8px;
         border-radius: 8px;
-        /* CalendarDatePicker's flyout presenter binds its Background through, and the
-           presenter default is FlyoutPresenterBackground = AcrylicInAppFillColorDefaultBrush
-           (FlyoutPresenter_themeresources.xaml:5,15; CalendarDatePicker_themeresources.xaml:196). */
+        /* The presenter still carries FlyoutPresenterBackground =
+           AcrylicInAppFillColorDefaultBrush (FlyoutPresenter_themeresources.xaml:5,15); the
+           calendar's own fill covers it except where that fill is translucent. */
         background: color-mix(
           in srgb,
           var(--winui-acrylic-inapp-tint) calc(var(--winui-acrylic-inapp-luminosity) * 100%),

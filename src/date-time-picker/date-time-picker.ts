@@ -44,7 +44,10 @@ const panel = css`
     gap: 4px;
     padding: 8px;
     border: 1px solid var(--winui-surface-stroke-flyout);
-    border-radius: 8px;
+    /* Both flyout presenters round to ControlCornerRadius 4, not the generic flyout's 8
+       (DatePicker_themeresources.xaml:272, TimePicker_themeresources.xaml:270;
+       CornerRadius_themeresources.xaml:5). */
+    border-radius: 4px;
     /* DatePickerFlyoutPresenterBackground and TimePickerFlyoutPresenterBackground are
        AcrylicBackgroundFillColorDefaultBrush -- the in-app acrylic fill (AcrylicBrush_themeresources.xaml:43,95),
        the recipe the flyout presenter already uses. */
