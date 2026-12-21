@@ -97,7 +97,10 @@ const panel = css`
  *
  * generic.xaml sizes the control between `DatePickerThemeMinWidth` 296 and
  * `DatePickerThemeMaxWidth` 456; the flyout presents month, day and year as scrolling columns,
- * which is what the loop selectors are. Month names come from the platform's locale.
+ * which is what the loop selectors are. Month names come from the platform's locale. The real
+ * flyout content is the platform's own -- DatePicker loads its selection UI from the phone
+ * module (XamlControlsGetDatePickerSelection, DatePicker_Partial.cpp:823) -- so the columns
+ * approximate a face the sources do not publish.
  */
 @customElement("winui-date-picker")
 export class WinUIDatePicker extends WinUIElement {
@@ -233,7 +236,12 @@ export class WinUIDatePicker extends WinUIElement {
 
 /**
  * `winui-time-picker`: the same field for a time, between `TimePickerThemeMinWidth` 242 and
- * `TimePickerThemeMaxWidth` 456, with hour, minute and day-period columns.
+ * `TimePickerThemeMaxWidth` 456, with hour, minute and day-period columns. The gallery's
+ * flyout content is the platform's own -- TimePicker loads its selection UI from the phone
+ * module (XamlControlsGetTimePickerSelection, TimePicker_Partial.cpp:559) -- so the columns
+ * approximate it; the option's accent stands in for the presenter's highlight, whose brush
+ * (AccentAAFillColorDefault, TimePicker_themeresources.xaml:27) is accent-derived at runtime
+ * and published nowhere.
  */
 @customElement("winui-time-picker")
 export class WinUITimePicker extends WinUIElement {

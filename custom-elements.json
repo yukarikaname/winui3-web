@@ -4144,7 +4144,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-date-picker`: the field and the three-column flyout a WinUI 3 date picker shows.\n\ngeneric.xaml sizes the control between `DatePickerThemeMinWidth` 296 and\n`DatePickerThemeMaxWidth` 456; the flyout presents month, day and year as scrolling columns,\nwhich is what the loop selectors are. Month names come from the platform's locale.",
+          "description": "`winui-date-picker`: the field and the three-column flyout a WinUI 3 date picker shows.\n\ngeneric.xaml sizes the control between `DatePickerThemeMinWidth` 296 and\n`DatePickerThemeMaxWidth` 456; the flyout presents month, day and year as scrolling columns,\nwhich is what the loop selectors are. Month names come from the platform's locale. The real\nflyout content is the platform's own -- DatePicker loads its selection UI from the phone\nmodule (XamlControlsGetDatePickerSelection, DatePicker_Partial.cpp:823) -- so the columns\napproximate a face the sources do not publish.",
           "name": "WinUIDatePicker",
           "members": [
             {
@@ -4301,7 +4301,7 @@
         },
         {
           "kind": "class",
-          "description": "`winui-time-picker`: the same field for a time, between `TimePickerThemeMinWidth` 242 and\n`TimePickerThemeMaxWidth` 456, with hour, minute and day-period columns.",
+          "description": "`winui-time-picker`: the same field for a time, between `TimePickerThemeMinWidth` 242 and\n`TimePickerThemeMaxWidth` 456, with hour, minute and day-period columns. The gallery's\nflyout content is the platform's own -- TimePicker loads its selection UI from the phone\nmodule (XamlControlsGetTimePickerSelection, TimePicker_Partial.cpp:559) -- so the columns\napproximate it; the option's accent stands in for the presenter's highlight, whose brush\n(AccentAAFillColorDefault, TimePicker_themeresources.xaml:27) is accent-derived at runtime\nand published nowhere.",
           "name": "WinUITimePicker",
           "members": [
             {
