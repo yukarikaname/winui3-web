@@ -9,11 +9,19 @@ export default defineConfig({
   },
   retries: process.env.CI ? 1 : 0,
   projects: [
-    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    {
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"], launchOptions: { args: ["--mute-audio"] } },
+    },
     {
       name: "firefox",
       testIgnore: ["**/gallery.spec.ts", "**/shell.spec.ts", "**/items.spec.ts"],
-      use: { ...devices["Desktop Firefox"] },
+      use: {
+        ...devices["Desktop Firefox"],
+        /* Firefox headless is the real binary and pipes media audio to CoreAudio, unlike
+           Chromium's silent headless shell; the browser-wide volume scale zeroes it. */
+        launchOptions: { firefoxUserPrefs: { "media.volume-scale": 0 } },
+      },
     },
     {
       name: "webkit",

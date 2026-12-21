@@ -11,12 +11,16 @@ import type { Page } from "@playwright/test";
  */
 export async function silenceMedia(page: Page) {
   await page.addInitScript(() => {
-    const silence = (video: HTMLVideoElement) => {
-      video.volume = 0;
+    /* The config's browser-level muting is the first line; this is the second: every
+       media element -- <audio> included, and any arriving later inside a nested shadow
+       root -- is silenced on arrival. */
+    const silence = (media: HTMLMediaElement) => {
+      media.volume = 0;
+      media.muted = true;
     };
     const scan = (root: Node) => {
-      if (root instanceof HTMLVideoElement) silence(root);
-      root.querySelectorAll("video").forEach((video) => silence(video as HTMLVideoElement));
+      if (root instanceof HTMLMediaElement) silence(root);
+      root.querySelectorAll("video, audio").forEach((media) => silence(media as HTMLMediaElement));
     };
     const observe = (root: Node) => {
       new MutationObserver((records) => {
