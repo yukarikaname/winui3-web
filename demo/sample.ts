@@ -1588,6 +1588,23 @@ function renderNode(node: XbfNode): HTMLElement | null {
       frame(node, el);
       return slot(el, childNodes(node));
     }
+    case "WebView2": {
+      /* WebView2Page.xaml:41 hosts the WinUI 3 docs in the Chromium control, and the
+         ledger's stand-in for that host is an <iframe> with the same Source. src waits
+         for the shell's load event: the suite's page scans key off load, and a load
+         event must not wait on a cross-origin document. */
+      const el = document.createElement("iframe");
+      el.className = "x-web-view";
+      el.title = "WebView2";
+      frame(node, el);
+      const source = str(node, "Source");
+      if (source) {
+        const assign = () => el.setAttribute("src", source);
+        if (document.readyState === "complete") assign();
+        else window.addEventListener("load", assign, { once: true });
+      }
+      return el;
+    }
     case "RelativePanel":
       return relativePanel(node);
     case "SplitView": {

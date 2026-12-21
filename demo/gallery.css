@@ -698,6 +698,13 @@ winui-button .icon {
   display: block;
 }
 
+/* The WebView2 sample hosts a document in an iframe (WebView2Page.xaml:41). The frame's
+   stretch and the dump's minimums come from frame(); the control itself draws no border. */
+.x-web-view {
+  display: block;
+  border: 0;
+}
+
 /* RelativePanel: Below/Above bands stack; each band is a flex row the builder orders by a
    stable topological sort of RightOf/LeftOf chains, children sizing to content like the
    panel does. A grid would couple column widths across bands -- the RichEditBox editor's
