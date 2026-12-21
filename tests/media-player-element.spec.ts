@@ -61,6 +61,11 @@ test("the Gallery plays, seeks, changes volume and zooms the converted source", 
   await player.locator(".play").click();
   await expect.poll(async () => (await videoState(player)).currentTime).toBeGreaterThan(0.05);
   expect((await videoState(player)).paused).toBe(false);
+  /* Mute proof mid-playback: silenceMedia holds and the component never resets volume --
+     if these fail, the suite became audible. */
+  const playing = await videoState(player);
+  expect(playing.volume).toBe(0);
+  expect(playing.muted).toBe(true);
   await player.locator(".play").click();
   expect((await videoState(player)).paused).toBe(true);
   await player.locator(".seek").evaluate((input: HTMLInputElement) => {

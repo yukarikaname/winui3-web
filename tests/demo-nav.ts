@@ -18,6 +18,13 @@ export async function silenceMedia(page: Page) {
       media.volume = 0;
       media.muted = true;
     };
+    /* The third line, and the airtight one: whatever element, shadow root or timing
+       produces a playback, play() mutes it before a single sample can leave. */
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      silence(this);
+      return play.apply(this, arguments as unknown as []);
+    };
     const scan = (root: Node) => {
       if (root instanceof HTMLMediaElement) silence(root);
       root.querySelectorAll("video, audio").forEach((media) => silence(media as HTMLMediaElement));
