@@ -851,7 +851,9 @@ winui-button .icon {
   white-space: nowrap;
 }
 
-/* SymbolIcon and FontIcon paint a Segoe Fluent Icons glyph, as the framework does. */
+/* SymbolIcon and FontIcon draw the committed icon set's outlines inside this span; the
+   font family is only the last-resort fallback for a real character that is not an icon
+   (the Typography page's math Sigma). */
 .x-glyph {
   display: inline-block;
   font-family: "Segoe Fluent Icons", "Segoe MDL2 Assets";

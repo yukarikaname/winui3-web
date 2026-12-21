@@ -1,4 +1,5 @@
 import { color, frame, str, type XbfNode } from "./xaml/node.js";
+import { iconMarkup, iconNameForGlyph } from "../src/internal/icons.js";
 
 function pickerFlyout(value: string) {
   const flyout = document.createElement("winui-flyout");
@@ -121,7 +122,9 @@ export function bindColorContrast(names: Map<string, HTMLElement>) {
       const ellipse = names.get(name + "Ellipse");
       if (ellipse) ellipse.style.background = passed ? "darkgreen" : "darkred";
       const icon = names.get(name + "Icon");
-      if (icon) icon.textContent = passed ? "\uE73E" : "\uE711";
+      /* The check/cancel marks draw from the committed icon set's outlines like every
+         other glyph -- writing the font character back would blank them off Windows. */
+      if (icon) icon.innerHTML = iconMarkup(iconNameForGlyph(passed ? "\uE73E" : "\uE711"));
       const result = names.get(name + "Result");
       if (result) result.textContent = passed ? "Pass" : "Fail";
     }
