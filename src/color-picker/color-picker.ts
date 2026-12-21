@@ -49,8 +49,8 @@ const clamp255 = (value: number) => Math.min(255, Math.max(0, Math.round(value))
  *
  * ColorPicker_themeresources.xaml sizes the vertical form between
  * `ColorPickerVerticalOrientationMinWidth` 312 and `...MaxWidth` 392 (the same for the height),
- * and each slider is a 12px bar with a 10px inner thumb
- * (`ColorPickerSliderInnerThumbWidth`/`Height`).
+ * and each slider is a 12px bar whose thumb is an 18px circle around a 10px dot
+ * (`SliderHorizontalThumbWidth`/`Height`; `ColorPickerSliderInnerThumbWidth`/`Height`).
  *
  * The part switches follow ColorPicker.cpp's UpdateVisualState: the value slider is the
  * ThirdDimensionSlider (IsColorSliderVisible), the alpha slider shows when alpha is enabled and
@@ -129,16 +129,41 @@ export class WinUIColorPicker extends WinUIElement {
           linear-gradient(to right, transparent, var(--solid, #f00)),
           repeating-conic-gradient(#ccc 0 25%, #fff 0 50%) 0 0 / 8px 8px;
       }
+      /* ColorPicker.xaml:435-447: the thumb is the slider's 18px circle (SliderHorizontal-
+         ThumbWidth/Height, Slider_themeresources.xaml:169-170) -- a 1px
+         ControlElevationBorderBrush edge, a 0.33-to-1.0 gradient from the secondary to the
+         default stroke (Common_themeresources_any.xaml:186-191) taken here at its midpoint
+         the way --winui-text-control-border does -- over ControlSolidFillColorDefault
+         (:228 in light, :24 in dark), with a 10px ellipse of TextFillColorPrimary inside
+         (ColorPickerSliderInnerThumbWidth/Height, ColorPicker_themeresources.xaml:33-34).
+         The solid fill has no token and the generator's palette is not in this checkout,
+         so it is inlined; it is the one place that reads it. */
       .thumb {
         position: absolute;
-        top: 1px;
-        width: 10px;
-        height: 10px;
-        margin-inline-start: -5px;
-        border: 1px solid var(--winui-control-stroke-default);
+        top: -3px;
+        width: 18px;
+        height: 18px;
+        margin-inline-start: -9px;
+        border: 1px solid
+          color-mix(
+            in srgb,
+            var(--winui-control-stroke-secondary) 50%,
+            var(--winui-control-stroke-default) 50%
+          );
         border-radius: 50%;
-        background: var(--winui-control-fill-default);
+        background: rgba(255, 255, 255, 1);
         box-sizing: border-box;
+      }
+      :host([data-theme="dark"]) .thumb {
+        background: rgba(69, 69, 69, 1);
+      }
+      /* (18px - 2x1px border - 10px dot) / 2 = 3px of ring around the dot. */
+      .thumb::after {
+        content: "";
+        position: absolute;
+        inset: 3px;
+        border-radius: 50%;
+        background: var(--winui-text-primary);
       }
       /* MoreEntriesPanel Margin 0,0,0,12; the More button is a transparent right-aligned
          toggle (MinHeight 32, MinWidth 120, Padding 0) with the E70D/E70E chevron. */

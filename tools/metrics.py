@@ -65,7 +65,9 @@ KEYS = {
     'timePickerMinWidth': ('dxaml/xcp/dxaml/themes/generic.xaml', 'TimePickerThemeMinWidth', 'double'),
     'colorPickerMinWidth': ('controls/dev/ColorPicker/ColorPicker_themeresources.xaml', 'ColorPickerVerticalOrientationMinWidth', 'double'),
     'colorPickerMaxWidth': ('controls/dev/ColorPicker/ColorPicker_themeresources.xaml', 'ColorPickerVerticalOrientationMaxWidth', 'double'),
-    'colorThumb': ('controls/dev/ColorPicker/ColorPicker_themeresources.xaml', 'ColorPickerSliderInnerThumbWidth', 'double'),
+    # The ColorPicker's thumb is the slider's 18px circle (ColorPicker.xaml:506 binds
+    # SliderHorizontalThumbWidth); ColorPickerSliderInnerThumbWidth is the 10px ellipse inside.
+    'colorThumb': ('controls/dev/CommonStyles/Slider_themeresources.xaml', 'SliderHorizontalThumbWidth', 'double'),
     'sliderTrackHeight': ('controls/dev/CommonStyles/Slider_themeresources.xaml', 'SliderTrackThemeHeight', 'double'),
     'sliderHeight': ('controls/dev/CommonStyles/Slider_themeresources.xaml', 'SliderHorizontalHeight', 'double'),
     'sliderThumb': ('controls/dev/CommonStyles/Slider_themeresources.xaml', 'SliderHorizontalThumbWidth', 'double'),
