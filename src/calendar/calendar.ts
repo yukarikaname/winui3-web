@@ -18,11 +18,19 @@ const grid = css`
     border: 1px solid var(--winui-control-stroke-default);
     border-radius: var(--winui-calendar-corner-radius, 4px);
   }
+  /* The template's header row leads with the month/year title and keeps the two month
+     buttons at the far end (:675-684): the title insets 7px at the start (:75), the next
+     button 7px from the far edge with 3px between the buttons (:76-77), and the row sits
+     6px below the control's top edge. */
   .head {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
+    gap: 6px;
+    margin: 6px 7px 7px;
+  }
+  /* With the title hidden there is no flexible child to push the buttons right. */
+  .head [part="previous"] {
+    margin-inline-start: auto;
   }
   .title {
     flex: 1;
@@ -43,18 +51,36 @@ const grid = css`
   .nav:hover {
     background: var(--winui-subtle-fill-secondary);
   }
+  /* The template separates header from views with a one-pixel rule in the control's border
+     brush (:685; CalendarViewBorderBrush = ControlStrokeColorDefaultBrush, :21). */
+  .rule {
+    height: 1px;
+    background: var(--winui-control-stroke-default);
+  }
+  /* The weekday row and the days panel both inset 2px (:703, :721) so the labels stay
+     centred over their columns. */
   .weekdays,
   .days {
     display: grid;
     grid-template-columns: repeat(7, 40px);
     gap: 2px;
   }
+  .weekdays {
+    margin: 2px 2px 0;
+  }
+  .days {
+    margin: 2px;
+  }
+  /* Each label is a Caption -- a 16px line inside Padding 12 on every side (:69) -- set
+     SemiBold (:80) in the primary text colour (CalendarItemForeground, :16, bound at
+     :703). */
   .weekdays span {
     display: grid;
     place-items: center;
-    height: 32px;
+    height: 40px;
     font-size: 12px;
-    color: var(--winui-text-secondary);
+    font-weight: 600;
+    color: var(--winui-text-primary);
   }
   /* CalendarViewDayItem: MinWidth and MinHeight 40 with a 1px margin
      (CalendarView_themeresources.xaml:244-246); the number sits centered in the cell
@@ -249,6 +275,7 @@ export class WinUICalendarView extends WinUIElement {
     });
     return html`
       <div class="head">
+        ${this.isGroupLabelVisible ? html`<span class="title">${title}</span>` : null}
         <button
           class="nav flip"
           part="previous"
@@ -257,11 +284,11 @@ export class WinUICalendarView extends WinUIElement {
         >
           ${unsafeSVG(iconMarkup("ChevronLeft"))}
         </button>
-        ${this.isGroupLabelVisible ? html`<span class="title">${title}</span>` : null}
         <button class="nav flip" part="next" aria-label="Next month" @click=${() => this.step(1)}>
           ${unsafeSVG(iconMarkup("ChevronRight"))}
         </button>
       </div>
+      <div class="rule"></div>
       <div class="weekdays">${weekdays.map((name) => html`<span>${name}</span>`)}</div>
       <div class="days">
         ${this.cells().map(
