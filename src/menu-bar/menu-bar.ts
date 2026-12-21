@@ -162,7 +162,11 @@ export class WinUIMenuBarItem extends WinUIElement {
   @property({ type: Boolean, reflect: true }) open = false;
   @property({ attribute: false })
   get items(): HTMLElement[] {
-    return [...this.children].filter(
+    /* The implicit flyout (ensureFlyout) holds the items the framework's Items vector
+       mirrors (MenuBarItem.cpp:57-60 appends the same item objects to it), so the
+       collection reads from the flyout when one exists. */
+    const scope: ParentNode = this.querySelector("winui-menu-flyout") ?? this;
+    return [...scope.children].filter(
       (item): item is HTMLElement =>
         !item.hasAttribute("slot") &&
         (item.tagName.startsWith("WINUI-MENU-FLYOUT-") ||
@@ -172,7 +176,7 @@ export class WinUIMenuBarItem extends WinUIElement {
   }
   set items(items: HTMLElement[]) {
     for (const item of this.items) item.remove();
-    this.append(...items);
+    (this.querySelector("winui-menu-flyout") ?? this).append(...items);
   }
 
   protected override render() {
@@ -191,6 +195,7 @@ export class WinUIMenuBarItem extends WinUIElement {
   }
 
   protected override firstUpdated() {
+    this.ensureFlyout();
     this.addEventListener("keydown", this.onKeyDown);
     this.addEventListener("pointerenter", this.onPointerEnter);
     this.addEventListener("click", (event) => {
@@ -228,6 +233,26 @@ export class WinUIMenuBarItem extends WinUIElement {
     this.open = false;
     const flyout = this.querySelector<HTMLElement & { hidden: boolean }>("winui-menu-flyout");
     if (flyout) flyout.hidden = true;
+  }
+
+  /** MenuBarItem.cpp:55-62 builds a MenuBarItemFlyout from the item's Items and places
+      it Bottom -- MenuFlyoutItems written directly under a MenuBarItem, the pattern the
+      gallery's own XAML uses (MenuBarPage.xaml:14-31), get the flyout the framework
+      creates for them. Without it the item opens an empty drop: the gallery's MenuBar
+      page rendered its items bare and no menu ever appeared. */
+  private ensureFlyout() {
+    if (this.querySelector("winui-menu-flyout")) return;
+    const flyout = document.createElement("winui-menu-flyout");
+    for (const child of [...this.children]) {
+      if (
+        child.tagName.startsWith("WINUI-MENU-FLYOUT-") ||
+        child.tagName === "WINUI-RADIO-MENU-FLYOUT-ITEM" ||
+        child.tagName === "WINUI-TOGGLE-MENU-FLYOUT-ITEM"
+      ) {
+        flyout.append(child);
+      }
+    }
+    if (flyout.children.length) this.append(flyout);
   }
 
   focusButton() {
