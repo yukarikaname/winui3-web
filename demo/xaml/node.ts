@@ -247,13 +247,43 @@ export function frame(node: XbfNode, el: HTMLElement) {
 /**
  * Children live either in the node's resolved list or under a named property
  * (Children/Child/Content). The dump fills both for content controls, so the resolved
- * list wins when it exists; otherwise the same subtree would render twice. A node whose
- * resolved list holds only its Resources' ResourceDictionary -- the RichEditBox panel and
- * the XamlResources grid -- falls through to the declared children, which are the ones
- * that exist on screen; a ResourceDictionary is never a visual child.
+ * list wins when it exists; otherwise the same subtree would render twice. Objects the
+ * dump resolves into the list but that never draw -- templates, bindings, styles,
+ * resource dictionaries, layouts, transitions, converters -- are filtered out first:
+ * a lone metadata node used to mask the declared children, which are the ones that
+ * exist on screen. ContentIsland's Grid carried a Style in c while its real content
+ * sat in p.Children, and the whole page rendered as an empty frame; the RichEditBox
+ * panel and the XamlResources grid were the ResourceDictionary cases of the same rule.
  */
+export const NON_VISUAL_TYPES = new Set([
+  "ResourceDictionary",
+  "Style",
+  "Binding",
+  "DataTemplate",
+  "ItemsPanelTemplate",
+  "UniformGridLayout",
+  "StackLayout",
+  "FlowLayout",
+  "VariedImageSizeLayout",
+  "ActivityFeedLayout",
+  "LinedFlowLayout",
+  "TransitionCollection",
+  "NavigationThemeTransition",
+  "SolidColorBrush",
+  "TranslateTransform",
+  "Color",
+  "XamlUICommand",
+  "ExplorerItemTemplateSelector",
+  "MenuItemTemplateSelector",
+  "MyDataTemplateSelector",
+  "StringOrIntTemplateSelector",
+  "EmptyCollectionToObjectConverter",
+  "LottieLogo1",
+  "CollectionViewSource",
+]);
+
 export function childNodes(node: XbfNode): XbfNode[] {
-  const resolved = node.c.filter((child) => child.t !== "ResourceDictionary");
+  const resolved = node.c.filter((child) => !NON_VISUAL_TYPES.has(child.t));
   if (resolved.length) return resolved;
   const out: XbfNode[] = [];
   for (const name of ["Children", "Child", "Content"]) {

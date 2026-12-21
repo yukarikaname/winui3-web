@@ -1761,6 +1761,8 @@ function renderNode(node: XbfNode): HTMLElement | null {
       frame(node, el);
       return el;
     }
+    /* These null cases mirror NON_VISUAL_TYPES in xaml/node.ts, which childNodes()
+       filters out of a resolved children list so metadata cannot mask real content. */
     case "XamlUICommand":
     case "ExplorerItemTemplateSelector":
     case "MenuItemTemplateSelector":
