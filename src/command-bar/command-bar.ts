@@ -61,6 +61,10 @@ export class WinUICommandBar extends WinUIElement {
         top: calc(100% + 4px);
         inset-inline-end: 0;
         min-width: 160px;
+        /* CommandBarOverflowMaxWidth caps the presenter (CommandBar_themeresources.xaml:7,
+           bound at :896). The touch-only 240px floor (:6) hangs on an input-type switch the
+           port does not have, so the mouse default stands. */
+        max-width: 480px;
       }
     `,
   ];
