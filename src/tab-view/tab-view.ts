@@ -112,6 +112,16 @@ export class WinUITabView extends WinUIElement {
       .strip-footer:empty {
         display: none;
       }
+      /* TabView_themeresources.xaml:9 names LayerOnMicaBaseAltFillColorSecondary for the
+         hovered header -- the family's no-Mica fallback, one alpha step from
+         SubtleFillColorSecondary in light (#0A000000 against #09000000,
+         Common_themeresources_any.xaml:269 and 230) and identical in dark (:65 and 26), so
+         the hover keeps the subtle fill. The pressed header (:10,13 --
+         LayerOnMicaBaseAltFillColorDefault and TextFillColorTertiary) and the pressed close
+         button (:48, SubtleFillColorTertiary) stay out for the same reason: their colours
+         live only in that untokened family, and a transient press does not justify inlining
+         rgba values a token should carry. Only unselected tabs press at all --
+         PressedSelected repeats Selected's setters verbatim (TabView.xaml:373-391). */
       .tab:not([aria-selected="true"]):hover {
         background: var(--winui-subtle-fill-secondary);
       }
