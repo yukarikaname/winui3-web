@@ -17,6 +17,22 @@ export class WinUITextBox extends WinUIFormElement {
         flex-direction: column;
         min-width: 64px;
         min-height: 32px;
+        /* TextControlBorderBrush is SystemControlForegroundBaseMediumLow (generic.xaml:878,
+           4804) -- SystemBaseMediumLowColor, 40% black in Light (:4168) and 40% white in the
+           dark-based Default dictionary (:211) -- and the hover state,
+           TextControlBorderBrushPointerOver (:879, 4805), is SystemControl-
+           HighlightBaseMedium at 60% (:4166, :209). The gallery's BorderElement is one
+           uniform border (:21598-21608) whose Focused state recolours the whole brush to the
+           accent (:21492+, TextControlBorderBrushFocused :880, 4806); the port's faint sides,
+           dark bottom edge and 2px accent bottom line match no part of that template. The
+           percentages are inlined because the token generator's palette is not in this
+           checkout. */
+        --text-control-border: rgba(0, 0, 0, 0.4);
+        --text-control-border-hover: rgba(0, 0, 0, 0.6);
+      }
+      :host([data-theme="dark"]) {
+        --text-control-border: rgba(255, 255, 255, 0.4);
+        --text-control-border-hover: rgba(255, 255, 255, 0.6);
       }
       .header {
         margin-bottom: 4px;
@@ -32,8 +48,7 @@ export class WinUITextBox extends WinUIFormElement {
         min-height: 32px;
         /* TextControlThemePadding 10,3,6,6. */
         padding: 3px 6px 6px 10px;
-        border: 1px solid var(--winui-control-stroke-default);
-        border-bottom-color: var(--winui-control-strong-stroke-default);
+        border: 1px solid var(--text-control-border);
         border-radius: 4px;
         background: var(--winui-control-fill-default);
         color: var(--winui-text-primary);
@@ -41,11 +56,11 @@ export class WinUITextBox extends WinUIFormElement {
       }
       .root:hover {
         background: var(--winui-control-fill-secondary);
+        border-color: var(--text-control-border-hover);
       }
       :host(:focus-within) .root {
         background: var(--winui-control-fill-default);
-        border-bottom: 2px solid var(--winui-accent);
-        padding-bottom: 0;
+        border-color: var(--winui-accent);
       }
       .leading {
         display: inline-flex;
