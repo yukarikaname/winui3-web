@@ -398,7 +398,7 @@ export function itemPage(item: CatalogueItem): HTMLElement {
   fetch(assetUrl("samples/" + encodeURIComponent(item.id) + ".json"))
     .then((response) => (response.ok ? response.json() : null))
     .then((file: XbfFile | null) => {
-      if (file) sample.append(renderSample(file));
+      if (file) sample.append(renderSample(file, item.id));
     })
     .catch(() => {});
 

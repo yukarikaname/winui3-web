@@ -70,15 +70,27 @@ function isDark(): boolean {
   return matchMedia("(prefers-color-scheme: dark)").matches;
 }
 
-export function bindResourceRefsSample(root: HTMLElement) {
-  const page = new URLSearchParams(location.search).get("page") ?? "";
-  const resources = PAGE_RESOURCES[page];
-  const dimensions = PAGE_DIMENSIONS[page];
+export function bindResourceRefsSample(root: HTMLElement, page = "") {
+  /* The page name comes from the caller -- the demo navigates in-app, and the URL keeps
+     no ?page= once the shell has loaded, so the query string is only the fallback. */
+  const pageName = page || (new URLSearchParams(location.search).get("page") ?? "");
+  const resources = PAGE_RESOURCES[pageName];
+  const dimensions = PAGE_DIMENSIONS[pageName];
   /* A page whose dump only keeps framework brush references still needs the observer:
      InkCanvas' canvas border, the Iconography tiles' overlay buttons, the Acrylic
      page's filled rectangles. */
   if (!resources && !dimensions && !root.querySelector("[data-resource-brush]")) return;
+  let mounted = false;
   const update = () => {
+    /* The demo is an SPA: navigating away removes the root, and the observer and media
+       listener would keep it alive until the next theme event -- the design-guidance
+       and theme-shadow binders self-clean the same way. */
+    if (root.isConnected) mounted = true;
+    else if (mounted) {
+      observer.disconnect();
+      media.removeEventListener("change", update);
+      return;
+    }
     /* Dimension references are theme-invariant; the builder tagged the width and height
        the dump kept as a resource reference. */
     for (const el of root.querySelectorAll<HTMLElement>(
@@ -131,11 +143,13 @@ export function bindResourceRefsSample(root: HTMLElement) {
       el.style.setProperty(prop, value);
     }
   };
-  update();
   /* The theme switch sets data-theme on the root; without it the OS preference rules. */
-  new MutationObserver(update).observe(document.documentElement, {
+  const observer = new MutationObserver(update);
+  observer.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["data-theme"],
   });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", update);
+  const media = matchMedia("(prefers-color-scheme: dark)");
+  media.addEventListener("change", update);
+  update();
 }

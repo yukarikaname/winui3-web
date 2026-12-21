@@ -1806,7 +1806,7 @@ function renderNode(node: XbfNode): HTMLElement | null {
 }
 
 /** Renders one sample page from its pruned XBF dump. */
-export function renderSample(file: XbfFile): HTMLElement {
+export function renderSample(file: XbfFile, page = ""): HTMLElement {
   const root = div("x-sample");
   context = { names: new Map(), commands: collectXamlCommands(file.roots) };
   try {
@@ -1851,7 +1851,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindTemplatesSample(root);
     bindAutoSuggestSample(context.names);
     bindMixedTextSample(root);
-    bindResourceRefsSample(root);
+    bindResourceRefsSample(root, page);
     bindButtonSample(context.names);
     bindColorContrast(context.names);
     bindSystemBackdrop(context.names);
