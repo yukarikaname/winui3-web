@@ -79,6 +79,7 @@ export { WinUICalendarView, WinUICalendarDatePicker } from "./calendar/calendar.
 export { WinUIItemsRepeater } from "./items/items-repeater.js";
 export { WinUIItemsView } from "./items/items.js";
 export { WinUISwipeControl } from "./swipe-control/swipe-control.js";
+export { WinUISwipeItem } from "./swipe-control/swipe-item.js";
 export { WinUIPullToRefresh } from "./pull-to-refresh/pull-to-refresh.js";
 export { WinUIMenuBar, WinUIMenuBarItem } from "./menu-bar/menu-bar.js";
 export { WinUICommandBarFlyout } from "./command-bar-flyout/command-bar-flyout.js";

@@ -1632,7 +1632,7 @@ export function renderSample(file: XbfFile): HTMLElement {
     bindPipsPagerSample(context.names);
     bindBindingSample(context.names);
     bindPullToRefreshSample(root);
-    bindSwipeControlSample(context.names);
+    bindSwipeControlSample(root);
     bindThemeTransitionSample(context.names);
     bindStandardUICommandSample(context.names);
     bindFlipViewSample(root);

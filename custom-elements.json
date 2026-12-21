@@ -6520,6 +6520,14 @@
         },
         {
           "kind": "js",
+          "name": "WinUISwipeItem",
+          "declaration": {
+            "name": "WinUISwipeItem",
+            "module": "./swipe-control/swipe-item.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "WinUITableView",
           "declaration": {
             "name": "WinUITableView",
@@ -17869,7 +17877,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-swipe-control`: a row whose actions sit behind it.\n\nSwipeControl.xaml keeps the row's metrics from the list (`ListViewItemMinHeight` 40 and\n`ListViewItemMinWidth`) and slides the content over the action panel. The theme resources do\nnot publish the action width, so it is the `action-width` attribute here and 72 is this\nlibrary's value; dragging past half of it pins the panel open.",
+          "description": "`winui-swipe-control`: a row whose actions sit behind it. LeftItems and RightItems each\ncarry a SwipeMode, the way the framework's two SwipeItems properties do.\n\nSwipeControl.xaml keeps the row's metrics from the list (`ListViewItemMinHeight` 40 and\n`ListViewItemMinWidth`) and slides the content over the action area. Reveal opens the\npanel and pins it past half of `action-width` -- this library's value, the theme resources\ndo not publish an action width. Execute spreads its single item over the whole control and\npaints it SwipeItemPreThresholdExecuteBackground until the drag passes\nmin(panel width - 1, c_ThresholdValue 100) (SwipeControl.cpp:21,1634), then\nSwipeItemPostThresholdExecuteBackground; releasing past the threshold invokes the item,\nand BehaviorOnInvoked Close or Auto closes the row while RemainOpen leaves it open\n(SwipeControl.cpp:1063-1066).\n\nIn Reveal the action area takes SwipeItemBackground, overridden by the explicit background\nof the last left or the first right item (SwipeControl.cpp:1389-1439); the content itself\nis never painted, so the page shows through it.",
           "name": "WinUISwipeControl",
           "members": [
             {
@@ -17890,13 +17898,23 @@
             },
             {
               "kind": "field",
-              "name": "side",
+              "name": "leftMode",
               "type": {
-                "text": "\"left\" | \"right\""
+                "text": "\"reveal\" | \"execute\""
               },
-              "default": "\"right\"",
-              "description": "Which edge the actions come from.",
-              "attribute": "side",
+              "default": "\"reveal\"",
+              "description": "The mode of each side's SwipeItems; the framework default is Reveal.",
+              "attribute": "left-mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "rightMode",
+              "type": {
+                "text": "\"reveal\" | \"execute\""
+              },
+              "default": "\"reveal\"",
+              "attribute": "right-mode",
               "reflects": true
             },
             {
@@ -17914,8 +17932,39 @@
               "type": {
                 "text": "number"
               },
+              "default": "0",
+              "description": "Signed content offset: positive opens the left side, negative the right."
+            },
+            {
+              "kind": "method",
+              "name": "modeOf",
               "privacy": "private",
-              "default": "0"
+              "parameters": [
+                {
+                  "name": "side",
+                  "type": {
+                    "text": "\"left\" | \"right\""
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "itemsOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "side",
+                  "type": {
+                    "text": "\"left\" | \"right\""
+                  }
+                }
+              ]
             },
             {
               "kind": "method",
@@ -17929,6 +17978,12 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "paint",
+              "privacy": "private",
+              "description": "Writes the per-item and per-panel colors the framework computes in C++: the item fill\nfollows the mode and, in Execute, the threshold; the Reveal panel takes SwipeItemBackground\nunless its governing item (the last left, the first right) carries an explicit one."
             },
             {
               "kind": "field",
@@ -17951,13 +18006,21 @@
           ],
           "attributes": [
             {
-              "name": "side",
+              "name": "left-mode",
               "type": {
-                "text": "\"left\" | \"right\""
+                "text": "\"reveal\" | \"execute\""
               },
-              "default": "\"right\"",
-              "description": "Which edge the actions come from.",
-              "fieldName": "side"
+              "default": "\"reveal\"",
+              "description": "The mode of each side's SwipeItems; the framework default is Reveal.",
+              "fieldName": "leftMode"
+            },
+            {
+              "name": "right-mode",
+              "type": {
+                "text": "\"reveal\" | \"execute\""
+              },
+              "default": "\"reveal\"",
+              "fieldName": "rightMode"
             },
             {
               "name": "action-width",
@@ -17991,6 +18054,173 @@
           "declaration": {
             "name": "WinUISwipeControl",
             "module": "src/swipe-control/swipe-control.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/swipe-control/swipe-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`winui-swipe-item`: one action of a `winui-swipe-control`, rendered the way the\nframework renders a SwipeItem -- as an AppBarButton in SwipeItemStyle.\n\nSwipeItemStyle: MinWidth 68, the icon in a 16px-high box (Viewbox MaxHeight 16) with the\nlabel 2px below it, the label at 12px, and the content grid inset 4,4,4,2\n(SwipeControl_themeresources.xaml:32-64). GetSwipeItemButton gives every item the\ncontrol's full height, and a full width in Execute mode (SwipeControl.cpp:1288-1291);\nthe control's panel supplies those.\n\nColours arrive through two inherited variables the control writes per side and per\nstate, so an item without an explicit Background/Foreground takes the mode's default:\nReveal paints SwipeItemBackground/Foreground, Execute paints the pre- or post-threshold\npair (SwipeControl.cpp:1270-1285). An explicit colour wins through --effective-*, and a\npressed item always takes SwipeItemBackgroundPressed -- the Pressed visual state setter\noverrides the template binding whatever the item carries\n(SwipeControl_themeresources.xaml:50-53).",
+          "name": "WinUISwipeItem",
+          "members": [
+            {
+              "kind": "field",
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The item's label; SwipeItem.Text lands on the AppBarButton's Label.",
+              "attribute": "text"
+            },
+            {
+              "kind": "field",
+              "name": "iconGlyph",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "A FontIconSource glyph as its code point character, resolved through the icon set.",
+              "attribute": "icon-glyph"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "A BitmapIconSource URL or inline SVG markup; inline keeps currentColor alive.",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "background",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "SwipeItem.Background: an explicit brush overrides the mode's default fill.",
+              "attribute": "background"
+            },
+            {
+              "kind": "field",
+              "name": "foreground",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "SwipeItem.Foreground: an explicit brush overrides the mode's default text colour.",
+              "attribute": "foreground"
+            },
+            {
+              "kind": "field",
+              "name": "behaviorOnInvoked",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"auto\"",
+              "description": "SwipeItem.BehaviorOnInvoked; Auto behaves as Close (SwipeControl.idl:11-16).",
+              "attribute": "behavior-on-invoked"
+            },
+            {
+              "kind": "field",
+              "name": "press",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "syncAppearance",
+              "inheritedFrom": {
+                "name": "WinUIElement",
+                "module": "src/internal/base.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The item's label; SwipeItem.Text lands on the AppBarButton's Label.",
+              "fieldName": "text"
+            },
+            {
+              "name": "icon-glyph",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "A FontIconSource glyph as its code point character, resolved through the icon set.",
+              "fieldName": "iconGlyph"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "A BitmapIconSource URL or inline SVG markup; inline keeps currentColor alive.",
+              "fieldName": "icon"
+            },
+            {
+              "name": "background",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "SwipeItem.Background: an explicit brush overrides the mode's default fill.",
+              "fieldName": "background"
+            },
+            {
+              "name": "foreground",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "SwipeItem.Foreground: an explicit brush overrides the mode's default text colour.",
+              "fieldName": "foreground"
+            },
+            {
+              "name": "behavior-on-invoked",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"auto\"",
+              "description": "SwipeItem.BehaviorOnInvoked; Auto behaves as Close (SwipeControl.idl:11-16).",
+              "fieldName": "behaviorOnInvoked"
+            }
+          ],
+          "superclass": {
+            "name": "WinUIElement",
+            "module": "/src/internal/base.js"
+          },
+          "tagName": "winui-swipe-item",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "winui-swipe-item",
+          "declaration": {
+            "name": "WinUISwipeItem",
+            "module": "src/swipe-control/swipe-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WinUISwipeItem",
+          "declaration": {
+            "name": "WinUISwipeItem",
+            "module": "src/swipe-control/swipe-item.ts"
           }
         }
       ]

@@ -54,7 +54,7 @@ element reads, with CI failing on a regression.
 | CommandBarFlyout | ported | `winui-command-bar-flyout` |
 | MenuBar | ported | `winui-menu-bar` |
 | MenuFlyout | ported | `winui-menu-flyout` |
-| SwipeControl | ported | `winui-swipe-control` |
+| SwipeControl | ported | `winui-swipe-control`, `winui-swipe-item` |
 | StandardUICommand | covered | not a visual |
 | XamlUICommand | covered | not a visual |
 ## Collections

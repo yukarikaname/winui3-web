@@ -29,6 +29,27 @@ body {
   color: var(--winui-text-primary);
 }
 
+/* The SwipeControl page paints its reveal actions with the legacy theme brushes:
+   ButtonBackgroundThemeBrush -- #B3B6B6B6 in Light, transparent in Default
+   (generic.xaml:4962,1036) -- over AppBarItemForegroundThemeBrush -- black in Light,
+   white in Default (generic.xaml:4944,1018). */
+:root {
+  --swipe-reveal-item-bg: #b3b6b6;
+  --swipe-reveal-item-fg: #000000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --swipe-reveal-item-bg: transparent;
+    --swipe-reveal-item-fg: #ffffff;
+  }
+}
+
+:root[data-theme="dark"] {
+  --swipe-reveal-item-bg: transparent;
+  --swipe-reveal-item-fg: #ffffff;
+}
+
 /* --window chrome ---------------------------------------------------------- */
 
 /* The browser is the window: no second frame, caption buttons or drop shadow. ?w= / ?h= only

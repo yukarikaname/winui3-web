@@ -26,10 +26,12 @@ test("the PullToRefresh page fills its two lists", async ({ page }) => {
 test("the SwipeControl page fills its list", async ({ page }) => {
   await open(page, "SwipeControl");
   const items = page.locator('[data-x-name="lv"] winui-list-view-item');
-  // SwipeControlPage.xaml.cs:16-22 -- four "Swipe Item N" rows.
+  /* SwipeControlPage.xaml.cs:16-22 -- four "Swipe Item N" rows. Each row is a SwipeControl
+     whose shadow tree also carries the action items, and toHaveText reads through shadow
+     roots, so the row's own text is asserted on the TextBlock inside. */
   await expect(items).toHaveCount(4, { timeout: 10_000 });
-  await expect(items.first()).toHaveText("Swipe Item 1");
-  await expect(items.last()).toHaveText("Swipe Item 4");
+  await expect(items.first().locator("winui-text-block")).toHaveText("Swipe Item 1");
+  await expect(items.last().locator("winui-text-block")).toHaveText("Swipe Item 4");
 });
 
 test("the ThemeTransition page fills its two lists", async ({ page }) => {
