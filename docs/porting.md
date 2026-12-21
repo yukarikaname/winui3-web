@@ -383,6 +383,22 @@ its options where the XAML says so and does nothing where only code-behind would
 - The extractor cannot recover durations the framework generates internally (the popup
   transition's own timing, for example); those stay marked as not in the checkout rather
   than being invented.
+- A fidelity pass over `docs/composition.md` against the ported motion: NavigationView's
+  selection indicator matches the C++ literals exactly -- the 600ms scale/translate with
+  the 0.333 offset and the (0.9,0.1;1.0,0.2)/(0.1,0.9;0.2,1.0) curves, and the 200ms
+  transform-origin step (NavigationView.cpp:2371-2452, navigation-item.ts:270-299);
+  the pull-to-refresh indicator scales 1.5->1 over 300ms and rotates a linear turn every
+  500ms (RefreshVisualizer.cpp:410,433, pull-to-refresh.ts:103-115). The Acrylic entry
+  (AcrylicBrush.cpp:82, 1ms) is the compositor's zero-duration fallback -- the shortest
+  allowed color-animation duration, not user-visible motion -- so the static CSS material
+  carries nothing to port.
+- Not ported: the reveal spotlight. MenuFlyout's PointerOver state sets
+  `RevealBrush.State = PointerOver` alongside the flat background (MenuFlyout-
+  themeresources.xaml:758-759), and RevealBorderLight ramps its LightIntensity over
+  250ms (RevealBorderLight.cpp:175) -- the soft glow that follows the pointer across a
+  menu item. The port carries the flat hover fill (menu-flyout.ts:184-188) but not the
+  spotlight; approximating it with a pointer-tracked gradient would invent a look the
+  framework does not publish in a theme file, so it stays out rather than guessed.
 
 ## Resource references the dump keeps
 
