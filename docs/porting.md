@@ -466,3 +466,36 @@ are intact, only the navigated content is missing:
   stays empty.
 - PageTransition: `ContentFrame` with the Navigate Forward/Backward buttons
   (PageTransitionPage.xaml:62-79) -- the buttons render, the frame does not.
+
+## Code-behind clicks the dump cannot carry
+
+The XAML dump keeps buttons, their names and the outputs they write, but the
+Click handlers live in code-behind the dumper never saw. The wired pages
+(ported binder by binder) are the exceptions; the rest render their triggers
+and the trigger does nothing:
+
+- HyperlinkButton and the XamlResources page's Hyperlink navigate to another
+  sample (HyperlinkButtonPage.xaml.cs:18-21, XamlResourcesPage.xaml.cs:26-29)
+  -- the demo's in-app navigation is not reachable from a binder yet.
+- ScrollView's "scroll with animation" button (ScrollViewPage.xaml.cs:174-180)
+  runs ScrollTo with a custom keyframe animation the page rewrites in
+  ScrollAnimationStarting (:182-196).
+- CommandBar's open/close/add-secondary-commands handlers (158 lines of
+  code-behind) and the Clipboard page's copy buttons (342 lines; the ledger
+  blocks the page on the platform API, navigator.clipboard covering text and
+  images).
+- ScratchPad's Load/Reset (513 lines: it evaluates the XAML in its scroll
+  area) and Sound's play button (audio playback -- the suite never makes
+  sound, and a wired button would put that at stake on a click).
+- The RichEditBox page's Bold/Italic/Color toolbar toggles the selection's
+  CharacterFormat (RichEditBoxPage.xaml.cs:133-141) -- winui-rich-edit-box is
+  a plain text field and carries no selection formatting, so the toolbar
+  needs component work, not a binder. The Acrylic page's SystemBackdrops link
+  joins the navigation family above.
+- Windowing, SystemBackdrops and ContentIsland create windows or compositor
+  surfaces; the ledger already blocks those pages.
+
+The XamlResources page's constructor brushes are the one exception being
+ported: the one-time lookup border keeps the accent it read at load, and the
+theme-resource binding border follows the token -- the difference the example
+exists to show (XamlResourcesPage.xaml.cs:15-22).

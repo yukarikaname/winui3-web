@@ -90,6 +90,9 @@ import {
   renderValidatedPasswordBox,
 } from "./custom-user-controls.js";
 import { bindContentDialogSample } from "./content-dialog-sample.js";
+import { bindRepeatButtonSample } from "./repeat-button-sample.js";
+import { bindTabViewSample } from "./tab-view-sample.js";
+import { bindXamlResourcesSample } from "./xaml-resources-sample.js";
 import { renderSvgShape } from "./shapes.js";
 import { acceleratorName, bindXamlCommands, collectXamlCommands } from "./xaml-command.js";
 
@@ -1819,6 +1822,9 @@ export function renderSample(file: XbfFile, page = ""): HTMLElement {
     bindSample(file.roots, context.names);
     bindCustomUserControls(context.names);
     bindContentDialogSample(root, context.names);
+    bindRepeatButtonSample(context.names);
+    bindTabViewSample(root, context.names, (name) => render(samplePages[name].roots[0]));
+    bindXamlResourcesSample(context.names);
     bindDesignGuidance(context.names);
     bindIconography(context.names);
     bindThemeShadow(context.names);
