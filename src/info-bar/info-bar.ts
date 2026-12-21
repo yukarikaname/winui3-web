@@ -6,6 +6,12 @@ import { iconMarkup } from "../internal/icons.js";
 
 export type InfoBarSeverity = "informational" | "success" | "warning" | "error";
 
+/* The gallery draws this icon in two layers: a background glyph, F136, filled with the
+   severity colour, and the severity symbol -- F13F, F13E, F13C, F13D -- in
+   TextFillColorInverse over it (InfoBar_themeresources.xaml:70-74). The port draws one
+   severity-coloured glyph from the generated set: the F13x codes are not Symbol-enum names,
+   so the table compiled from SegoeIcons.ttf -- a font this checkout does not carry -- does
+   not include them, and their shapes are published nowhere else to copy. */
 const GLYPHS: Record<InfoBarSeverity, string> = {
   informational: "Info",
   success: "Completed",
