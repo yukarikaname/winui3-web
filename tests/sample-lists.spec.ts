@@ -8,15 +8,19 @@ async function open(page: Page, name: string) {
 
 test("the PullToRefresh page fills its two lists", async ({ page }) => {
   await open(page, "PullToRefresh");
-  const lists = page.locator('[data-x-name="lv"]');
-  await expect(lists).toHaveCount(2);
+  // The dump keeps only the basic list; the code-behind builds the second one
+  // (PullToRefreshPage.xaml.cs:47-100), so it lives inside Ex2Grid's second row.
+  const basic = page.locator('[data-x-name="lv"]');
+  await expect(basic).toHaveCount(1);
   // PullToRefreshPage.xaml.cs:108-114 -- nine control names, then eight first names.
-  await expect(lists.nth(0).locator("winui-list-view-item")).toHaveCount(9, { timeout: 10_000 });
-  await expect(lists.nth(0).locator("winui-list-view-item").first()).toHaveText("AcrylicBrush");
-  await expect(lists.nth(0).locator("winui-list-view-item").last()).toHaveText("TreeView");
-  await expect(lists.nth(1).locator("winui-list-view-item")).toHaveCount(8);
-  await expect(lists.nth(1).locator("winui-list-view-item").first()).toHaveText("Mike");
-  await expect(lists.nth(1).locator("winui-list-view-item").last()).toHaveText("Lili");
+  await expect(basic.locator("winui-list-view-item")).toHaveCount(9, { timeout: 10_000 });
+  await expect(basic.locator("winui-list-view-item").first()).toHaveText("AcrylicBrush");
+  await expect(basic.locator("winui-list-view-item").last()).toHaveText("TreeView");
+  const custom = page.locator('[data-x-name="Ex2Grid"] winui-list-view');
+  await expect(custom).toHaveCount(1);
+  await expect(custom.locator("winui-list-view-item")).toHaveCount(8);
+  await expect(custom.locator("winui-list-view-item").first()).toHaveText("Mike");
+  await expect(custom.locator("winui-list-view-item").last()).toHaveText("Lili");
 });
 
 test("the SwipeControl page fills its list", async ({ page }) => {

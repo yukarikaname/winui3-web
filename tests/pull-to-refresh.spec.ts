@@ -153,6 +153,9 @@ test("a scrolled child and a disconnected drag do not request refresh", async ({
 
 test("RefreshContainer is rendered by the Gallery sample renderer", async ({ page }) => {
   await page.goto("/index.html?page=PullToRefresh");
-  await expect(page.locator(".sample-frame winui-pull-to-refresh")).toHaveCount(1);
-  await expect(page.locator(".sample-frame winui-pull-to-refresh .content")).toBeVisible();
+  /* The dump renders Example1's container; Example2's is built by the code-behind
+     (PullToRefreshPage.xaml.cs:47-100), which the sample binder reproduces, so the page
+     carries two. */
+  await expect(page.locator(".sample-frame winui-pull-to-refresh")).toHaveCount(2);
+  await expect(page.locator(".sample-frame winui-pull-to-refresh .content").first()).toBeVisible();
 });

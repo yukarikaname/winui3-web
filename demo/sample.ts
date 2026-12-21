@@ -1165,14 +1165,16 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   }
   const flyoutType = isNode(node.p.Flyout) ? node.p.Flyout.t : "";
   if (!TEXT_CONTROLS.has(name)) {
+    /* The dump carries a content control's Content subtree in both the resolved list and the
+       Content property, and the Content branch above already rendered it; drop the matching
+       child here so no control shows its content twice. NavigationView needs the same rule --
+       its Content goes to the "content" slot -- so it is not special any more. */
     slot(
       el,
       childNodes(node).filter(
         (child) =>
           child.t !== flyoutType &&
-          (name !== "NavigationView" ||
-            !isNode(content) ||
-            (child !== content && (child.t !== content.t || child.n !== content.n))),
+          !(isNode(content) && child.t === content.t && child.n === content.n),
       ),
     );
   }
@@ -1289,7 +1291,6 @@ function control(node: XbfNode, name: string): HTMLElement | null {
       if (child) el.append(child);
     }
   }
-  if (name === "PivotItem") slot(el, childNodes(node));
   if (name === "RadioMenuFlyoutItem" || name === "ToggleMenuFlyoutItem") {
     el.textContent = str(node, "Text");
     if (name === "RadioMenuFlyoutItem") el.setAttribute("group-name", str(node, "GroupName"));
