@@ -175,6 +175,10 @@ export function paint(
   }
   const key = resourceKey(node, property);
   if (!key) return;
+  /* An acrylic key becomes the material layer instead of a flat colour. Shape Fills go
+     through here as backgrounds (the Acrylic page's palette rectangles fill with
+     AcrylicInAppFillColorDefaultBrush, AcrylicPage.xaml:74), so the fill case needs no
+     separate branch. */
   if (/Acrylic/i.test(key) && cssProperty === "background") {
     el.classList.add("winui-material", "winui-acrylic");
     return;

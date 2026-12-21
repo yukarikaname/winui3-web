@@ -400,6 +400,34 @@ What the demo resolves today, and where the value comes from:
 - Mixed-content text: tools/mixed-text.py rebuilds the 137 blocks across the 30
   pages whose raw text nodes and plain inline elements the dump strips.
 
+- Static page resources: XamlResources' PrimaryColor #0078D4, HighlightBrush #A94DC1,
+  FontColor White and BackgroundColor #E2241A (XamlResourcesPage.xaml:12-14,86) do
+  not flip with the theme; the binder carries them with both sides equal.
+- Framework brush keys that flip with the theme cannot live in xaml/node.ts'
+  theme-independent BRUSH map, so the binder resolves them from its own table
+  (FRAMEWORK_BRUSHES): ControlOnImageFillColorDefaultBrush
+  (Common_themeresources_any.xaml:34,238), SystemControlForegroundBaseHighBrush /
+  ChromeHighBrush / ChromeGrayBrush (generic.xaml Light :4132,4144,4149; Default
+  :207,219,224). That covers the InkCanvas canvas border, the Iconography tiles'
+  overlay buttons, the ThemeTransition and XamlCompInterop strokes and the
+  ItemsRepeater ColorRectangle's stroke.
+- Shape strokes: the dump omits StrokeThickness at the framework default of 1
+  (shape.cpp:116-129 zeroes it only without a Stroke brush), so a shape with a
+  Stroke and no thickness draws the 1px edge.
+
+Not resolved: `ItemTemplate` references (148 across the ListView, ItemsRepeater,
+Acrylic and GridView pages -- ContactListViewTemplate, RecipeTemplate,
+MyDataTemplateSelector, HorizontalBarTemplate, ImageTemplate, ColorTemplate).
+The dump drops the ResourceDictionary values the templates live in, so those
+lists render their items with the component's default template; the pages that
+carry hand-built sample binders (ListView's contact rows, ItemsRepeater's
+recipes) rebuild their own item content from the gallery source instead.
+
+Also not resolved: the Acrylic page's two custom tints -- CustomAcrylicInAppBrush
+(TintColor Black, TintOpacity 0.8) and CustomAcrylicInAppLuminosity
+(AcrylicPage.xaml:14-23). Acrylic keys all become the standard acrylic material
+layer, so those swatches show the default tint rather than their custom ones.
+
 Not resolved: `Style` references (~145 across a dozen pages -- the Spacing page's
 VisualBorderStyle bars, the XamlStyles page's CustomButtonStyle, TitleBar's
 AccentButtonStyle, and the design-row cards on Geometry/Spacing). Those setters

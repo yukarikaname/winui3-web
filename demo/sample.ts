@@ -608,9 +608,15 @@ function shape(node: XbfNode, name: "Rectangle" | "Ellipse"): HTMLElement {
   paint(node, el, "Fill", "background");
   paint(node, el, "Stroke", "borderColor");
   const strokeThickness = num(node, "StrokeThickness");
-  if (strokeThickness !== undefined) {
+  /* The dump omits StrokeThickness when a shape leaves it at the framework default of
+     1 (Shape.StrokeThickness, per the WinUI docs; CShape::GetStrokeThickness,
+     shape.cpp:116-129, zeroes it only when no Stroke brush is set). A shape with a
+     Stroke and no thickness still draws that 1px edge -- the ItemsRepeater page's
+     ColorRectangle (ItemsRepeaterPage.xaml:461-465) is one. */
+  const hasStroke = typeof node.p.Stroke === "string" || resourceKey(node, "Stroke") !== "";
+  if (strokeThickness !== undefined || hasStroke) {
     el.style.borderStyle = "solid";
-    el.style.borderWidth = strokeThickness + "px";
+    el.style.borderWidth = (strokeThickness ?? 1) + "px";
   }
   if (name === "Ellipse") el.style.borderRadius = "50%";
   else {
