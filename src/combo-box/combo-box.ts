@@ -407,9 +407,13 @@ export class WinUIComboBox extends WinUIFormElement {
     if (changed.has("items") || changed.has("displayMemberPath")) this.readOptions();
     this.measure();
     if (changed.has("open") && this.open) {
-      if (this.highlight < 0) {
-        this.highlight = this.options.findIndex((option) => option.value === this.selected);
-      }
+      /* WinUI marks the selected item every time the list opens. Keeping the
+         previous highlight would leave an earlier option marked after a
+         selection, so the open re-syncs it -- but only when something is
+         selected; with no selection the opening gesture owns the highlight
+         (an opening ArrowDown lands on the first item). */
+      const selected = this.options.findIndex((option) => option.value === this.selected);
+      if (selected >= 0) this.highlight = selected;
       const list = this.renderRoot.querySelector(".list");
       if (list) popupEnter(list, "popup");
     }
