@@ -345,3 +345,71 @@ test("the indicator offset holds until the 0.333 step instead of sliding", async
   const y = translate === "none" ? "0px" : parts.length > 1 ? parts[1] : parts[0];
   expect(parseFloat(y)).toBe(0);
 });
+
+test("the rail keeps the group's bar when a child stays selected", async ({ page }) => {
+  await page.goto("/tests/fixture.html");
+  await page.evaluate(async () => {
+    const nav = document.createElement("winui-navigation-view") as HTMLElement & {
+      open: boolean;
+      updateComplete: Promise<unknown>;
+    };
+    nav.id = "probe";
+    nav.setAttribute("is-settings-visible", "false");
+    nav.open = true;
+    nav.innerHTML =
+      '<winui-navigation-item value="home">home</winui-navigation-item>' +
+      '<winui-navigation-item value="group" expandable>group' +
+      // Nested items carry slot="children" (demo.ts:126) — the unnamed slot lives inside the
+      // group's button, so an unslotted child would click through to the group's expand.
+      '<winui-navigation-item value="child" slot="children">child</winui-navigation-item>' +
+      "</winui-navigation-item>";
+    document.body.append(nav);
+    await nav.updateComplete;
+    const group = nav.querySelectorAll("winui-navigation-item")[1] as HTMLElement & {
+      expanded: boolean;
+      updateComplete: Promise<unknown>;
+    };
+    group.expanded = true;
+    // The attribute reflects on the item's own update, and the children only un-hide under
+    // [expanded][pane-open] once it lands.
+    await group.updateComplete;
+    const child = group.querySelector("winui-navigation-item") as HTMLElement & {
+      shadowRoot: ShadowRoot;
+    };
+    child.shadowRoot.querySelector("button")!.click();
+    await nav.updateComplete;
+  });
+  const bars = () =>
+    page.evaluate(() => {
+      const nav = document.querySelector("#probe") as HTMLElement;
+      const lit: string[] = [];
+      for (const item of nav.querySelectorAll("winui-navigation-item")) {
+        const indicator = (
+          item as HTMLElement & { shadowRoot: ShadowRoot }
+        ).shadowRoot.querySelector(".indicator") as HTMLElement;
+        const style = getComputedStyle(indicator);
+        if (
+          style.opacity !== "0" &&
+          style.display !== "none" &&
+          indicator.getBoundingClientRect().height > 0
+        ) {
+          lit.push(item.getAttribute("value")!);
+        }
+      }
+      return lit;
+    });
+  // The child's row is visible, so the bar sits on the child.
+  expect(await bars()).toEqual(["child"]);
+  // Closing the pane hides the children's repeater; the framework keeps the bar on the group
+  // (IsRepeaterVisible, NavigationView.cpp:6055-6060) even though the group stays expanded.
+  await page.evaluate(() => {
+    (document.querySelector("#probe") as HTMLElement & { open: boolean }).open = false;
+  });
+  await page.waitForTimeout(100);
+  expect(await bars()).toEqual(["group"]);
+  await page.evaluate(() => {
+    (document.querySelector("#probe") as HTMLElement & { open: boolean }).open = true;
+  });
+  await page.waitForTimeout(100);
+  expect(await bars()).toEqual(["child"]);
+});

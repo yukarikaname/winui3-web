@@ -1,11 +1,14 @@
 import type { WinUINavigationItem } from "./navigation-item.js";
 import type { WinUINavigationView } from "./navigation-view.js";
 
-/** NavigationView.cpp FindLowestLevelContainerToDisplaySelectionIndicator. */
+/** NavigationView.cpp FindLowestLevelContainerToDisplaySelectionIndicator. The framework
+ * descends while the children's repeater is visible; the repeater shows under
+ * [expanded][pane-open], so a group left expanded by an earlier pane session still hosts the
+ * bar once the pane closes. */
 function indicatorHost(item: WinUINavigationItem): WinUINavigationItem {
   let current = item;
   let parent = current.parentElement?.closest<WinUINavigationItem>("winui-navigation-item");
-  while (parent && !parent.expanded) {
+  while (parent && !(parent.expanded && parent.hasAttribute("pane-open"))) {
     current = parent;
     parent = current.parentElement?.closest<WinUINavigationItem>("winui-navigation-item");
   }

@@ -60,8 +60,12 @@ export class WinUINavigationItem extends WinUIElement {
         opacity: 0;
         pointer-events: none;
       }
+      /* The bar moves to the group while the children are hidden: the framework descends on
+         IsRepeaterVisible (NavigationView.cpp:6055-6060), and the repeater shows only under
+         [expanded][pane-open] — a group left expanded by an earlier pane session must still
+         carry the bar in the rail, where pane-open is false. */
       :host([selected]) .indicator,
-      :host([child-selected]:not([expanded])) .indicator {
+      :host([child-selected]:not([expanded][pane-open])) .indicator {
         opacity: 1;
       }
       /* WinUI's HighContrast dictionary keeps the selection pill visible
@@ -70,7 +74,7 @@ export class WinUINavigationItem extends WinUIElement {
          accent to Canvas and the white pill vanishes on the white selected row. */
       @media (forced-colors: active) {
         :host([selected]) .indicator,
-        :host([child-selected]:not([expanded])) .indicator {
+        :host([child-selected]:not([expanded][pane-open])) .indicator {
           forced-color-adjust: none;
           background: Highlight;
         }
