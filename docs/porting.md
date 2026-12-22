@@ -232,6 +232,10 @@ element reads, with CI failing on a regression.
   UserControls (Controls/DesignGuidance/ColorSections/) are swatch grids generated from
   brushes.json behind a NavigationFrame, and they are not ported, so selecting a section
   changes nothing yet.
+- The CompactSizing page has the same shape: its radios switch a ContentFrame between
+  SampleStandardSizingPage and SampleCompactSizingPage (CompactSizingPage.xaml.cs), and both
+  live in SampleSupport/SamplePages/ outside the dump's Samples tree, so the frame stays
+  empty.
 - The text controls' border follows the template chain: TextControlBorderBrush,
   ComboBoxBorderBrush and the DatePicker's and TimePicker's ButtonBorderBrush are all
   SystemControlForegroundBaseMediumLow -- 40% of the theme's base colour, 60% hovered, the
