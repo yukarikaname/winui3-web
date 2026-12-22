@@ -2077,8 +2077,7 @@ export function renderSample(file: XbfFile, page = ""): HTMLElement {
     }
     const messageCombo = context.names.get("MessageComboBox");
     const testInfoBar2 = context.names.get("TestInfoBar2") as
-      | (HTMLElement & { actionButton: HTMLElement | null })
-      | undefined;
+      (HTMLElement & { actionButton: HTMLElement | null }) | undefined;
     if (messageCombo && testInfoBar2) {
       const messages = [
         "A short essential app message.",
