@@ -1971,6 +1971,27 @@ export function renderSample(file: XbfFile, page = ""): HTMLElement {
         selected.textContent = "You clicked: " + item.textContent?.trim();
       });
     }
+    /* CommandBarFlyoutPage.xaml.cs: a left click (transient) or a right-click (standard)
+       shows CommandBarFlyout1 at the image, RightEdgeAlignedTop; each primary command's
+       click writes "You clicked: <Label>" to SelectedOptionText. */
+    const imageButton = context.names.get("myImageButton");
+    const commandBarFlyout = context.names.get("CommandBarFlyout1");
+    const flyoutOutput = context.names.get("SelectedOptionText");
+    if (imageButton && commandBarFlyout?.tagName === "WINUI-COMMAND-BAR-FLYOUT") {
+      const flyout = commandBarFlyout as HTMLElement & { show?: (anchor: Element) => void };
+      const show = () => flyout.show?.(imageButton);
+      imageButton.addEventListener("click", show);
+      imageButton.addEventListener("contextmenu", (event) => {
+        event.preventDefault();
+        show();
+      });
+      flyout.addEventListener("invoke", (event) => {
+        const item = event.target as HTMLElement;
+        if (flyoutOutput && item.tagName === "WINUI-APP-BAR-BUTTON") {
+          flyoutOutput.textContent = "You clicked: " + item.getAttribute("label");
+        }
+      });
+    }
   } finally {
     context = null;
   }

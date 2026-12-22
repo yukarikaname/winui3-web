@@ -5,6 +5,9 @@ import { WinUIElement, resetStyles } from "../internal/base.js";
 import { onChildrenChange } from "../internal/children.js";
 import { iconMarkup } from "../internal/icons.js";
 import { popupEnter } from "../motion/motion.js";
+// The overflow presenter is a winui-command-bar-flyout; importing it here keeps the element
+// registered for consumers that pull in the bar alone.
+import "./../command-bar-flyout/command-bar-flyout.js";
 
 /**
  * `winui-command-bar`: primary commands, with secondary commands behind the ellipsis.

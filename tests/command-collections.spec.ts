@@ -50,12 +50,13 @@ test("CommandBarFlyout renders primary commands and secondary overflow", async (
     flyout.primaryCommands = [make("Share"), make("Save")];
     flyout.secondaryCommands = [make("Resize", true), make("Move", true)];
     await flyout.updateComplete;
-    await flyout.shadowRoot.querySelector("winui-command-bar").updateComplete;
   });
   expect(await page.locator("#probe").evaluate((el: any) => el.primaryCommands.length)).toBe(2);
   expect(await page.locator("#probe").evaluate((el: any) => el.secondaryCommands.length)).toBe(2);
-  await expect(page.locator("#probe winui-command-bar .more")).toBeVisible();
-  await page.locator("#probe winui-command-bar .more").click();
+  /* The flyout renders its own bar (CommandBarFlyout_themeresources.xaml:1023-1060); the
+     ellipsis lives in its shadow root, which Playwright's CSS engine pierces. */
+  await expect(page.locator("#probe .more")).toBeVisible();
+  await page.locator("#probe .more").click();
   await expect(page.locator("#probe winui-command-bar-flyout")).toContainText("Resize");
   await expect(page.locator("#probe winui-command-bar-flyout")).toContainText("Move");
 });

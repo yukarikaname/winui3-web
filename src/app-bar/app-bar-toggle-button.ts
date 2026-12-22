@@ -113,6 +113,25 @@ export class WinUIAppBarToggleButton extends WinUIElement {
       :host([compact]) .label {
         display: none;
       }
+      /* The CommandBarFlyout toggle template mirrors the button's (CommandBarFlyout_themeresources
+         .xaml:328): icon-only, at least 40 wide (ContentRoot MinWidth, :501) and as tall as
+         the 40px row, hover pill inset 2 (:496, :107). */
+      :host([in-flyout]) button {
+        width: auto;
+        min-width: 40px;
+        min-height: 40px;
+        align-items: center;
+        justify-content: center;
+      }
+      :host([in-flyout]) .icon {
+        margin: 0;
+      }
+      :host([in-flyout]) .label {
+        display: none;
+      }
+      :host([in-flyout]) button::before {
+        inset: 2px;
+      }
       :host([disabled]) button {
         color: var(--winui-text-disabled);
         pointer-events: none;
@@ -132,6 +151,8 @@ export class WinUIAppBarToggleButton extends WinUIElement {
   @property({ type: Boolean, attribute: "is-three-state" }) isThreeState = false;
   @property({ type: Boolean, reflect: true }) indeterminate = false;
   @property({ type: Boolean, reflect: true }) compact = false;
+  /** The CommandBarFlyout hosts its own button template: icon-only, at least 40 wide. */
+  @property({ type: Boolean, reflect: true, attribute: "in-flyout" }) inFlyout = false;
   @property({ type: Boolean, reflect: true }) disabled = false;
 
   protected override render() {

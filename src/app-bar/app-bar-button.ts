@@ -147,6 +147,28 @@ export class WinUIAppBarButton extends WinUIElement {
       :host([overflow]) button::before {
         inset: 0 4px;
       }
+      /* The CommandBarFlyout hosts its own button template
+         (CommandBarFlyout_themeresources.xaml:127): icon-only — the template's TextLabel is
+         Collapsed (:300) — at least 40 wide (ContentRoot MinWidth, :285) and as tall as the
+         40px row it sits in (:1046), the icon centred (IconAndLabelPanel, :291); the hover
+         pill insets 2 all round (CommandBarFlyoutAppBarButtonInnerBorderMargin, :107) with
+         the same 83ms BrushTransition (:283). */
+      :host([in-flyout]) button {
+        width: auto;
+        min-width: 40px;
+        min-height: 40px;
+        align-items: center;
+        justify-content: center;
+      }
+      :host([in-flyout]) .icon {
+        margin: 0;
+      }
+      :host([in-flyout]) .label {
+        display: none;
+      }
+      :host([in-flyout]) button::before {
+        inset: 2px;
+      }
       :host([disabled]) button,
       button:disabled {
         color: var(--winui-text-disabled);
@@ -164,6 +186,8 @@ export class WinUIAppBarButton extends WinUIElement {
   @property({ attribute: "label-position" }) labelPosition = "";
   /** UseOverflowStyle: the button becomes a menu row in the CommandBar overflow presenter. */
   @property({ type: Boolean, reflect: true }) overflow = false;
+  /** The CommandBarFlyout hosts its own button template: icon-only, at least 40 wide. */
+  @property({ type: Boolean, reflect: true, attribute: "in-flyout" }) inFlyout = false;
   @property() label = "";
   @property({ attribute: false }) command: {
     execute: (parameter?: unknown) => void;
