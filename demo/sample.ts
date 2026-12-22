@@ -2123,6 +2123,26 @@ export function renderSample(file: XbfFile, page = ""): HTMLElement {
         document.dispatchEvent(new CustomEvent("navigate-to", { detail: "ToggleButton" }));
       });
     }
+    /* ImagePage.xaml.cs ImageStretch_Checked: the radio group sets StretchImage.Stretch;
+       StretchNone starts checked (ImagePage.xaml:42), so the sample image begins at its
+       natural size rather than the CSS contain default. */
+    const stretchImage = context.names.get("StretchImage");
+    if (stretchImage?.tagName === "IMG") {
+      const fits: [string, string][] = [
+        ["StretchNone", "none"],
+        ["StretchFill", "fill"],
+        ["StretchUniform", "contain"],
+        ["StretchUniformToFill", "cover"],
+      ];
+      for (const [name, fit] of fits) {
+        const radio = context.names.get(name) as (HTMLElement & { checked: boolean }) | undefined;
+        if (!radio) continue;
+        radio.addEventListener("checked", () => {
+          if (radio.checked) (stretchImage as HTMLImageElement).style.objectFit = fit;
+        });
+        if (radio.checked) (stretchImage as HTMLImageElement).style.objectFit = fit;
+      }
+    }
   } finally {
     context = null;
   }
