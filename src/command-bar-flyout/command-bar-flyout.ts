@@ -38,6 +38,13 @@ export class WinUICommandBarFlyout extends WinUIElement {
       :host([hidden]) {
         display: none;
       }
+      /* The overflow-presenter mode stacks its rows; CommandBarOverflowPresenterMargin
+         0,4,0,4 insets the list (generic.xaml:23768). */
+      .stack {
+        display: flex;
+        flex-direction: column;
+        margin: 4px 0;
+      }
     `,
   ];
 
@@ -73,6 +80,9 @@ export class WinUICommandBarFlyout extends WinUIElement {
   /** FlyoutPlacementMode: Auto, Bottom, Top, Left, Right or Full. */
   @property() placement = "auto";
 
+  /** The CommandBar overflow-presenter mode: a plain vertical list, not a CommandBar. */
+  @property({ type: Boolean, reflect: true }) stacked = false;
+
   @property({ type: Boolean, reflect: true }) override hidden = true;
 
   /** Show beside an element, then keep the surface inside the viewport. */
@@ -95,11 +105,17 @@ export class WinUICommandBarFlyout extends WinUIElement {
     for (const item of this.querySelectorAll<HTMLElement>(
       "winui-app-bar-button, winui-app-bar-toggle-button",
     )) {
+      /* Overflow rows carry their own UseOverflowStyle metrics and show their label;
+         compacting them would hide it. */
+      if (item.hasAttribute("overflow")) continue;
       item.setAttribute("compact", "");
     }
   }
 
   protected override render() {
+    if (this.stacked) {
+      return html`<div class="stack"><slot></slot></div>`;
+    }
     return html`<winui-command-bar>
       <slot></slot>
       <slot name="secondary" slot="secondary"></slot>

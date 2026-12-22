@@ -85,8 +85,9 @@ export class WinUIAppBarButton extends WinUIElement {
       }
       /* The wrap budget is the 68px button less the label's 2px side margins
          (TextWrapping=Wrap, :372). LabelOnRight widths itself to content instead
-         (AppBarButton_Partial.cpp:535), so it stays unwrapped. */
-      :host(:not([label-position="right"])) .label {
+         (AppBarButton_Partial.cpp:535), and the overflow row clips its own text, so neither
+         wraps here. */
+      :host(:not([label-position="right"]):not([overflow])) .label {
         max-width: 64px;
         overflow-wrap: break-word;
       }
@@ -116,6 +117,36 @@ export class WinUIAppBarButton extends WinUIElement {
       :host([compact]) .label {
         display: none;
       }
+      /* UseOverflowStyle: every secondary command in the Gallery has an icon, so the bar puts
+         all rows in OverflowWithMenuIcons (AppBarButton_themeresources.xaml:213-228) — a 16px
+         icon at margin 12,0,12,0, vertically centred, beside 14px control text at margin
+         38,0,12,0 with 0,5,0,8 padding, clipped (TextTrimming=Clip); the hover pill insets
+         4,0,4,0 (:123) and the row has no minimum height. The grid-cell margins become flex
+         margins: the text's 38px left edge lands 10px past the icon's right edge. */
+      :host([overflow]) button {
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+        min-height: 0;
+      }
+      :host([overflow]) .icon {
+        margin: 0 0 0 12px;
+      }
+      :host([overflow]) .label {
+        flex: 1;
+        min-width: 0;
+        margin: 0 12px 0 10px;
+        padding: 5px 0 8px;
+        font-size: 14px;
+        line-height: normal;
+        text-align: left;
+        white-space: nowrap;
+        overflow: hidden;
+        max-width: none;
+      }
+      :host([overflow]) button::before {
+        inset: 0 4px;
+      }
       :host([disabled]) button,
       button:disabled {
         color: var(--winui-text-disabled);
@@ -131,6 +162,8 @@ export class WinUIAppBarButton extends WinUIElement {
   @property({ attribute: "icon-src" }) iconSrc = "";
   /** CommandBarDefaultLabelPosition: Right puts the label beside the icon. */
   @property({ attribute: "label-position" }) labelPosition = "";
+  /** UseOverflowStyle: the button becomes a menu row in the CommandBar overflow presenter. */
+  @property({ type: Boolean, reflect: true }) overflow = false;
   @property() label = "";
   @property({ attribute: false }) command: {
     execute: (parameter?: unknown) => void;

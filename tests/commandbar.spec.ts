@@ -9,7 +9,9 @@ async function mount(page: Page, props: Record<string, string> = {}) {
     bar.innerHTML =
       '<winui-app-bar-button icon="Add" label="Add"></winui-app-bar-button>' +
       '<winui-app-bar-button icon="Edit" label="Edit"></winui-app-bar-button>' +
-      '<winui-app-bar-button slot="secondary" icon="Settings" label="Settings"></winui-app-bar-button>';
+      /* The Gallery's secondary command is Icon="Setting" (CommandBarPage.xaml:71) — the
+         singular name the icon set carries. */
+      '<winui-app-bar-button slot="secondary" icon="Setting" label="Settings"></winui-app-bar-button>';
     document.body.append(bar);
   }, props);
   await page.evaluate(async () => {

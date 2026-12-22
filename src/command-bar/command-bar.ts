@@ -165,10 +165,14 @@ export class WinUICommandBar extends WinUIElement {
         const clone = item.cloneNode(true) as HTMLElement;
         clone.removeAttribute("slot");
         clone.removeAttribute("id");
-        clone.setAttribute("label-position", "right");
+        /* The bar puts icon-carrying secondary commands in the OverflowWithMenuIcons state
+           (AppBarButton_Partial.cpp :285-297 picks it when any secondary has an icon, which
+           the Gallery's all have); the toggle-button variant of the overflow row is not
+           ported. */
+        clone.setAttribute("overflow", "");
         return clone;
       });
-    return html`<winui-command-bar-flyout class="overflow" .hidden=${false}
+    return html`<winui-command-bar-flyout class="overflow" stacked .hidden=${false}
       >${secondary}</winui-command-bar-flyout
     >`;
   }
