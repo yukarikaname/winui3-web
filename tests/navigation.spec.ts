@@ -300,3 +300,48 @@ test("retargeting a selection aborts the previous indicator batch", async ({ pag
     { value: "two", opacity: 1, animations: 3 },
   ]);
 });
+
+test("the indicator offset holds until the 0.333 step instead of sliding", async ({ page }) => {
+  await page.goto("/tests/fixture.html");
+  await page.evaluate(async () => {
+    const nav = document.createElement("winui-navigation-view") as HTMLElement & {
+      selected: string;
+      open: boolean;
+      updateComplete: Promise<unknown>;
+    };
+    nav.id = "probe";
+    nav.setAttribute("is-settings-visible", "false");
+    nav.open = true;
+    nav.innerHTML = ["home", "one", "two"]
+      .map(
+        (value) =>
+          '<winui-navigation-item value="' + value + '">' + value + "</winui-navigation-item>",
+      )
+      .join("");
+    document.body.append(nav);
+    nav.selected = "home";
+    await nav.updateComplete;
+  });
+  await page.evaluate(async () => {
+    const nav = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
+    const item = [...nav.querySelectorAll("winui-navigation-item")].find(
+      (i) => i.getAttribute("value") === "two",
+    )!;
+    item.shadowRoot.querySelector("button")!.click();
+  });
+  // Sample inside the first third of the 600ms batch: the C++ single-step keyframe holds the
+  // offset at 0 until 0.333 and then jumps. A slide — the easing landing on the wrong segment —
+  // would show a partial offset here.
+  await page.waitForTimeout(100);
+  const translate = await page.evaluate(() => {
+    const nav = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
+    const home = [...nav.querySelectorAll("winui-navigation-item")].find(
+      (i) => i.getAttribute("value") === "home",
+    )!;
+    const indicator = home.shadowRoot.querySelector(".indicator") as HTMLElement;
+    return getComputedStyle(indicator).translate;
+  });
+  const parts = translate.trim().split(/\s+/);
+  const y = translate === "none" ? "0px" : parts.length > 1 ? parts[1] : parts[0];
+  expect(parseFloat(y)).toBe(0);
+});
