@@ -184,7 +184,8 @@ test("check box and radio button keep their boxes", async ({ page }) => {
   await mount(page, "winui-radio-button", {}, "Radio");
   expect(await style(page, ".box", "width")).toBe("20px");
   expect(await style(page, ".ring", "border-radius")).toBe("50%");
-  expect(await style(page, ".glyph", "width")).toBe("10px");
+  /* RadioButtonCheckGlyphSize is 12 (RadioButton_themeresources.xaml:179). */
+  expect(await style(page, ".glyph", "width")).toBe("12px");
 });
 
 test("the text controls keep TextControlThemePadding", async ({ page }) => {
