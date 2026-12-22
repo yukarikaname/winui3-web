@@ -197,6 +197,13 @@ function navigate(value: string, make?: () => HTMLElement, back = false) {
 
 wire(navigate, openItem);
 
+/* HyperlinkButtonPage.xaml.cs navigates through App.MainWindow; the router is private to
+   this module, so sample pages request navigation through this event. */
+document.addEventListener("navigate-to", (event) => {
+  const value = (event as CustomEvent<string>).detail;
+  if (value) navigate(value);
+});
+
 document.querySelector("main.page")?.addEventListener("pointerdown", () => {
   if (nav.open && navMode !== "expanded") closePane();
 });

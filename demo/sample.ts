@@ -2106,6 +2106,24 @@ export function renderSample(file: XbfFile, page = ""): HTMLElement {
         }
       });
     }
+    /* HyperlinkButtonPage.xaml: the disable checkbox flips Control1's IsEnabled through an
+       x:Bind, and Control2's click navigates to the ToggleButton page via MainWindow
+       (HyperlinkButtonPage.xaml.cs GoToHyperlinkButton_Click). */
+    const disableBox = context.names.get("DisableControl1");
+    const navHyperlink = context.names.get("Control1");
+    if (disableBox && navHyperlink?.tagName === "WINUI-HYPERLINK-BUTTON") {
+      disableBox.addEventListener("change", (event) => {
+        const checked = (event as CustomEvent<boolean | null>).detail === true;
+        if (checked) navHyperlink.setAttribute("disabled", "");
+        else navHyperlink.removeAttribute("disabled");
+      });
+    }
+    const goToToggle = context.names.get("Control2");
+    if (goToToggle?.tagName === "WINUI-HYPERLINK-BUTTON") {
+      goToToggle.addEventListener("click", () => {
+        document.dispatchEvent(new CustomEvent("navigate-to", { detail: "ToggleButton" }));
+      });
+    }
   } finally {
     context = null;
   }
