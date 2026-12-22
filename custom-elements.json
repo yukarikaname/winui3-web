@@ -1711,7 +1711,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-breadcrumb-bar`: the path control above a page.\n\nBreadcrumbBar.xaml: items are buttons at `BreadcrumbBarItemThemeFontSize`\n(ControlContentThemeFontSize, 14) with Padding 1,3 inside a `ControlCornerRadius` corner; a\n12px chevron (`BreadcrumbBarChevronFontSize`) with `BreadcrumbBarChevronPadding` 2,0 sits\nbetween them, and the current item has none after it.",
+          "description": "`winui-breadcrumb-bar`: the path control above a page.\n\nBreadcrumbBar.xaml: items are buttons at `BreadcrumbBarItemThemeFontSize`\n(ControlContentThemeFontSize, 14) with Padding 1,3 — 1px sides, 3px top and bottom — inside\na `ControlCornerRadius` corner; a 12px chevron (`BreadcrumbBarChevronFontSize`, E974) with\n`BreadcrumbBarChevronPadding` 2,0 sits between them, and the current item has none after it.\n\nDeviations: the framework collapses overflowing items into an ellipsis dropdown\n(BreadcrumbBar.xaml's Ellipsis states); the port wraps instead. Pressed darkens the text to\nTextFillColorTertiary (#72000000 light, #87FFFFFF dark,\nCommon_themeresources_any.xaml:7), which the port has no token for, so pressed keeps the\nhover colour.",
           "name": "WinUIBreadcrumbBar",
           "members": [
             {
@@ -1860,7 +1860,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-button`: the WinUI 3 button.\n\nMetrics are the framework's: `ButtonPadding` 11,5,11,6, `ControlCornerRadius` 4, and the\nthree fills come from the palette (`ControlFillColorDefault`, `…Secondary`, `…Tertiary`).\nButton_themeresources.xaml publishes no MinHeight -- the 32px floor is the control height\nthe port carries over, not a cited value. Transitions use the framework's 83ms\nBrushTransition (Button_themeresources.xaml:174) and its standard curve.",
+          "description": "`winui-button`: the WinUI 3 button.\n\nMetrics are the framework's: `ButtonPadding` 11,5,11,6, `ControlCornerRadius` 4, and the\nthree fills come from the palette (`ControlFillColorDefault`, `…Secondary`, `…Tertiary`).\nButton_themeresources.xaml publishes no MinHeight -- the 32px floor is the control height\nthe port carries over, not a cited value; the 40px min-width is likewise a port-side floor\nwith no source (a 16px icon plus the padding and border lands on exactly 40 anyway).\nTransitions use the framework's 83ms BrushTransition (Button_themeresources.xaml:174)\nand its standard curve. FontWeight is Normal (:164), forced here so a button inside bold\ntext does not inherit it.",
           "name": "WinUIButton",
           "members": [
             {
