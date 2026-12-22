@@ -49,10 +49,11 @@ export class WinUICheckBox extends WinUIFormElement {
         height: 12px;
         display: none;
       }
-      :host([checked]) .check {
-        display: block;
-      }
-      :host([indeterminate]) .dash {
+      /* The glyph spans sit in the grid always; the SVG inside them is what the
+         state reveals, so the checked and indeterminate rules target the SVG, not
+         the span -- showing the span alone left the glyph hidden. */
+      :host([checked]) .check svg,
+      :host([indeterminate]) .dash svg {
         display: block;
       }
       :host([disabled]) {
