@@ -12,8 +12,11 @@ export type ButtonAppearance = "standard" | "accent" | "subtle";
  * Metrics are the framework's: `ButtonPadding` 11,5,11,6, `ControlCornerRadius` 4, and the
  * three fills come from the palette (`ControlFillColorDefault`, `…Secondary`, `…Tertiary`).
  * Button_themeresources.xaml publishes no MinHeight -- the 32px floor is the control height
- * the port carries over, not a cited value. Transitions use the framework's 83ms
- * BrushTransition (Button_themeresources.xaml:174) and its standard curve.
+ * the port carries over, not a cited value; the 40px min-width is likewise a port-side floor
+ * with no source (a 16px icon plus the padding and border lands on exactly 40 anyway).
+ * Transitions use the framework's 83ms BrushTransition (Button_themeresources.xaml:174)
+ * and its standard curve. FontWeight is Normal (:164), forced here so a button inside bold
+ * text does not inherit it.
  */
 @customElement("winui-button")
 export class WinUIButton extends WinUIElement {
@@ -31,6 +34,7 @@ export class WinUIButton extends WinUIElement {
         border-radius: 4px;
         background: var(--winui-button-background);
         color: var(--winui-button-foreground);
+        font-weight: 400; /* FontWeight Normal, Button_themeresources.xaml:164 */
         cursor: default;
         user-select: none;
         /* Button_themeresources.xaml: BrushTransition Duration="0:0:0.083" on the presenter. */
