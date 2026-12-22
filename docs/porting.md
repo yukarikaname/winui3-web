@@ -228,6 +228,10 @@ element reads, with CI failing on a regression.
   turns on (:62,141,220): today fills with the accent and reads on-accent, the selection only
   recolors the text, and a day that is both keeps a one-pixel inner ring
   (:11,13,35,46; CalendarViewBaseItemChrome.cpp:1446,1543,1831).
+- The Color page renders its SelectorBar over an empty frame: the Gallery's six section
+  UserControls (Controls/DesignGuidance/ColorSections/) are swatch grids generated from
+  brushes.json behind a NavigationFrame, and they are not ported, so selecting a section
+  changes nothing yet.
 - The text controls' border follows the template chain: TextControlBorderBrush,
   ComboBoxBorderBrush and the DatePicker's and TimePicker's ButtonBorderBrush are all
   SystemControlForegroundBaseMediumLow -- 40% of the theme's base colour, 60% hovered, the
