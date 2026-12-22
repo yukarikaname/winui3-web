@@ -59,12 +59,26 @@ export class WinUIRadioButton extends WinUIFormElement {
       .pressed-glyph {
         opacity: 0;
       }
+      /* CheckGlyph is RadioButtonCheckGlyphSize 12 (RadioButton_themeresources.xaml:179),
+         centred in the 20px icon column; PressedCheckGlyph is a 4px dot, also centred (:376).
+         The state machine resizes both on the framework's curves: PointerOver grows the dot to
+         14 (:255-260, ControlNormalAnimationDuration 250ms), Pressed shrinks CheckGlyph to 10
+         (:291-296) and grows PressedCheckGlyph from 4 to 10 (:298-306,
+         ControlFastAnimationDuration 167ms), Disabled grows CheckGlyph to 14 on the faster
+         curve (:338-345). The CheckStates group runs after CommonStates, so its Checked setter
+         pins PressedCheckGlyph back to 0 (:353): a pressed CHECKED radio shrinks its own dot,
+         while the pressed dot only shows on a pressed UNCHECKED one. */
       .glyph {
-        top: 5px;
-        left: 5px;
-        width: 10px;
-        height: 10px;
+        top: 4px;
+        left: 4px;
+        width: 12px;
+        height: 12px;
         border: 0;
+        transition:
+          width var(--winui-duration-normal) var(--winui-ease-standard),
+          height var(--winui-duration-normal) var(--winui-ease-standard),
+          top var(--winui-duration-normal) var(--winui-ease-standard),
+          left var(--winui-duration-normal) var(--winui-ease-standard);
       }
       .pressed-glyph {
         top: 8px;
@@ -72,6 +86,11 @@ export class WinUIRadioButton extends WinUIFormElement {
         width: 4px;
         height: 4px;
         border: 0;
+        transition:
+          width var(--winui-duration-fast) var(--winui-ease-standard),
+          height var(--winui-duration-fast) var(--winui-ease-standard),
+          top var(--winui-duration-fast) var(--winui-ease-standard),
+          left var(--winui-duration-fast) var(--winui-ease-standard);
       }
       :host([checked]) .ring {
         opacity: 0;
@@ -80,11 +99,31 @@ export class WinUIRadioButton extends WinUIFormElement {
       :host([checked]) .glyph {
         opacity: 1;
       }
-      :host([checked]:active) .glyph {
-        opacity: 0;
+      :host([checked]:hover) .glyph {
+        top: 3px;
+        left: 3px;
+        width: 14px;
+        height: 14px;
       }
-      :host([checked]:active) .pressed-glyph {
+      :host([checked]:active) .glyph {
+        top: 5px;
+        left: 5px;
+        width: 10px;
+        height: 10px;
+      }
+      :host(:not([checked]):active) .pressed-glyph {
         opacity: 1;
+        top: 5px;
+        left: 5px;
+        width: 10px;
+        height: 10px;
+      }
+      :host([disabled][checked]) .glyph {
+        top: 3px;
+        left: 3px;
+        width: 14px;
+        height: 14px;
+        transition-duration: var(--winui-duration-fast);
       }
       .glyph::after,
       .pressed-glyph::after {
