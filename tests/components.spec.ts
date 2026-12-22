@@ -723,15 +723,19 @@ test("the navigation selection indicator plays NavigationView's keyframes", asyn
   expect(outgoing.map((animation) => animation.duration)).toEqual([600, 600, 200, 600]);
   expect(incoming.map((animation) => animation.duration)).toEqual([600, 600, 200]);
 
-  // Offset steps at 0.333, Scale.Y stretches to travel/16 + 1, and the outgoing bar fades.
+  // Offset holds then steps at 0.333, Scale.Y stretches to travel/16 + 1, and the outgoing
+  // bar fades on the second curve after 0.333. A keyframe's easing eases the segment leaving
+  // it, so the step sits on the first translate keyframe, the origin step on the first origin
+  // keyframe, and the fade curve on the 0.333 opacity keyframe.
   expect(outgoing[0].keyframes.map((frame) => frame.offset)).toEqual([null, 0.333, null]);
+  expect(outgoing[0].keyframes[0].easing).toBe("steps(1)");
   expect(outgoing[0].keyframes[1].translate).toContain("40");
-  expect(outgoing[0].keyframes[1].easing).toBe("steps(1)");
   expect(outgoing[1].keyframes[1].scale).toContain("3.5");
   expect(outgoing[1].keyframes[1].easing).toBe("cubic-bezier(0.1, 0.9, 0.2, 1)");
+  expect(outgoing[2].keyframes[0].easing).toBe("steps(1)");
   expect(outgoing[2].keyframes[1].origin).toContain("16px");
+  expect(outgoing[3].keyframes[1].easing).toBe("cubic-bezier(0.1, 0.9, 0.2, 1)");
   expect(outgoing[3].keyframes[2].opacity).toBe("0");
-  expect(outgoing[3].keyframes[2].easing).toBe("cubic-bezier(0.1, 0.9, 0.2, 1)");
 
   expect(incoming[0].keyframes[0].translate).toContain("-40");
   expect(incoming[0].keyframes[1].translate).toContain("0");
