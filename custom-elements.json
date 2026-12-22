@@ -894,7 +894,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-app-bar-button`: an icon with a label underneath, as a CommandBar lays it out.\n\nAppBarButton_themeresources.xaml: the content root is `AppBarThemeMinHeight` (56) tall, the\nicon is 16px (`ContentViewbox.Height`), and the label is `AppBarButtonLabelFontSize` 12. The\nhorizontal inset follows the overflow label's 12px margin; a bar sizes the width.",
+          "description": "`winui-app-bar-button`: an icon with a label underneath, as a CommandBar lays it out.\n\nAppBarButton_themeresources.xaml: the FullSize button is 68 wide (:133) over a 64-tall\nContentRoot (`AppBarThemeMinHeight`, CommandBar_themeresources.xaml:71); the icon is 16px\n(`AppBarButtonContentHeight`, generic.xaml:19462) at margin 0,16,0,2 (:115), and the 12px\nlabel (:105) sits below at margin 2,0,2,8 (:118). Hover/press paint an inset pill\n(InnerBorder margin 2,6,2,6, :121), not the whole button. IsCompact keeps the 64 box but\npulls the pill's bottom to 22 (:122); LabelOnRight widens to content and drops the box to\n48 (AppBarButton_Partial.cpp:535 sets Width=NaN).",
           "name": "WinUIAppBarButton",
           "members": [
             {
@@ -935,6 +935,28 @@
               "default": "\"\"",
               "description": "CommandBarDefaultLabelPosition: Right puts the label beside the icon.",
               "attribute": "label-position"
+            },
+            {
+              "kind": "field",
+              "name": "overflow",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "UseOverflowStyle: the button becomes a menu row in the CommandBar overflow presenter.",
+              "attribute": "overflow",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "inFlyout",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The CommandBarFlyout hosts its own button template: icon-only, at least 40 wide.",
+              "attribute": "in-flyout",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -1072,6 +1094,24 @@
               "fieldName": "labelPosition"
             },
             {
+              "name": "overflow",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "UseOverflowStyle: the button becomes a menu row in the CommandBar overflow presenter.",
+              "fieldName": "overflow"
+            },
+            {
+              "name": "in-flyout",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The CommandBarFlyout hosts its own button template: icon-only, at least 40 wide.",
+              "fieldName": "inFlyout"
+            },
+            {
               "name": "label",
               "type": {
                 "text": "string"
@@ -1133,7 +1173,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-app-bar-separator`: the divider a CommandBar draws between groups.\n\nThe template is a 1px line in `AppBarSeparatorForeground`, held off the items by the bar's own\npadding; `AppBarThemeMinHeight` (56) is the height it matches.",
+          "description": "`winui-app-bar-separator`: the divider a CommandBar draws between groups.\n\nAppBarSeparator_themeresources.xaml: a 1px Rectangle (`AppBarSeparatorWidth`), radius 0.5\n(`AppBarSeparatorCornerRadius`), stretched to the bar's height less its 2,8,2,8 margin (:16),\nfilled with `AppBarSeparatorForeground` = DividerStrokeColorDefault (:6). Outside a\nstretching context the line has no height, exactly as in the template.",
           "name": "WinUIAppBarSeparator",
           "members": [
             {
@@ -1178,7 +1218,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-app-bar-toggle-button`: an app bar button that stays checked.\n\nSame metrics as `winui-app-bar-button` (AppBarThemeMinHeight 56, 16px icon,\nAppBarButtonLabelFontSize 12) plus the checked fill, which\nAppBarToggleButton_themeresources.xaml aliases to AccentFillColorDefaultBrush with\nTextOnAccentFillColorPrimary on top.",
+          "description": "`winui-app-bar-toggle-button`: an app bar button that stays checked.\n\nSame geometry as `winui-app-bar-button`: 68 wide over a 64-tall ContentRoot\n(AppBarToggleButton_themeresources.xaml:221, :474; `AppBarThemeMinHeight`,\nCommandBar_themeresources.xaml:71), 16px icon at margin 0,16,0,2 (:484), 12px label at\nmargin 2,0,2,8 (:204, :487). The checked fill aliases to AccentFillColorDefaultBrush with\nTextOnAccentFillColorPrimary on top (:9, :22), painted on the InnerBorder like every other\nstate (:341).",
           "name": "WinUIAppBarToggleButton",
           "members": [
             {
@@ -1266,6 +1306,17 @@
               },
               "default": "false",
               "attribute": "compact",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "inFlyout",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The CommandBarFlyout hosts its own button template: icon-only, at least 40 wide.",
+              "attribute": "in-flyout",
               "reflects": true
             },
             {
@@ -1380,6 +1431,15 @@
               },
               "default": "false",
               "fieldName": "compact"
+            },
+            {
+              "name": "in-flyout",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The CommandBarFlyout hosts its own button template: icon-only, at least 40 wide.",
+              "fieldName": "inFlyout"
             },
             {
               "name": "disabled",
@@ -3749,7 +3809,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-command-bar-flyout`: the small command surface a right-click opens.\n\nA CommandBarFlyout is a FlyoutPresenter holding a CommandBar. Its presenter has no padding\n(CommandBarOverflowPresenterBorderPadding 0) and the in-app acrylic background.\nIts commands are `winui-app-bar-button` elements in compact form.",
+          "description": "`winui-command-bar-flyout`: the small command surface a right-click opens.\n\nCommandBarFlyout_themeresources.xaml: the flyout hosts its own CommandBar variant\n(DefaultCommandBarFlyoutCommandBarStyle, :626) — a left-aligned horizontal row of icon-only\nbuttons (DefaultLabelPosition=Collapsed, :640; the button template's TextLabel is Collapsed,\n:300) at Height 40 with margin 3,3,0,3 (:1046), beside an E712 16px ellipsis whose hover\npill insets 2,2,6,2 (:108). Secondary commands go behind it into an overflow presenter\n(MinWidth 136, MaxWidth 440, MaxHeight 480, :531-537). The surface: DesktopAcrylic\n(CommandBarFlyoutBackground, :5), a 1px ControlStrokeColorDefault border (:33),\nOverlayCornerRadius 8 (CornerRadius_themeresources.xaml:6) and MaxWidth 440 (:639).",
           "name": "WinUICommandBarFlyout",
           "members": [
             {
@@ -3806,6 +3866,17 @@
             },
             {
               "kind": "field",
+              "name": "stacked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The overflow-presenter mode: a plain vertical list of rows, not a bar.",
+              "attribute": "stacked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "hidden",
               "type": {
                 "text": "boolean"
@@ -3813,6 +3884,15 @@
               "default": "true",
               "attribute": "hidden",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "moreOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
             },
             {
               "kind": "method",
@@ -3834,6 +3914,16 @@
             {
               "kind": "method",
               "name": "syncCommands",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "toggleMore",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderOverflow",
               "privacy": "private"
             },
             {
@@ -3862,6 +3952,15 @@
               "default": "\"auto\"",
               "description": "FlyoutPlacementMode: Auto, Bottom, Top, Left, Right or Full.",
               "fieldName": "placement"
+            },
+            {
+              "name": "stacked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The overflow-presenter mode: a plain vertical list of rows, not a bar.",
+              "fieldName": "stacked"
             },
             {
               "name": "hidden",
