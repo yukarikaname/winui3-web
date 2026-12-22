@@ -12244,7 +12244,7 @@
                   }
                 }
               ],
-              "description": "NavigationView.cpp PlayIndicatorAnimations: 600ms. The offset steps to the other item at\n0.333 with a single-frame step, while Scale.Y stretches to travel/16 + 1 through\ncubic-bezier(0.9,0.1,1,0.2) and relaxes on cubic-bezier(0.1,0.9,0.2,1). CenterPoint.Y\nswitches at the end of a 200ms step, and an outgoing bar fades after 0.333 on the second\ncurve. CSS has separate translate/scale properties, so the two curves stay independent."
+              "description": "NavigationView.cpp PlayIndicatorAnimations: 600ms. The offset holds, then steps to the\nother item at 0.333 with a single-frame step, while Scale.Y stretches to travel/16 + 1\nthrough cubic-bezier(0.9,0.1,1,0.2) and relaxes on cubic-bezier(0.1,0.9,0.2,1).\nCenterPoint.Y switches at the end of a 200ms step, and an outgoing bar fades after 0.333\non the second curve. CSS has separate translate/scale properties, so the two curves stay\nindependent.\n\nA keyframe's easing in the Web Animations eases the segment LEAVING it, while the C++\nInsertKeyFrame easings land on the segment ARRIVING at the keyframe — so the step belongs\non the first keyframe and the fade curve on the 0.333 one. With the curves on the C++'s\nkeyframes instead, the offset slides linearly for 200ms and the fade jumps at 600ms: two\nstretched bars travel together instead of one leaping."
             },
             {
               "kind": "field",

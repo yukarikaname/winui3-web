@@ -257,11 +257,18 @@ export class WinUINavigationItem extends WinUIElement {
   @property({ type: Boolean, reflect: true }) selected = false;
 
   /**
-   * NavigationView.cpp PlayIndicatorAnimations: 600ms. The offset steps to the other item at
-   * 0.333 with a single-frame step, while Scale.Y stretches to travel/16 + 1 through
-   * cubic-bezier(0.9,0.1,1,0.2) and relaxes on cubic-bezier(0.1,0.9,0.2,1). CenterPoint.Y
-   * switches at the end of a 200ms step, and an outgoing bar fades after 0.333 on the second
-   * curve. CSS has separate translate/scale properties, so the two curves stay independent.
+   * NavigationView.cpp PlayIndicatorAnimations: 600ms. The offset holds, then steps to the
+   * other item at 0.333 with a single-frame step, while Scale.Y stretches to travel/16 + 1
+   * through cubic-bezier(0.9,0.1,1,0.2) and relaxes on cubic-bezier(0.1,0.9,0.2,1).
+   * CenterPoint.Y switches at the end of a 200ms step, and an outgoing bar fades after 0.333
+   * on the second curve. CSS has separate translate/scale properties, so the two curves stay
+   * independent.
+   *
+   * A keyframe's easing in the Web Animations eases the segment LEAVING it, while the C++
+   * InsertKeyFrame easings land on the segment ARRIVING at the keyframe — so the step belongs
+   * on the first keyframe and the fade curve on the 0.333 one. With the curves on the C++'s
+   * keyframes instead, the offset slides linearly for 200ms and the fade jumps at 600ms: two
+   * stretched bars travel together instead of one leaping.
    */
   slideIndicator(from: number, to: number, outgoing: boolean) {
     const indicator = this.renderRoot.querySelector<HTMLElement>(".indicator");
@@ -277,8 +284,8 @@ export class WinUINavigationItem extends WinUIElement {
     const running: Animation[] = [
       indicator.animate(
         [
-          { translate: `0 ${from}px` },
-          { translate: `0 ${to}px`, offset: 0.333, easing: "steps(1, end)" },
+          { translate: `0 ${from}px`, easing: "steps(1, end)" },
+          { translate: `0 ${to}px`, offset: 0.333 },
           { translate: `0 ${to}px` },
         ],
         { duration: 600, fill: "both" },
@@ -293,8 +300,8 @@ export class WinUINavigationItem extends WinUIElement {
       ),
       indicator.animate(
         [
-          { transformOrigin: `50% ${originStart}px` },
-          { transformOrigin: `50% ${originEnd}px`, easing: "steps(1, end)" },
+          { transformOrigin: `50% ${originStart}px`, easing: "steps(1, end)" },
+          { transformOrigin: `50% ${originEnd}px`, offset: 1 },
         ],
         { duration: 200, fill: "both" },
       ),
@@ -304,8 +311,8 @@ export class WinUINavigationItem extends WinUIElement {
         indicator.animate(
           [
             { opacity: 1, offset: 0 },
-            { opacity: 1, offset: 0.333, easing: "steps(1, end)" },
-            { opacity: 0, easing: "cubic-bezier(0.1, 0.9, 0.2, 1)" },
+            { opacity: 1, offset: 0.333, easing: "cubic-bezier(0.1, 0.9, 0.2, 1)" },
+            { opacity: 0, offset: 1 },
           ],
           { duration: 600, fill: "both" },
         ),
