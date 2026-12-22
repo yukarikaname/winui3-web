@@ -52,12 +52,24 @@ export class WinUISlider extends WinUIFormElement {
         width: 18px;
         height: 18px;
         margin-inline-start: -9px;
-        border: 1px solid var(--winui-control-stroke-default);
-        border-radius: 50%;
-        background: var(--winui-control-fill-default);
         display: grid;
         place-items: center;
         box-sizing: border-box;
+      }
+      /* The visible thumb is the Thumb template's Border, which overflows the 18px thumb by
+         2px all round (Margin="-2", Slider_themeresources.xaml:196) — a 22px circle. Its fill
+         is ControlSolidFillColorDefault (opaque white in light, #454545 in dark,
+         Common_themeresources_any.xaml:228, :24) and its border the ControlElevationBorder-
+         Brush gradient (:186-192); the port carries neither token, so the circle keeps the
+         control fill and stroke, and the inner dot keeps the plain accent instead of the
+         per-state AccentFillColor Secondary/Tertiary (:15-16). */
+      .thumb::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        border: 1px solid var(--winui-control-stroke-default);
+        border-radius: 50%;
+        background: var(--winui-control-fill-default);
       }
       /*
        * The thumb's inner dot scales between states, which is the Slider's own
@@ -94,6 +106,7 @@ export class WinUISlider extends WinUIFormElement {
         color: var(--winui-control-strong-fill-disabled);
       }
       .dot {
+        position: relative;
         width: 12px;
         height: 12px;
         border-radius: 50%;
@@ -108,6 +121,14 @@ export class WinUISlider extends WinUIFormElement {
       .root:active .dot {
         transform: scale(0.71);
         transition-duration: var(--winui-duration-normal);
+      }
+      /* The Disabled state grows the dot to the hover size on the faster curve
+         (Slider_themeresources.xaml:242-250). The whole-host opacity fade stands in for the
+         framework's AccentFillColorDisabled and disabled track brushes, which the port has
+         no tokens for. */
+      :host([disabled]) .dot {
+        transform: scale(1.167);
+        transition-duration: var(--winui-duration-fast);
       }
       :host([disabled]) {
         opacity: 0.5;
