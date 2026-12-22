@@ -11,7 +11,9 @@ import { iconMarkup } from "../internal/icons.js";
  * (we reach the same pixel with the Mica tint at half opacity) and `SurfaceStrokeColorFlyout`
  * as a 1px edge. The layout is the control's: 24px padding, a 36px media row, 16px between the
  * rows, title in `BodyStrongTextBlockStyle`, description in `CaptionTextBlockStyle`, and the
- * open glyph tucked into the bottom-right corner.
+ * open glyph tucked into the bottom-right corner. Tile.xaml:64 draws that glyph as the raw
+ * `E8A7`; the table is keyed by the Symbol enum's names and does not carry it, so the corner
+ * shows the set's `OpenFile` instead.
  */
 @customElement("winui-tile")
 export class WinUITile extends WinUIElement {

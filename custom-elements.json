@@ -20407,7 +20407,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`winui-tile`: the linked card the Gallery puts under its hero image.\n\n232x172 with an 8px radius, the framework's `AcrylicBackgroundFillColorDefault` as the wash\n(we reach the same pixel with the Mica tint at half opacity) and `SurfaceStrokeColorFlyout`\nas a 1px edge. The layout is the control's: 24px padding, a 36px media row, 16px between the\nrows, title in `BodyStrongTextBlockStyle`, description in `CaptionTextBlockStyle`, and the\nopen glyph tucked into the bottom-right corner.",
+          "description": "`winui-tile`: the linked card the Gallery puts under its hero image.\n\n232x172 with an 8px radius, the framework's `AcrylicBackgroundFillColorDefault` as the wash\n(we reach the same pixel with the Mica tint at half opacity) and `SurfaceStrokeColorFlyout`\nas a 1px edge. The layout is the control's: 24px padding, a 36px media row, 16px between the\nrows, title in `BodyStrongTextBlockStyle`, description in `CaptionTextBlockStyle`, and the\nopen glyph tucked into the bottom-right corner. Tile.xaml:64 draws that glyph as the raw\n`E8A7`; the table is keyed by the Symbol enum's names and does not carry it, so the corner\nshows the set's `OpenFile` instead.",
           "name": "WinUITile",
           "members": [
             {
