@@ -9,9 +9,15 @@ import { onChildrenChange } from "../internal/children.js";
  * `winui-breadcrumb-bar`: the path control above a page.
  *
  * BreadcrumbBar.xaml: items are buttons at `BreadcrumbBarItemThemeFontSize`
- * (ControlContentThemeFontSize, 14) with Padding 1,3 inside a `ControlCornerRadius` corner; a
- * 12px chevron (`BreadcrumbBarChevronFontSize`) with `BreadcrumbBarChevronPadding` 2,0 sits
- * between them, and the current item has none after it.
+ * (ControlContentThemeFontSize, 14) with Padding 1,3 — 1px sides, 3px top and bottom — inside
+ * a `ControlCornerRadius` corner; a 12px chevron (`BreadcrumbBarChevronFontSize`, E974) with
+ * `BreadcrumbBarChevronPadding` 2,0 sits between them, and the current item has none after it.
+ *
+ * Deviations: the framework collapses overflowing items into an ellipsis dropdown
+ * (BreadcrumbBar.xaml's Ellipsis states); the port wraps instead. Pressed darkens the text to
+ * TextFillColorTertiary (#72000000 light, #87FFFFFF dark,
+ * Common_themeresources_any.xaml:7), which the port has no token for, so pressed keeps the
+ * hover colour.
  */
 @customElement("winui-breadcrumb-bar")
 export class WinUIBreadcrumbBar extends WinUIElement {
@@ -69,7 +75,9 @@ export class WinUIBreadcrumbBarItem extends WinUIElement {
         align-items: center;
       }
       button {
-        padding: 3px 0 0 1px;
+        /* PART_ItemButton's Padding 1,3 — 1px sides, 3px top and bottom
+           (BreadcrumbBar.xaml:168). */
+        padding: 3px 1px;
         border: 0;
         border-radius: 4px;
         background: transparent;
@@ -78,6 +86,8 @@ export class WinUIBreadcrumbBarItem extends WinUIElement {
         font-weight: 400;
         cursor: default;
       }
+      /* PointerOver moves the text to TextFillColorSecondary
+         (BreadcrumbBar_themeresources.xaml:10); the background stays transparent. */
       button:hover {
         color: var(--winui-text-secondary);
       }
@@ -89,6 +99,11 @@ export class WinUIBreadcrumbBarItem extends WinUIElement {
       }
       :host([current]) .chevron {
         display: none;
+      }
+      /* The current item's text sits in PART_LastItemContentPresenter at LineHeight 20 with
+         the same 1,3 padding (BreadcrumbBar.xaml:298). */
+      :host([current]) button {
+        line-height: 20px;
       }
     `,
   ];
