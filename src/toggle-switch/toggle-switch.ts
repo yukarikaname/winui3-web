@@ -22,9 +22,11 @@ export class WinUIToggleSwitch extends WinUIFormElement {
         flex-direction: column;
         align-items: stretch;
         gap: 0;
+        /* ToggleSwitchThemeMinWidth 154 (ToggleSwitch_themeresources.xaml:188). The style
+           publishes no MinHeight and no outer margin — the 10px above and below the track are
+           the template's own rows (ToggleSwitchPreContentMargin/PostContentMargin, :186-187),
+           carried by the button's padding below. */
         min-width: 154px;
-        min-height: 40px;
-        margin: 10px 0;
         cursor: default;
       }
       /* ToggleSwitchTopHeaderMargin is 0,0,0,4. */
@@ -133,9 +135,20 @@ export class WinUIToggleSwitch extends WinUIFormElement {
       :host([checked]) .knob-on {
         opacity: 1;
       }
+      /* PointerOver grows the knob to 14 on the 83ms faster curve (:268-278). */
       :host(:hover) .knob {
         width: 14px;
         height: 14px;
+      }
+      /* Pressed pins the visible knob toward its outer edge: SwitchKnobOn aligns right with a
+         3px margin, SwitchKnobOff aligns left (:283-287). Setters, not a storyboard — instant. */
+      :host(:active) .knob-on {
+        justify-self: end;
+        margin-inline-end: 3px;
+      }
+      :host(:active) .knob-off {
+        justify-self: start;
+        margin-inline-start: 3px;
       }
       :host([disabled]) button {
         pointer-events: none;
@@ -146,7 +159,9 @@ export class WinUIToggleSwitch extends WinUIFormElement {
         align-items: center;
         gap: 12px;
         width: 100%;
-        padding: 0;
+        /* ToggleSwitchPreContentMargin/PostContentMargin 10 (:186-187) — the template's rows
+           above and below the track. */
+        padding: 10px 0;
         border: 0;
         background: transparent;
         color: inherit;
