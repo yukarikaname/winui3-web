@@ -2052,6 +2052,60 @@ export function renderSample(file: XbfFile, page = ""): HTMLElement {
       for (const option of options) option.addEventListener("change", syncOptions);
       syncOptions();
     }
+    /* ExpanderPage.xaml.cs: the combo sets Expander1's ExpandDirection; Up also moves its
+       vertical alignment to the bottom of the example, Down back to the top. */
+    const dirCombo = context.names.get("ExpandDirectionComboBox");
+    const expander1 = context.names.get("Expander1");
+    if (dirCombo && expander1) {
+      dirCombo.addEventListener("selection-change", () => {
+        const up = (dirCombo as HTMLElement & { selectedIndex: number }).selectedIndex === 1;
+        expander1.setAttribute("expand-direction", up ? "Up" : "Down");
+        expander1.style.verticalAlign = up ? "bottom" : "top";
+      });
+    }
+    /* InfoBarPage.xaml.cs: the severity combo repaints TestInfoBar1, the message and action
+       combos retext TestInfoBar2. The DisplayMessage/DisplayButton readouts are the
+       gallery's own ControlExampleSubstitution controls, which the demo does not render. */
+    const severityCombo = context.names.get("SeverityComboBox");
+    const testInfoBar1 = context.names.get("TestInfoBar1");
+    if (severityCombo && testInfoBar1) {
+      const severities = ["informational", "success", "warning", "error"];
+      severityCombo.addEventListener("selection-change", () => {
+        const index = (severityCombo as HTMLElement & { selectedIndex: number }).selectedIndex;
+        if (severities[index]) testInfoBar1.setAttribute("severity", severities[index]);
+      });
+    }
+    const messageCombo = context.names.get("MessageComboBox");
+    const testInfoBar2 = context.names.get("TestInfoBar2") as
+      | (HTMLElement & { actionButton: HTMLElement | null })
+      | undefined;
+    if (messageCombo && testInfoBar2) {
+      const messages = [
+        "A short essential app message.",
+        "A long essential app message for your users to be informed of, acknowledge, or take action on. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin dapibus dolor vitae justo rutrum, ut lobortis nibh mattis. Aenean id elit commodo, semper felis nec.",
+      ];
+      messageCombo.addEventListener("selection-change", () => {
+        const index = (messageCombo as HTMLElement & { selectedIndex: number }).selectedIndex;
+        if (index === 0 || index === 1) testInfoBar2.setAttribute("message", messages[index]);
+      });
+    }
+    const actionCombo = context.names.get("ActionButtonComboBox");
+    if (actionCombo && testInfoBar2) {
+      actionCombo.addEventListener("selection-change", () => {
+        const index = (actionCombo as HTMLElement & { selectedIndex: number }).selectedIndex;
+        if (index === 0) {
+          testInfoBar2.actionButton = null;
+        } else if (index === 1) {
+          const button = document.createElement("winui-button");
+          button.textContent = "Action";
+          testInfoBar2.actionButton = button;
+        } else if (index === 2) {
+          const link = document.createElement("winui-hyperlink-button");
+          link.textContent = "Informational link";
+          testInfoBar2.actionButton = link;
+        }
+      });
+    }
   } finally {
     context = null;
   }
