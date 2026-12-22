@@ -29,31 +29,56 @@ export class WinUICommandBar extends WinUIElement {
         display: flex;
         align-items: center;
         min-height: 48px;
-        gap: 4px;
+      }
+      /* The primary commands sit in a right-aligned block beside the MoreButton
+         (PrimaryItemsControl HorizontalAlignment=Right, CommandBar_themeresources.xaml:821),
+         laid out by a spacing-less horizontal StackPanel (:823-825) — the 2px pill insets of
+         adjacent buttons form the visual gap. With no ellipsis the MoreButton column still
+         holds its 6px minimum (AppBarMoreButtonColumnMinWidth, :74). */
+      .commands {
+        display: flex;
+        align-items: center;
+        margin-inline-start: auto;
+        margin-inline-end: 0;
+      }
+      .bar.no-more .commands {
+        margin-inline-end: 6px;
       }
       .secondary-inline {
         display: flex;
         align-items: center;
-        gap: 4px;
       }
+      /* The ellipsis is 48 wide (AppBarExpandButtonThemeWidth, generic.xaml:23) over a 48-tall
+         bar (MinHeight=AppBarThemeCompactHeight, CommandBar_themeresources.xaml:833). The
+         template's Padding setter (CommandBarMoreButtonMargin) is dead code — the EllipsisButton
+         template binds no Padding — so the box is plain. */
       .more {
+        position: relative;
         display: grid;
         place-items: center;
-        width: 40px;
+        width: 48px;
         height: 48px;
-        margin-inline-start: auto;
         padding: 0;
         border: 0;
-        border-radius: 4px;
         background: transparent;
         color: inherit;
         font-size: 20px;
         cursor: default;
       }
-      .more:hover {
+      /* Hover and press paint on the ContentPresenter, inset by
+         AppBarEllipsisButtonInnerBorderMargin 2,6,6,6 (CommandBar_themeresources.xaml:73),
+         radius ControlCornerRadius (:963), with no transition — the states swap the background
+         with discrete keyframes (:971-977). */
+      .more::before {
+        content: "";
+        position: absolute;
+        inset: 6px 6px 6px 2px;
+        border-radius: 4px;
+      }
+      .more:hover::before {
         background: var(--winui-subtle-fill-secondary);
       }
-      .more:active {
+      .more:active::before {
         background: var(--winui-subtle-fill-tertiary);
       }
       .overflow {
@@ -106,12 +131,15 @@ export class WinUICommandBar extends WinUIElement {
   @state() private hasSecondary = false;
 
   protected override render() {
+    const showMore = this.hasSecondary && !this.isOpen;
     return html`
-      <div class="bar" part="bar" role="toolbar">
-        <slot></slot>
-        ${this.isOpen ? html`<div class="secondary-inline"><slot name="secondary"></slot></div>` : null}
+      <div class="bar ${showMore ? "" : "no-more"}" part="bar" role="toolbar">
+        <div class="commands">
+          <slot></slot>
+          ${this.isOpen ? html`<div class="secondary-inline"><slot name="secondary"></slot></div>` : null}
+        </div>
         ${
-          this.hasSecondary && !this.isOpen
+          showMore
             ? html`<button
                 class="more icon"
                 part="more"
