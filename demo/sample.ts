@@ -696,6 +696,8 @@ function control(node: XbfNode, name: string): HTMLElement | null {
   if (value !== undefined) el.setAttribute("value", String(value));
   const onChange = node.p.IsOn ?? node.p.IsChecked;
   if (onChange === true) el.setAttribute("checked", "");
+  /* CheckBoxPage.xaml: the three-state and select-all boxes carry IsThreeState. */
+  if (name === "CheckBox" && flag(node, "IsThreeState")) el.setAttribute("three-state", "");
   if (name === "ComboBoxItem") {
     const content = str(node, "Content");
     el.setAttribute("value", str(node, "Tag") || content);
@@ -1991,6 +1993,64 @@ export function renderSample(file: XbfFile, page = ""): HTMLElement {
           flyoutOutput.textContent = "You clicked: " + item.getAttribute("label");
         }
       });
+    }
+    /* CheckBoxPage.xaml.cs: the two-state and three-state boxes write their state to the
+       output block; the select-all example keeps OptionsAllCheckBox in step with the three
+       options (all checked → checked, all unchecked → unchecked, mixed → indeterminate),
+       and the load runs SetCheckedState with Option2 pre-checked. */
+    type Checkable = HTMLElement & { checked: boolean; indeterminate: boolean };
+    const stateOf = (event: Event) => (event as CustomEvent).detail as boolean | null;
+    const boxNames = context.names;
+    const boxIn = (example: string) => boxNames.get(example)?.querySelector("winui-checkbox");
+    const twoState = boxIn("Example1");
+    const twoStateOut = boxNames.get("TwoStateOutput");
+    if (twoState && twoStateOut) {
+      twoState.addEventListener("change", (event) => {
+        twoStateOut.textContent = stateOf(event)
+          ? "You checked the box."
+          : "You unchecked the box.";
+      });
+    }
+    const threeState = boxIn("Example2");
+    const threeStateOut = boxNames.get("ThreeStateOutput");
+    if (threeState && threeStateOut) {
+      threeState.addEventListener("change", (event) => {
+        const state = stateOf(event);
+        threeStateOut.textContent =
+          state === null
+            ? "CheckBox state is indeterminate."
+            : state
+              ? "CheckBox is checked."
+              : "CheckBox is unchecked.";
+      });
+    }
+    const allBox = boxNames.get("OptionsAllCheckBox") as Checkable | undefined;
+    const options = ["Option1CheckBox", "Option2CheckBox", "Option3CheckBox"]
+      .map((name) => boxNames.get(name) as Checkable | undefined)
+      .filter((el): el is Checkable => !!el);
+    if (allBox && options.length === 3) {
+      const syncOptions = () => {
+        const states = options.map((option) => option.checked);
+        allBox.checked = states.every(Boolean);
+        allBox.indeterminate = !states.every(Boolean) && states.some(Boolean);
+      };
+      allBox.addEventListener("change", (event) => {
+        const state = stateOf(event);
+        if (state === null) {
+          /* SelectAll_Indeterminate: all three true is not a state this box can hold. */
+          if (options.every((option) => option.checked)) {
+            allBox.checked = false;
+            allBox.indeterminate = false;
+          }
+          return;
+        }
+        for (const option of options) {
+          option.checked = state;
+          option.indeterminate = false;
+        }
+      });
+      for (const option of options) option.addEventListener("change", syncOptions);
+      syncOptions();
     }
   } finally {
     context = null;
