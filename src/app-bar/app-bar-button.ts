@@ -8,9 +8,13 @@ import { showFlyout } from "../internal/flyout.js";
 /**
  * `winui-app-bar-button`: an icon with a label underneath, as a CommandBar lays it out.
  *
- * AppBarButton_themeresources.xaml: the content root is `AppBarThemeMinHeight` (56) tall, the
- * icon is 16px (`ContentViewbox.Height`), and the label is `AppBarButtonLabelFontSize` 12. The
- * horizontal inset follows the overflow label's 12px margin; a bar sizes the width.
+ * AppBarButton_themeresources.xaml: the FullSize button is 68 wide (:133) over a 64-tall
+ * ContentRoot (`AppBarThemeMinHeight`, CommandBar_themeresources.xaml:71); the icon is 16px
+ * (`AppBarButtonContentHeight`, generic.xaml:19462) at margin 0,16,0,2 (:115), and the 12px
+ * label (:105) sits below at margin 2,0,2,8 (:118). Hover/press paint an inset pill
+ * (InnerBorder margin 2,6,2,6, :121), not the whole button. IsCompact keeps the 64 box but
+ * pulls the pill's bottom to 22 (:122); LabelOnRight widens to content and drops the box to
+ * 48 (AppBarButton_Partial.cpp:535 sets Width=NaN).
  */
 @customElement("winui-app-bar-button")
 export class WinUIAppBarButton extends WinUIElement {
@@ -20,51 +24,43 @@ export class WinUIAppBarButton extends WinUIElement {
       :host {
         display: inline-flex;
       }
-      :host([label-position="right"]) button {
-        flex-direction: row;
-        gap: 8px;
-        min-height: 48px;
-        padding: 4px 12px;
-      }
-      :host([label-position="right"]) .icon {
-        margin: 16px 0 10px 12px;
-      }
-      :host([label-position="right"]) .label {
-        margin: 16px 12px 10px 8px;
-      }
-      :host([compact]) button {
-        flex-direction: row;
-        gap: 0;
-        min-height: 48px;
-        padding: 4px 8px;
-      }
-      :host([compact]) .label {
-        display: none;
-      }
+      /* FullSize is the base shape: rows stack from the top of the 64px box, so the six
+         leftover pixels fall under the label (Auto grid rows, AppBarButton_themeresources.xaml
+         :359-373). */
       button {
+        position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
-        gap: 4px;
+        justify-content: flex-start;
+        width: 68px;
         min-height: 64px;
-        padding: 4px 12px;
         border: 0;
-        border-radius: 4px;
+        padding: 0; /* the UA button padding (1px 6px) would offset the icon and label */
         background: transparent;
         color: var(--winui-text-primary);
         font: inherit;
         cursor: default;
-        /* AppBarButton_themeresources.xaml: BrushTransition 83ms on the button border. */
+      }
+      /* Hover and press paint on AppBarButtonInnerBorder, not the whole button: margin
+         2,6,2,6 (:121), ControlCornerRadius, BackgroundSizing=InnerBorderEdge (:139), and an
+         83ms BrushTransition (:357). */
+      button::before {
+        content: "";
+        position: absolute;
+        inset: 6px 2px;
+        border-radius: 4px;
         transition: background var(--winui-duration-faster) var(--winui-ease-standard);
       }
-      button:hover {
+      button:hover::before {
         background: var(--winui-subtle-fill-secondary);
       }
-      button:active {
+      button:active::before {
         background: var(--winui-subtle-fill-tertiary);
       }
       .icon {
+        position: relative;
+        margin: 16px 0 2px;
         font-size: 16px;
       }
       img.icon {
@@ -81,9 +77,44 @@ export class WinUIAppBarButton extends WinUIElement {
         line-height: 16px;
       }
       .label {
+        position: relative;
+        margin: 0 2px 8px;
         font-size: 12px;
         line-height: 16px;
-        white-space: nowrap;
+        text-align: center;
+      }
+      /* The wrap budget is the 68px button less the label's 2px side margins
+         (TextWrapping=Wrap, :372). LabelOnRight widths itself to content instead
+         (AppBarButton_Partial.cpp:535), so it stays unwrapped. */
+      :host(:not([label-position="right"])) .label {
+        max-width: 64px;
+        overflow-wrap: break-word;
+      }
+      /* LabelOnRight: the box drops to AppBarThemeCompactHeight 48
+         (CommandBar_themeresources.xaml:72), the icon takes margin 12,16,0,10 (:113) and the
+         left-aligned label 8,16,12,10 (:120). */
+      :host([label-position="right"]) button {
+        flex-direction: row;
+        align-items: flex-start;
+        width: auto;
+        min-height: 48px;
+      }
+      :host([label-position="right"]) .icon {
+        margin: 16px 0 10px 12px;
+      }
+      :host([label-position="right"]) .label {
+        margin: 16px 12px 10px 8px;
+        max-width: none;
+        text-align: left;
+      }
+      /* IsCompact goes to the Compact state (AppBarButtonHelpers.h:181): the label hides and
+         the pill's margin becomes 2,6,2,22 (:122). The state never touches MinHeight, so the
+         box stays 64 tall and the pill keeps its 36px height around the icon. */
+      :host([compact]) button::before {
+        inset: 6px 2px 22px;
+      }
+      :host([compact]) .label {
+        display: none;
       }
       :host([disabled]) button,
       button:disabled {

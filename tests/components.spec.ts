@@ -227,7 +227,10 @@ test("app bar, command bar and their flyout", async ({ page }) => {
   expect(await style(page, ".label", "font-size")).toBe("12px");
 
   await mount(page, "winui-app-bar-button", { icon: "Home", label: "Home", compact: "" });
-  expect(await style(page, "button", "min-height")).toBe("48px");
+  /* IsCompact's Compact state hides the label and insets the hover pill (2,6,2,22), but never
+     touches ContentRoot.MinHeight — AppBarButton_themeresources.xaml:148-159 — so the box stays
+     at AppBarThemeMinHeight 64. Only LabelCollapsed and LabelOnRight drop to 48. */
+  expect(await style(page, "button", "min-height")).toBe("64px");
 
   await mount(page, "winui-app-bar-separator");
   expect(await style(page, null, "width")).toBe("1px");
@@ -381,19 +384,21 @@ test("the teaching tip and suggestion list share that entrance", async ({ page }
 });
 
 test("controls with a BrushTransition fade their fill in 83ms", async ({ page }) => {
+  /* The app-bar controls paint the BrushTransition on their InnerBorder stand-in (::before),
+     the way AppBarButton_themeresources.xaml:354-358 paints it on AppBarButtonInnerBorder. */
   const controls = [
-    ["winui-hyperlink-button", "a"],
-    ["winui-app-bar-button", "button"],
-    ["winui-app-bar-toggle-button", "button"],
+    ["winui-hyperlink-button", "a", null],
+    ["winui-app-bar-button", "button", "::before"],
+    ["winui-app-bar-toggle-button", "button", "::before"],
   ] as const;
 
-  for (const [tag, selector] of controls) {
+  for (const [tag, selector, pseudo] of controls) {
     await mount(page, tag, {}, "Label");
-    const duration = await page.evaluate((query) => {
+    const duration = await page.evaluate(([query, pseudo]) => {
       const host = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
       const el = host.shadowRoot.querySelector(query) as HTMLElement;
-      return getComputedStyle(el).transitionDuration;
-    }, selector);
+      return getComputedStyle(el, pseudo ?? undefined).transitionDuration;
+    }, [selector, pseudo] as const);
     expect(duration, tag).toBe("0.083s");
   }
 });

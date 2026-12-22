@@ -7,10 +7,12 @@ import { iconMarkup } from "../internal/icons.js";
 /**
  * `winui-app-bar-toggle-button`: an app bar button that stays checked.
  *
- * Same metrics as `winui-app-bar-button` (AppBarThemeMinHeight 56, 16px icon,
- * AppBarButtonLabelFontSize 12) plus the checked fill, which
- * AppBarToggleButton_themeresources.xaml aliases to AccentFillColorDefaultBrush with
- * TextOnAccentFillColorPrimary on top.
+ * Same geometry as `winui-app-bar-button`: 68 wide over a 64-tall ContentRoot
+ * (AppBarToggleButton_themeresources.xaml:221, :474; `AppBarThemeMinHeight`,
+ * CommandBar_themeresources.xaml:71), 16px icon at margin 0,16,0,2 (:484), 12px label at
+ * margin 2,0,2,8 (:204, :487). The checked fill aliases to AccentFillColorDefaultBrush with
+ * TextOnAccentFillColorPrimary on top (:9, :22), painted on the InnerBorder like every other
+ * state (:341).
  */
 @customElement("winui-app-bar-toggle-button")
 export class WinUIAppBarToggleButton extends WinUIElement {
@@ -20,58 +22,96 @@ export class WinUIAppBarToggleButton extends WinUIElement {
       :host {
         display: inline-flex;
       }
-      :host([compact]) .label {
-        display: none;
-      }
       button {
+        position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
-        gap: 4px;
+        justify-content: flex-start;
+        width: 68px;
         min-height: 64px;
-        padding: 4px 12px;
         border: 0;
-        border-radius: 4px;
+        padding: 0; /* the UA button padding (1px 6px) would offset the icon and label */
         background: transparent;
         color: var(--winui-text-primary);
         font: inherit;
         cursor: default;
-        /* AppBarToggleButton_themeresources.xaml: BrushTransition 83ms. */
+      }
+      /* Every fill paints on AppBarToggleButtonInnerBorder (margin 2,6,2,6, :469) with an 83ms
+         BrushTransition. Deviation: Checked also draws a 1px AccentControlElevationBorderBrush
+         border (:342, thickness :200) and Checked+PointerOver uses AccentFillColorSecondary
+         (:10); the port has neither token yet, so the checked pill keeps the flat accent. */
+      button::before {
+        content: "";
+        position: absolute;
+        inset: 6px 2px;
+        border-radius: 4px;
         transition: background var(--winui-duration-faster) var(--winui-ease-standard);
       }
+      button:hover::before {
+        background: var(--winui-subtle-fill-secondary);
+      }
+      button:active::before {
+        background: var(--winui-subtle-fill-tertiary);
+      }
+      :host([checked]) button::before {
+        background: var(--winui-accent);
+      }
+      :host([checked]) button {
+        color: var(--winui-accent-button-foreground);
+      }
+      .icon {
+        position: relative;
+        margin: 16px 0 2px;
+        font-size: 16px;
+      }
+      img.icon {
+        width: 16px;
+        height: 16px;
+        object-fit: contain;
+      }
+      .glyph {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+        line-height: 16px;
+      }
+      .label {
+        position: relative;
+        margin: 0 2px 8px;
+        font-size: 12px;
+        line-height: 16px;
+        text-align: center;
+      }
+      :host(:not([label-position="right"])) .label {
+        max-width: 64px;
+        overflow-wrap: break-word;
+      }
+      /* LabelOnRight: Width goes Auto, the box drops to 48, icon margin 12,16,0,10 (:248) and
+         the left-aligned label 8,16,12,10 (:205, :263). */
       :host([label-position="right"]) button {
         flex-direction: row;
-        gap: 8px;
+        align-items: flex-start;
+        width: auto;
         min-height: 48px;
-        padding: 4px 12px;
       }
       :host([label-position="right"]) .icon {
         margin: 16px 0 10px 12px;
       }
       :host([label-position="right"]) .label {
         margin: 16px 12px 10px 8px;
+        max-width: none;
+        text-align: left;
       }
-      :host([compact]) button {
-        flex-direction: row;
-        gap: 0;
-        min-height: 48px;
-        padding: 4px 8px;
+      /* Compact: the label hides and the pill's margin becomes 2,6,2,22 (:237); the box stays
+         64 tall because the state never touches MinHeight. */
+      :host([compact]) button::before {
+        inset: 6px 2px 22px;
       }
-      button:hover {
-        background: var(--winui-subtle-fill-secondary);
-      }
-      :host([checked]) button {
-        background: var(--winui-accent);
-        color: var(--winui-accent-button-foreground);
-      }
-      .icon {
-        font-size: 16px;
-      }
-      .label {
-        font-size: 12px;
-        line-height: 16px;
-        white-space: nowrap;
+      :host([compact]) .label {
+        display: none;
       }
       :host([disabled]) button {
         color: var(--winui-text-disabled);

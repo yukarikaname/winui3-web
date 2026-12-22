@@ -5,8 +5,10 @@ import { WinUIElement, resetStyles } from "../internal/base.js";
 /**
  * `winui-app-bar-separator`: the divider a CommandBar draws between groups.
  *
- * The template is a 1px line in `AppBarSeparatorForeground`, held off the items by the bar's own
- * padding; `AppBarThemeMinHeight` (56) is the height it matches.
+ * AppBarSeparator_themeresources.xaml: a 1px Rectangle (`AppBarSeparatorWidth`), radius 0.5
+ * (`AppBarSeparatorCornerRadius`), stretched to the bar's height less its 2,8,2,8 margin (:16),
+ * filled with `AppBarSeparatorForeground` = DividerStrokeColorDefault (:6). Outside a
+ * stretching context the line has no height, exactly as in the template.
  */
 @customElement("winui-app-bar-separator")
 export class WinUIAppBarSeparator extends WinUIElement {
@@ -16,9 +18,10 @@ export class WinUIAppBarSeparator extends WinUIElement {
       :host {
         display: inline-block;
         width: 1px;
-        height: 20px;
-        margin: 0 8px;
-        background: var(--winui-control-strong-stroke-default);
+        align-self: stretch;
+        margin: 8px 2px;
+        border-radius: 0.5px;
+        background: var(--winui-divider);
       }
     `,
   ];
