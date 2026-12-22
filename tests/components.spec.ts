@@ -394,11 +394,14 @@ test("controls with a BrushTransition fade their fill in 83ms", async ({ page })
 
   for (const [tag, selector, pseudo] of controls) {
     await mount(page, tag, {}, "Label");
-    const duration = await page.evaluate(([query, pseudo]) => {
-      const host = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
-      const el = host.shadowRoot.querySelector(query) as HTMLElement;
-      return getComputedStyle(el, pseudo ?? undefined).transitionDuration;
-    }, [selector, pseudo] as const);
+    const duration = await page.evaluate(
+      ([query, pseudo]) => {
+        const host = document.querySelector("#probe") as HTMLElement & { shadowRoot: ShadowRoot };
+        const el = host.shadowRoot.querySelector(query) as HTMLElement;
+        return getComputedStyle(el, pseudo ?? undefined).transitionDuration;
+      },
+      [selector, pseudo] as const,
+    );
     expect(duration, tag).toBe("0.083s");
   }
 });
